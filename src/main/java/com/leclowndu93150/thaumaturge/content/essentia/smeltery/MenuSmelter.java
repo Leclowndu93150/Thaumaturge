@@ -69,7 +69,8 @@ public final class MenuSmelter extends AbstractTTMenu {
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
         Level level = player.level();
-        return quickMoveBetween(index, SLOT_COUNT, stack -> BlockEntitySmelter.isInputValid(stack) || BlockEntitySmelter.isFuelValid(level, stack));
+        return quickMoveBetween(index, SLOT_COUNT, stack -> BlockEntitySmelter.isInputValid(stack) || BlockEntitySmelter.isFuelValid(level, stack),
+                stack -> BlockEntitySmelter.isFuelValid(level, stack) ? BlockEntitySmelter.FUEL_SLOT : NO_PREFERRED_SLOT);
     }
 
     private static final class InputSlot extends ResourceHandlerSlot {
