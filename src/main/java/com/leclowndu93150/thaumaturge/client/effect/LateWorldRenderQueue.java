@@ -40,7 +40,9 @@ public final class LateWorldRenderQueue {
     }
 
     public static void enqueue(Vec3 origin, LateDraw draw) {
-        QUEUE.add(new Entry(origin, draw));
+        if (!IrisCompat.isShadowPass()) {
+            QUEUE.add(new Entry(origin, draw));
+        }
     }
 
     private static void enqueueAfterLevel(PoseStack poseStack, RenderType type, SubmitNodeCollector.CustomGeometryRenderer renderer) {
