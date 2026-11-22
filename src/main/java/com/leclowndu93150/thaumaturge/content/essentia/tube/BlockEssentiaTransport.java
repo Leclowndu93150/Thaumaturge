@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.essentia.tube;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaTransport;
 import com.leclowndu93150.thaumaturge.content.essentia.spill.EssentiaSpill;
+import java.util.function.Function;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -43,10 +44,12 @@ public abstract class BlockEssentiaTransport extends BaseEntityBlock {
     private static final float LOOK_PARTIAL_TICK = 1.0F;
 
     private final TubeGeometry geometry;
+    private final Function<BlockState, VoxelShape> shapes;
 
     protected BlockEssentiaTransport(BlockBehaviour.Properties properties, TubeGeometry geometry) {
         super(properties);
         this.geometry = geometry;
+        this.shapes = getShapeForEachState(geometry::shape);
         BlockState unconnected = stateDefinition.any();
         for (BooleanProperty property : DECLARED_PROPERTIES) {
             unconnected = unconnected.setValue(property, false);
@@ -56,7 +59,7 @@ public abstract class BlockEssentiaTransport extends BaseEntityBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter getter, BlockPos at, CollisionContext ctx) {
-        return geometry.shape(state);
+        return shapes.apply(state);
     }
 
     @Override
