@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.golems.seals.SealArea;
 import com.leclowndu93150.thaumaturge.api.golems.seals.SealPos;
 import com.leclowndu93150.thaumaturge.client.effect.rendertype.SealRenderTypes;
+import com.leclowndu93150.thaumaturge.compat.iris.IrisCompat;
 import com.leclowndu93150.thaumaturge.content.golem.seals.ClientSealHolder;
 import com.leclowndu93150.thaumaturge.content.golem.seals.SealEntity;
 import com.leclowndu93150.thaumaturge.content.particle.SparkParticleOptions;
@@ -73,11 +74,11 @@ public final class SealWorldRenderer {
     private SealWorldRenderer() {}
 
     @SubscribeEvent
-    public static void onRender(RenderLevelStageEvent.AfterWeather event) {
+    public static void onRender(RenderLevelStageEvent.AfterTranslucentFeatures event) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
         ClientLevel level = mc.level;
-        if (player == null || level == null || mc.options.hideGui || !GolemRenderer.isHoldingSealDisplayer(player)) {
+        if (player == null || level == null || mc.options.hideGui || IrisCompat.isShadowPass() || !GolemRenderer.isHoldingSealDisplayer(player)) {
             return;
         }
         Map<SealPos, SealEntity> seals = ClientSealHolder.all();
