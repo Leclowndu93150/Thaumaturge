@@ -72,10 +72,14 @@ public final class DustTriggerTickHandler {
     private static void tickChunk(ServerLevel level, LevelChunk chunk, DustTriggerSwapQueue queue) {
         List<PendingSwap> entries = queue.entries();
         List<PendingSwap> next = new ArrayList<>(entries.size());
+        boolean sounded = false;
         for (PendingSwap entry : entries) {
             int remaining = entry.ticksRemaining() - 1;
             if (remaining <= 0) {
-                complete(level, entry);
+                if (complete(level, entry)) {
+                    puff(level, entry.pos(), !sounded);
+                    sounded = true;
+                }
                 continue;
             }
             next.add(entry.withTicks(remaining));
@@ -88,11 +92,19 @@ public final class DustTriggerTickHandler {
         }
     }
 
-    private static void complete(ServerLevel level, PendingSwap entry) {
+    private static void puff(ServerLevel level, BlockPos pos, boolean sound) {
+        Effects.Bamf bamf = Effects.bamf(level, pos).fancy();
+        if (sound) {
+            bamf.withSound();
+        }
+        bamf.send();
+    }
+
+    private static boolean complete(ServerLevel level, PendingSwap entry) {
         BlockPos pos = entry.pos();
         if (!level.getBlockState(pos).is(entry.originalState().getBlock())) {
             DustTriggerSwapQueue.clearBlocked(level, pos);
-            return;
+            return false;
         }
         BlockState resultState = entry.stateResult();
         ItemStack resultStack = entry.stackResult();
@@ -108,7 +120,7 @@ public final class DustTriggerTickHandler {
                 level.addFreshEntity(drop);
             }
         }
-        Effects.bamf(level, pos).withSound().fancy().send();
         DustTriggerSwapQueue.clearBlocked(level, pos);
+        return true;
     }
 }
