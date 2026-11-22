@@ -72,7 +72,7 @@ public final class TravellerBootsItem extends Item {
     }
 
     public static void clientMovementTick(Player player, ItemStack boots) {
-        if (RechargeAccess.getCharge(boots) <= 0 || player.getAbilities().flying || player.isPassenger()) {
+        if (RechargeAccess.getCharge(boots) <= 0 || player.getAbilities().flying || player.isFallFlying() || player.isPassenger()) {
             return;
         }
         if (player.onGround()) {
