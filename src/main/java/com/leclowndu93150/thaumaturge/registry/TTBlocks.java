@@ -131,6 +131,7 @@ import com.leclowndu93150.thaumaturge.content.world.mound.BlockLoot;
 import com.leclowndu93150.thaumaturge.content.world.plant.BlockGrassAmbient;
 import com.leclowndu93150.thaumaturge.content.world.plant.MagicPlantBlock;
 import com.leclowndu93150.thaumaturge.content.world.plant.MagicPlantTraits;
+import com.leclowndu93150.thaumaturge.content.world.plant.PottedMagicPlantBlock;
 import com.leclowndu93150.thaumaturge.content.world.tree.BlockSaplingTT;
 import com.leclowndu93150.thaumaturge.content.world.tree.BlockSilverwoodNodeLog;
 import com.leclowndu93150.thaumaturge.content.world.tree.BlockWideTrunkLog;
@@ -701,9 +702,9 @@ public final class TTBlocks {
     public static final DeferredBlock<BlockEtherealBloom> ETHEREAL_BLOOM = BLOCKS.registerBlock("ethereal_bloom", BlockEtherealBloom::new,
             props -> props.mapColor(MapColor.PLANT).noCollision().instabreak().sound(SoundType.GRASS).lightLevel(state -> 12).pushReaction(PushReaction.DESTROY).noOcclusion());
 
-    public static final DeferredBlock<FlowerPotBlock> POTTED_SHIMMERLEAF = pottedPlant("potted_shimmerleaf", PLANT_SHIMMERLEAF);
-    public static final DeferredBlock<FlowerPotBlock> POTTED_CINDERPEARL = pottedPlant("potted_cinderpearl", PLANT_CINDERPEARL);
-    public static final DeferredBlock<FlowerPotBlock> POTTED_VISHROOM = pottedPlant("potted_vishroom", PLANT_VISHROOM);
+    public static final DeferredBlock<FlowerPotBlock> POTTED_SHIMMERLEAF = pottedMagicPlant("potted_shimmerleaf", PLANT_SHIMMERLEAF);
+    public static final DeferredBlock<FlowerPotBlock> POTTED_CINDERPEARL = pottedMagicPlant("potted_cinderpearl", PLANT_CINDERPEARL);
+    public static final DeferredBlock<FlowerPotBlock> POTTED_VISHROOM = pottedMagicPlant("potted_vishroom", PLANT_VISHROOM);
 
     public static final DeferredBlock<BlockGrassAmbient> GRASS_AMBIENT = BLOCKS.registerBlock("grass_ambient", BlockGrassAmbient::new,
             props -> props.mapColor(MapColor.GRASS).strength(0.6F).sound(SoundType.GRASS).randomTicks());
@@ -967,6 +968,11 @@ public final class TTBlocks {
     private static DeferredBlock<FlowerPotBlock> pottedPlant(String name, DeferredBlock<? extends Block> plant) {
         return BLOCKS.registerBlock(name, props -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, plant, props),
                 props -> props.instabreak().noOcclusion().pushReaction(PushReaction.DESTROY));
+    }
+
+    private static DeferredBlock<FlowerPotBlock> pottedMagicPlant(String name, DeferredBlock<MagicPlantBlock> plant) {
+        return BLOCKS.registerBlock(name, props -> new PottedMagicPlantBlock(plant, props),
+                props -> props.instabreak().noOcclusion().pushReaction(PushReaction.DESTROY).lightLevel(state -> plant.get().defaultBlockState().getLightEmission()));
     }
 
     public static void register(IEventBus modBus) {

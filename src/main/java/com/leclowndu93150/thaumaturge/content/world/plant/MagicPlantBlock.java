@@ -14,6 +14,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 
 public final class MagicPlantBlock extends AbstractTTPlant {
     public static final MapCodec<MagicPlantBlock> CODEC = RecordCodecBuilder
@@ -43,7 +44,11 @@ public final class MagicPlantBlock extends AbstractTTPlant {
 
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        aura.emit(level, pos.getBottomCenter().add(state.getOffset(pos)), random);
+        emitAura(level, pos.getBottomCenter().add(state.getOffset(pos)), random);
+    }
+
+    void emitAura(Level level, Vec3 stem, RandomSource random) {
+        aura.emit(level, stem, random);
     }
 
     @Override
