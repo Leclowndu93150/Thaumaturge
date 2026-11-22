@@ -6380,6 +6380,34 @@
                 "amount": 5
             }
         ],
+        "thaumaturge:obsidian_tile": [
+            {
+                "aspect": "thaumaturge:terra",
+                "amount": 5
+            },
+            {
+                "aspect": "thaumaturge:ignis",
+                "amount": 5
+            },
+            {
+                "aspect": "thaumaturge:tenebrae",
+                "amount": 5
+            }
+        ],
+        "thaumaturge:obsidian_totem": [
+            {
+                "aspect": "thaumaturge:terra",
+                "amount": 5
+            },
+            {
+                "aspect": "thaumaturge:ignis",
+                "amount": 5
+            },
+            {
+                "aspect": "thaumaturge:tenebrae",
+                "amount": 5
+            }
+        ],
         "thaumaturge:log_greatwood": [
             {
                 "aspect": "thaumaturge:herba",

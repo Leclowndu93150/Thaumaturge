@@ -16,7 +16,8 @@ public final class AspectContributorRegistration {
     @SubscribeEvent
     public static void onCommonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
-            TTAspectContributors.register(List.of(new CrucibleAspectContributor(), new InfusionAspectContributor(), new CraftingAspectContributor(), new CookingAspectContributor()));
+            TTAspectContributors.register(List.of(new CrucibleAspectContributor(), new InfusionAspectContributor(), new CraftingAspectContributor(), new CookingAspectContributor(),
+                    new StonecuttingAspectContributor(), new SmithingAspectContributor()));
             RegisterAspectContributorsEvent contributors = new RegisterAspectContributorsEvent();
             ModLoader.postEvent(contributors);
             TTAspectContributors.register(contributors.contributors());
