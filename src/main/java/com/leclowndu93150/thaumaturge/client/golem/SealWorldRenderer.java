@@ -19,6 +19,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.texture.SpriteContents;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
@@ -51,6 +52,7 @@ public final class SealWorldRenderer {
     private static final float RING_ALPHA = 0.8F;
     private static final float ICON_OFFSET = 0.55F;
     private static final float ICON_HALF_SIZE = 0.25F;
+    private static final int ICON_FRAME = 0;
     private static final float CORNER_ALPHA = 0.7F;
     private static final float BRACKET_OFFSET = 0.49F;
     private static final float SPARK_OFFSET = 0.66F;
@@ -215,10 +217,63 @@ public final class SealWorldRenderer {
         void icon(SealFrame frame, VertexConsumer buffer) {
             SealEntity seal = frame.seal();
             float shade = iconShade(seal, seal.pos().pos(), frame.normal());
+            float[] tint = {shade, shade, shade};
             TextureAtlasSprite sprite = itemAtlas.getSprite(iconSprite(seal));
+            float pixel = 2.0F * ICON_HALF_SIZE / sprite.contents().width();
             Vector3f halfRight = frame.right().mul(ICON_HALF_SIZE, new Vector3f());
             Vector3f halfUp = frame.up().mul(ICON_HALF_SIZE, new Vector3f());
-            quad(buffer, liftedCentre(frame, ICON_OFFSET), halfRight, halfUp, sprite.getU1(), sprite.getV0(), sprite.getU0(), sprite.getV1(), new float[]{shade, shade, shade}, frame.fade());
+            quad(buffer, liftedCentre(frame, ICON_OFFSET - pixel), halfRight, halfUp, sprite.getU1(), sprite.getV0(), sprite.getU0(), sprite.getV1(), tint, frame.fade());
+            iconRim(frame, buffer, sprite, pixel, tint);
+            quad(buffer, liftedCentre(frame, ICON_OFFSET), halfRight, halfUp, sprite.getU1(), sprite.getV0(), sprite.getU0(), sprite.getV1(), tint, frame.fade());
+        }
+
+        private void iconRim(SealFrame frame, VertexConsumer buffer, TextureAtlasSprite sprite, float pixel, float[] tint) {
+            SpriteContents pixels = sprite.contents();
+            for (int y = 0; y < pixels.height(); y++) {
+                for (int x = 0; x < pixels.width(); x++) {
+                    if (isClear(pixels, x, y)) {
+                        continue;
+                    }
+                    float u = sprite.getU((x + HALF) / pixels.width());
+                    float v = sprite.getV((y + HALF) / pixels.height());
+                    float left = ICON_HALF_SIZE - x * pixel;
+                    float top = ICON_HALF_SIZE - y * pixel;
+                    if (isClear(pixels, x - 1, y)) {
+                        rimQuad(frame, buffer, left, top, left, top - pixel, pixel, u, v, tint);
+                    }
+                    if (isClear(pixels, x + 1, y)) {
+                        rimQuad(frame, buffer, left - pixel, top, left - pixel, top - pixel, pixel, u, v, tint);
+                    }
+                    if (isClear(pixels, x, y - 1)) {
+                        rimQuad(frame, buffer, left, top, left - pixel, top, pixel, u, v, tint);
+                    }
+                    if (isClear(pixels, x, y + 1)) {
+                        rimQuad(frame, buffer, left, top - pixel, left - pixel, top - pixel, pixel, u, v, tint);
+                    }
+                }
+            }
+        }
+
+        private static boolean isClear(SpriteContents pixels, int x, int y) {
+            return x < 0 || y < 0 || x >= pixels.width() || y >= pixels.height() || pixels.isTransparent(ICON_FRAME, x, y);
+        }
+
+        private void rimQuad(SealFrame frame, VertexConsumer buffer, float rightA, float upA, float rightB, float upB, float depth, float u, float v, float[] tint) {
+            rimVertex(frame, buffer, rightA, upA, ICON_OFFSET, u, v, tint);
+            rimVertex(frame, buffer, rightB, upB, ICON_OFFSET, u, v, tint);
+            rimVertex(frame, buffer, rightB, upB, ICON_OFFSET - depth, u, v, tint);
+            rimVertex(frame, buffer, rightA, upA, ICON_OFFSET - depth, u, v, tint);
+        }
+
+        private void rimVertex(SealFrame frame, VertexConsumer buffer, float right, float up, float out, float u, float v, float[] tint) {
+            Vector3f origin = frame.origin();
+            Vector3f rightAxis = frame.right();
+            Vector3f upAxis = frame.up();
+            Vector3f normal = frame.normal();
+            float x = origin.x + rightAxis.x * right + upAxis.x * up + normal.x * out;
+            float y = origin.y + rightAxis.y * right + upAxis.y * up + normal.y * out;
+            float z = origin.z + rightAxis.z * right + upAxis.z * up + normal.z * out;
+            vertex(buffer, x, y, z, u, v, tint, frame.fade());
         }
 
         void corners(SealFrame frame, VertexConsumer buffer) {
