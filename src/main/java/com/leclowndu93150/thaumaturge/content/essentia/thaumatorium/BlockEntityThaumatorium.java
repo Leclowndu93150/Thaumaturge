@@ -27,6 +27,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -306,6 +307,15 @@ public final class BlockEntityThaumatorium extends AbstractSyncedBlockEntity imp
         }
         setChangedAndSync();
         return stored;
+    }
+
+    @Override
+    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+        super.preRemoveSideEffects(pos, state);
+        if (level instanceof ServerLevel server) {
+            Containers.dropItemStack(server, pos.getX(), pos.getY(), pos.getZ(), catalystStack());
+            catalyst.set(CATALYST_SLOT, ItemResource.EMPTY, 0);
+        }
     }
 
     @Override
