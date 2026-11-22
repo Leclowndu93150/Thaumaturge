@@ -15,6 +15,7 @@ final class ReturnPointFinder {
     private ReturnPointFinder() {}
 
     static TeleportTransition find(ServerPlayer player, ServerLevel level, BlockPos anchor, TeleportTransition.PostTeleportTransition post) {
+        level.getChunkAt(anchor);
         Optional<BlockPos> spot = SafeSpot.near(level, anchor, RING_RADIUS, RING_HEIGHT).or(() -> surface(level, anchor, ThaumaturgeServerConfig.LABYRINTH.returnSearchRadius.get()));
         if (spot.isPresent()) {
             return new TeleportTransition(level, Vec3.atBottomCenterOf(spot.get()), Vec3.ZERO, player.getYRot(), player.getXRot(), post);
