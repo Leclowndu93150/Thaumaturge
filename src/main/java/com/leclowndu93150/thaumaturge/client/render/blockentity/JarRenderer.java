@@ -204,11 +204,12 @@ public final class JarRenderer implements BlockEntityRenderer<AbstractBlockEntit
     }
 
     private static void submitLabel(JarRenderState state, Identifier iconTexture, PoseStack poseStack, SubmitNodeCollector collector) {
-        Direction facing = state.facing;
+        submitLabel(state.facing, state.blockPos.getX(), state.lightCoords, iconTexture, state.filterColor, poseStack, collector);
+    }
+
+    public static void submitLabel(Direction facing, int tiltSeed, int light, Identifier iconTexture, int iconColour, PoseStack poseStack, SubmitNodeCollector collector) {
         Plate plate = PLATES_BY_HORIZONTAL_INDEX[facing.getAxis().isHorizontal() ? facing.get2DDataValue() : FALLBACK_PLATE_INDEX];
-        float tilt = Math.floorMod(state.blockPos.getX() + facing.ordinal(), TILT_PERIOD) - TILT_BIAS;
-        int light = state.lightCoords;
-        int iconColour = state.filterColor;
+        float tilt = Math.floorMod(tiltSeed + facing.ordinal(), TILT_PERIOD) - TILT_BIAS;
         poseStack.pushPose();
         poseStack.translate(plate.x(), PLATE_HEIGHT, plate.z());
         poseStack.mulPose(Axis.YP.rotationDegrees(plate.yaw()));
