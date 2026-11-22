@@ -217,7 +217,7 @@ public final class SealWorldRenderer {
             TextureAtlasSprite sprite = itemAtlas.getSprite(iconSprite(seal));
             Vector3f halfRight = frame.right().mul(ICON_HALF_SIZE, new Vector3f());
             Vector3f halfUp = frame.up().mul(ICON_HALF_SIZE, new Vector3f());
-            quad(buffer, liftedCentre(frame, ICON_OFFSET), halfRight, halfUp, sprite.getU0(), sprite.getV0(), sprite.getU1(), sprite.getV1(), new float[]{shade, shade, shade}, frame.fade());
+            quad(buffer, liftedCentre(frame, ICON_OFFSET), halfRight, halfUp, sprite.getU1(), sprite.getV0(), sprite.getU0(), sprite.getV1(), new float[]{shade, shade, shade}, frame.fade());
         }
 
         void corners(SealFrame frame, VertexConsumer buffer) {
