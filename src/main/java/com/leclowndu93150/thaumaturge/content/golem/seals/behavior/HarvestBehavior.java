@@ -29,6 +29,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CocoaBlock;
+import net.minecraft.world.level.block.NetherWartBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
@@ -199,9 +200,10 @@ public final class HarvestBehavior implements ISealBehavior {
     private void planReplant(ServerLevel level, Task reaped, BlockPos pos, BlockState crop, ItemStack seed) {
         BlockState soil = level.getBlockState(pos.below());
         boolean cocoa = crop.getBlock() instanceof CocoaBlock;
+        boolean wart = crop.getBlock() instanceof NetherWartBlock;
         boolean farmland = soil.is(Blocks.FARMLAND);
         Direction face;
-        if (!cocoa && soil.is(BlockTags.SUBSTRATE_OVERWORLD) || farmland) {
+        if (!cocoa && soil.is(BlockTags.SUBSTRATE_OVERWORLD) || farmland || wart) {
             face = Direction.DOWN;
         } else if (cocoa) {
             face = crop.getValue(CocoaBlock.FACING);
