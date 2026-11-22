@@ -35,7 +35,6 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.transfer.fluid.FluidStacksResourceHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidUtil;
 import org.jspecify.annotations.Nullable;
 
@@ -91,31 +90,36 @@ public class BlockCrucible extends BaseEntityBlock {
 
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        return level.isClientSide() ? InteractionResult.SUCCESS : serverUseItem(stack, level, pos, player, hand, hit);
-    }
-
-    private static InteractionResult serverUseItem(ItemStack stack, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         BlockEntityCrucible crucible = crucibleAt(level, pos);
         if (crucible == null) {
             return InteractionResult.PASS;
+        }
+        if (level.isClientSide()) {
+            boolean expected = isWaterFill(stack) ? hasRoom(crucible) : dropAllowed(crucible, player, hit);
+            return expected ? InteractionResult.SUCCESS : InteractionResult.TRY_WITH_EMPTY_HAND;
         }
         boolean handled = isWaterFill(stack) ? tryFill(pos, crucible, hand, player) : tryDropIn(crucible, stack, player, hit);
         return handled ? InteractionResult.SUCCESS_SERVER : InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
     private static boolean tryDropIn(BlockEntityCrucible crucible, ItemStack stack, Player player, BlockHitResult hit) {
-        boolean dropAllowed = hit.getDirection() == Direction.UP && !player.isShiftKeyDown() && crucible.isBoiling();
-        if (!dropAllowed || crucible.dropIn(stack.copyWithCount(1), player) != null) {
+        if (!dropAllowed(crucible, player, hit) || crucible.dropIn(stack.copyWithCount(1), player) != null) {
             return false;
         }
         stack.shrink(1);
         return true;
     }
 
+    private static boolean dropAllowed(BlockEntityCrucible crucible, Player player, BlockHitResult hit) {
+        return hit.getDirection() == Direction.UP && !player.isShiftKeyDown() && crucible.isBoiling();
+    }
+
     private static boolean tryFill(BlockPos pos, BlockEntityCrucible crucible, InteractionHand hand, Player player) {
-        FluidStacksResourceHandler tank = crucible.getTank();
-        boolean hasRoom = tank.getAmountAsInt(TANK_SLOT) < BlockEntityCrucible.TANK_CAPACITY;
-        return hasRoom && FluidUtil.interactWithFluidHandler(player, hand, pos, tank);
+        return hasRoom(crucible) && FluidUtil.interactWithFluidHandler(player, hand, pos, crucible.getTank());
+    }
+
+    private static boolean hasRoom(BlockEntityCrucible crucible) {
+        return crucible.getTank().getAmountAsInt(TANK_SLOT) < BlockEntityCrucible.TANK_CAPACITY;
     }
 
     private static boolean isWaterFill(ItemStack stack) {
@@ -130,10 +134,10 @@ public class BlockCrucible extends BaseEntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!level.isClientSide()) {
-            return player.isShiftKeyDown() ? emptyCrucible(level, pos) : InteractionResult.PASS;
+        if (!player.isShiftKeyDown()) {
+            return InteractionResult.PASS;
         }
-        return InteractionResult.SUCCESS;
+        return level.isClientSide() ? InteractionResult.SUCCESS : emptyCrucible(level, pos);
     }
 
     private static InteractionResult emptyCrucible(Level level, BlockPos pos) {

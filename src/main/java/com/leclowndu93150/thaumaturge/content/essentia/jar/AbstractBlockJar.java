@@ -152,15 +152,17 @@ public abstract class AbstractBlockJar extends BaseEntityBlock implements ILabel
         if (!(level.getBlockEntity(pos) instanceof AbstractBlockEntityJar jar)) {
             return InteractionResult.PASS;
         }
+        boolean bracing = !brace.isEmpty() && !jar.isBlocked();
+        if (!bracing && !player.isShiftKeyDown()) {
+            return InteractionResult.PASS;
+        }
         if (level.isClientSide()) {
             return InteractionResult.SUCCESS;
         }
-        if (!brace.isEmpty() && !jar.isBlocked()) {
+        if (bracing) {
             installBrace(jar, brace, player, level, pos);
-        } else if (player.isShiftKeyDown()) {
-            dispose(jar, level, pos, hit.getDirection());
         } else {
-            return InteractionResult.PASS;
+            dispose(jar, level, pos, hit.getDirection());
         }
         return InteractionResult.SUCCESS_SERVER;
     }
