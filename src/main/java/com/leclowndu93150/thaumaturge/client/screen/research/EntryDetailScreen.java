@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.client.screen.research;
 
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
+import com.leclowndu93150.thaumaturge.api.capability.IPlayerKnowledge;
 import com.leclowndu93150.thaumaturge.api.capability.KnowledgeAccess;
 import com.leclowndu93150.thaumaturge.api.capability.ResearchFlag;
 import com.leclowndu93150.thaumaturge.api.research.IResearchEntry;
@@ -116,11 +117,17 @@ public final class EntryDetailScreen extends AbstractTTScreen {
     }
 
     private void clearFlagsOnce() {
-        if (!model.claimFlagClear()) {
-            return;
+        if (model.claimFlagClear()) {
+            clearEntryFlags();
         }
-        ServerboundClearResearchFlagsPayload payload = new ServerboundClearResearchFlagsPayload(model.entryId(), OPEN_CLEARED_FLAGS);
-        ClientPacketDistributor.sendToServer(payload);
+    }
+
+    private void clearEntryFlags() {
+        if (minecraft != null && minecraft.player != null) {
+            IPlayerKnowledge knowledge = KnowledgeAccess.of(minecraft.player);
+            OPEN_CLEARED_FLAGS.forEach(flag -> knowledge.clearResearchFlag(model.entryId(), flag));
+        }
+        ClientPacketDistributor.sendToServer(new ServerboundClearResearchFlagsPayload(model.entryId(), OPEN_CLEARED_FLAGS));
     }
 
     private void requestRecipeDisplays() {
@@ -328,6 +335,7 @@ public final class EntryDetailScreen extends AbstractTTScreen {
     @Override
     public void onClose() {
         if (!closeInsert()) {
+            clearEntryFlags();
             super.onClose();
         }
     }
@@ -441,6 +449,7 @@ public final class EntryDetailScreen extends AbstractTTScreen {
         if (closeInsert()) {
             return;
         }
+        clearEntryFlags();
         ThaumonomiconBrowserScreen.rememberEntry(null);
         if (minecraft != null) {
             minecraft.setScreen(parent);
