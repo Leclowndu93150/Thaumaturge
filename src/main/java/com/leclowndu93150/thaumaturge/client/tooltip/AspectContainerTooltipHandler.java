@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities;
 import com.leclowndu93150.thaumaturge.api.essentia.IItemEssentia;
 import com.leclowndu93150.thaumaturge.api.items.ILabel;
 import com.leclowndu93150.thaumaturge.content.essentia.EssentiaTransportHelper;
+import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.Holder;
@@ -27,6 +28,8 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 @EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
 public final class AspectContainerTooltipHandler {
+    private static final int HEADER_COLOR = 0xB59ED9;
+
     private AspectContainerTooltipHandler() {}
 
     @SubscribeEvent
@@ -37,7 +40,8 @@ public final class AspectContainerTooltipHandler {
         }
         IItemEssentia essentia = stack.getCapability(EssentiaCapabilities.CONTAINER);
         if (essentia != null) {
-            renderAspectList(essentia.getAspects(), event.getToolTip());
+            int aspectLines = renderAspectList(essentia.getAspects(), event.getToolTip());
+            renderFilter(stack, event, aspectLines);
         }
 
         if (stack.getItem() instanceof ILabel label) {
@@ -52,14 +56,27 @@ public final class AspectContainerTooltipHandler {
         }
     }
 
-    private static void renderAspectList(AspectList aspects, List<Component> tooltip) {
-        if (!shouldShow()) {
+    private static void renderFilter(ItemStack stack, ItemTooltipEvent event, int aspectLines) {
+        ResourceKey<IAspect> filter = stack.get(TTDataComponents.ASPECT_FILTER.get());
+        HolderLookup.Provider registries = event.getContext().registries();
+        if (filter == null || registries == null || stack.getItem() instanceof ILabel || !shouldShow()) {
             return;
         }
-        if (aspects.isEmpty()) {
+        Holder<IAspect> aspect = EssentiaTransportHelper.resolve(registries, filter);
+        if (aspect == null) {
             return;
         }
-        tooltip.add(1, Component.translatable("tooltip.thaumaturge.aspects.header").withStyle(style -> style.withColor(TextColor.fromRgb(0xB59ED9))));
+        List<Component> tooltip = event.getToolTip();
+        int line = Math.min(tooltip.size(), 1 + aspectLines);
+        tooltip.add(line, Component.translatable("tooltip.thaumaturge.filter.header").withStyle(style -> style.withColor(TextColor.fromRgb(HEADER_COLOR))));
+        tooltip.add(line + 1, Component.literal("  ").append(AspectComponents.name(aspect)).setStyle(Style.EMPTY.withColor(TextColor.fromRgb(aspect.value().color()))));
+    }
+
+    private static int renderAspectList(AspectList aspects, List<Component> tooltip) {
+        if (!shouldShow() || aspects.isEmpty()) {
+            return 0;
+        }
+        tooltip.add(1, Component.translatable("tooltip.thaumaturge.aspects.header").withStyle(style -> style.withColor(TextColor.fromRgb(HEADER_COLOR))));
         for (AspectInstance entry : aspects.sortedByAmount().reversed()) {
             Holder<IAspect> aspect = entry.aspect();
             Component named = AspectKnowledgeAccess.isKnown(aspect)
@@ -69,6 +86,7 @@ public final class AspectContainerTooltipHandler {
             line.setStyle(Style.EMPTY.withColor(TextColor.fromRgb(aspect.value().color())));
             tooltip.add(2, line);
         }
+        return 1 + aspects.size();
     }
 
     private static boolean shouldShow() {
