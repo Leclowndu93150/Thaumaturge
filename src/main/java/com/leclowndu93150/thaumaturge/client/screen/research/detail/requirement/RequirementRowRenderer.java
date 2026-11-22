@@ -156,7 +156,7 @@ public final class RequirementRowRenderer {
             Identifier prerequisite = prerequisites.get(index);
             int slotX = RequirementLayout.slotX(frame.left(), index, spacing);
             drawPrerequisiteIcon(graphics, frame, slotX, rowY, prerequisite);
-            boolean met = completedStage || knowledge.isResearchComplete(prerequisite);
+            boolean met = completedStage || ResearchManager.isPrerequisiteMet(frame.player(), knowledge, prerequisite);
             allMet &= met;
             if (met) {
                 BookBlit.checkmark(graphics, slotX, rowY);

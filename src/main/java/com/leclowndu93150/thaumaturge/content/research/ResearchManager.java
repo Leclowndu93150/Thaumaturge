@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.research;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
+import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.capability.IPlayerKnowledge;
 import com.leclowndu93150.thaumaturge.api.capability.KnowledgeAccess;
 import com.leclowndu93150.thaumaturge.api.capability.KnowledgeType;
@@ -18,6 +19,7 @@ import com.leclowndu93150.thaumaturge.api.research.ResearchEvent;
 import com.leclowndu93150.thaumaturge.api.research.ResearchRequirement;
 import com.leclowndu93150.thaumaturge.api.research.ResearchUnlockConditions;
 import com.leclowndu93150.thaumaturge.api.research.pool.AspectPoolAccess;
+import com.leclowndu93150.thaumaturge.api.research.scan.ScanKeys;
 import com.leclowndu93150.thaumaturge.api.warp.WarpHelper;
 import com.leclowndu93150.thaumaturge.api.warp.WarpType;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeCommonConfig;
@@ -250,12 +252,21 @@ public final class ResearchManager {
         return entry.parents().stream().allMatch(parent -> parent.isSatisfiedBy(knowledge));
     }
 
+    public static boolean isPrerequisiteMet(Player player, IPlayerKnowledge knowledge, Identifier required) {
+        return knowledge.isResearchComplete(required) || isDiscoveredCompoundScan(player, required);
+    }
+
+    private static boolean isDiscoveredCompoundScan(Player player, Identifier scanKey) {
+        return player.registryAccess().lookupOrThrow(IAspect.REGISTRY_KEY).listElements().filter(aspect -> !aspect.value().isPrimal() && ScanKeys.aspect(aspect.key()).equals(scanKey))
+                .anyMatch(aspect -> AspectPoolAccess.isDiscovered(player, aspect));
+    }
+
     public static boolean stageRequirementsMet(Player player, IPlayerKnowledge knowledge, IResearchEntry entry, Identifier id, int stageIndex) {
         if (stageIndex < 0 || stageIndex >= entry.stages().size()) {
             return false;
         }
         IResearchStage stage = entry.stages().get(stageIndex);
-        boolean prerequisitesDone = stage.requiredResearch().stream().allMatch(knowledge::isResearchComplete);
+        boolean prerequisitesDone = stage.requiredResearch().stream().allMatch(required -> isPrerequisiteMet(player, knowledge, required));
         boolean itemsHeld = stage.obtain().stream().allMatch(requirement -> countMatching(player, requirement) >= requirement.amount());
         boolean craftsDone = stage.craft().stream().allMatch(requirement -> isCraftSatisfied(player, knowledge, requirement));
         if (!prerequisitesDone || !itemsHeld || !craftsDone || !theoryNotesKnown(knowledge, entry, id, stageIndex)) {

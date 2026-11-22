@@ -31,7 +31,8 @@ public final class StageRequirementCheck {
             return false;
         }
         IPlayerKnowledge knowledge = KnowledgeAccess.of(player);
-        return stage.requiredResearch().stream().allMatch(knowledge::isResearchComplete) && stage.obtain().stream().allMatch(requirement -> countMatching(player, requirement) >= requirement.amount())
+        return stage.requiredResearch().stream().allMatch(required -> ResearchManager.isPrerequisiteMet(player, knowledge, required))
+                && stage.obtain().stream().allMatch(requirement -> countMatching(player, requirement) >= requirement.amount())
                 && stage.craft().stream().allMatch(requirement -> ResearchManager.isCraftSatisfied(player, knowledge, requirement))
                 && knowledgeSatisfied(player, knowledge, model, stage, displayedStage);
     }
