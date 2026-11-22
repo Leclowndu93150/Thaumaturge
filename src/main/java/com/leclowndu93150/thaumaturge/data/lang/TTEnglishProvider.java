@@ -1088,6 +1088,7 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("message.thaumaturge.wand.no_aura", "The aura here is too weak to draw upon");
         add("message.thaumaturge.node_jar.no_research", "You sense potential in this arrangement, but lack the knowledge to exploit it");
         add("message.thaumaturge.node_jar.structure", "The ritual fails - the node must be sealed in glass on all sides and capped with a roof of wooden slabs");
+        add("message.thaumaturge.node_jar.warded", "The ritual cannot remove another player's ward");
         add("message.thaumaturge.node_jar.vis", "The ritual fails - it demands %s vis of each primal aspect from wands in your hotbar");
         add("message.thaumaturge.salis_mundus.no_research", "The dust sparkles with promise, but you lack the knowledge to direct it");
         add("message.thaumaturge.arcane_workbench.staff", "A staff is too unwieldy to use at the workbench");

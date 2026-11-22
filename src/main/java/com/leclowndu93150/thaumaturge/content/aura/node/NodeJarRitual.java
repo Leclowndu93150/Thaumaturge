@@ -11,6 +11,7 @@ import com.leclowndu93150.thaumaturge.content.recipe.dust.DustTriggerFx;
 import com.leclowndu93150.thaumaturge.content.recipe.dust.DustTriggerSwapQueue;
 import com.leclowndu93150.thaumaturge.content.wands.WandEconomy;
 import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
+import com.leclowndu93150.thaumaturge.content.warding.WardHandler;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import java.util.ArrayList;
@@ -42,6 +43,7 @@ public final class NodeJarRitual {
 
     private static final String MESSAGE_NO_RESEARCH = "message.thaumaturge.node_jar.no_research";
     private static final String MESSAGE_STRUCTURE = "message.thaumaturge.node_jar.structure";
+    private static final String MESSAGE_WARDED = "message.thaumaturge.node_jar.warded";
     private static final String MESSAGE_VIS = "message.thaumaturge.node_jar.vis";
 
     private static final int VIS_PER_PRIMAL = 70;
@@ -154,8 +156,13 @@ public final class NodeJarRitual {
             DustTriggerFx.emitBlockSparkles(level, cell, source);
         }
         int delay = SHELL_BREAK_MARGIN_TICKS + (int) (source.distanceTo(Vec3.atCenterOf(cell)) * DustTriggerFx.SPARKLE_TICKS_PER_BLOCK);
+        WardHandler.clear(level, cell);
         DustTriggerSwapQueue.enqueueClear(level, cell, level.getBlockState(cell), delay);
         return delay;
+    }
+
+    private static boolean wardsAllow(ServerLevel level, BlockPos pos, Player player) {
+        return player.hasInfiniteMaterials() || structurePositions(pos).stream().map(cell -> WardHandler.owner(level, cell)).allMatch(owner -> owner == null || owner.equals(player.getUUID()));
     }
 
     private interface GateCheck {
@@ -164,7 +171,8 @@ public final class NodeJarRitual {
 
     private enum JarGate {
         RESEARCH(MESSAGE_NO_RESEARCH, (level, pos, player) -> KnowledgeAccess.of(player).isResearchComplete(RESEARCH_NODE_JAR)), STRUCTURE(MESSAGE_STRUCTURE,
-                (level, pos, player) -> fitsStructure(level, pos)), VIS(MESSAGE_VIS, (level, pos, player) -> WandVisHelper.consumeSpecificFromHotbar(player, primalCost(), true), VIS_PER_PRIMAL);
+                (level, pos, player) -> fitsStructure(level, pos)), WARDS(MESSAGE_WARDED,
+                        NodeJarRitual::wardsAllow), VIS(MESSAGE_VIS, (level, pos, player) -> WandVisHelper.consumeSpecificFromHotbar(player, primalCost(), true), VIS_PER_PRIMAL);
 
         private final String messageKey;
         private final GateCheck check;
