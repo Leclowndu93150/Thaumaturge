@@ -27,7 +27,7 @@ public final class TravellerBootsItem extends Item {
     private static final int ENERGY_SECONDS_PER_CHARGE = 60;
     private static final int TICKS_PER_SECOND = 20;
     private static final int CHARGE_PER_REFILL = 1;
-    private static final double STEP_BONUS = 0.4;
+    private static final double STEP_BONUS = 0.5;
     private static final double JUMP_BONUS = 0.275;
     private static final float GROUND_ACCELERATION = 0.05F;
     private static final float WATER_ACCELERATION_DIVISOR = 4.0F;
