@@ -85,7 +85,7 @@ public final class SpellPartBootstrap {
                 .register(ctx, TTSpellParts.BOLT);
         PartBuilder.of(new RayDelivery(16.0, false, RayDelivery.Visual.BEAM, 0.0F, 6)).glyph("beam").color(0xC8B26E).complexity(6).power(0.8F).aspect(TTAspects.LUX).research("focus_beam")
                 .setting("range", 8, 24, 4, 12, 0.5F).register(ctx, TTSpellParts.BEAM);
-        PartBuilder.of(new ProjectileDelivery(0.33F, 0.33F, 0.01, 0.0F)).glyph("projectile").color(0xADAE85).complexity(4).aspect(TTAspects.MOTUS).research("focus_projectile")
+        PartBuilder.of(new ProjectileDelivery(0.33F, 0.33F, 0.01, 0.0F)).glyph("projectile").color(0xADAE85).complexity(4).aspect(TTAspects.MOTUS).research("focus_projectile", 1)
                 .setting("speed", 1, 5, 1, 2, 0.5F).register(ctx, TTSpellParts.PROJECTILE);
         PartBuilder.of(new ProjectileDelivery(0.75F, 0.0F, 0.05, 2.0F)).glyph("lob").color(0x9A9A70).complexity(5).power(0.9F).aspect(TTAspects.TERRA).research("focus_lob").register(ctx,
                 TTSpellParts.LOB);
