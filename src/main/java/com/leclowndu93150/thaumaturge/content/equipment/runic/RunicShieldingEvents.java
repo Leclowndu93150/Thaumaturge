@@ -1,11 +1,15 @@
 package com.leclowndu93150.thaumaturge.content.equipment.runic;
 
 import com.leclowndu93150.thaumaturge.TTIds;
+import com.leclowndu93150.thaumaturge.content.particle.WardFlashParticleOptions;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
@@ -43,7 +47,12 @@ public final class RunicShieldingEvents {
 
     private static void playEffect(ServerPlayer player) {
         float pitch = PITCH_BASE + player.getRandom().nextFloat() * PITCH_SPREAD;
-        player.level().playSound(null, player.blockPosition(), TTSounds.RUNICSHIELDEFFECT.get(), SoundSource.PLAYERS, EFFECT_VOLUME, pitch);
+        ServerLevel level = player.level();
+        level.playSound(null, player.blockPosition(), TTSounds.RUNICSHIELDEFFECT.get(), SoundSource.PLAYERS, EFFECT_VOLUME, pitch);
+        Vec3 centre = player.position().add(0.0, player.getBbHeight() / 2.0, 0.0);
+        for (Direction face : Direction.values()) {
+            level.sendParticles(WardFlashParticleOptions.at(player.blockPosition(), face, null), centre.x, centre.y, centre.z, 1, 0.0, 0.0, 0.0, 0.0);
+        }
     }
 
     private static boolean hasActiveShield(ServerPlayer player) {
