@@ -9,9 +9,10 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-public final class ParticleBatch {
+public final class ParticleBatch implements ParticleSink {
     private final List<ClientboundSpawnParticlePayload> pending = new ArrayList<>();
 
+    @Override
     public void add(ParticleOptions particle, double px, double py, double pz, double mx, double my, double mz) {
         pending.add(new ClientboundSpawnParticlePayload(particle, px, py, pz, mx, my, mz));
     }

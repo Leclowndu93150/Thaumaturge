@@ -52,15 +52,17 @@ final class PuffCloud {
             float pitch = (float) (SOUND_PITCH_BASE + random.nextGaussian() * SOUND_PITCH_DEVIATION);
             level.playSound(null, pos.x, pos.y, pos.z, TTSounds.POOF.get(), SoundSource.BLOCKS, SOUND_VOLUME, pitch);
         }
-        sendPuffs(level, random, pos, base, side);
+        ParticleBatch batch = new ParticleBatch();
+        addPuffs(batch, random, pos, base, side);
         if (fancy) {
-            sendMotes(level, random, pos);
-            Effects.spawn(level, TTParticles.colorOf(TTParticles.FLASH, FLASH_RED, FLASH_GREEN, FLASH_BLUE), pos.x, pos.y, pos.z);
+            addMotes(batch, random, pos);
+            batch.add(TTParticles.colorOf(TTParticles.FLASH, FLASH_RED, FLASH_GREEN, FLASH_BLUE), pos.x, pos.y, pos.z, 0.0, 0.0, 0.0);
         }
-        sendWisps(level, random, pos, base, fancy, side);
+        addWisps(batch, level, random, pos, base, fancy, side);
+        batch.send(level, pos);
     }
 
-    private static void sendPuffs(ServerLevel level, RandomSource random, Vec3 pos, EffectColor base, @Nullable Direction side) {
+    private static void addPuffs(ParticleBatch batch, RandomSource random, Vec3 pos, EffectColor base, @Nullable Direction side) {
         int count = PUFF_BASE_COUNT + random.nextInt(PUFF_COUNT_RANGE) + PUFF_COUNT_BONUS;
         for (int i = 0; i < count; i++) {
             double vx = EffectRandom.signedSpeed(random, PUFF_SPEED_BASE, PUFF_SPEED_SPREAD);
@@ -74,12 +76,12 @@ final class PuffCloud {
             float r = jitter(random, base.r());
             float g = jitter(random, base.g());
             float b = jitter(random, base.b());
-            Effects.spawn(level, TTParticles.colorOf(TTParticles.PUFF, r, g, b), pos.x + vx * PUFF_SPAWN_LEAD, pos.y + vy * PUFF_SPAWN_LEAD, pos.z + vz * PUFF_SPAWN_LEAD, vx * PUFF_MOTION_FACTOR,
+            batch.add(TTParticles.colorOf(TTParticles.PUFF, r, g, b), pos.x + vx * PUFF_SPAWN_LEAD, pos.y + vy * PUFF_SPAWN_LEAD, pos.z + vz * PUFF_SPAWN_LEAD, vx * PUFF_MOTION_FACTOR,
                     vy * PUFF_MOTION_FACTOR, vz * PUFF_MOTION_FACTOR);
         }
     }
 
-    private static void sendMotes(ServerLevel level, RandomSource random, Vec3 pos) {
+    private static void addMotes(ParticleBatch batch, RandomSource random, Vec3 pos) {
         int count = MOTE_BASE_COUNT + random.nextInt(MOTE_COUNT_RANGE);
         for (int i = 0; i < count; i++) {
             double vx = EffectRandom.signedSpeed(random, MOTE_SPEED_BASE, MOTE_SPEED_SPREAD);
@@ -87,17 +89,17 @@ final class PuffCloud {
             double vz = EffectRandom.signedSpeed(random, MOTE_SPEED_BASE, MOTE_SPEED_SPREAD);
             int age = MOTE_AGE_BASE + random.nextInt(MOTE_AGE_RANGE);
             WispyMoteParticleOptions options = new WispyMoteParticleOptions(EffectColor.randomMote(random).argb(), age, MOTE_GRAVITY, WispyMoteParticleOptions.NO_ENTITY);
-            Effects.spawn(level, options, pos.x + vx * MOTE_SPAWN_LEAD, pos.y + vy * MOTE_SPAWN_LEAD, pos.z + vz * MOTE_SPAWN_LEAD, vx, vy, vz);
+            batch.add(options, pos.x + vx * MOTE_SPAWN_LEAD, pos.y + vy * MOTE_SPAWN_LEAD, pos.z + vz * MOTE_SPAWN_LEAD, vx, vy, vz);
         }
     }
 
-    private static void sendWisps(ServerLevel level, RandomSource random, Vec3 pos, EffectColor base, boolean fancy, @Nullable Direction side) {
+    private static void addWisps(ParticleBatch batch, ServerLevel level, RandomSource random, Vec3 pos, EffectColor base, boolean fancy, @Nullable Direction side) {
         int count = (fancy ? FANCY_WISP_BONUS : 0) + random.nextInt(WISP_COUNT_RANGE);
         for (int i = 0; i < count; i++) {
             float r = (WISP_RED_BASE + random.nextFloat() * WISP_RED_SPREAD + base.r()) / 2.0F;
             float g = (WISP_GREEN_BASE + base.g()) / 2.0F;
             float b = (WISP_BLUE_BASE + random.nextFloat() * WISP_BLUE_SPREAD + base.b()) / 2.0F;
-            Effects.curlyWisp(level, pos).color(r, g, b).alpha(WISP_ALPHA).side(side).seed(i).send();
+            Effects.curlyWisp(level, pos).color(r, g, b).alpha(WISP_ALPHA).side(side).seed(i).addTo(batch);
         }
     }
 

@@ -665,6 +665,10 @@ public final class Effects {
         }
 
         public void send() {
+            addTo((particle, px, py, pz, mx, my, mz) -> spawn(level, particle, px, py, pz, mx, my, mz));
+        }
+
+        void addTo(ParticleSink sink) {
             RandomSource random = level.getRandom();
             double mx = motion.x + EffectRandom.signedSpeed(random, CURLY_JITTER_BASE, CURLY_JITTER_SPREAD);
             double my = motion.y + EffectRandom.signedSpeed(random, CURLY_JITTER_BASE, CURLY_JITTER_SPREAD);
@@ -675,7 +679,7 @@ public final class Effects {
                 mz += side.getStepZ() * CURLY_SIDE_BIAS;
             }
             CurlyWispParticleOptions options = new CurlyWispParticleOptions(color.argb(), alpha, scale, delay, seed);
-            spawn(level, options, pos.x + mx * CURLY_SPAWN_LEAD, pos.y + my * CURLY_SPAWN_LEAD, pos.z + mz * CURLY_SPAWN_LEAD, mx, my, mz);
+            sink.add(options, pos.x + mx * CURLY_SPAWN_LEAD, pos.y + my * CURLY_SPAWN_LEAD, pos.z + mz * CURLY_SPAWN_LEAD, mx, my, mz);
         }
     }
 
