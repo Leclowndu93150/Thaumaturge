@@ -31,6 +31,7 @@ public final class TTBiomeTags {
     public static final TagKey<Biome> HAS_PECH = biome("has_spawn/pech");
     public static final TagKey<Biome> IS_SPOOKY = biome("is_spooky");
     public static final TagKey<Biome> IS_TAINTED = biome("is_tainted");
+    public static final TagKey<Biome> SUSTAINS_TAINTACLES = biome("sustains_taintacles");
 
     private static TagKey<Biome> biome(String path) {
         return TagKey.create(Registries.BIOME, TTIds.rl(path));

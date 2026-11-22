@@ -33,6 +33,7 @@ public final class TTBiomeTagsProvider extends KeyTagProvider<Biome> {
         tag(TTBiomeTags.IS_MAGICAL).add(TTBiomes.MAGICAL_FOREST).add(TTBiomes.MAGICAL_FOREST_CAVES).add(TTBiomes.EERIE).add(TTBiomes.ELDRITCH).add(TTBiomes.TAINTED_LANDS);
         tag(TTBiomeTags.IS_SPOOKY).add(Biomes.DARK_FOREST).add(TTBiomes.EERIE);
         tag(TTBiomeTags.IS_TAINTED).add(TTBiomes.TAINTED_LANDS);
+        tag(TTBiomeTags.SUSTAINS_TAINTACLES).addTag(TTBiomeTags.IS_TAINTED).add(TTBiomes.ELDRITCH);
         tag(TTBiomeTags.HAS_ELDRITCH_OBELISK).add(Biomes.PLAINS).add(Biomes.SUNFLOWER_PLAINS).add(Biomes.DESERT).add(Biomes.SAVANNA).add(Biomes.TAIGA).add(Biomes.SNOWY_PLAINS).add(Biomes.SNOWY_TAIGA)
                 .add(Biomes.SWAMP).add(Biomes.FOREST).add(Biomes.DARK_FOREST)
                 .addOptionalTags(Tags.Biomes.IS_PLAINS, Tags.Biomes.IS_DESERT, BiomeTags.IS_SAVANNA, BiomeTags.IS_TAIGA, Tags.Biomes.IS_SWAMP).addOptionalTag(BiomeTags.IS_FOREST).remove(Biomes.GROVE)

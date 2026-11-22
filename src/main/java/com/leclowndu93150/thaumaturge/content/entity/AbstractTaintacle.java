@@ -38,7 +38,7 @@ public abstract class AbstractTaintacle extends AbstractRootedTaint {
     @Override
     protected void rootedServerStep(ServerLevel level) {
         boolean starvationTick = this.tickCount % STARVATION_INTERVAL == 0;
-        if (starvationTick && !isInTaintedBiome(level)) {
+        if (starvationTick && !isInSustainingBiome(level)) {
             this.hurtServer(level, level.damageSources().starve(), STARVATION_DAMAGE);
         }
     }
@@ -59,8 +59,8 @@ public abstract class AbstractTaintacle extends AbstractRootedTaint {
         this.flailIntensity = intensity;
     }
 
-    private boolean isInTaintedBiome(ServerLevel level) {
-        return level.getBiome(this.blockPosition()).is(TTBiomeTags.IS_TAINTED);
+    private boolean isInSustainingBiome(ServerLevel level) {
+        return level.getBiome(this.blockPosition()).is(TTBiomeTags.SUSTAINS_TAINTACLES);
     }
 
     public static boolean checkTaintacleSpawnRules(EntityType<? extends AbstractTaintacle> type, ServerLevelAccessor level, EntitySpawnReason reason, BlockPos pos, RandomSource random) {
