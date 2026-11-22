@@ -31,6 +31,10 @@ public final class ThaumaturgeCommonConfig {
     public static final ModConfigSpec.DoubleValue PURE_NODE_CHANCE;
     public static final ModConfigSpec.DoubleValue TAINTED_NODE_CHANCE;
     public static final ModConfigSpec.DoubleValue HUNGRY_NODE_CHANCE;
+    public static final ModConfigSpec.BooleanValue HUNGRY_NODE_EATS_BLOCKS;
+    public static final ModConfigSpec.BooleanValue HUNGRY_NODE_EATS_ENTITIES;
+    public static final ModConfigSpec.BooleanValue HUNGRY_NODE_PULLS_PLAYERS;
+    public static final ModConfigSpec.BooleanValue HUNGRY_NODE_DAMAGES_PLAYERS;
     public static final ModConfigSpec.IntValue HUNGRY_NODE_BLOCK_EAT_RANGE;
     public static final ModConfigSpec.BooleanValue SCALE_HUNGRY_NODE_RANGE_BY_MODIFIER;
     public static final ModConfigSpec.IntValue HUNGRY_NODE_MINIMUM_BLOCK_EAT_RANGE;
@@ -126,15 +130,22 @@ public final class ThaumaturgeCommonConfig {
         HUNGRY_NODE_CHANCE = percent(spec, "hungryChance", 5.0 / 9.0, "Hungry-node percentage, from 0 to 100. Default: 0.5556%, approximately one hungry node per 180 ordinary nodes.");
         spec.pop(2);
 
-        HUNGRY_NODE_BLOCK_EAT_RANGE = eatRange(spec, "hungryNodeBlockEatRange", 16, "Maximum length in blocks of a hungry node's random block-eating ray.",
+        HUNGRY_NODE_EATS_BLOCKS = flag(spec, "hungryNodeEatsBlocks", true, "Whether hungry nodes destroy the blocks they can eat.");
+        HUNGRY_NODE_EATS_ENTITIES = flag(spec, "hungryNodeEatsEntities", true, "Whether hungry nodes pull in and consume entities, dropped items included.");
+        HUNGRY_NODE_PULLS_PLAYERS = flag(spec, "hungryNodePullsPlayers", true,
+                "Whether hungry nodes pull players toward them. Turning this off does not stop damage to a player who reaches the node.");
+        HUNGRY_NODE_DAMAGES_PLAYERS = flag(spec, "hungryNodeDamagesPlayers", true,
+                "Whether hungry nodes damage and consume players who reach them. Creative and spectator players are never affected. Turning this off does not stop the pull.");
+        HUNGRY_NODE_BLOCK_EAT_RANGE = eatRange(spec, "hungryNodeBlockEatRange", 16, "Maximum length in blocks of a hungry node's random block-eating ray, and the range it pulls entities from.",
                 "Default: 16. Range: 1 to 64. A larger area gives each attempt more possible targets; it does not guarantee a distant block will be selected.",
-                "Dropped items are pulled from this range plus half a block. The entity pulling range is not affected.");
-        SCALE_HUNGRY_NODE_RANGE_BY_MODIFIER = flag(spec, "scaleHungryNodeBlockEatRangeByModifier", false, "Whether a hungry node's block-eating range scales with its current modifier (quality).",
+                "Dropped items are pulled from this range plus half a block.");
+        SCALE_HUNGRY_NODE_RANGE_BY_MODIFIER = flag(spec, "scaleHungryNodeBlockEatRangeByModifier", false,
+                "Whether a hungry node's block-eating and entity-pulling range scales with its current modifier (quality).",
                 "False: hungryNodeBlockEatRange is always used. True: the minimum/maximum settings below override hungryNodeBlockEatRange.",
                 "Fading uses the minimum, pale and normal are evenly spaced between them, and bright uses the maximum.");
-        HUNGRY_NODE_MINIMUM_BLOCK_EAT_RANGE = eatRange(spec, "hungryNodeMinimumBlockEatRange", 16, "Block-eating range of a fading hungry node when modifier scaling is enabled.",
+        HUNGRY_NODE_MINIMUM_BLOCK_EAT_RANGE = eatRange(spec, "hungryNodeMinimumBlockEatRange", 16, "Block-eating and entity-pulling range of a fading hungry node when modifier scaling is enabled.",
                 "Default: 16. Range: 1 to 64. This setting does nothing while scaleHungryNodeBlockEatRangeByModifier is false.");
-        HUNGRY_NODE_MAXIMUM_BLOCK_EAT_RANGE = eatRange(spec, "hungryNodeMaximumBlockEatRange", 32, "Block-eating range of a bright hungry node when modifier scaling is enabled.",
+        HUNGRY_NODE_MAXIMUM_BLOCK_EAT_RANGE = eatRange(spec, "hungryNodeMaximumBlockEatRange", 32, "Block-eating and entity-pulling range of a bright hungry node when modifier scaling is enabled.",
                 "Default: 32. Range: 1 to 64. This overrides hungryNodeBlockEatRange while scaling is enabled.", "If set below the minimum range, the minimum is used for every modifier.");
         HUNGRY_NODE_BLOCK_HARDNESS = percent(spec, "hungryNodeBlockEatHardness", 5.0, "Maximum block hardness a hungry node can eat. The comparison is strictly below this value, not equal to it.",
                 "Examples: dirt 0.5, stone 1.5, most logs 2, ores/deepslate 3, iron and diamond blocks 5, obsidian 50.",

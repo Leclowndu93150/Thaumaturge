@@ -37,7 +37,6 @@ import org.jspecify.annotations.Nullable;
 
 final class NodeHunger {
     private static final int PULL_REFRESH_INTERVAL = 10;
-    private static final double GLOBAL_PULL_RANGE = 15.0;
     private static final double ITEM_RANGE_PADDING = 0.5;
     private static final double HORIZONTAL_PULL = 0.15;
     private static final double VERTICAL_PULL = 0.25;
@@ -76,11 +75,16 @@ final class NodeHunger {
     }
 
     void tick(ServerLevel level, BlockPos pos, int counter) {
-        double itemRange = eatRange(node.trait()) + ITEM_RANGE_PADDING;
-        if (counter % PULL_REFRESH_INTERVAL == 0) {
-            refresh(level, pos, Math.max(itemRange, GLOBAL_PULL_RANGE));
+        if (!ThaumaturgeCommonConfig.HUNGRY_NODE_EATS_ENTITIES.get()) {
+            pulled.clear();
+            return;
         }
-        pullAndDevour(level, pos, itemRange);
+        double entityRange = eatRange(node.trait());
+        double itemRange = entityRange + ITEM_RANGE_PADDING;
+        if (counter % PULL_REFRESH_INTERVAL == 0) {
+            refresh(level, pos, itemRange);
+        }
+        pullAndDevour(level, pos, entityRange, itemRange);
     }
 
     static boolean eatDue(int counter) {
@@ -102,7 +106,7 @@ final class NodeHunger {
 
     static @Nullable BlockPos findTarget(Level level, BlockPos origin, @Nullable NodeModifier modifier, RandomSource random) {
         double hardnessCap = ThaumaturgeCommonConfig.HUNGRY_NODE_BLOCK_HARDNESS.get();
-        if (hardnessCap <= 0.0) {
+        if (hardnessCap <= 0.0 || !ThaumaturgeCommonConfig.HUNGRY_NODE_EATS_BLOCKS.get()) {
             return null;
         }
         int range = eatRange(modifier);
@@ -137,9 +141,11 @@ final class NodeHunger {
         pulled.addAll(level.getEntities((Entity) null, new AABB(pos).inflate(range), NodeHunger::isPullable));
     }
 
-    private void pullAndDevour(ServerLevel level, BlockPos pos, double itemRange) {
+    private void pullAndDevour(ServerLevel level, BlockPos pos, double entityRange, double itemRange) {
         Vec3 center = Vec3.atCenterOf(pos);
         DamageSource source = level.damageSources().fellOutOfWorld();
+        boolean pullsPlayers = ThaumaturgeCommonConfig.HUNGRY_NODE_PULLS_PLAYERS.get();
+        boolean damagesPlayers = ThaumaturgeCommonConfig.HUNGRY_NODE_DAMAGES_PLAYERS.get();
         for (int i = pulled.size() - 1; i >= 0; i--) {
             Entity entity = pulled.get(i);
             if (!isPullable(entity) || !level.isPositionEntityTicking(entity.blockPosition())) {
@@ -152,18 +158,19 @@ final class NodeHunger {
             double dy = center.y - entity.getY();
             double dz = center.z - entity.getZ();
             double distance = Math.sqrt(dx * dx + dy * dy + dz * dz);
-            double strength = 1.0 - distance / (entity instanceof ItemEntity ? itemRange : GLOBAL_PULL_RANGE);
+            double strength = 1.0 - distance / (entity instanceof ItemEntity ? itemRange : entityRange);
             if (strength <= 0.0) {
                 continue;
             }
-            if (distance > MINIMUM_PULL_DISTANCE) {
+            boolean player = entity instanceof Player;
+            if (distance > MINIMUM_PULL_DISTANCE && (!player || pullsPlayers)) {
                 double weight = strength * strength;
                 entity.setDeltaMovement(entity.getDeltaMovement().add(dx / distance * weight * HORIZONTAL_PULL, dy / distance * weight * VERTICAL_PULL, dz / distance * weight * HORIZONTAL_PULL));
-                if (entity instanceof Player) {
+                if (player) {
                     entity.hurtMarked = true;
                 }
             }
-            if (distance < DEVOUR_DISTANCE && entity.hurtServer(level, source, DEVOUR_DAMAGE)) {
+            if (distance < DEVOUR_DISTANCE && (!player || damagesPlayers) && entity.hurtServer(level, source, DEVOUR_DAMAGE)) {
                 if (entity instanceof ItemEntity item && item.isRemoved()) {
                     devour(level, AspectIndexAccess.of(item.getItem().copyWithCount(1)));
                 } else if (entity instanceof LivingEntity living && living.isDeadOrDying()) {
