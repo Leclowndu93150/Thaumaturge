@@ -2,7 +2,7 @@ package com.leclowndu93150.thaumaturge.content.recipe.dust;
 
 import com.leclowndu93150.thaumaturge.api.recipe.DustTrigger;
 import com.leclowndu93150.thaumaturge.api.recipe.DustTriggerPlacement;
-import com.leclowndu93150.thaumaturge.content.effect.Effects;
+import com.leclowndu93150.thaumaturge.content.effect.ParticleBatch;
 import com.leclowndu93150.thaumaturge.content.particle.SparkleParticleOptions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.BlockPos.MutableBlockPos;
@@ -80,12 +80,14 @@ public final class DustTriggerFx {
         Vec3 origin = posToHand(player, hand);
         Vec3 pull = Vec3.atCenterOf(clicked).subtract(origin);
         RandomSource random = level.getRandom();
+        ParticleBatch batch = new ParticleBatch();
         for (int index = 0; index < BURST_COUNT; index++) {
-            spawnBurstSparkle(level, random, origin, pull, index < BURST_FLOATY_COUNT);
+            addBurstSparkle(batch, random, origin, pull, index < BURST_FLOATY_COUNT);
         }
+        batch.send(level, origin);
     }
 
-    private static void spawnBurstSparkle(ServerLevel level, RandomSource random, Vec3 origin, Vec3 pull, boolean floaty) {
+    private static void addBurstSparkle(ParticleBatch batch, RandomSource random, Vec3 origin, Vec3 pull, boolean floaty) {
         double lift = floaty ? BURST_FLOATY_LIFT : BURST_GROUNDED_LIFT;
         double driftX = pull.x / BURST_DIRECTION_DIVISOR + random.nextGaussian() * BURST_VELOCITY_DEVIATION;
         double driftY = pull.y / BURST_DIRECTION_DIVISOR + random.nextGaussian() * BURST_VELOCITY_DEVIATION + lift;
@@ -98,7 +100,7 @@ public final class DustTriggerFx {
         }
         int color = randomColor(random);
         int delay = random.nextInt(START_DELAY_BOUND);
-        Effects.spawn(level, new SparkleParticleOptions(color, BURST_SCALE, delay, decay, gravity, SPARKLE_BASE_AGE, true), origin.x, origin.y, origin.z, driftX, driftY, driftZ);
+        batch.add(new SparkleParticleOptions(color, BURST_SCALE, delay, decay, gravity, SPARKLE_BASE_AGE, true), origin.x, origin.y, origin.z, driftX, driftY, driftZ);
     }
 
     public static void emitTriggerSparkles(ServerLevel level, ServerPlayer player, BlockPos clicked, DustTrigger trigger, Vec3 start, @Nullable DustTriggerPlacement placement) {
@@ -106,10 +108,18 @@ public final class DustTriggerFx {
             emitBlockSparkles(level, clicked, start);
             return;
         }
-        trigger.sparkle(level, player, clicked, placement).forEach(position -> emitBlockSparkles(level, position, start));
+        ParticleBatch batch = new ParticleBatch();
+        trigger.sparkle(level, player, clicked, placement).forEach(position -> emitBlockSparkles(batch, level, position, start));
+        batch.send(level, Vec3.atCenterOf(clicked));
     }
 
     public static void emitBlockSparkles(ServerLevel level, BlockPos pos, Vec3 start) {
+        ParticleBatch batch = new ParticleBatch();
+        emitBlockSparkles(batch, level, pos, start);
+        batch.send(level, Vec3.atCenterOf(pos));
+    }
+
+    public static void emitBlockSparkles(ParticleBatch batch, ServerLevel level, BlockPos pos, Vec3 start) {
         if (!level.hasChunkAt(pos)) {
             return;
         }
@@ -123,7 +133,7 @@ public final class DustTriggerFx {
                 continue;
             }
             for (int i = 0; i < edgeSparkles * SHELL_FACE_MULTIPLIER; i++) {
-                emitShellSparkle(level, random, pos, box, face, start);
+                addShellSparkle(batch, random, pos, box, face, start);
             }
         }
     }
@@ -142,7 +152,7 @@ public final class DustTriggerFx {
         return !sealed;
     }
 
-    private static void emitShellSparkle(ServerLevel level, RandomSource random, BlockPos pos, AABB box, Direction face, Vec3 start) {
+    private static void addShellSparkle(ParticleBatch batch, RandomSource random, BlockPos pos, AABB box, Direction face, Vec3 start) {
         double x = pos.getX() + localCoordinate(box, Axis.X, face, random);
         double y = pos.getY() + localCoordinate(box, Axis.Y, face, random);
         double z = pos.getZ() + localCoordinate(box, Axis.Z, face, random);
@@ -150,7 +160,7 @@ public final class DustTriggerFx {
         int delay = random.nextInt(START_DELAY_BOUND) + (int) Math.floor(SPARKLE_TICKS_PER_BLOCK * travel);
         float scale = (float) (SHELL_SCALE + random.nextGaussian() * SHELL_SCALE_DEVIATION);
         int color = randomColor(random);
-        Effects.spawn(level, new SparkleParticleOptions(color, scale, delay, SHELL_DECAY, SHELL_GRAVITY, SPARKLE_BASE_AGE, true), x, y, z, 0.0, SHELL_RISE, 0.0);
+        batch.add(new SparkleParticleOptions(color, scale, delay, SHELL_DECAY, SHELL_GRAVITY, SPARKLE_BASE_AGE, true), x, y, z, 0.0, SHELL_RISE, 0.0);
     }
 
     private static double localCoordinate(AABB box, Axis axis, Direction face, RandomSource random) {

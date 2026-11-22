@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.api.capability.KnowledgeAccess;
 import com.leclowndu93150.thaumaturge.api.nodes.NodeModifier;
 import com.leclowndu93150.thaumaturge.content.effect.Effects;
+import com.leclowndu93150.thaumaturge.content.effect.ParticleBatch;
 import com.leclowndu93150.thaumaturge.content.misc.TTActionBar;
 import com.leclowndu93150.thaumaturge.content.recipe.dust.DustTriggerFx;
 import com.leclowndu93150.thaumaturge.content.recipe.dust.DustTriggerSwapQueue;
@@ -148,12 +149,15 @@ public final class NodeJarRitual {
     private static int breakShell(ServerLevel level, BlockPos nodePos, Player player) {
         ServerPlayer caster = player instanceof ServerPlayer sp ? sp : null;
         Vec3 source = caster == null ? Vec3.atCenterOf(nodePos) : DustTriggerFx.posToHand(caster, InteractionHand.MAIN_HAND);
-        return structurePositions(nodePos).stream().mapToInt(cell -> breakCell(level, cell, source, caster != null)).max().orElse(0);
+        ParticleBatch sparkles = new ParticleBatch();
+        int longestDelay = structurePositions(nodePos).stream().mapToInt(cell -> breakCell(level, cell, source, sparkles, caster != null)).max().orElse(0);
+        sparkles.send(level, Vec3.atCenterOf(nodePos));
+        return longestDelay;
     }
 
-    private static int breakCell(ServerLevel level, BlockPos cell, Vec3 source, boolean sparkle) {
+    private static int breakCell(ServerLevel level, BlockPos cell, Vec3 source, ParticleBatch sparkles, boolean sparkle) {
         if (sparkle) {
-            DustTriggerFx.emitBlockSparkles(level, cell, source);
+            DustTriggerFx.emitBlockSparkles(sparkles, level, cell, source);
         }
         int delay = SHELL_BREAK_MARGIN_TICKS + (int) (source.distanceTo(Vec3.atCenterOf(cell)) * DustTriggerFx.SPARKLE_TICKS_PER_BLOCK);
         WardHandler.clear(level, cell);

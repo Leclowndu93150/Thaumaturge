@@ -24,6 +24,7 @@ import com.leclowndu93150.thaumaturge.client.warp.WarpFXClientHandler;
 import com.leclowndu93150.thaumaturge.network.effect.ClientboundBoreDigPayload;
 import com.leclowndu93150.thaumaturge.network.effect.ClientboundSpellFxPayload;
 import com.leclowndu93150.thaumaturge.network.effect.ClientboundInfusionSourcePayload;
+import com.leclowndu93150.thaumaturge.network.effect.ClientboundParticleBatchPayload;
 import com.leclowndu93150.thaumaturge.network.effect.ClientboundSpawnParticlePayload;
 import com.leclowndu93150.thaumaturge.network.effect.ClientboundStreamEffectPayload;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -71,6 +72,7 @@ public final class TTPayloads {
         registrar.playToServer(ServerboundClearResearchFlagsPayload.TYPE, ServerboundClearResearchFlagsPayload.STREAM_CODEC, ServerboundClearResearchFlagsPayload::handle);
         registrar.playToServer(ServerboundUnlockResearchPayload.TYPE, ServerboundUnlockResearchPayload.STREAM_CODEC, ServerboundUnlockResearchPayload::handle);
         registrar.playToClient(ClientboundSpawnParticlePayload.TYPE, ClientboundSpawnParticlePayload.STREAM_CODEC, (payload, context) -> SpawnParticleClientHandler.handle(payload, context));
+        registrar.playToClient(ClientboundParticleBatchPayload.TYPE, ClientboundParticleBatchPayload.STREAM_CODEC, (payload, context) -> SpawnParticleClientHandler.handleBatch(payload, context));
         registrar.playToClient(ClientboundBoreDigPayload.TYPE, ClientboundBoreDigPayload.STREAM_CODEC, (payload, context) -> BoreDigClientHandler.handle(payload, context));
         registrar.playToClient(ClientboundTubeVentPayload.TYPE, ClientboundTubeVentPayload.STREAM_CODEC, (payload, context) -> TubeEventClientHandler.handleVent(payload, context));
         registrar.playToClient(ClientboundTubeCreakPayload.TYPE, ClientboundTubeCreakPayload.STREAM_CODEC, (payload, context) -> TubeEventClientHandler.handleCreak(payload, context));
