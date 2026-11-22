@@ -132,6 +132,18 @@ public final class MenuArcaneWorkbench extends AbstractContainerMenu {
         }
     }
 
+    public List<Slot> gridSlots() {
+        return slots.subList(GRID_START, GRID_END);
+    }
+
+    public Slot crystalSlot(int primal) {
+        return slots.get(CRYSTAL_MENU_START + primal);
+    }
+
+    public List<Slot> playerSlots() {
+        return slots.subList(PLAYER_START, PLAYER_END);
+    }
+
     private void addPlayerSlots(Inventory playerInventory) {
         for (int cell = 0; cell < INVENTORY_ROWS * INVENTORY_COLUMNS; cell++) {
             int x = INVENTORY_X + cell % INVENTORY_COLUMNS * SLOT_SPACING;
