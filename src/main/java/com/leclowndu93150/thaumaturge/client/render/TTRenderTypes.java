@@ -218,7 +218,7 @@ public final class TTRenderTypes {
                     "tt_entity_translucent_no_depth",
                     texture,
                     RenderStateShard.TRANSLUCENT_TRANSPARENCY,
-                    RenderStateShard.NO_DEPTH_TEST,
+                    DISABLED_DEPTH_TEST,
                     RenderStateShard.COLOR_WRITE,
                     true));
     private static final Function<ResourceLocation, RenderType> ENTITY_TRANSLUCENT_NO_DEPTH_WRITE =
