@@ -110,9 +110,6 @@ public final class SalisMundusItem extends Item {
             return InteractionResult.PASS;
         }
         ItemStack consumed = held.copyWithCount(CONSUMED_COUNT);
-        if (!player.hasInfiniteMaterials()) {
-            held.shrink(CONSUMED_COUNT);
-        }
         DustTriggerPlacement placement = null;
         if (trigger.isMultiblock()) {
             placement = trigger.findPlacement(input);
@@ -122,6 +119,9 @@ public final class SalisMundusItem extends Item {
             trigger.execute(input, player, placement, face);
         } else {
             queueSwap(level, pos, clicked, result);
+        }
+        if (!player.hasInfiniteMaterials()) {
+            held.shrink(CONSUMED_COUNT);
         }
         emitEffects(level, player, hand, pos, context.getClickLocation(), trigger, placement);
         recordProgress(player, holder, result, consumed);
