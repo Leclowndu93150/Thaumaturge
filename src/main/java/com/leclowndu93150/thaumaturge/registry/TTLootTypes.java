@@ -4,7 +4,9 @@ import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.entity.loot.DifficultyValue;
 import com.leclowndu93150.thaumaturge.content.entity.loot.LabyrinthBoundCondition;
 import com.leclowndu93150.thaumaturge.content.entity.loot.NoNearbyKinCondition;
+import com.leclowndu93150.thaumaturge.content.recipe.dust.ReplacedBlockFunction;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
 import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 import net.minecraft.world.level.storage.loot.providers.number.LootNumberProviderType;
 import net.neoforged.bus.api.IEventBus;
@@ -22,11 +24,17 @@ public final class TTLootTypes {
             DeferredRegister.create(Registries.LOOT_NUMBER_PROVIDER_TYPE, TTIds.MODID);
     public static final DeferredHolder<LootNumberProviderType, LootNumberProviderType> BY_DIFFICULTY =
             NUMBER_PROVIDERS.register("by_difficulty", () -> new LootNumberProviderType(DifficultyValue.MAP_CODEC));
+    public static final DeferredRegister<LootItemFunctionType<?>> FUNCTIONS =
+            DeferredRegister.create(Registries.LOOT_FUNCTION_TYPE, TTIds.MODID);
+    public static final DeferredHolder<LootItemFunctionType<?>, LootItemFunctionType<ReplacedBlockFunction>>
+            REPLACED_BLOCK = FUNCTIONS.register(
+                    "replaced_block", () -> new LootItemFunctionType<>(ReplacedBlockFunction.MAP_CODEC));
 
     private TTLootTypes() {}
 
     public static void register(IEventBus modBus) {
         CONDITIONS.register(modBus);
         NUMBER_PROVIDERS.register(modBus);
+        FUNCTIONS.register(modBus);
     }
 }

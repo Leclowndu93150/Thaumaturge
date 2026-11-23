@@ -84,6 +84,7 @@ import com.leclowndu93150.thaumaturge.content.essentia.tube.BlockTubeOneway;
 import com.leclowndu93150.thaumaturge.content.essentia.tube.BlockTubeRestrict;
 import com.leclowndu93150.thaumaturge.content.essentia.tube.BlockTubeValve;
 import com.leclowndu93150.thaumaturge.content.golem.BlockGolemFetter;
+import com.leclowndu93150.thaumaturge.content.golem.press.BlockAnvilPlaceholder;
 import com.leclowndu93150.thaumaturge.content.golem.press.BlockGolemBuilder;
 import com.leclowndu93150.thaumaturge.content.infernalfurnace.BlockInfernalFurnace;
 import com.leclowndu93150.thaumaturge.content.infernalfurnace.BlockPlaceholder;
@@ -846,8 +847,8 @@ public final class TTBlocks {
     public static final DeferredBlock<BlockPlaceholder> PLACEHOLDER_CAULDRON =
             BLOCKS.registerBlock("placeholder_cauldron", BlockPlaceholder::new, pressPlaceholderProps());
 
-    public static final DeferredBlock<BlockPlaceholder> PLACEHOLDER_ANVIL =
-            BLOCKS.registerBlock("placeholder_anvil", BlockPlaceholder::new, pressPlaceholderProps());
+    public static final DeferredBlock<BlockAnvilPlaceholder> PLACEHOLDER_ANVIL =
+            BLOCKS.registerBlock("placeholder_anvil", BlockAnvilPlaceholder::new, pressPlaceholderProps());
 
     public static final DeferredBlock<BlockPlaceholder> PLACEHOLDER_TABLE =
             BLOCKS.registerBlock("placeholder_table", BlockPlaceholder::new, pressPlaceholderProps());

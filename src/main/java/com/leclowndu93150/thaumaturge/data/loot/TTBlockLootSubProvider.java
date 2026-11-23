@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.content.decor.BlockCandleHolder;
 import com.leclowndu93150.thaumaturge.content.decor.HeldCandle;
 import com.leclowndu93150.thaumaturge.content.manabean.BlockEntityManaPod;
 import com.leclowndu93150.thaumaturge.content.manabean.BlockManaPod;
+import com.leclowndu93150.thaumaturge.content.recipe.dust.ReplacedBlockFunction;
 import com.leclowndu93150.thaumaturge.content.world.crystal.BlockCrystal;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
@@ -509,7 +510,15 @@ public final class TTBlockLootSubProvider extends BlockLootSubProvider {
         dropOther(TTBlocks.GOLEM_BUILDER.get(), Blocks.PISTON);
         dropOther(TTBlocks.PLACEHOLDER_IRON_BARS.get(), Blocks.IRON_BARS);
         dropOther(TTBlocks.PLACEHOLDER_CAULDRON.get(), Blocks.CAULDRON);
-        dropOther(TTBlocks.PLACEHOLDER_ANVIL.get(), Blocks.ANVIL);
+        add(
+                TTBlocks.PLACEHOLDER_ANVIL.get(),
+                LootTable.lootTable()
+                        .withPool(this.applyExplosionCondition(
+                                Blocks.ANVIL,
+                                LootPool.lootPool()
+                                        .setRolls(ConstantValue.exactly(1))
+                                        .add(LootItem.lootTableItem(Blocks.ANVIL)
+                                                .apply(ReplacedBlockFunction.replacedBlock())))));
         dropOther(TTBlocks.PLACEHOLDER_TABLE.get(), TTBlocks.TABLE_STONE.get());
         dropSelf(TTBlocks.PEDESTAL_ARCANE.get());
         dropSelf(TTBlocks.RECHARGE_PEDESTAL.get());

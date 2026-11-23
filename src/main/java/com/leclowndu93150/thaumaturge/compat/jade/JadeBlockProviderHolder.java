@@ -129,10 +129,9 @@ final class JadeBlockProviderHolder {
         BlockEntityAdvancedAlchemicalFurnace furnace = AdvancedFurnaceJadeAccess.resolve(accessor);
         if (furnace != null) return furnace;
         BlockEntity direct = accessor.getBlockEntity();
-        if (direct != null) return direct;
         Class<? extends BlockEntity> type =
                 CONTROLLERS.get(accessor.getBlockState().getBlock());
-        if (type == null) return null;
+        if (type == null || type.isInstance(direct)) return direct;
         BlockPos origin = accessor.getPosition();
         for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-1, -1, -1), origin.offset(1, 1, 1))) {
             if (!LoadedChunks.contains(accessor.getLevel(), pos)) continue;
