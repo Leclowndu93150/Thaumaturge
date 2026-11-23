@@ -23,7 +23,7 @@ public final class ParticleSheet {
         ADDITIVE(true, true, true),
         ADDITIVE_SOFT(true, false, true),
         TRANSLUCENT(false, true, true),
-        FX_TRANSLUCENT(false, false, true, true),
+        FX_ADDITIVE(true, false, true, true),
         ADDITIVE_NO_DEPTH(true, false, false),
         TRANSLUCENT_NO_DEPTH(false, false, false);
 

@@ -45,8 +45,8 @@ public final class TTParticleLayers {
         return sheet.layer(ParticleSheet.Mode.TRANSLUCENT);
     }
 
-    public static ParticleRenderType fxTranslucent(ParticleSheet sheet) {
-        return sheet.layer(ParticleSheet.Mode.FX_TRANSLUCENT);
+    public static ParticleRenderType fxAdditive(ParticleSheet sheet) {
+        return sheet.layer(ParticleSheet.Mode.FX_ADDITIVE);
     }
 
     public static ParticleRenderType additiveNoDepth(ParticleSheet sheet) {

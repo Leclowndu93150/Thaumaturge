@@ -172,6 +172,13 @@ public final class TTRenderTypes {
                     RenderStateShard.ADDITIVE_TRANSPARENCY,
                     DISABLED_DEPTH_TEST,
                     false));
+    private static final Function<ResourceLocation, RenderType> SRC_ALPHA_ADDITIVE_TEXTURED_NO_DEPTH =
+            Util.memoize(texture -> textured(
+                    "tt_src_alpha_additive_textured_no_depth",
+                    texture,
+                    RenderStateShard.LIGHTNING_TRANSPARENCY,
+                    DISABLED_DEPTH_TEST,
+                    false));
 
     private static final Function<ResourceLocation, RenderType> ENTITY_CUTOUT_FLAT = Util.memoize(
             texture -> litFlat("tt_entity_cutout_flat", texture, null, RenderStateShard.COLOR_DEPTH_WRITE, false));
@@ -323,6 +330,10 @@ public final class TTRenderTypes {
 
     public static RenderType additiveTexturedNoDepth(ResourceLocation texture) {
         return ADDITIVE_TEXTURED_NO_DEPTH.apply(texture);
+    }
+
+    public static RenderType srcAlphaAdditiveTexturedNoDepth(ResourceLocation texture) {
+        return SRC_ALPHA_ADDITIVE_TEXTURED_NO_DEPTH.apply(texture);
     }
 
     public static RenderType entityCutoutFlat(ResourceLocation texture) {
