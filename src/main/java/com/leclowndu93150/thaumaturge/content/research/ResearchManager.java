@@ -430,9 +430,10 @@ public final class ResearchManager {
                             || !references(examined, completed)) {
                         return;
                     }
-                    player.sendSystemMessage(
-                            Component.translatable(ADDENDUM_KEY, Component.translatable(examined.nameKey()))
-                                    .withStyle(ChatFormatting.DARK_PURPLE));
+                    player.sendSystemMessage(Component.translatable(
+                                    ADDENDUM_KEY,
+                                    Component.translatable(examined.nameKey()).withStyle(ChatFormatting.DARK_PURPLE))
+                            .withStyle(ChatFormatting.GREEN));
                     knowledge.addFlag(examinedId, ResearchFlag.PAGE);
                 }));
     }
