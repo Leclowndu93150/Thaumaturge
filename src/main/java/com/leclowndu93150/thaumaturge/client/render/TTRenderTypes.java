@@ -16,8 +16,7 @@ public final class TTRenderTypes {
     private static final float NON_ZERO_ALPHA_TEST = 0.0001F;
     private static final float IRIS_PARTICLE_ALPHA_TEST = 0.1F;
 
-    // Vanilla's NO_DEPTH_TEST leaves the current depth test state alone.
-    private static final RenderStateShard.DepthTestStateShard DISABLED_DEPTH_TEST =
+    public static final RenderStateShard.DepthTestStateShard DISABLED_DEPTH_TEST =
             new RenderStateShard.DepthTestStateShard("tt_disabled_depth_test", 519) {
                 @Override
                 public void setupRenderState() {

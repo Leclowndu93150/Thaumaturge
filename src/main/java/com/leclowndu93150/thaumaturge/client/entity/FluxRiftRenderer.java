@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.client.entity;
 
 import com.leclowndu93150.thaumaturge.api.items.GogglesAccess;
 import com.leclowndu93150.thaumaturge.client.effect.LateWorldRenderQueue;
+import com.leclowndu93150.thaumaturge.client.render.TTRenderTypes;
 import com.leclowndu93150.thaumaturge.client.render.TTShaders;
 import com.leclowndu93150.thaumaturge.content.entity.EntityFluxRift;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
@@ -31,7 +32,7 @@ public final class FluxRiftRenderer extends EntityRenderer<EntityFluxRift> {
     private static final RenderType RIFT_GLOW_NO_DEPTH_TYPE = riftType(
             "tt_rift_glow_no_depth",
             RenderStateShard.LIGHTNING_TRANSPARENCY,
-            RenderStateShard.NO_DEPTH_TEST,
+            TTRenderTypes.DISABLED_DEPTH_TEST,
             RenderStateShard.COLOR_WRITE);
     private static final RenderType RIFT_CORE_TYPE = riftCoreType();
 
