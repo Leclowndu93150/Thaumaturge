@@ -219,6 +219,8 @@ public final class TTItemTagsProvider extends ItemTagsProvider {
                 .addOptionalTag(TagKey.create(
                         Registries.ITEM, ResourceLocation.fromNamespaceAndPath(TTIds.DYNAMIC_TREES, "branches")))
                 .addOptionalTag(TTItemTags.DT_BRANCHES_THAT_BURN);
+        tag(TTItemTags.SCANNABLE_GREATWOOD_BRANCHES).add(TagEntry.optionalElement(TTIds.DT_GREATWOOD_BRANCH));
+        tag(TTItemTags.SCANNABLE_SILVERWOOD_BRANCHES).add(TagEntry.optionalElement(TTIds.DT_SILVERWOOD_BRANCH));
         tag(TTItemTags.DT_SEEDS)
                 .add(TagEntry.optionalElement(TTIds.DT_SILVERWOOD_SEED))
                 .add(TagEntry.optionalElement(TTIds.DT_GREATWOOD_SEED));

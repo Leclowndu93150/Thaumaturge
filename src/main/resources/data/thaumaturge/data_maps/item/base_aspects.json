@@ -58,9 +58,25 @@
       {
         "aspect": "thaumaturge:herba",
         "amount": 20
+      }
+    ],
+    "#thaumaturge:scan/greatwood_branches": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 20
       },
       {
         "aspect": "thaumaturge:victus",
+        "amount": 5
+      }
+    ],
+    "#thaumaturge:scan/silverwood_branches": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 20
+      },
+      {
+        "aspect": "thaumaturge:auram",
         "amount": 5
       }
     ],

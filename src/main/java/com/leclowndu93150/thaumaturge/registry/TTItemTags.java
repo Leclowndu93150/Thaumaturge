@@ -24,6 +24,8 @@ public final class TTItemTags {
     public static final TagKey<Item> NITORS = key("nitors");
     public static final TagKey<Item> MEAT_CHUNKS = key("meat_chunks");
     public static final TagKey<Item> SCANNABLE_DYNAMIC_TREE_BRANCHES = key("scan/dynamic_tree_branches");
+    public static final TagKey<Item> SCANNABLE_GREATWOOD_BRANCHES = key("scan/greatwood_branches");
+    public static final TagKey<Item> SCANNABLE_SILVERWOOD_BRANCHES = key("scan/silverwood_branches");
 
     public static final TagKey<Item> GREATWOOD_LOGS = key("greatwood_logs");
     public static final TagKey<Item> SILVERWOOD_LOGS = key("silverwood_logs");
