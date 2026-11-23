@@ -20,7 +20,7 @@ public final class EldritchAltarRenderer implements BlockEntityRenderer<BlockEnt
     private static final int WISP_COUNT = 14;
     private static final float WISP_LIFETIME = 22.0F;
     private static final ParticleSheet WISPS = TTParticleSheets.sheet("wispy_mote");
-    private static final RenderType RENDER_TYPE = TTRenderTypes.srcAlphaAdditiveTextured(WISPS.texture());
+    private static final RenderType RENDER_TYPE = TTRenderTypes.additiveTextured(WISPS.texture());
 
     private final EldritchCapRenderer<BlockEntityEldritchAltar> body;
 

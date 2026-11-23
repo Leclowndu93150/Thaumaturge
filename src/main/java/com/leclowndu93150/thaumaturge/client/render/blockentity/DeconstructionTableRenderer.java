@@ -130,7 +130,7 @@ public final class DeconstructionTableRenderer implements BlockEntityRenderer<Bl
         float alpha = DeconstructionTableRenderMath.glowAlpha(ticks);
         int tint = ARGB32.color(Math.round(alpha * 255.0F), GLOW_RGB);
         writeGlow(
-                buffers.getBuffer(TTRenderTypes.fxAlphaAdditiveBlurred(ParticleTextures.ORB_GLOW)),
+                buffers.getBuffer(TTRenderTypes.fxAdditiveBlurred(ParticleTextures.ORB_GLOW)),
                 poseStack.last().pose(),
                 tint);
         poseStack.popPose();

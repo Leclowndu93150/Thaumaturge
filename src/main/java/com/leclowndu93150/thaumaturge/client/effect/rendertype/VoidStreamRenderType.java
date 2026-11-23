@@ -27,7 +27,7 @@ public final class VoidStreamRenderType {
             RenderType.CompositeState.builder()
                     .setShaderState(SHADER)
                     .setTextureState(TEXTURE_STATE)
-                    .setTransparencyState(RenderStateShard.ADDITIVE_TRANSPARENCY)
+                    .setTransparencyState(RenderStateShard.LIGHTNING_TRANSPARENCY)
                     .setDepthTestState(RenderStateShard.LEQUAL_DEPTH_TEST)
                     .setWriteMaskState(RenderStateShard.COLOR_WRITE)
                     .setCullState(RenderStateShard.NO_CULL)

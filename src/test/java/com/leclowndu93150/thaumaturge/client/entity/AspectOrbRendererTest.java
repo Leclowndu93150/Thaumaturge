@@ -10,11 +10,7 @@ final class AspectOrbRendererTest {
     @Test
     void selectsAspectBlendModeAndFallsBackToAdditiveForUnusualValues() {
         assertSame(TTRenderTypes.fxTranslucent(ParticleTextures.ORB_GLOW), AspectOrbRenderer.renderTypeForBlend(771));
-        assertSame(
-                TTRenderTypes.fxAlphaAdditiveBlurred(ParticleTextures.ORB_GLOW),
-                AspectOrbRenderer.renderTypeForBlend(1));
-        assertSame(
-                TTRenderTypes.fxAlphaAdditiveBlurred(ParticleTextures.ORB_GLOW),
-                AspectOrbRenderer.renderTypeForBlend(0));
+        assertSame(TTRenderTypes.fxAdditiveBlurred(ParticleTextures.ORB_GLOW), AspectOrbRenderer.renderTypeForBlend(1));
+        assertSame(TTRenderTypes.fxAdditiveBlurred(ParticleTextures.ORB_GLOW), AspectOrbRenderer.renderTypeForBlend(0));
     }
 }

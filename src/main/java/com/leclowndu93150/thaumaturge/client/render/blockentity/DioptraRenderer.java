@@ -19,8 +19,8 @@ import net.minecraft.world.phys.AABB;
 public final class DioptraRenderer implements BlockEntityRenderer<BlockEntityDioptra> {
     private static final ResourceLocation SURFACE_TEXTURE = TTIds.rl("textures/misc/gridblock.png");
     private static final ResourceLocation SIDE_TEXTURE = TTIds.rl("textures/entity/dioptra_side.png");
-    private static final RenderType SURFACE_TYPE = TTRenderTypes.srcAlphaAdditiveTextured(SURFACE_TEXTURE);
-    private static final RenderType WALL_TYPE = TTRenderTypes.srcAlphaAdditiveTextured(SIDE_TEXTURE);
+    private static final RenderType SURFACE_TYPE = TTRenderTypes.additiveTextured(SURFACE_TEXTURE);
+    private static final RenderType WALL_TYPE = TTRenderTypes.additiveTextured(SIDE_TEXTURE);
 
     private static final int LAST = BlockEntityDioptra.GRID_SIZE - 1;
     private static final float CELL = 1.0F / LAST;

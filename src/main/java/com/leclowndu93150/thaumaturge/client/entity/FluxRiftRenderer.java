@@ -25,12 +25,12 @@ public final class FluxRiftRenderer extends EntityRenderer<EntityFluxRift> {
 
     private static final RenderType RIFT_GLOW_TYPE = riftType(
             "tt_rift_glow",
-            RenderStateShard.ADDITIVE_TRANSPARENCY,
+            RenderStateShard.LIGHTNING_TRANSPARENCY,
             RenderStateShard.LEQUAL_DEPTH_TEST,
             RenderStateShard.COLOR_WRITE);
     private static final RenderType RIFT_GLOW_NO_DEPTH_TYPE = riftType(
             "tt_rift_glow_no_depth",
-            RenderStateShard.ADDITIVE_TRANSPARENCY,
+            RenderStateShard.LIGHTNING_TRANSPARENCY,
             RenderStateShard.NO_DEPTH_TEST,
             RenderStateShard.COLOR_WRITE);
     private static final RenderType RIFT_CORE_TYPE = riftCoreType();
