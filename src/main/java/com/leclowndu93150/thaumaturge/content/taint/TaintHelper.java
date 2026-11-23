@@ -18,6 +18,7 @@ import com.leclowndu93150.thaumaturge.registry.TTBlockTags;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
 import java.util.List;
+import java.util.function.BooleanSupplier;
 import java.util.function.UnaryOperator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -56,6 +57,7 @@ public final class TaintHelper {
     private static final int CRUST_ADJACENT_REQUIRED = 2;
     private static final int SOIL_ADJACENT_REQUIRED = 3;
     private static final int ROCK_ADJACENT_REQUIRED = 3;
+    private static final BooleanSupplier ALWAYS_PAID = () -> true;
 
     private static final List<Conversion> CONVERSIONS = List.of(new Conversion(TTBlockTags.TAINT_CONVERTIBLE_LOG, LOG_ADJACENT_REQUIRED, state -> TTBlocks.TAINT_LOG.get().withAxis(axisOf(state))),
             new Conversion(TTBlockTags.TAINT_CONVERTIBLE_CRUST, CRUST_ADJACENT_REQUIRED, state -> TTBlocks.TAINT_CRUST.get().defaultBlockState()),
@@ -148,6 +150,10 @@ public final class TaintHelper {
     }
 
     public static boolean plantSeed(ServerLevel level, BlockPos standing, float reserve) {
+        return plantSeed(level, standing, reserve, ALWAYS_PAID);
+    }
+
+    public static boolean plantSeed(ServerLevel level, BlockPos standing, float reserve, BooleanSupplier pay) {
         if (ThaumaturgeCommonConfig.WUSS_MODE.get() || level.getDifficulty() == Difficulty.PEACEFUL || TaintBlooms.isProtected(level, standing)) {
             return false;
         }
@@ -156,7 +162,13 @@ public final class TaintHelper {
             return false;
         }
         seed.setTaintReserve(reserve);
-        level.addFreshEntity(seed);
+        if (!level.addFreshEntity(seed)) {
+            return false;
+        }
+        if (!pay.getAsBoolean()) {
+            seed.discard();
+            return false;
+        }
         TaintEcology.addPressure(level, standing, SEED_PRESSURE);
         return true;
     }
@@ -201,7 +213,7 @@ public final class TaintHelper {
     }
 
     private static boolean columnTainted(ServerLevel level, BlockPos pos) {
-        return TaintBiomeManager.isTainted(level, pos) || TaintBiomeManager.taintColumn(level, pos);
+        return TaintBiomeManager.isTainted(level, pos) || TaintBiomeManager.trySpreadColumn(level, pos);
     }
 
     private static boolean placeFibre(ServerLevel level, BlockPos target) {

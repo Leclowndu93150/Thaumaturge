@@ -94,13 +94,15 @@ public abstract class AbstractTaintSeed extends AbstractRootedTaint implements I
             return;
         }
         emitFumes(level);
-        TaintEcology.touchActiveSeed(level, pos);
-        TaintBiomeManager.taintColumn(level, pos);
         TaintFeeding.feed(level, pos, this, PULSE_INTERVAL / TICKS_PER_SECOND);
         if (TaintFeeding.isDormant(this) || TaintBlooms.isProtected(level, pos)) {
             starve(level);
         } else {
             this.starveTicks = 0;
+            TaintEcology.touchActiveSeed(level, pos);
+            if (!TaintBiomeManager.isTainted(level, pos)) {
+                TaintBiomeManager.trySpreadColumn(level, pos);
+            }
             spreadFibres(level, pos);
         }
         if (!this.isAlive()) {

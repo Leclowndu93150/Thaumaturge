@@ -24,7 +24,7 @@ public final class BlockFluxGoo extends LiquidBlock implements PhysicalFluxBlock
     private static final int REPLACEABLE_AMOUNT = 2;
     private static final float AURA_FLOOR_PER_QUANTUM = 0.5F;
     private static final float TAINT_WEIGHT_PER_QUANTUM = 1.0F;
-    private static final int OUTBREAK_COST = 0;
+    private static final int OUTBREAK_COST = 4;
     private static final int FUME_ROLL_RANGE = 44;
     private static final double FUME_HEIGHT_PER_STEP = 0.125;
     private static final float FUME_RED = 1.0F;

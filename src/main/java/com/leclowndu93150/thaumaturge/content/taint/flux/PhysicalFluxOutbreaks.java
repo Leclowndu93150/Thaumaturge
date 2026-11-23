@@ -76,13 +76,15 @@ public final class PhysicalFluxOutbreaks {
         if (!(sourceState.getBlock() instanceof PhysicalFluxBlock flux)) {
             return false;
         }
-        int cost = Math.min(flux.outbreakCost(), flux.fluxAmount(sourceState));
+        int cost = flux.outbreakCost();
+        if (flux.fluxAmount(sourceState) < cost) {
+            return false;
+        }
         BlockPos target = findTarget(level, source);
-        if (target == null || !TaintHelper.plantSeed(level, target, 0.0F)) {
+        if (target == null || !TaintHelper.plantSeed(level, target, 0.0F, () -> level.getBlockState(source) == sourceState && PhysicalFlux.reduce(level, source, cost) == cost)) {
             return false;
         }
         TaintEcology.addPressure(level, target, Math.min(MAX_PRESSURE, BASE_PRESSURE + weight * PRESSURE_PER_WEIGHT));
-        PhysicalFlux.reduce(level, source, cost);
         return true;
     }
 
