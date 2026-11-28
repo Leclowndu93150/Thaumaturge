@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
 import com.leclowndu93150.thaumaturge.api.items.RechargeAccess;
 import com.leclowndu93150.thaumaturge.compat.curio.ThaumaturgeCuriosCompat;
 import com.leclowndu93150.thaumaturge.content.wands.ItemWand;
+import com.leclowndu93150.thaumaturge.content.wands.WandEconomy;
 import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -101,10 +102,14 @@ public final class AmuletVisItem extends Item {
             if (wandAspect == null) {
                 return RechargeAccess.drawFromAura(player.level(), stack, player.blockPosition(), player, 1) > 0;
             }
+            int offeredCentivis = WandEconomy.CENTIVIS_PER_VIS;
+            if (WandVisHelper.addRealVis(stack, wandAspect, offeredCentivis, false) == offeredCentivis) {
+                return false;
+            }
             if (AuraHelper.drainVis(player.level(), player.blockPosition(), 1.0F, false) <= 0.0F) {
                 return false;
             }
-            WandVisHelper.addVis(stack, wandAspect, 1, true);
+            WandVisHelper.addRealVis(stack, wandAspect, offeredCentivis, true);
             return true;
         }
     }
