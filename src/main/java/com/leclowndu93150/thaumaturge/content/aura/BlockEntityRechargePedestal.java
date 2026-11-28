@@ -148,7 +148,7 @@ public final class BlockEntityRechargePedestal extends BlockEntityPedestal imple
     private boolean drawFromNodes(ServerLevel level) {
         ItemStack wand = getItem();
         WandParts parts = WandVisHelper.getParts(wand);
-        int min = parts.rod() == TTWandParts.ROD_WOOD.get() || parts.cap() == TTWandParts.CAP_IRON.get() ? 0 : 1;
+        int min = parts.rod() == TTWandParts.ROD_WOOD.get() && parts.cap() == TTWandParts.CAP_IRON.get() ? 0 : 1;
         if (drawFromNodesAround(level, wand, min, worldPosition, false)) {
             return true;
         }
