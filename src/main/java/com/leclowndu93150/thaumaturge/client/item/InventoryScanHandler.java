@@ -13,6 +13,7 @@ import com.leclowndu93150.thaumaturge.client.screen.TTTooltips;
 import com.leclowndu93150.thaumaturge.content.aspect.EntityAspects;
 import com.leclowndu93150.thaumaturge.content.item.ThaumometerItem;
 import com.leclowndu93150.thaumaturge.content.research.pool.AspectPools;
+import com.leclowndu93150.thaumaturge.content.research.scan.ScanSlots;
 import com.leclowndu93150.thaumaturge.network.ServerboundScanSlotPayload;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import net.minecraft.client.Minecraft;
@@ -185,14 +186,19 @@ public final class InventoryScanHandler {
             return ServerboundScanSlotPayload.SELF;
         }
         Slot slot = screen.getSlotUnderMouse();
-        if (slot == null || !slot.hasItem() || !slot.mayPickup(player) || slot instanceof ResultSlot) {
+        if (slot == null
+                || !slot.hasItem()
+                || !slot.mayPickup(player)
+                || slot instanceof ResultSlot
+                || !isScannable(player, slot)) {
             return NO_TARGET;
         }
-        int index = slot.index;
-        if (index < 0 || index >= player.containerMenu.slots.size() || player.containerMenu.slots.get(index) != slot) {
-            return NO_TARGET;
-        }
-        return index;
+        return slot.index;
+    }
+
+    private static boolean isScannable(LocalPlayer player, Slot slot) {
+        Slot resolved = ScanSlots.find(player, slot.index);
+        return resolved != null && ItemStack.isSameItemSameComponents(resolved.getItem(), slot.getItem());
     }
 
     private static boolean overPlayerPanel(AbstractContainerScreen<?> screen, int mouseX, int mouseY) {
@@ -205,11 +211,11 @@ public final class InventoryScanHandler {
     }
 
     private static @Nullable Slot hoveredSlot(LocalPlayer player) {
-        if (target < 0 || target >= player.containerMenu.slots.size()) {
+        if (target == NO_TARGET || target == ServerboundScanSlotPayload.SELF) {
             return null;
         }
-        Slot slot = player.containerMenu.getSlot(target);
-        return slot.hasItem() ? slot : null;
+        Slot slot = ScanSlots.find(player, target);
+        return slot != null && slot.hasItem() ? slot : null;
     }
 
     private static AspectList targetAspects(LocalPlayer player) {

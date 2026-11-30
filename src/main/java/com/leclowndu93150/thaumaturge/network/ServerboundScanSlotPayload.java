@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.research.scan.ScanTarget;
 import com.leclowndu93150.thaumaturge.api.research.scan.ScanningManager;
 import com.leclowndu93150.thaumaturge.content.item.ThaumometerItem;
+import com.leclowndu93150.thaumaturge.content.research.scan.ScanSlots;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -42,11 +43,8 @@ public record ServerboundScanSlotPayload(int slot) implements CustomPacketPayloa
                 ScanningManager.scan(player, ScanTarget.entity(player));
                 return;
             }
-            if (payload.slot() < 0 || payload.slot() >= menu.slots.size()) {
-                return;
-            }
-            Slot slot = menu.getSlot(payload.slot());
-            if (slot.hasItem() && slot.mayPickup(player) && !(slot instanceof ResultSlot)) {
+            Slot slot = ScanSlots.find(player, payload.slot());
+            if (slot != null && slot.hasItem() && slot.mayPickup(player) && !(slot instanceof ResultSlot)) {
                 ScanningManager.scan(player, ScanTarget.stack(slot.getItem()));
             }
         });
