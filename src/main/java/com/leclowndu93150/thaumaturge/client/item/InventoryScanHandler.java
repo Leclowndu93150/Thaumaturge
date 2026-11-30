@@ -188,7 +188,11 @@ public final class InventoryScanHandler {
         if (slot == null || !slot.hasItem() || !slot.mayPickup(player) || slot instanceof ResultSlot) {
             return NO_TARGET;
         }
-        return slot.index;
+        int index = slot.index;
+        if (index < 0 || index >= player.containerMenu.slots.size() || player.containerMenu.slots.get(index) != slot) {
+            return NO_TARGET;
+        }
+        return index;
     }
 
     private static boolean overPlayerPanel(AbstractContainerScreen<?> screen, int mouseX, int mouseY) {
@@ -201,9 +205,7 @@ public final class InventoryScanHandler {
     }
 
     private static @Nullable Slot hoveredSlot(LocalPlayer player) {
-        if (target == NO_TARGET
-                || target == ServerboundScanSlotPayload.SELF
-                || target >= player.containerMenu.slots.size()) {
+        if (target < 0 || target >= player.containerMenu.slots.size()) {
             return null;
         }
         Slot slot = player.containerMenu.getSlot(target);
