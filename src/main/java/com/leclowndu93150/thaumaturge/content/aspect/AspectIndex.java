@@ -1,7 +1,9 @@
 package com.leclowndu93150.thaumaturge.content.aspect;
 
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
+import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspectIndex;
+import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities;
 import com.leclowndu93150.thaumaturge.api.essentia.IItemEssentia;
 import com.mojang.datafixers.util.Either;
@@ -14,6 +16,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.advancements.criterion.DataComponentMatchers;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -21,9 +24,13 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 
 public final class AspectIndex implements IAspectIndex {
     public static final AspectIndex EMPTY = new AspectIndex(Map.of());
+
+    private static final int PRAECANTATIO_PER_ENCHANTMENT_LEVEL = 3;
 
     public record Variant(DataComponentMatchers matcher, AspectList aspects) {
         public static final Codec<Variant> CODEC = RecordCodecBuilder.create(
@@ -60,15 +67,37 @@ public final class AspectIndex implements IAspectIndex {
             AspectIndex::fromEntries);
 
     private final Reference2ObjectMap<Item, ItemEntry> byItem;
+    private final Holder<IAspect> praecantatio;
 
     private AspectIndex(Map<Item, ItemEntry> source) {
         Reference2ObjectMap<Item, ItemEntry> map = new Reference2ObjectOpenHashMap<>(source.size());
+        Holder<IAspect> foundPraecantatio = null;
         for (Map.Entry<Item, ItemEntry> entry : source.entrySet()) {
             if (!entry.getValue().isEmpty()) {
                 map.put(entry.getKey(), entry.getValue());
+                if (foundPraecantatio == null) {
+                    foundPraecantatio = praecantatioIn(entry.getValue());
+                }
             }
         }
         this.byItem = map;
+        this.praecantatio = foundPraecantatio;
+    }
+
+    private static Holder<IAspect> praecantatioIn(ItemEntry entry) {
+        for (var instance : entry.base().entries()) {
+            if (instance.aspect().unwrapKey().filter(TTAspects.PRAECANTATIO::equals).isPresent()) {
+                return instance.aspect();
+            }
+        }
+        for (Variant variant : entry.variants()) {
+            for (var instance : variant.aspects().entries()) {
+                if (instance.aspect().unwrapKey().filter(TTAspects.PRAECANTATIO::equals).isPresent()) {
+                    return instance.aspect();
+                }
+            }
+        }
+        return null;
     }
 
     public static AspectIndex of(Map<Item, AspectList> source) {
@@ -102,19 +131,34 @@ public final class AspectIndex implements IAspectIndex {
 
         IItemEssentia essentia = stack.getCapability(EssentiaCapabilities.CONTAINER);
         if (essentia != null && essentia.countsTowardItemAspects()) {
-            return essentia.getAspects();
+            return withEnchantmentBonus(stack, essentia.getAspects());
         }
 
         ItemEntry entry = byItem.get(stack.getItem());
         if (entry == null) {
-            return AspectList.EMPTY;
+            return withEnchantmentBonus(stack, AspectList.EMPTY);
         }
         for (Variant variant : entry.variants()) {
             if (variant.matcher().test(stack)) {
-                return variant.aspects();
+                return withEnchantmentBonus(stack, variant.aspects());
             }
         }
-        return entry.base();
+        return withEnchantmentBonus(stack, entry.base());
+    }
+
+    private AspectList withEnchantmentBonus(ItemStack stack, AspectList base) {
+        if (praecantatio == null) {
+            return base;
+        }
+        int levels = 0;
+        ItemEnchantments enchantments = stack.getEnchantments();
+        for (Holder<Enchantment> enchantment : enchantments.keySet()) {
+            levels += enchantments.getLevel(enchantment);
+        }
+        if (levels <= 0) {
+            return base;
+        }
+        return base.add(praecantatio, levels * PRAECANTATIO_PER_ENCHANTMENT_LEVEL);
     }
 
     public int size() {
