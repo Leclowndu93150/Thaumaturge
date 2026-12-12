@@ -31,11 +31,20 @@ public final class BlockEntityRedstoneRelay extends AbstractSyncedBlockEntity {
     public void increaseIn() {
         in = next(in);
         setChangedAndSync();
+        notifyOutputSignalChanged();
     }
 
     public void increaseOut() {
         out = next(out);
         setChangedAndSync();
+        notifyOutputSignalChanged();
+    }
+
+    private void notifyOutputSignalChanged() {
+        if (level != null && !level.isClientSide()) {
+            level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
+            level.updateNeighborsAt(worldPosition, getBlockState().getBlock(), null);
+        }
     }
 
     private static int next(int value) {
