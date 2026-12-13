@@ -467,7 +467,7 @@ public final class ThaumonomiconBrowserScreen extends AbstractTTScreen {
     }
 
     private void selectCategory(CategoryRef category) {
-        playSound(TTSounds.CLACK, CLACK_VOLUME);
+        playSound(TTSounds.PAGE, PAGE_VOLUME);
         setSearchMode(false);
         active = category;
         computeBounds();
