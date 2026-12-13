@@ -1,10 +1,13 @@
 package com.leclowndu93150.thaumaturge.gametest;
 
+import com.leclowndu93150.thaumaturge.api.items.InvHelper;
 import com.leclowndu93150.thaumaturge.content.golem.press.BlockGolemBuilder;
 import com.leclowndu93150.thaumaturge.gametest.base.TTTestRegistrar;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -48,6 +51,31 @@ public final class GolemPressTests {
                 for (BlockPos pos : positions) {
                     helper.getLevel().setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
                 }
+            }
+            helper.succeed();
+        });
+        r.add("golem/press_shears_matching", 20, helper -> {
+            // The claws arms need two shears. Swords, pickaxes and bows share only capability tags with shears (enchantable/* and the
+            // parent tools tag), so they must not count as the shears component in either direction.
+            ItemStack shears = new ItemStack(Items.SHEARS, 2);
+            if (!InvHelper.areItemStacksEqual(shears, new ItemStack(Items.SHEARS), InvHelper.BASE_TAGS)) {
+                helper.fail("Shears should match shears");
+                return;
+            }
+            for (var tool : new ItemStack[]{new ItemStack(Items.DIAMOND_SWORD), new ItemStack(Items.IRON_PICKAXE), new ItemStack(Items.BOW)}) {
+                if (InvHelper.areItemStacksEqual(shears, tool, InvHelper.BASE_TAGS) || InvHelper.areItemStacksEqual(tool, shears, InvHelper.BASE_TAGS)) {
+                    helper.fail("Shears should not match " + tool.getItem());
+                    return;
+                }
+            }
+            // Tag substitution for genuine material equivalents still works.
+            if (!InvHelper.areItemStacksEqual(new ItemStack(Items.OAK_PLANKS), new ItemStack(Items.BIRCH_PLANKS), InvHelper.BASE_TAGS)) {
+                helper.fail("Oak planks should match birch planks by tag");
+                return;
+            }
+            if (!InvHelper.areItemStacksEqual(new ItemStack(Items.WHITE_WOOL), new ItemStack(Items.RED_WOOL), InvHelper.BASE_TAGS)) {
+                helper.fail("White wool should match red wool by tag");
+                return;
             }
             helper.succeed();
         });
