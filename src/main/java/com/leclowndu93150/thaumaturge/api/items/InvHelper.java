@@ -10,10 +10,12 @@ import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -34,7 +36,7 @@ import org.jspecify.annotations.Nullable;
  * @since 1.0.0
  */
 public final class InvHelper {
-    /** Matches by item or shared item tag, with no damage or component relaxation. */
+    /** Matches by item or shared item tag (capability tags excluded, see {@code sharesItemOrTag}), with no damage or component relaxation. */
     public static final InvFilter BASE_TAGS = new InvFilter(false, false, true, false);
 
     private static final double EJECT_SPEED = 0.3;
@@ -45,6 +47,8 @@ public final class InvHelper {
     private static final int PLAYER_FILTER_COMPONENTS_BIT = 1;
     private static final int PLAYER_FILTER_TAGS_BIT = 1 << 1;
     private static final int PLAYER_FILTER_VARIANTS = 4;
+    private static final String TOOLS_TAG_PATH = "tools";
+    private static final String ENCHANTABLE_TAG_PREFIX = "enchantable";
     private static final int[] MAIN_INVENTORY_SLOTS = IntStream.range(0, Inventory.INVENTORY_SIZE).toArray();
     private static final InvFilter[] PLAYER_FILTERS = buildPlayerFilters();
 
@@ -591,7 +595,15 @@ public final class InvHelper {
     }
 
     private static boolean sharesItemOrTag(ItemStack first, ItemStack second) {
-        return first.getItem() == second.getItem() || first.typeHolder().tags().anyMatch(second::is);
+        return first.getItem() == second.getItem() || first.typeHolder().tags().anyMatch(tag -> !isCapabilityTag(tag) && second.is(tag));
+    }
+
+    // Enchantment-capability tags and the parent tag of every tool type describe what an item can do, not what it is interchangeable
+    // with: shears and a sword share them, so counting them made any damageable tool match any other, e.g. as the shears component in
+    // the golem press. Specific tags such as a shears, swords, planks or wool tag still count.
+    private static boolean isCapabilityTag(TagKey<Item> tag) {
+        String path = tag.location().getPath();
+        return path.equals(TOOLS_TAG_PATH) || path.startsWith(ENCHANTABLE_TAG_PREFIX);
     }
 
     private static int matchingAmount(ResourceHandler<ItemResource> handler, int slot, ItemStack wanted, InvFilter filter) {
