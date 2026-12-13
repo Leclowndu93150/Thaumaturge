@@ -174,7 +174,11 @@ public final class ThaumonomiconBrowserScreen extends AbstractTTScreen {
     public static Screen reopen() {
         ThaumonomiconBrowserScreen browser = new ThaumonomiconBrowserScreen();
         Identifier remembered = rememberedEntry;
-        return Optional.ofNullable(Minecraft.getInstance().player).filter(player -> remembered != null).map(player -> detailFor(player, remembered, browser)).orElse(browser);
+        Player player = Minecraft.getInstance().player;
+        if (player != null) {
+            player.playSound(TTSounds.PAGETURN.get(), PAGE_VOLUME, SOUND_PITCH);
+        }
+        return Optional.ofNullable(player).filter(p -> remembered != null).map(p -> detailFor(p, remembered, browser)).orElse(browser);
     }
 
     private static Screen detailFor(Player player, Identifier id, Screen parent) {
