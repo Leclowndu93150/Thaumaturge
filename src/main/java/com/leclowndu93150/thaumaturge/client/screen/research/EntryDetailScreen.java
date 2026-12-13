@@ -73,6 +73,7 @@ public final class EntryDetailScreen extends AbstractTTScreen {
     private final RequirementRowRenderer requirementRows = new RequirementRowRenderer(hits);
     private final BookmarkPainter bookmarkPainter = new BookmarkPainter(hits);
     private final DetailClickMap clickMap;
+    private RecipeInsertRenderer.@Nullable PendingTooltip pendingRecipeTooltip;
     private int bookLeft;
     private int bookTop;
 
@@ -199,7 +200,18 @@ public final class EntryDetailScreen extends AbstractTTScreen {
         return blocked ? BLOCKED_POINTER : coordinate;
     }
 
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        if (pendingRecipeTooltip != null) {
+            graphics.nextStratum();
+            RecipeInsertRenderer.drawPendingTooltip(graphics, font, pendingRecipeTooltip);
+            pendingRecipeTooltip = null;
+        }
+    }
+
     private void drawInsert(GuiGraphicsExtractor graphics, DetailFrame frame, IResearchStage stage, int mouseX, int mouseY) {
+        pendingRecipeTooltip = null;
         if (model.aspectsOpen()) {
             AspectInsertRenderer.render(graphics, frame, model, mouseX, mouseY);
             return;
@@ -218,7 +230,7 @@ public final class EntryDetailScreen extends AbstractTTScreen {
         if (model.openRecipe() == null) {
             return;
         }
-        RecipeInsertRenderer.render(graphics, frame, model, preview, mouseX, mouseY);
+        pendingRecipeTooltip = RecipeInsertRenderer.render(graphics, frame, model, preview, mouseX, mouseY);
     }
 
     private void drawPaneBackground(GuiGraphicsExtractor graphics) {

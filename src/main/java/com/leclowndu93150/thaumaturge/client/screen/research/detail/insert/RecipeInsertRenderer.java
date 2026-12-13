@@ -11,12 +11,19 @@ import com.leclowndu93150.thaumaturge.client.screen.research.detail.draw.BookBli
 import com.leclowndu93150.thaumaturge.client.screen.research.detail.draw.BookSprites;
 import java.util.List;
 import java.util.Optional;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
+import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
+import net.neoforged.neoforge.client.ClientHooks;
 import org.jspecify.annotations.Nullable;
 
 public final class RecipeInsertRenderer {
@@ -25,19 +32,22 @@ public final class RecipeInsertRenderer {
     private static final int PAGER_RIGHT_X = 204;
     private static final int PAGER_Y = 232;
 
+    public record PendingTooltip(@Nullable ItemStack stack, @Nullable List<Component> popup, int mouseX, int mouseY) {
+    }
+
     private RecipeInsertRenderer() {}
 
-    public static void render(GuiGraphicsExtractor graphics, DetailFrame frame, EntryDetailModel model, PreviewController preview, int mouseX, int mouseY) {
+    public static @Nullable PendingTooltip render(GuiGraphicsExtractor graphics, DetailFrame frame, EntryDetailModel model, PreviewController preview, int mouseX, int mouseY) {
         Identifier recipeId = model.openRecipe();
         if (recipeId == null) {
-            return;
+            return null;
         }
         int paperLeft = frame.paperLeft();
         int paperTop = frame.paperTop();
         BookBlit.paper(graphics, paperLeft, paperTop);
         List<RecipeDisplay> variants = RecipeDisplayCache.get(recipeId);
         if (variants == null || variants.isEmpty()) {
-            return;
+            return null;
         }
         long gameTime = frame.gameTime();
         model.setRecipeVariant(Mth.clamp(model.recipeVariant(), 0, variants.size() - 1));
@@ -49,12 +59,12 @@ public final class RecipeInsertRenderer {
         RecipeDisplayWidget.renderCrafting(graphics, panelLeft, panelTop, current, gameTime, preview.currentRotation(), preview.visibleLayer());
         preview.configure(graphics, frame.font(), centerX, centerY, RecipeDisplayWidget.multiblockLayerCount(current));
         ItemStack hovered = RecipeDisplayWidget.hoverStackForDisplay(panelLeft, panelTop, current, gameTime, mouseX, mouseY);
-        if (hovered != null && !hovered.isEmpty()) {
-            graphics.setTooltipForNextFrame(frame.font(), hovered, mouseX, mouseY);
-        }
         List<Component> popup = RecipeDisplayWidget.hoverPopupForDisplay(panelLeft, panelTop, current, mouseX, mouseY);
-        if (popup != null) {
-            graphics.setTooltipForNextFrame(frame.font(), popup, Optional.empty(), mouseX, mouseY);
+        PendingTooltip pending = null;
+        if (hovered != null && !hovered.isEmpty()) {
+            pending = new PendingTooltip(hovered, null, mouseX, mouseY);
+        } else if (popup != null) {
+            pending = new PendingTooltip(null, popup, mouseX, mouseY);
         }
         if (variants.size() > 1) {
             float swell = ArrowBob.swell(frame.player());
@@ -66,6 +76,21 @@ public final class RecipeInsertRenderer {
                 BookBlit.swellingSprite(graphics, paperLeft + PAGER_RIGHT_X, paperTop + PAGER_Y, BookSprites.ARROW_RIGHT_U, BookSprites.ARROW_V, BookSprites.ARROW_WIDTH, BookSprites.ARROW_HEIGHT,
                         swell);
             }
+        }
+        return pending;
+    }
+
+    public static void drawPendingTooltip(GuiGraphicsExtractor graphics, Font font, PendingTooltip pending) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (pending.stack() != null && !pending.stack().isEmpty()) {
+            ItemStack stack = pending.stack();
+            List<ClientTooltipComponent> lines = ClientHooks.gatherTooltipComponents(stack, Screen.getTooltipFromItem(minecraft, stack), stack.getTooltipImage(), pending.mouseX(), graphics.guiWidth(),
+                    graphics.guiHeight(), font);
+            graphics.tooltip(font, lines, pending.mouseX(), pending.mouseY(), DefaultTooltipPositioner.INSTANCE, stack.get(DataComponents.TOOLTIP_STYLE), stack);
+        } else if (pending.popup() != null && !pending.popup().isEmpty()) {
+            List<ClientTooltipComponent> lines = ClientHooks.gatherTooltipComponents(ItemStack.EMPTY, pending.popup(), Optional.empty(), pending.mouseX(), graphics.guiWidth(), graphics.guiHeight(),
+                    font);
+            graphics.tooltip(font, lines, pending.mouseX(), pending.mouseY(), DefaultTooltipPositioner.INSTANCE, null, ItemStack.EMPTY);
         }
     }
 
