@@ -47,7 +47,7 @@ public final class CrucibleAspectContributor implements IAspectRecipeContributor
             return Optional.empty();
         }
         for (Candidate candidate : list) {
-            ItemStack catalyst = RecipeAspectDerivation.representativeStack(candidate.catalyst());
+            ItemStack catalyst = RecipeAspectDerivation.cheapest(candidate.catalyst(), partial);
             if (catalyst.isEmpty()) {
                 continue;
             }
