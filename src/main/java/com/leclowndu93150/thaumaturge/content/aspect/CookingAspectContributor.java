@@ -60,7 +60,7 @@ public final class CookingAspectContributor implements IAspectRecipeContributor 
         AspectList best = null;
         int bestSize = Integer.MAX_VALUE;
         for (Candidate candidate : list) {
-            ItemStack input = RecipeAspectDerivation.representativeStack(candidate.input());
+            ItemStack input = RecipeAspectDerivation.cheapest(candidate.input(), partial);
             if (input.isEmpty() || input.is(item)) {
                 continue;
             }
