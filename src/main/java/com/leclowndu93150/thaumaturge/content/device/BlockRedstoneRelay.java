@@ -91,6 +91,7 @@ public final class BlockRedstoneRelay extends DiodeBlock implements EntityBlock 
             adjustSetting(relay, state.getValue(FACING), hitResult.getLocation().subtract(Vec3.atCenterOf(pos)));
             level.playSound(null, pos, TTSounds.KEY.get(), SoundSource.BLOCKS, CLICK_VOLUME, CLICK_PITCH);
             checkTickOnNeighbor(level, pos, state);
+            updateNeighborsInFront(level, pos, state);
         }
         return InteractionResult.SUCCESS;
     }
