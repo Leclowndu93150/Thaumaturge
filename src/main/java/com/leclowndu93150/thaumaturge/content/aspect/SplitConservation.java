@@ -7,6 +7,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import net.minecraft.core.HolderLookup;
@@ -125,7 +126,7 @@ final class SplitConservation {
         ItemStack output;
         List<Ingredient> ingredients;
         try {
-            output = recipe.getResultItem(registries);
+            output = Objects.requireNonNullElse(recipe.getResultItem(registries), ItemStack.EMPTY);
             ingredients = recipe.getIngredients().stream()
                     .filter(ingredient -> !ingredient.isEmpty())
                     .toList();
