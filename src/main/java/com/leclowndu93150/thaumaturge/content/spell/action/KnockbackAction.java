@@ -41,7 +41,16 @@ public record KnockbackAction(float base, float perPower, float lift, boolean pu
             horizontal = horizontal.normalize();
         }
         Vec3 push = horizontal.scale(pull ? -strength : strength).add(0.0, lift * strength, 0.0);
-        entity.push(push);
+        entity.setDeltaMovement(capped(entity.getDeltaMovement(), push));
         entity.hurtMarked = true;
+    }
+
+    private Vec3 capped(Vec3 current, Vec3 push) {
+        Vec3 next = current.add(push);
+        double limit = Math.max(MAX_STRENGTH, current.horizontalDistance());
+        double speed = next.horizontalDistance();
+        double scale = speed > limit ? limit / speed : 1.0;
+        double rise = push.y > 0.0 ? Math.min(next.y, Math.max(current.y, lift * MAX_STRENGTH)) : next.y;
+        return new Vec3(next.x * scale, rise, next.z * scale);
     }
 }

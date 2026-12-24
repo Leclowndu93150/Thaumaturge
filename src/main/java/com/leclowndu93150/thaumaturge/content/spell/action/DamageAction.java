@@ -20,6 +20,8 @@ public record DamageAction(ResourceKey<DamageType> damageType, float base, float
                     Codec.FLOAT.optionalFieldOf("per_power", 1.0F).forGetter(DamageAction::perPower), Codec.FLOAT.optionalFieldOf("undead_multiplier", 1.0F).forGetter(DamageAction::undeadMultiplier),
                     Codec.BOOL.optionalFieldOf("water_sensitive_only", false).forGetter(DamageAction::waterSensitiveOnly)).apply(i, DamageAction::new));
 
+    private static final String POWER = "power";
+
     @Override
     public SpellActionType<?> type() {
         return TTSpellActions.DAMAGE.get();
@@ -35,9 +37,14 @@ public record DamageAction(ResourceKey<DamageType> damageType, float base, float
         if (waterSensitiveOnly && !(entity instanceof LivingEntity living && living.isSensitiveToWater())) {
             return;
         }
-        float amount = ActionTargets.magnitude(base, perPower, ctx) * (undead ? undeadMultiplier : 1.0F);
+        float amount = damage(ctx) * (undead ? undeadMultiplier : 1.0F);
         if (amount > 0.0F) {
             entity.hurtServer(ctx.cast().level(), ctx.cast().level().damageSources().source(damageType, ctx.cast().caster()), amount);
         }
+    }
+
+    private float damage(ActionContext ctx) {
+        int setting = Math.max(1, ctx.cast().setting(POWER));
+        return (base / setting + perPower) * ctx.power();
     }
 }
