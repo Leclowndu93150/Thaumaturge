@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.content.spell.action;
 
 import com.leclowndu93150.thaumaturge.api.spell.affinity.ActionContext;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -45,16 +46,16 @@ final class ActionTargets {
     static List<BlockPos> around(ActionContext ctx, BlockPos centre, float radius) {
         float clamped = Math.min(MAX_RADIUS, radius);
         int reach = (int) Math.ceil(clamped);
-        List<BlockPos> out = new ArrayList<>();
+        List<BlockPos> nearestFirst = new ArrayList<>();
         Vec3 middle = Vec3.atCenterOf(centre);
         for (BlockPos pos :
                 BlockPos.betweenClosed(centre.offset(-reach, -reach, -reach), centre.offset(reach, reach, reach))) {
-            if (pos.distToCenterSqr(middle) <= clamped * clamped + EDGE_TOLERANCE
-                    && ctx.cast().budget().claim(pos)) {
-                out.add(pos.immutable());
+            if (pos.distToCenterSqr(middle) <= clamped * clamped + EDGE_TOLERANCE) {
+                nearestFirst.add(pos.immutable());
             }
         }
-        return out;
+        nearestFirst.sort(Comparator.comparingDouble(pos -> pos.distToCenterSqr(middle)));
+        return nearestFirst.stream().takeWhile(ctx.cast().budget()::claim).toList();
     }
 
     static float magnitude(float base, float perPower, ActionContext ctx) {
