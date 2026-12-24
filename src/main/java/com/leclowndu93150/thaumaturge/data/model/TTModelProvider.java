@@ -111,6 +111,7 @@ import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.block.state.properties.StairsShape;
 import net.neoforged.neoforge.client.model.generators.template.ExtendedModelTemplateBuilder;
 import net.neoforged.neoforge.client.model.generators.template.RootTransformsBuilder;
+import net.neoforged.neoforge.common.util.TransformationHelper;
 import org.joml.Matrix4f;
 import org.jspecify.annotations.Nullable;
 
@@ -1188,7 +1189,8 @@ public final class TTModelProvider extends ModelProvider {
         Identifier mesh = TTIds.rl("models/mesh/flux_scrubber.ttmesh");
         TextureMapping textures = new TextureMapping().put(LEGACY_MESH_SLOT, blockTexture("flux_scrubber")).put(TextureSlot.PARTICLE, blockTexture("al_furnace_side"));
         Identifier model = legacyMeshBuilder(mesh, null, root -> root.translation(0.0F, 0.0F, -0.5F)).partVisibility("Tip", false).build().create(block, textures, blockModels.modelOutput);
-        Identifier itemModel = legacyMeshTemplate(mesh, "_item", root -> root.translation(0.0F, 0.0F, -0.5F)).create(block, textures, blockModels.modelOutput);
+        Identifier itemModel = legacyMeshTemplate(mesh, "_item", root -> root.translation(0.0F, -0.5F, 0.0F).rotation(-90.0F, 0.0F, 0.0F, true).origin(TransformationHelper.TransformOrigin.CENTER))
+                .create(block, textures, blockModels.modelOutput);
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block, BlockModelGenerators.plainVariant(model)).with(northBasedFacing()));
         itemModels.itemModelOutput.accept(block.asItem(), ItemModelUtils.plainModel(itemModel));
     }
