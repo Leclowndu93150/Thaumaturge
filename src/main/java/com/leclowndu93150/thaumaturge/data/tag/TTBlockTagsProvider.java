@@ -33,7 +33,7 @@ public final class TTBlockTagsProvider extends BlockTagsProvider {
         tag(TTBlockTags.DT_SAPLINGS).add(TagEntry.optionalElement(TTIds.DT_SILVERWOOD_SAPLING)).add(TagEntry.optionalElement(TTIds.DT_GREATWOOD_SAPLING));
         tag(TTBlockTags.MAGICAL_CAVE_GROUND_REPLACEABLE).addTag(BlockTags.BASE_STONE_OVERWORLD).addTag(BlockTags.DIRT).addTag(BlockTags.LUSH_GROUND_REPLACEABLE);
         tag(BlockTags.FLOWER_POTS).add(TTBlocks.POTTED_SAPLING_GREATWOOD.get()).add(TTBlocks.POTTED_SAPLING_SILVERWOOD.get()).add(TTBlocks.POTTED_SHIMMERLEAF.get())
-                .add(TTBlocks.POTTED_CINDERPEARL.get()).add(TTBlocks.POTTED_VISHROOM.get());
+                .add(TTBlocks.POTTED_CINDERPEARL.get()).add(TTBlocks.POTTED_VISHROOM.get()).add(TTBlocks.POTTED_ETHEREAL_BLOOM.get());
 
         tag(TTBlockTags.LAMP_GROWTH_BLACKLIST);
         for (TagKey<Block> immune : List.of(BlockTags.WITHER_IMMUNE, BlockTags.DRAGON_IMMUNE)) {

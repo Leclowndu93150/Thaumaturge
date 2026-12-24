@@ -137,6 +137,7 @@ public final class TTBlockLootSubProvider extends BlockLootSubProvider {
     protected void generate() {
         add(TTBlocks.POTTED_SAPLING_GREATWOOD.get(), createPotFlowerItemTable(TTBlocks.SAPLING_GREATWOOD.get()));
         add(TTBlocks.POTTED_SAPLING_SILVERWOOD.get(), createPotFlowerItemTable(TTBlocks.SAPLING_SILVERWOOD.get()));
+        add(TTBlocks.POTTED_ETHEREAL_BLOOM.get(), createPotFlowerItemTable(TTBlocks.ETHEREAL_BLOOM.get()));
         add(TTBlocks.POTTED_SHIMMERLEAF.get(), createPotFlowerItemTable(TTBlocks.PLANT_SHIMMERLEAF.get()));
         add(TTBlocks.POTTED_CINDERPEARL.get(), createPotFlowerItemTable(TTBlocks.PLANT_CINDERPEARL.get()));
         add(TTBlocks.POTTED_VISHROOM.get(), createPotFlowerItemTable(TTBlocks.PLANT_VISHROOM.get()));

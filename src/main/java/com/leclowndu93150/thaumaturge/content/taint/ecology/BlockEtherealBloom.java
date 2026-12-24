@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.taint.ecology;
 
 import com.leclowndu93150.thaumaturge.content.world.plant.AbstractTTPlant;
-import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -47,14 +46,15 @@ public final class BlockEtherealBloom extends AbstractTTPlant implements EntityB
 
     @Override
     public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        if (level.isClientSide() || type != TTBlockEntities.ETHEREAL_BLOOM.get()) {
-            return null;
-        }
-        return (tickLevel, pos, tickState, bloom) -> ((BlockEntityEtherealBloom) bloom).serverTick(tickLevel, pos);
+        return BlockEntityEtherealBloom.ticker(level, type);
     }
 
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        emitMotes(level, pos, random);
+    }
+
+    static void emitMotes(Level level, BlockPos pos, RandomSource random) {
         if (random.nextInt(PARTICLE_CHANCE) == 0) {
             level.addParticle(ParticleTypes.END_ROD, pos.getX() + 0.5D + random.nextGaussian() * PARTICLE_SPREAD_XZ, pos.getY() + PARTICLE_Y + random.nextGaussian() * PARTICLE_SPREAD_Y,
                     pos.getZ() + 0.5D + random.nextGaussian() * PARTICLE_SPREAD_XZ, 0.0D, PARTICLE_RISE, 0.0D);

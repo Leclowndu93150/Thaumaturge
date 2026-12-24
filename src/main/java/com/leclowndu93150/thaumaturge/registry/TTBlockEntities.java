@@ -150,7 +150,7 @@ public final class TTBlockEntities {
             () -> new BlockEntityType<>(BlockEntityEssentiaCrystalizer::new, Set.of(TTBlocks.ESSENTIA_CRYSTALIZER.get())));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BlockEntityEtherealBloom>> ETHEREAL_BLOOM = BLOCK_ENTITIES.register("ethereal_bloom",
-            () -> new BlockEntityType<>(BlockEntityEtherealBloom::new, Set.of(TTBlocks.ETHEREAL_BLOOM.get())));
+            () -> new BlockEntityType<>(BlockEntityEtherealBloom::new, Set.of(TTBlocks.ETHEREAL_BLOOM.get(), TTBlocks.POTTED_ETHEREAL_BLOOM.get())));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BlockEntityEssentiaReservoir>> ESSENTIA_RESERVOIR = BLOCK_ENTITIES.register("essentia_reservoir",
             () -> new BlockEntityType<>(BlockEntityEssentiaReservoir::new, Set.of(TTBlocks.ESSENTIA_RESERVOIR.get())));

@@ -18,6 +18,7 @@ public final class FlowerPotSetup {
             FlowerPotBlock flowerPot = (FlowerPotBlock) Blocks.FLOWER_POT;
             flowerPot.addPlant(TTBlocks.SAPLING_GREATWOOD.getId(), TTBlocks.POTTED_SAPLING_GREATWOOD);
             flowerPot.addPlant(TTBlocks.SAPLING_SILVERWOOD.getId(), TTBlocks.POTTED_SAPLING_SILVERWOOD);
+            flowerPot.addPlant(TTBlocks.ETHEREAL_BLOOM.getId(), TTBlocks.POTTED_ETHEREAL_BLOOM);
             flowerPot.addPlant(TTBlocks.PLANT_SHIMMERLEAF.getId(), TTBlocks.POTTED_SHIMMERLEAF);
             flowerPot.addPlant(TTBlocks.PLANT_CINDERPEARL.getId(), TTBlocks.POTTED_CINDERPEARL);
             flowerPot.addPlant(TTBlocks.PLANT_VISHROOM.getId(), TTBlocks.POTTED_VISHROOM);

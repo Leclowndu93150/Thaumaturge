@@ -118,6 +118,7 @@ import com.leclowndu93150.thaumaturge.content.taint.block.BlockTaintRock;
 import com.leclowndu93150.thaumaturge.content.taint.block.BlockTaintSoil;
 import com.leclowndu93150.thaumaturge.content.taint.block.BlockTaintSporeStalk;
 import com.leclowndu93150.thaumaturge.content.taint.ecology.BlockEtherealBloom;
+import com.leclowndu93150.thaumaturge.content.taint.ecology.PottedEtherealBloomBlock;
 import com.leclowndu93150.thaumaturge.content.taint.flux.BlockFluxGas;
 import com.leclowndu93150.thaumaturge.content.taint.flux.BlockFluxGoo;
 import com.leclowndu93150.thaumaturge.content.taint.flux.FluxGooRefs;
@@ -702,6 +703,8 @@ public final class TTBlocks {
     public static final DeferredBlock<BlockEtherealBloom> ETHEREAL_BLOOM = BLOCKS.registerBlock("ethereal_bloom", BlockEtherealBloom::new,
             props -> props.mapColor(MapColor.PLANT).noCollision().instabreak().sound(SoundType.GRASS).lightLevel(state -> 12).pushReaction(PushReaction.DESTROY).noOcclusion());
 
+    public static final DeferredBlock<PottedEtherealBloomBlock> POTTED_ETHEREAL_BLOOM = BLOCKS.registerBlock("potted_ethereal_bloom", PottedEtherealBloomBlock::new,
+            props -> glowingPotProps(props, ETHEREAL_BLOOM));
     public static final DeferredBlock<FlowerPotBlock> POTTED_SHIMMERLEAF = pottedMagicPlant("potted_shimmerleaf", PLANT_SHIMMERLEAF);
     public static final DeferredBlock<FlowerPotBlock> POTTED_CINDERPEARL = pottedMagicPlant("potted_cinderpearl", PLANT_CINDERPEARL);
     public static final DeferredBlock<FlowerPotBlock> POTTED_VISHROOM = pottedMagicPlant("potted_vishroom", PLANT_VISHROOM);
@@ -971,8 +974,11 @@ public final class TTBlocks {
     }
 
     private static DeferredBlock<FlowerPotBlock> pottedMagicPlant(String name, DeferredBlock<MagicPlantBlock> plant) {
-        return BLOCKS.registerBlock(name, props -> new PottedMagicPlantBlock(plant, props),
-                props -> props.instabreak().noOcclusion().pushReaction(PushReaction.DESTROY).lightLevel(state -> plant.get().defaultBlockState().getLightEmission()));
+        return BLOCKS.registerBlock(name, props -> new PottedMagicPlantBlock(plant, props), props -> glowingPotProps(props, plant));
+    }
+
+    private static BlockBehaviour.Properties glowingPotProps(BlockBehaviour.Properties props, DeferredBlock<? extends Block> plant) {
+        return props.instabreak().noOcclusion().pushReaction(PushReaction.DESTROY).lightLevel(state -> plant.get().defaultBlockState().getLightEmission());
     }
 
     public static void register(IEventBus modBus) {

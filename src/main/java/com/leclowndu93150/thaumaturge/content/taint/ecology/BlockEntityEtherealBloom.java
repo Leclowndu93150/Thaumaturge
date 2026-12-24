@@ -8,9 +8,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import org.jspecify.annotations.Nullable;
 
 public final class BlockEntityEtherealBloom extends BlockEntity {
     private static final int WORK_INTERVAL = 20;
@@ -29,6 +32,13 @@ public final class BlockEntityEtherealBloom extends BlockEntity {
 
     public BlockEntityEtherealBloom(BlockPos pos, BlockState state) {
         super(TTBlockEntities.ETHEREAL_BLOOM.get(), pos, state);
+    }
+
+    static <T extends BlockEntity> @Nullable BlockEntityTicker<T> ticker(Level level, BlockEntityType<T> type) {
+        if (level.isClientSide() || type != TTBlockEntities.ETHEREAL_BLOOM.get()) {
+            return null;
+        }
+        return (tickLevel, pos, state, bloom) -> ((BlockEntityEtherealBloom) bloom).serverTick(tickLevel, pos);
     }
 
     public void serverTick(Level level, BlockPos pos) {

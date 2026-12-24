@@ -1575,6 +1575,7 @@ public final class TTModelProvider extends ModelProvider {
     private void plantModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
         pottedPlant(blockModels, TTBlocks.POTTED_SAPLING_GREATWOOD.get(), TTBlocks.SAPLING_GREATWOOD.get());
         pottedPlant(blockModels, TTBlocks.POTTED_SAPLING_SILVERWOOD.get(), TTBlocks.SAPLING_SILVERWOOD.get());
+        pottedPlant(blockModels, TTBlocks.POTTED_ETHEREAL_BLOOM.get(), TTBlocks.ETHEREAL_BLOOM.get());
         pottedPlant(blockModels, TTBlocks.POTTED_SHIMMERLEAF.get(), TTBlocks.PLANT_SHIMMERLEAF.get());
         pottedPlant(blockModels, TTBlocks.POTTED_CINDERPEARL.get(), TTBlocks.PLANT_CINDERPEARL.get());
         pottedPlant(blockModels, TTBlocks.POTTED_VISHROOM.get(), TTBlocks.PLANT_VISHROOM.get());
