@@ -106,6 +106,11 @@ public final class EntityFireBat extends Monster {
     }
 
     @Override
+    protected boolean shouldDropLoot(ServerLevel level) {
+        return !isSummoned() && super.shouldDropLoot(level);
+    }
+
+    @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(ATTACK_PRIORITY, new FireBatAttackGoal(this));
         this.goalSelector.addGoal(WANDER_PRIORITY, new FlyingWanderGoal(this, false, this::isFlying));
