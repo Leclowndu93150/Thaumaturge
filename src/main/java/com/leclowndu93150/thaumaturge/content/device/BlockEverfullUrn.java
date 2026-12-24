@@ -26,6 +26,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidUtil;
 import org.jspecify.annotations.Nullable;
 
@@ -71,11 +72,13 @@ public final class BlockEverfullUrn extends BaseEntityBlock {
             Player player,
             InteractionHand hand,
             BlockHitResult hit) {
-        if (level.isClientSide()) {
-            return ItemInteractionResult.SUCCESS;
-        }
         if (!(level.getBlockEntity(pos) instanceof BlockEntityEverfullUrn urn)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (level.isClientSide()) {
+            return stack.is(Items.GLASS_BOTTLE) || holdsFluid(stack)
+                    ? ItemInteractionResult.SUCCESS
+                    : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         if (FluidUtil.interactWithFluidHandler(player, hand, level, pos, hit.getDirection())) {
             urn.setChanged();
@@ -118,5 +121,9 @@ public final class BlockEverfullUrn extends BaseEntityBlock {
     @Override
     protected RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
+    }
+
+    private static boolean holdsFluid(ItemStack stack) {
+        return stack.copyWithCount(1).getCapability(Capabilities.FluidHandler.ITEM) != null;
     }
 }
