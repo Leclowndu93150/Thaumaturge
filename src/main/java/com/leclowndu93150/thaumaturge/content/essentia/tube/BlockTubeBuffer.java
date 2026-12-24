@@ -69,6 +69,7 @@ public final class BlockTubeBuffer extends BlockEssentiaTransport {
         if (level.getBlockEntity(pos) instanceof BlockEntityTubeBuffer buffer) {
             buffer.setFacingForPlacement(placer);
         }
+        refreshConnectionsAround(level, pos);
     }
 
     @Override

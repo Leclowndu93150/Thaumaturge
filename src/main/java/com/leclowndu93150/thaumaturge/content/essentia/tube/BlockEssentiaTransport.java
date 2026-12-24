@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.content.essentia.tube;
 
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaTransport;
+import com.leclowndu93150.thaumaturge.content.essentia.IBellowsPower;
 import com.leclowndu93150.thaumaturge.content.essentia.spill.EssentiaSpill;
 import java.util.function.Function;
 import net.minecraft.core.BlockPos;
@@ -175,8 +176,12 @@ public abstract class BlockEssentiaTransport extends BaseEntityBlock {
     }
 
     private static boolean connects(Level level, BlockPos pos, Direction side) {
-        if (level.getBlockEntity(pos) instanceof IEssentiaTransport transport && !transport.isConnectable(side)) {
+        BlockEntity here = level.getBlockEntity(pos);
+        if (here instanceof IEssentiaTransport transport && !transport.isConnectable(side)) {
             return false;
+        }
+        if (here instanceof BlockEntityTubeBuffer && level.getBlockEntity(pos.relative(side)) instanceof IBellowsPower bellows && side.getOpposite() == bellows.bellowsFacing()) {
+            return true;
         }
         return canConnectTo(level, pos.relative(side), side.getOpposite());
     }
