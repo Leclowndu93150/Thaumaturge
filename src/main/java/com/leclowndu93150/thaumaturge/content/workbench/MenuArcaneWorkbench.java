@@ -251,7 +251,9 @@ public final class MenuArcaneWorkbench extends AbstractContainerMenu {
         IArcaneCraftingStore.Consumption consumption = new IArcaneCraftingStore.Consumption(
                 input.items(), recipe.getRemainingItems(input), AspectList.EMPTY, craftingInventory.wandStack());
         ItemStack output = recipe.assemble(input, level.registryAccess());
-        if (!ItemStack.matches(output, expected)) return ItemStack.EMPTY;
+        if (!ArcaneCraftingTransactions.isSameCraft(output, expected)) {
+            return ItemStack.EMPTY;
+        }
         try (Transaction transaction = Transaction.openRoot()) {
             if (!store.consume(consumption, transaction)) {
                 return ItemStack.EMPTY;
