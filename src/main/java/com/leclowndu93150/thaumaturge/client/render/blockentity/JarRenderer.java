@@ -39,6 +39,7 @@ public final class JarRenderer implements BlockEntityRenderer<AbstractBlockEntit
     public static final float FLUID_BASE_Y = 0.0625F;
     public static final float FLUID_MAX_HEIGHT = 0.625F;
 
+    public static final int LABEL_INK = 0xCC1A1A1A;
     private static final Identifier LABEL_TEXTURE = TTIds.rl("textures/entity/label.png");
     private static final Identifier BRINE_TEXTURE = TTIds.rl("textures/entity/jarbrine.png");
     private static final int OPAQUE = 0xFF000000;
@@ -122,7 +123,6 @@ public final class JarRenderer implements BlockEntityRenderer<AbstractBlockEntit
         state.filterAspect = filter;
         state.filterTexture = filter != null ? filter.value().texture() : null;
         state.hasFilter = state.filterTexture != null;
-        state.filterColor = filter != null ? OPAQUE | filter.value().color() : 0;
     }
 
     private static @Nullable Holder<IAspect> resolve(@Nullable Level level, @Nullable ResourceKey<IAspect> key) {
@@ -204,10 +204,10 @@ public final class JarRenderer implements BlockEntityRenderer<AbstractBlockEntit
     }
 
     private static void submitLabel(JarRenderState state, Identifier iconTexture, PoseStack poseStack, SubmitNodeCollector collector) {
-        submitLabel(state.facing, state.blockPos.getX(), state.lightCoords, iconTexture, state.filterColor, poseStack, collector);
+        submitLabel(state.facing, state.blockPos.getX(), state.lightCoords, iconTexture, poseStack, collector);
     }
 
-    public static void submitLabel(Direction facing, int tiltSeed, int light, Identifier iconTexture, int iconColour, PoseStack poseStack, SubmitNodeCollector collector) {
+    public static void submitLabel(Direction facing, int tiltSeed, int light, Identifier iconTexture, PoseStack poseStack, SubmitNodeCollector collector) {
         Plate plate = PLATES_BY_HORIZONTAL_INDEX[facing.getAxis().isHorizontal() ? facing.get2DDataValue() : FALLBACK_PLATE_INDEX];
         float tilt = Math.floorMod(tiltSeed + facing.ordinal(), TILT_PERIOD) - TILT_BIAS;
         poseStack.pushPose();
@@ -216,7 +216,7 @@ public final class JarRenderer implements BlockEntityRenderer<AbstractBlockEntit
         poseStack.mulPose(Axis.ZP.rotationDegrees(tilt));
         collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(LABEL_TEXTURE), (pose, buffer) -> plateQuad(pose, buffer, PLATE_HALF, WHITE, light));
         poseStack.translate(0.0F, 0.0F, ICON_LIFT);
-        collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucent(iconTexture), (pose, buffer) -> plateQuad(pose, buffer, ICON_HALF, iconColour, light));
+        collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucent(iconTexture), (pose, buffer) -> plateQuad(pose, buffer, ICON_HALF, LABEL_INK, light));
         poseStack.popPose();
     }
 

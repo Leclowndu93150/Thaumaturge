@@ -49,7 +49,7 @@ public class JarItemSpecialRenderer implements SpecialModelRenderer<JarItemSpeci
         }
         Holder<IAspect> label = fill.label();
         if (label != null) {
-            JarRenderer.submitLabel(LABEL_FACE, LABEL_TILT_SEED, lightCoords, label.value().texture(), ARGB.opaque(label.value().color()), poseStack, submitNodeCollector);
+            JarRenderer.submitLabel(LABEL_FACE, LABEL_TILT_SEED, lightCoords, label.value().texture(), poseStack, submitNodeCollector);
         }
     }
 

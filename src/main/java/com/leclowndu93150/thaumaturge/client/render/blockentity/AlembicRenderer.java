@@ -43,8 +43,6 @@ public class AlembicRenderer implements BlockEntityRenderer<BlockEntityAlembic, 
     private static final float MIRRORED = -1.0F;
     private static final float UPRIGHT = 1.0F;
     private static final int WHITE = 0xFFFFFFFF;
-    private static final int OPAQUE = 0xFF000000;
-    private static final int RGB_MASK = 0xFFFFFF;
     private static final float NORMAL_Z = -1.0F;
 
     public AlembicRenderer(BlockEntityRendererProvider.Context context) {}
@@ -70,7 +68,6 @@ public class AlembicRenderer implements BlockEntityRenderer<BlockEntityAlembic, 
             IAspect aspect = resolved.value();
             state.filterAspect = resolved;
             state.filterTexture = aspect.texture();
-            state.filterColor = OPAQUE | (aspect.color() & RGB_MASK);
             state.facing = alembic.spoutSide();
         }
         state.connectedDirections = connectedNeighbours(level, alembic.getBlockPos());
@@ -83,7 +80,6 @@ public class AlembicRenderer implements BlockEntityRenderer<BlockEntityAlembic, 
         }
         int light = state.lightCoords;
         Identifier icon = state.filterTexture;
-        int iconColor = state.filterColor;
         poseStack.pushPose();
         poseStack.translate(CENTER, 0.0F, CENTER);
         poseStack.mulPose(Axis.YP.rotationDegrees(yawOf(state.facing)));
@@ -91,7 +87,7 @@ public class AlembicRenderer implements BlockEntityRenderer<BlockEntityAlembic, 
         collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(LABEL_TEXTURE), (pose, buffer) -> writeSquare(pose, buffer, LABEL_HALF, UPRIGHT, WHITE, light));
         if (icon != null) {
             poseStack.translate(0.0F, 0.0F, -ICON_LIFT);
-            collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucent(icon), (pose, buffer) -> writeSquare(pose, buffer, ICON_HALF, MIRRORED, iconColor, light));
+            collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucent(icon), (pose, buffer) -> writeSquare(pose, buffer, ICON_HALF, MIRRORED, JarRenderer.LABEL_INK, light));
         }
         poseStack.popPose();
     }
