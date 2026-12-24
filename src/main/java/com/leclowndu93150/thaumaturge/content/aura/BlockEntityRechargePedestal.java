@@ -103,8 +103,8 @@ public final class BlockEntityRechargePedestal extends BlockEntityPedestal {
 
     private boolean drawFromNode(ServerLevel level, ItemStack wand) {
         WandParts parts = WandVisHelper.partsOf(wand);
-        boolean lenient = parts.rod() == TTWandParts.ROD_WOOD.get() || parts.cap() == TTWandParts.CAP_IRON.get();
-        int reserve = lenient ? 0 : 1;
+        boolean starter = parts.rod() == TTWandParts.ROD_WOOD.get() && parts.cap() == TTWandParts.CAP_IRON.get();
+        int reserve = starter ? 0 : 1;
         int maximum = WandVisHelper.capacityOf(wand);
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         for (int dx = -NODE_SEARCH_RADIUS; dx <= NODE_SEARCH_RADIUS; dx++) {
