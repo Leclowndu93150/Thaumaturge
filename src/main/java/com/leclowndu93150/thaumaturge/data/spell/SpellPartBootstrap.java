@@ -130,8 +130,8 @@ public final class SpellPartBootstrap {
     private static void effects(BootstrapContext<SpellPart> ctx) {
         PartBuilder.of(new AspectBurstEffect(2.0F, 0.75F)).glyph("burst").color(0xFF5A01).complexity(6).chooses(AffinityReaction.STRIKE, TTAspects.IGNIS).research("focus_burst")
                 .setting("power", 1, 5, 1, 2, 2.0F).setting("radius", 1, 4, 1, 2, 2.0F).register(ctx, TTSpellParts.BURST);
-        PartBuilder.of(new ImbueEffect(3.0F)).glyph("imbue").color(0xCF00FF).complexity(4).chooses(AffinityReaction.IMBUE, TTAspects.VICTUS).research("focus_imbue")
-                .setting("potency", 1, 3, 1, 1, 3.0F).setting("duration", 1, 10, 1, 3, 1.0F).register(ctx, TTSpellParts.IMBUE);
+        PartBuilder.of(new ImbueEffect(3.0F)).glyph("imbue").color(0xCF00FF).complexity(3).chooses(AffinityReaction.IMBUE, TTAspects.VICTUS).research("focus_imbue")
+                .setting("potency", 1, 3, 1, 1, 2.0F).setting("duration", 1, 10, 1, 3, 1.0F).register(ctx, TTSpellParts.IMBUE);
         PartBuilder.of(new BreakEffect(0.25F, 0.25F, 0.1F)).glyph("break").color(0x8A4A08).complexity(3).aspect(TTAspects.PERDITIO).research("focus_break").fx("crack")
                 .sound(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.END_GATEWAY_SPAWN)).setting("power", 1, 5, 1, 1, 3.0F).register(ctx, TTSpellParts.BREAK);
         PartBuilder.of(new ExchangeEffect(0.25F, 0.25F, 0.1F)).glyph("exchange").color(0x578357).complexity(5).aspect(TTAspects.PERMUTATIO).research("focus_exchange")
@@ -165,7 +165,7 @@ public final class SpellPartBootstrap {
                 .research("focus_projectile", 2).register(ctx, TTSpellParts.HOMING);
         PartBuilder.of(new StatModifier(List.of(change(SpellStats.SILK_TOUCH, StatChange.Operation.SET, 1.0F, 0.0F, false)))).glyph("silk").color(MODIFIER).complexity(4).aspect(TTAspects.INSTRUMENTUM)
                 .research("focus_silk").register(ctx, TTSpellParts.SILK_TOUCH);
-        PartBuilder.of(new StatModifier(List.of(change(SpellStats.SPEED, StatChange.Operation.MULTIPLY, 1.5F, 0.0F, false)))).glyph("quicken").color(MODIFIER).complexity(2).cooldownMultiplier(0.8F)
+        PartBuilder.of(new StatModifier(List.of(change(SpellStats.SPEED, StatChange.Operation.MULTIPLY, 1.5F, 0.0F, false)))).glyph("quicken").color(MODIFIER).complexity(2).cooldownMultiplier(0.5F)
                 .aspect(TTAspects.MOTUS).research("focus_amplify").max(1).register(ctx, TTSpellParts.QUICKEN);
         PartBuilder.of(new StatModifier(List.of(change(SpellStats.POWER, StatChange.Operation.MULTIPLY, 0.85F, 0.0F, false)))).glyph("frugal").color(MODIFIER).complexity(1).visMultiplier(0.7F)
                 .aspect(TTAspects.ORDO).research("focus_amplify").max(1).register(ctx, TTSpellParts.EFFICIENT);
