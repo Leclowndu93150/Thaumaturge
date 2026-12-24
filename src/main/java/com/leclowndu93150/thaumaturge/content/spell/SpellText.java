@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.content.spell;
 
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.spell.CastStyle;
+import com.leclowndu93150.thaumaturge.api.spell.SpellProblem;
 import com.leclowndu93150.thaumaturge.api.spell.part.SettingSpec;
 import com.leclowndu93150.thaumaturge.api.spell.part.SpellPart;
 import com.leclowndu93150.thaumaturge.api.spell.part.SpellPartKind;
@@ -10,6 +11,7 @@ import com.leclowndu93150.thaumaturge.content.spell.manipulator.InscriptionCheck
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -110,6 +112,11 @@ public final class SpellText {
         }
         if (!check.valid()) {
             lines.add(gui("fix_problems").withStyle(ChatFormatting.RED));
+            for (SpellProblem problem : summary.problems()) {
+                if (problem.fatal()) {
+                    lines.add(gui("problem_line", problem.message()).withStyle(ChatFormatting.RED));
+                }
+            }
         }
         lines.add(gui("inscribe_cost").withStyle(ChatFormatting.GOLD));
         if (check.missingLevels() > 0) {
@@ -126,6 +133,46 @@ public final class SpellText {
             }
         }
         return lines;
+    }
+
+    public static List<Component> missing(SpellSummary summary, InscriptionCheck check) {
+        List<Component> lines = new ArrayList<>();
+        if (check.missingLevels() > 0) {
+            lines.add(gui("inscribe_xp_short", summary.xp(), check.missingLevels()));
+        }
+        for (Map.Entry<ResourceKey<IAspect>, Integer> entry : check.missingCrystals().entrySet()) {
+            int needed = summary.crystals().getOrDefault(entry.getKey(), entry.getValue());
+            lines.add(gui("inscribe_crystal_short", needed, aspectName(entry.getKey()), entry.getValue()));
+        }
+        return lines;
+    }
+
+    public static Optional<Component> refusal(SpellSummary summary, InscriptionCheck check) {
+        if (!check.focused()) {
+            return Optional.of(gui("needs_focus"));
+        }
+        if (check.busy()) {
+            return Optional.of(gui("busy"));
+        }
+        Optional<Component> blocker = summary.problems().stream()
+                .filter(SpellProblem::fatal)
+                .map(SpellProblem::message)
+                .findFirst();
+        return blocker.isPresent()
+                ? blocker
+                : missing(summary, check).stream().findFirst();
+    }
+
+    public static Component noRoom(ResourceKey<SpellPart> part, int slots) {
+        return slots == 0 ? gui("cannot_follow", partName(part)) : gui("part_full", partName(part), slots);
+    }
+
+    public static Component moreNotes(int count) {
+        return gui("more_notes", count);
+    }
+
+    public static Component waitingForVis() {
+        return gui("waiting_for_vis");
     }
 
     private static MutableComponent gui(String key, Object... args) {

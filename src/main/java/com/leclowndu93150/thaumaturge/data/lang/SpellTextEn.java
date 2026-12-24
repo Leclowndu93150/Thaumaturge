@@ -108,25 +108,25 @@ public final class SpellTextEn {
     private static void problems(BiConsumer<String, String> add) {
         String problem = PART + "problem.";
         add.accept(problem + "bad_root", "The spell has no origin");
-        add.accept(problem + "empty", "The spell is empty");
-        add.accept(problem + "no_effect", "The spell has no effect");
-        add.accept(problem + "too_complex", "Too complex (%s/%s)");
-        add.accept(problem + "too_deep", "Too long (%s/%s)");
-        add.accept(problem + "too_many_branches", "Too many branches (%s/%s)");
-        add.accept(problem + "too_many_repeats", "Too many repeats (%s/%s)");
+        add.accept(problem + "empty", "Pick a part on the left to start the spell");
+        add.accept(problem + "no_effect", "This spell does nothing yet: add an effect");
+        add.accept(problem + "too_complex", "Too complex (%s/%s): remove parts or use a better focus");
+        add.accept(problem + "too_deep", "Too many parts in a row (%s/%s)");
+        add.accept(problem + "too_many_branches", "Too many branches for this focus (%s/%s)");
+        add.accept(problem + "too_many_repeats", "Too many repeats for this focus (%s/%s)");
         add.accept(problem + "unknown_part", "Unknown part %s");
         add.accept(problem + "misplaced_origin", "The caster can only be the root");
         add.accept(problem + "hidden_part", "%s cannot be inscribed");
         add.accept(problem + "repeated", "Too many %1$s parts: a spell takes %2$s at most");
         add.accept(problem + "spread_conflict", "%1$s cannot be combined with %2$s");
         add.accept(problem + "spread_needs_delivery", "%s has to come before an aimed delivery, such as Bolt or Projectile");
-        add.accept(problem + "part_locked", "%s needs %s");
-        add.accept(problem + "too_many_children", "%s holds at most %s");
-        add.accept(problem + "empty_branch", "A branch is empty");
-        add.accept(problem + "leads_nowhere", "%s leads nowhere");
+        add.accept(problem + "part_locked", "%s needs the research %s");
+        add.accept(problem + "too_many_children", "%s can lead to %s parts at most");
+        add.accept(problem + "empty_branch", "A branch is empty: fill it or remove the split");
+        add.accept(problem + "leads_nowhere", "%s does nothing on its own: add a part after it");
         add.accept(problem + "aspect_not_allowed", "%s cannot channel %s");
-        add.accept(problem + "aspect_unknown", "%s is undiscovered");
-        add.accept(problem + "aspect_locked", "%s needs %s");
+        add.accept(problem + "aspect_unknown", "You have not discovered %s yet");
+        add.accept(problem + "aspect_locked", "%s needs the research %s");
     }
 
     private static void screen(BiConsumer<String, String> add) {
@@ -158,6 +158,11 @@ public final class SpellTextEn {
         add.accept(gui + "inscribe_xp_short", "%s experience levels (%s short)");
         add.accept(gui + "inscribe_crystal_short", "%sx %s crystal (%s short)");
         add.accept(gui + "fix_problems", "Fix the spell's problems first");
+        add.accept(gui + "problem_line", "- %s");
+        add.accept(gui + "more_notes", "%s more, hover to read");
+        add.accept(gui + "waiting_for_vis", "Waiting for vis: the aura here has run dry");
+        add.accept(gui + "cannot_follow", "Nothing can come after %s");
+        add.accept(gui + "part_full", "%s already leads to %s parts");
         add.accept(gui + "busy", "Already inscribing");
         add.accept("entity.thaumaturge.spell_wall", "Spell Wall");
         add.accept("entity.thaumaturge.spell_sprite", "Spell Sprite");
