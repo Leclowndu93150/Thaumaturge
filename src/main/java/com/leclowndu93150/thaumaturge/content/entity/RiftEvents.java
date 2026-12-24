@@ -74,7 +74,7 @@ final class RiftEvents {
         if (random.nextInt(WISP_VITIUM_ODDS) == 0) {
             wisp.setAspect(TTAspects.VITIUM.identifier());
         }
-        if (!level.noCollision(wisp)) {
+        if (!level.noCollision(wisp) || !WispEntity.checkWispSpawnRules(TTEntities.WISP.get(), level, EntitySpawnReason.EVENT, wisp.blockPosition(), level.getRandom())) {
             wisp.discard();
             return false;
         }

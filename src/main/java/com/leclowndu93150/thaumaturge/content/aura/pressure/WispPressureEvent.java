@@ -34,7 +34,7 @@ public final class WispPressureEvent extends AbstractFluxPressureEvent {
         if (level.getRandom().nextInt(VITIUM_CHANCE) == 0) {
             wisp.setAspect(TTAspects.VITIUM.identifier());
         }
-        if (!level.noCollision(wisp)) {
+        if (!level.noCollision(wisp) || !WispEntity.checkWispSpawnRules(TTEntities.WISP.get(), level, EntitySpawnReason.EVENT, wisp.blockPosition(), level.getRandom())) {
             wisp.discard();
             return false;
         }
