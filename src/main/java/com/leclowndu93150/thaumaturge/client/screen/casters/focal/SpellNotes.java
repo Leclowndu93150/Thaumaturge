@@ -30,7 +30,7 @@ public final class SpellNotes {
         int shown = fitting(wrapped, room);
         int y = start;
         for (int index = 0; index < shown; index++) {
-            y = draw(graphics, x, y, wrapped.get(index), notes.get(index).color());
+            y = draw(graphics, x, y, wrapped.get(index), notes.get(index).color(), notes.get(index).warning());
         }
         if (shown == notes.size()) {
             return;
@@ -40,7 +40,8 @@ public final class SpellNotes {
                 x,
                 y,
                 List.of(SpellText.moreNotes(notes.size() - shown).getVisualOrderText()),
-                FocalColors.ERROR);
+                FocalColors.ERROR,
+                true);
         if (FocalDraw.over(mouseX, mouseY, x, start, FocalLayout.RIGHT_W, room)) {
             host.tooltip(notes.stream().map(Note::text).toList(), mouseX, mouseY);
         }
@@ -58,8 +59,10 @@ public final class SpellNotes {
         return wrapped.size();
     }
 
-    private int draw(GuiGraphics graphics, int x, int top, List<FormattedCharSequence> lines, int color) {
-        FocalDraw.sprite(graphics, FocalSprites.WARN, x, top, FocalSprites.WARN_SIZE, FocalSprites.WARN_SIZE);
+    private int draw(GuiGraphics graphics, int x, int top, List<FormattedCharSequence> lines, int color, boolean warning) {
+        if (warning) {
+            FocalDraw.sprite(graphics, FocalSprites.WARN, x, top, FocalSprites.WARN_SIZE, FocalSprites.WARN_SIZE);
+        }
         int y = top;
         for (FormattedCharSequence line : lines) {
             graphics.drawString(host.font(), line, x + TEXT_X, y + TEXT_Y, color, true);
@@ -68,5 +71,5 @@ public final class SpellNotes {
         return y;
     }
 
-    public record Note(Component text, int color) {}
+    public record Note(Component text, int color, boolean warning) {}
 }
