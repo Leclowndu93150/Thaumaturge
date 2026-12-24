@@ -299,7 +299,7 @@ public final class SpellPartBootstrap {
 
     private static void effects(BootstrapContext<SpellPart> ctx) {
         PartBuilder.of(new AspectStrikeEffect(2.0F))
-                .glyph("burst")
+                .glyph("strike")
                 .complexity(4)
                 .chooses(AffinityReaction.STRIKE, TTAspects.IGNIS)
                 .research("focus_burst")
