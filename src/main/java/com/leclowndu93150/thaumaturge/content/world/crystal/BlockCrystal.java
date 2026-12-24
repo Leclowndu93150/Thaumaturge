@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.content.world.crystal;
 
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
+import com.leclowndu93150.thaumaturge.client.render.crystal.CrystalGlow;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -275,7 +276,7 @@ public final class BlockCrystal extends Block {
     @Override
     public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos) {
         int emitted = super.getLightEmission(state, level, pos);
-        boolean shadesNeighbours = level instanceof BlockAndLightGetter && !(level instanceof LevelAccessor);
-        return shadesNeighbours ? Math.max(NEIGHBOUR_GLOW, emitted) : emitted;
+        boolean shading = level instanceof BlockAndLightGetter && !(level instanceof LevelAccessor);
+        return shading && CrystalGlow.blendsSmoothly() ? Math.max(NEIGHBOUR_GLOW, emitted) : emitted;
     }
 }
