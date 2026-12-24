@@ -30,7 +30,7 @@ public final class EldritchAltarRenderer implements BlockEntityRenderer<BlockEnt
                 EldritchCapRenderer.ALTAR_MODEL,
                 EldritchCapRenderer.ALTAR_TEXTURE,
                 EldritchCapRenderer.ALTAR_TEXTURE,
-                BlockEntityEldritchAltar::getEyes);
+                BlockEntityEldritchAltar::eyes);
     }
 
     @Override
