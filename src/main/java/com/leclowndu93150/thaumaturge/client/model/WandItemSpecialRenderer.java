@@ -9,6 +9,7 @@ import com.leclowndu93150.thaumaturge.client.casters.FocusColors;
 import com.leclowndu93150.thaumaturge.client.render.BoxGeometry;
 import com.leclowndu93150.thaumaturge.client.render.TTFlatRenderTypes;
 import com.leclowndu93150.thaumaturge.client.render.TTRenderTypes;
+import com.leclowndu93150.thaumaturge.compat.iris.IrisCompat;
 import com.leclowndu93150.thaumaturge.content.casters.SocketedFocus;
 import com.leclowndu93150.thaumaturge.content.spell.item.FocusItems;
 import com.leclowndu93150.thaumaturge.content.wands.WandParts;
@@ -101,7 +102,7 @@ public final class WandItemSpecialRenderer extends BlockEntityWithoutLevelRender
         submitRod(arg, poseStack, buffers, light, staff, ticks, firstPersonHand, rodTint);
         submitCaps(arg, poseStack, buffers, light, staff, firstPersonHand, capTint);
         if (arg.hasFocus()) {
-            submitFocus(arg, poseStack, buffers, staff, ticks);
+            submitFocus(arg, poseStack, buffers, staff, ticks, firstPersonHand);
         }
         for (WandRuneLayout.Rune rune :
                 WandRuneLayout.create(arg.sceptre(), arg.rod().runes(), staff, ticks)) {
@@ -158,8 +159,15 @@ public final class WandItemSpecialRenderer extends BlockEntityWithoutLevelRender
     }
 
     private static void submitFocus(
-            WandArg arg, PoseStack poseStack, MultiBufferSource buffers, boolean staff, float ticks) {
-        RenderType focusType = TTFlatRenderTypes.entityTranslucentFlat(WAND_TEXTURE);
+            WandArg arg,
+            PoseStack poseStack,
+            MultiBufferSource buffers,
+            boolean staff,
+            float ticks,
+            boolean firstPersonHand) {
+        RenderType focusType = firstPersonHand && IrisCompat.shadersActive()
+                ? RenderType.entityCutoutNoCull(WAND_TEXTURE)
+                : TTFlatRenderTypes.entityTranslucentFlat(WAND_TEXTURE);
         poseStack.pushPose();
         if (staff) {
             poseStack.translate(0.0F, FOCUS_STAFF_LIFT, 0.0F);
