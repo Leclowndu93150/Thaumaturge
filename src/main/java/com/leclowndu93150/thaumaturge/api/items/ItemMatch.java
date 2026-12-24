@@ -43,7 +43,7 @@ public record ItemMatch(
         }
         if (sharedTag
                 && (reference.getItem() == candidate.getItem()
-                        || reference.getTags().anyMatch(candidate::is))) {
+                        || EquivalentTags.shared(reference, candidate))) {
             return true;
         }
         if (reference.getItem() != candidate.getItem()) {
