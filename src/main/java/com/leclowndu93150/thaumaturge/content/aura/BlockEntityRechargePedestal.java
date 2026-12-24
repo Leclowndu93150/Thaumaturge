@@ -1,10 +1,12 @@
 package com.leclowndu93150.thaumaturge.content.aura;
 
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
+import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.aspect.Aspects;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.api.items.RechargeAccess;
+import com.leclowndu93150.thaumaturge.content.aspect.ReadOnlyAspectContainer;
 import com.leclowndu93150.thaumaturge.content.aura.node.BlockEntityJarNode;
 import com.leclowndu93150.thaumaturge.content.aura.node.BlockEntityNode;
 import com.leclowndu93150.thaumaturge.content.aura.relay.BlockEntityVisRelay;
@@ -33,7 +35,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
-public final class BlockEntityRechargePedestal extends BlockEntityPedestal {
+public final class BlockEntityRechargePedestal extends BlockEntityPedestal implements ReadOnlyAspectContainer {
     private static final String DRAIN_POS_KEY = "DrainPos";
     private static final String DRAIN_COLOR_KEY = "DrainColor";
     private static final int DEFAULT_DRAIN_COLOR = 0xFFFFFF;
@@ -56,6 +58,23 @@ public final class BlockEntityRechargePedestal extends BlockEntityPedestal {
 
     public BlockEntityRechargePedestal(BlockPos pos, BlockState state) {
         super(TTBlockEntities.RECHARGE_PEDESTAL.get(), pos, state);
+    }
+
+    @Override
+    public AspectList getAspects() {
+        ItemStack wand = getItem();
+        if (level == null || !(wand.getItem() instanceof ItemWand)) {
+            return AspectList.EMPTY;
+        }
+        AspectList stored = AspectList.EMPTY;
+        for (ResourceKey<IAspect> key : TTAspects.PRIMALS) {
+            int centivis = WandVisHelper.storedIn(wand, key);
+            Holder<IAspect> aspect = Aspects.resolve(level, key);
+            if (centivis > 0 && aspect != null) {
+                stored = stored.add(aspect, Math.max(1, Math.round((float) centivis / WandEconomy.CENTIVIS_PER_VIS)));
+            }
+        }
+        return stored;
     }
 
     public @Nullable BlockPos getDrainPos() {

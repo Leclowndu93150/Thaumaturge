@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.Aspects;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.casters.IInteractWithCaster;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaTransport;
+import com.leclowndu93150.thaumaturge.content.aspect.ReadOnlyAspectContainer;
 import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEntity;
 import com.leclowndu93150.thaumaturge.content.essentia.cadence.IntervalTimer;
 import com.leclowndu93150.thaumaturge.content.essentia.tube.buffer.BufferSides;
@@ -36,7 +37,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 
-public final class BlockEntityTubeBuffer extends AbstractSyncedBlockEntity implements IEssentiaTransport, IInteractWithCaster {
+public final class BlockEntityTubeBuffer extends AbstractSyncedBlockEntity implements IEssentiaTransport, IInteractWithCaster, ReadOnlyAspectContainer {
     public static final int MAX_AMOUNT = 10;
 
     private static final String CONTENTS_KEY = "Contents";
@@ -70,7 +71,8 @@ public final class BlockEntityTubeBuffer extends AbstractSyncedBlockEntity imple
         super(TTBlockEntities.TUBE_BUFFER.get(), pos, state);
     }
 
-    public AspectList heldAspects() {
+    @Override
+    public AspectList getAspects() {
         return contents;
     }
 

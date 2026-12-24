@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.api.capability.KnowledgeAccess;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities;
 import com.leclowndu93150.thaumaturge.api.essentia.IAspectQuery;
 import com.leclowndu93150.thaumaturge.api.items.GogglesAccess;
+import com.leclowndu93150.thaumaturge.content.aura.BlockEntityRechargePedestal;
 import com.leclowndu93150.thaumaturge.content.aura.node.BlockEntityNode;
 import com.leclowndu93150.thaumaturge.content.research.scan.ScanNode;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
@@ -21,6 +22,7 @@ import net.minecraft.world.phys.Vec3;
 
 public final class GogglesTagResolver {
     private static final double TOP_LIFT = 0.4;
+    private static final double PEDESTAL_LIFT = 1.1;
 
     private GogglesTagResolver() {}
 
@@ -51,8 +53,10 @@ public final class GogglesTagResolver {
             return Optional.empty();
         }
         boolean topFree = level.getBlockState(pos.above()).isAir();
-        Direction face = topFree ? Direction.UP : player.getDirection().getOpposite();
-        double originY = topFree ? pos.getY() + TOP_LIFT : pos.getY();
+        boolean pedestal = container instanceof BlockEntityRechargePedestal;
+        Direction face = topFree || pedestal ? Direction.UP : player.getDirection().getOpposite();
+        double lift = pedestal ? PEDESTAL_LIFT : topFree ? TOP_LIFT : 0.0;
+        double originY = pos.getY() + lift;
         return Optional.of(new GogglesTagTarget(pos, aspects, showAmounts, face, new Vec3(pos.getX(), originY, pos.getZ())));
     }
 

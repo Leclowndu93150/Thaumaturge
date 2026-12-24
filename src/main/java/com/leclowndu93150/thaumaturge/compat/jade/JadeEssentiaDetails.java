@@ -80,7 +80,7 @@ final class JadeEssentiaDetails {
         tubeState(tube, data);
     }
     static void buffer(BlockEntityTubeBuffer tube, JadeDetailBuilder data) {
-        data.storage(tube.heldAspects(), 0, true);
+        data.storage(tube.getAspects(), 0, true);
         data.detail("jade.thaumaturge.essentia.amount", tube.heldTotal(), BlockEntityTubeBuffer.MAX_AMOUNT);
         closedSides(tube::isSideOpen, data);
         int reduced = 0;

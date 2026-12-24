@@ -86,6 +86,8 @@ public final class TTCapabilities {
         event.registerBlockEntity(EssentiaCapabilities.TRANSPORT, TTBlockEntities.TUBE_FILTER.get(), (be, side) -> be);
         event.registerBlockEntity(EssentiaCapabilities.TRANSPORT, TTBlockEntities.TUBE_ONEWAY.get(), (be, side) -> be);
         event.registerBlockEntity(EssentiaCapabilities.TRANSPORT, TTBlockEntities.TUBE_BUFFER.get(), (be, side) -> be);
+        event.registerBlockEntity(AspectCapabilities.CONTAINER, TTBlockEntities.TUBE_BUFFER.get(), (be, side) -> be);
+        event.registerBlockEntity(AspectCapabilities.CONTAINER, TTBlockEntities.RECHARGE_PEDESTAL.get(), (be, side) -> be);
         event.registerBlockEntity(EssentiaCapabilities.ASPECT_QUERY, TTBlockEntities.TUBE_FILTER.get(), (be, side) -> be);
         TTBlockEntities.essentiaJars().forEach(type -> jarCapabilities(event, type));
     }
