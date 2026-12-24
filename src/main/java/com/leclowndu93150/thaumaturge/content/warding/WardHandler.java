@@ -62,13 +62,12 @@ public final class WardHandler {
     }
 
     public static boolean canWard(BlockGetter level, BlockPos pos) {
-        return canWard(level, pos, level.getBlockState(pos));
+        BlockState state = level.getBlockState(pos);
+        return !isLeaves(state) && !(state.getBlock() instanceof FallingBlock) && holdsWard(level, pos, state);
     }
 
-    public static boolean canWard(BlockGetter level, BlockPos pos, BlockState state) {
+    public static boolean holdsWard(BlockGetter level, BlockPos pos, BlockState state) {
         return !state.isAir()
-                && !isLeaves(state)
-                && !(state.getBlock() instanceof FallingBlock)
                 && (!state.hasBlockEntity()
                         || ThaumaturgeCommonConfig.ALLOW_WARDING_BLOCK_ENTITIES.get() && !isAuraNode(state))
                 && (!state.getCollisionShape(level, pos).isEmpty()
@@ -154,7 +153,7 @@ public final class WardHandler {
         }
         WardChunkData data = chunk.getData(TTAttachments.WARDS.get());
         Map<BlockPos, UUID> owners = data.owners();
-        if (owners.keySet().removeIf(pos -> !canWard(chunk, pos))) {
+        if (owners.keySet().removeIf(pos -> !holdsWard(chunk, pos, chunk.getBlockState(pos)))) {
             chunk.setUnsaved(true);
         }
     }

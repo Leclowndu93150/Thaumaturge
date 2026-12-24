@@ -143,7 +143,7 @@ public final class WardEvents {
     }
 
     private static void clearStaleWard(ServerLevel level, BlockSnapshot replaced) {
-        if (!WardHandler.canWard(level, replaced.getPos(), replaced.getState())) {
+        if (!WardHandler.holdsWard(level, replaced.getPos(), replaced.getState())) {
             clearWard(level, replaced.getPos());
         }
     }
