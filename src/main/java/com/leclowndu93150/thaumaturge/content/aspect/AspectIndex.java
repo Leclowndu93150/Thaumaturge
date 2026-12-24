@@ -1,6 +1,8 @@
 package com.leclowndu93150.thaumaturge.content.aspect;
 
+import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
+import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspectIndex;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities;
 import com.leclowndu93150.thaumaturge.api.essentia.IItemEssentia;
@@ -12,11 +14,14 @@ import it.unimi.dsi.fastutil.objects.Reference2ObjectOpenHashMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentPredicate;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -63,6 +68,15 @@ public final class AspectIndex implements IAspectIndex {
                 ItemEntry::variants,
                 ItemEntry::new);
 
+        AspectList aspectsOf(ItemStack stack) {
+            for (Variant variant : variants) {
+                if (variant.matcher().test(stack)) {
+                    return variant.aspects();
+                }
+            }
+            return base;
+        }
+
         public boolean isEmpty() {
             return base.isEmpty() && variants.isEmpty();
         }
@@ -79,12 +93,16 @@ public final class AspectIndex implements IAspectIndex {
             Entry.STREAM_CODEC.apply(ByteBufCodecs.list()), AspectIndex::entries, AspectIndex::fromEntries);
 
     private final Reference2ObjectMap<Item, ItemEntry> byItem;
+    private final Map<ResourceKey<IAspect>, Holder<IAspect>> knownAspects = new HashMap<>();
 
     private AspectIndex(Map<Item, ItemEntry> source) {
         Reference2ObjectMap<Item, ItemEntry> map = new Reference2ObjectOpenHashMap<>(source.size());
         for (Map.Entry<Item, ItemEntry> entry : source.entrySet()) {
             if (!entry.getValue().isEmpty()) {
                 map.put(entry.getKey(), entry.getValue());
+                for (AspectInstance instance : entry.getValue().base().entries()) {
+                    instance.aspect().unwrapKey().ifPresent(key -> knownAspects.putIfAbsent(key, instance.aspect()));
+                }
             }
         }
         this.byItem = map;
@@ -131,12 +149,11 @@ public final class AspectIndex implements IAspectIndex {
         if (entry == null) {
             return AspectList.EMPTY;
         }
-        for (Variant variant : entry.variants()) {
-            if (variant.matcher().test(stack)) {
-                return variant.aspects();
-            }
-        }
-        return entry.base();
+        return EnchantmentAspects.mergeInto(entry.aspectsOf(stack), stack, this::knownAspect);
+    }
+
+    private Optional<Holder<IAspect>> knownAspect(ResourceKey<IAspect> key) {
+        return Optional.ofNullable(knownAspects.get(key));
     }
 
     public int size() {
