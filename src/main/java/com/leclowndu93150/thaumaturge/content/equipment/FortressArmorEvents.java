@@ -52,8 +52,8 @@ public final class FortressArmorEvents {
                 }
             }
         }
-        applyBonus(wearer, wearer.getAttribute(Attributes.ARMOR), SET_ARMOR_ID, (pieces > 0 ? 1 : 0) + maskedPieces);
-        applyBonus(wearer, wearer.getAttribute(Attributes.ARMOR_TOUGHNESS), SET_TOUGHNESS_ID, pieces > 0 ? 1 : 0);
+        applyBonus(wearer, wearer.getAttribute(Attributes.ARMOR), SET_ARMOR_ID, pieces * (1 + maskedPieces));
+        applyBonus(wearer, wearer.getAttribute(Attributes.ARMOR_TOUGHNESS), SET_TOUGHNESS_ID, pieces);
     }
 
     private static void applyBonus(LivingEntity wearer, AttributeInstance attribute, ResourceLocation id, int amount) {
