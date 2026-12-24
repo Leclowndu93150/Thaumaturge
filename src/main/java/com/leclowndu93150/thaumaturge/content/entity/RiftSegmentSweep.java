@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.entity;
 
+import com.leclowndu93150.thaumaturge.content.warding.WardHandler;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -49,6 +50,9 @@ final class RiftSegmentSweep {
             return;
         }
         BlockPos pos = hit.getBlockPos();
+        if (WardHandler.isWarded(level, pos)) {
+            return;
+        }
         BlockState state = level.getBlockState(pos);
         boolean breakable = !state.isAir() && state.getDestroySpeed(level, pos) >= 0.0F;
         if (breakable) {

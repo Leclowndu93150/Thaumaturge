@@ -8,6 +8,7 @@ import com.leclowndu93150.thaumaturge.content.casters.BlockWorkQueues.SwapperTas
 import com.leclowndu93150.thaumaturge.content.effect.Effects;
 import com.leclowndu93150.thaumaturge.content.entity.EntitySpecialItem;
 import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
+import com.leclowndu93150.thaumaturge.content.warding.WardHandler;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -203,7 +204,7 @@ public final class BlockBreakerEngine {
     private static void swap(ServerLevel level, SwapperTask task, List<SwapperTask> queue) {
         Player player = level.getPlayerByUUID(task.playerId());
         BlockPos pos = task.pos();
-        if (player == null || !level.hasChunkAt(pos)) {
+        if (player == null || !level.hasChunkAt(pos) || WardHandler.isWarded(level, pos)) {
             return;
         }
         BlockState current = level.getBlockState(pos);
