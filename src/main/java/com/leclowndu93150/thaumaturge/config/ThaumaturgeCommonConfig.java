@@ -6,6 +6,9 @@ public final class ThaumaturgeCommonConfig {
     public static final ModConfigSpec SPEC;
 
     public static final ModConfigSpec.BooleanValue WUSS_MODE;
+    public static final ModConfigSpec.BooleanValue GENERATE_MAGICAL_FOREST;
+    public static final ModConfigSpec.BooleanValue GENERATE_MAGICAL_FOREST_CAVES;
+    public static final ModConfigSpec.BooleanValue GENERATE_TAINTED_LANDS;
     public static final ModConfigSpec.DoubleValue TAINT_SPREAD_RATE;
     public static final ModConfigSpec.IntValue TAINT_SPREAD_AREA;
     public static final ModConfigSpec.IntValue TAINT_FEED_RADIUS;
@@ -84,6 +87,11 @@ public final class ThaumaturgeCommonConfig {
         ModConfigSpec.Builder spec = new ModConfigSpec.Builder();
         spec.push("world");
         WUSS_MODE = flag(spec, "wussMode", false, "Setting this to true disables Warp, Taint spread and similar mechanics. You wuss.");
+        GENERATE_MAGICAL_FOREST = flag(spec, "generateMagicalForest", true, "Generate Magical Forest biomes. Takes effect when world data is loaded; existing chunks are unchanged.");
+        GENERATE_MAGICAL_FOREST_CAVES = flag(spec, "generateMagicalForestCaves", true,
+                "Generate Magical Forest Caves biomes. Takes effect when world data is loaded; existing chunks are unchanged.");
+        GENERATE_TAINTED_LANDS = flag(spec, "generateTaintedLands", true,
+                "Generate natural Tainted Lands biomes. Does not disable taint spread. Takes effect when world data is loaded; existing chunks are unchanged.");
         TAINT_SPREAD_RATE = percent(spec, "taintSpreadRate", PERCENT_MAX, "The % chance of taint fibres spreading on a block tick. Setting this to 0 will effectively stop taint fibre spread.");
         TAINT_SPREAD_AREA = whole(spec, "taintSpreadArea", 32, 1, 128,
                 "The range in blocks that a taint origin (a taint seed or a tainted node) claims. Taint outside the range of every living origin decays, except inside naturally generated Tainted Lands.");

@@ -80,6 +80,7 @@ import com.leclowndu93150.thaumaturge.content.warp.WarpBindings;
 import com.leclowndu93150.thaumaturge.content.workbench.ArcaneCraftingTransactions;
 import com.leclowndu93150.thaumaturge.content.workbench.WorkbenchPayment;
 import com.leclowndu93150.thaumaturge.registry.TTBiomeModifierSerializers;
+import com.leclowndu93150.thaumaturge.registry.TTConditions;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTMobTraits;
 import com.leclowndu93150.thaumaturge.registry.TTStructureProcessors;
@@ -110,6 +111,7 @@ public final class Thaumaturge {
         TTFeatures.register(modBus);
         TTTreePlacers.register(modBus);
         TTBiomeModifierSerializers.register(modBus);
+        TTConditions.register(modBus);
         TTStructures.register(modBus);
         TTBlockEntities.register(modBus);
         TTEntities.register(modBus);

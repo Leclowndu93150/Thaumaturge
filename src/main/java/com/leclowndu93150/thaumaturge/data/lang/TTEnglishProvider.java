@@ -810,6 +810,7 @@ public final class TTEnglishProvider extends LanguageProvider {
                 "The crystals growing from the stone here, and the crust that glows along the walls, are not decoration. Scanning them, I sense the same alien quality I have found in ender pearls and the things of the End, only far stronger and far older.<BR>This place was not built by anyone from my world. Whatever its makers wanted from it, they wanted it badly enough to wall it away.");
         add("gui.thaumaturge.altar.ritual_unknown", "The keystone hums with power, but its purpose escapes you... for now.");
         add("gui.thaumaturge.labyrinth.unavailable", "The way beyond is sealed. Nothing answers from the other side.");
+        add("gui.thaumaturge.labyrinth.disabled", "The labyrinth is disabled in the server configuration.");
         add("gui.thaumaturge.labyrinth.closed", "The way beyond has closed.");
         add("gui.thaumaturge.labyrinth.lock.peaceful", "The lock does not stir. Nothing waits beyond while the world is at peace.");
         add("gui.thaumaturge.labyrinth.lock.open", "The lock has already been opened.");

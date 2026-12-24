@@ -25,6 +25,7 @@ public final class LabyrinthTransit {
     private static final long NOTICE_INTERVAL = 40;
     private static final int CREATIVE_WARMUP = 1;
     private static final String CLOSED = "gui.thaumaturge.labyrinth.closed";
+    private static final String DISABLED = "gui.thaumaturge.labyrinth.disabled";
 
     private LabyrinthTransit() {}
 
@@ -37,7 +38,7 @@ public final class LabyrinthTransit {
         Optional<Target> target = link.flatMap(value -> resolve(level.getServer(), value));
         if (target.isEmpty()) {
             if (state.noticeDue(now, NOTICE_INTERVAL)) {
-                TTActionBar.sendPurple(player, CLOSED);
+                TTActionBar.sendPurple(player, link.filter(LabyrinthTransit::entryDisabled).isPresent() ? DISABLED : CLOSED);
             }
             return false;
         }
@@ -111,7 +112,14 @@ public final class LabyrinthTransit {
         state.setPending(Optional.empty());
     }
 
+    private static boolean entryDisabled(PortalLink link) {
+        return link.kind() == PortalLink.Kind.TO_LABYRINTH && !ThaumaturgeServerConfig.LABYRINTH.enabled.get();
+    }
+
     private static Optional<Target> resolve(MinecraftServer server, PortalLink link) {
+        if (entryDisabled(link)) {
+            return Optional.empty();
+        }
         Optional<MazeRecord> record = LabyrinthService.byId(server, link.maze());
         return switch (link.kind()) {
             case TO_LABYRINTH -> record.filter(maze -> maze.state().phase() != LabyrinthPhase.RETIRED)

@@ -36,11 +36,16 @@ final class AltarRituals {
     private static final double PARTICLE_RISE = 1.5;
     private static final int CHANT_INTERVAL = 40;
     private static final float MIN_DRAIN_FRACTION = 0.5F;
+    private static final String DISABLED = "gui.thaumaturge.labyrinth.disabled";
 
     private AltarRituals() {}
 
     static void start(ServerLevel level, BlockEntityEldritchAltar altar, ServerPlayer player) {
         if (altar.ritual().isPresent()) {
+            return;
+        }
+        if (!ThaumaturgeServerConfig.LABYRINTH.enabled.get()) {
+            TTActionBar.sendPurple(player, DISABLED);
             return;
         }
         BlockPos pos = altar.getBlockPos();
@@ -76,6 +81,10 @@ final class AltarRituals {
         double reach = config.ritualMaxDistance.get();
         if (caster == null || !caster.isAlive() || caster.level() != level || caster.distanceToSqr(Vec3.atCenterOf(pos)) > reach * reach) {
             fizzle(level, altar, caster, "gui.thaumaturge.altar.ritual_broken");
+            return;
+        }
+        if (!config.enabled.get()) {
+            fizzle(level, altar, caster, DISABLED);
             return;
         }
         int channel = config.ritualChannelTicks.get();
