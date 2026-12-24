@@ -11,6 +11,7 @@ import com.leclowndu93150.thaumaturge.api.research.scan.ScanningManager;
 import com.leclowndu93150.thaumaturge.client.render.aspect.AspectTagRenderer;
 import com.leclowndu93150.thaumaturge.content.aspect.EntityAspects;
 import com.leclowndu93150.thaumaturge.content.research.pool.AspectPools;
+import com.leclowndu93150.thaumaturge.content.research.scan.ScanSlots;
 import com.leclowndu93150.thaumaturge.client.screen.TTTooltips;
 import com.leclowndu93150.thaumaturge.content.item.ThaumometerItem;
 import com.leclowndu93150.thaumaturge.network.ServerboundScanSlotPayload;
@@ -152,10 +153,15 @@ public final class InventoryScanHandler {
             return ServerboundScanSlotPayload.SELF;
         }
         Slot slot = screen.getSlotUnderMouse();
-        if (slot == null || !slot.hasItem() || !slot.mayPickup(player) || slot instanceof ResultSlot) {
+        if (slot == null || !slot.hasItem() || !slot.mayPickup(player) || slot instanceof ResultSlot || !isScannable(player, slot)) {
             return NO_TARGET;
         }
         return slot.index;
+    }
+
+    private static boolean isScannable(LocalPlayer player, Slot slot) {
+        Slot resolved = ScanSlots.find(player, slot.index);
+        return resolved != null && ItemStack.isSameItemSameComponents(resolved.getItem(), slot.getItem());
     }
 
     private static boolean overPlayerPanel(AbstractContainerScreen<?> screen, int mouseX, int mouseY) {
@@ -165,11 +171,11 @@ public final class InventoryScanHandler {
     }
 
     private static @Nullable Slot hoveredSlot(LocalPlayer player) {
-        if (target == NO_TARGET || target == ServerboundScanSlotPayload.SELF || target >= player.containerMenu.slots.size()) {
+        if (target == NO_TARGET || target == ServerboundScanSlotPayload.SELF) {
             return null;
         }
-        Slot slot = player.containerMenu.getSlot(target);
-        return slot.hasItem() ? slot : null;
+        Slot slot = ScanSlots.find(player, target);
+        return slot != null && slot.hasItem() ? slot : null;
     }
 
     private static AspectList targetAspects(LocalPlayer player) {
