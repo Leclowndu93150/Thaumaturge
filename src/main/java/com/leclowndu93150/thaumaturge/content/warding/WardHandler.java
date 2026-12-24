@@ -63,13 +63,15 @@ public final class WardHandler {
 
     public static boolean canWard(BlockGetter level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
-        return !isLeaves(state) && !(state.getBlock() instanceof FallingBlock) && holdsWard(level, pos, state);
+        return holdsWard(level, pos, state)
+                && !isLeaves(state)
+                && !(state.getBlock() instanceof FallingBlock)
+                && !isAuraNode(state)
+                && (!state.hasBlockEntity() || ThaumaturgeCommonConfig.ALLOW_WARDING_BLOCK_ENTITIES.get());
     }
 
     public static boolean holdsWard(BlockGetter level, BlockPos pos, BlockState state) {
         return !state.isAir()
-                && (!state.hasBlockEntity()
-                        || ThaumaturgeCommonConfig.ALLOW_WARDING_BLOCK_ENTITIES.get() && !isAuraNode(state))
                 && (!state.getCollisionShape(level, pos).isEmpty()
                         || state.is(TTBlocks.WARDED_GLASS.get())
                         || state.is(TTBlocks.ARCANE_DOOR.get())
@@ -94,6 +96,14 @@ public final class WardHandler {
         chunk.setUnsaved(true);
         sendUpdate(level, chunk, new ClientboundWardUpdatePayload(pos, Optional.of(owner)));
         return true;
+    }
+
+    public static void claim(ServerLevel level, BlockPos pos, UUID owner) {
+        UUID previous = owner(level, pos);
+        if (previous != null) {
+            unward(level, pos, previous);
+        }
+        ward(level, pos, owner);
     }
 
     public static boolean unward(ServerLevel level, BlockPos pos, UUID owner) {

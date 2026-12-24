@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 
-public final class BlockArcaneDoor extends DoorBlock {
+public final class BlockArcaneDoor extends DoorBlock implements SelfWardingBlock {
     public static final MapCodec<BlockArcaneDoor> CODEC = simpleCodec(BlockArcaneDoor::new);
     private static final BlockSetType ARCANE = new BlockSetType(
             "thaumaturge_arcane",
@@ -59,8 +59,8 @@ public final class BlockArcaneDoor extends DoorBlock {
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
         super.setPlacedBy(level, pos, state, placer, stack);
         if (level instanceof ServerLevel server && placer instanceof Player player) {
-            WardHandler.ward(server, pos, player.getUUID());
-            WardHandler.ward(server, pos.above(), player.getUUID());
+            WardHandler.claim(server, pos, player.getUUID());
+            WardHandler.claim(server, pos.above(), player.getUUID());
             ArcaneAccess.lock(server, pos, player.getUUID());
         }
     }

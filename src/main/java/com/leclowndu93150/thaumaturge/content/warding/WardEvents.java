@@ -143,8 +143,12 @@ public final class WardEvents {
     }
 
     private static void clearStaleWard(ServerLevel level, BlockSnapshot replaced) {
-        if (!WardHandler.holdsWard(level, replaced.getPos(), replaced.getState())) {
-            clearWard(level, replaced.getPos());
+        BlockPos pos = replaced.getPos();
+        if (level.getBlockState(pos).getBlock() instanceof SelfWardingBlock) {
+            return;
+        }
+        if (!WardHandler.holdsWard(level, pos, replaced.getState())) {
+            clearWard(level, pos);
         }
     }
 
