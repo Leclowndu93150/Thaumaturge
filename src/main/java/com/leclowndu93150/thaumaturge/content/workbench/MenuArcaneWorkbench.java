@@ -230,7 +230,11 @@ public final class MenuArcaneWorkbench extends AbstractContainerMenu {
             return ItemStack.EMPTY;
         }
         ItemStack crafted = arcaneResult ? craftArcane(transaction) : craftVanilla(transaction);
-        return !crafted.isEmpty() && ItemStack.matches(crafted, shown) ? crafted : ItemStack.EMPTY;
+        return isSameCraft(crafted, shown) ? shown : ItemStack.EMPTY;
+    }
+
+    private static boolean isSameCraft(ItemStack crafted, ItemStack shown) {
+        return ItemStack.isSameItem(crafted, shown) && crafted.getCount() == shown.getCount();
     }
 
     private ItemStack craftArcane(TransactionContext transaction) {
