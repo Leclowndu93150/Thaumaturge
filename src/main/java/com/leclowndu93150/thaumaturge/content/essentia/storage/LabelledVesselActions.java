@@ -26,6 +26,9 @@ public final class LabelledVesselActions {
     private LabelledVesselActions() {}
 
     public static void pourOut(Level level, BlockPos pos, int amount) {
+        if (amount <= 0) {
+            return;
+        }
         RandomSource random = level.getRandom();
         level.playSound(null, pos, TTSounds.JAR.get(), SoundSource.BLOCKS, POUR_JAR_VOLUME, NEUTRAL_PITCH);
         level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, POUR_FILL_VOLUME, NEUTRAL_PITCH + (random.nextFloat() - random.nextFloat()) * POUR_FILL_SPREAD);
