@@ -20,8 +20,10 @@ final class InfusionMatrixRenderMath {
     private static final float CRAFT_SWAY = 2.2F;
     private static final float UNSTABLE_GAIN = 0.12F;
     private static final float INSTABILITY_RAMP_TICKS = 50.0F;
-    private static final float GLOW_BASE = 0.32F;
-    private static final float GLOW_SWING = 0.14F;
+    private static final float IDLE_GLOW_BASE = 0.2F;
+    private static final float IDLE_GLOW_SWING = 0.1F;
+    private static final float CRAFT_GLOW_BASE = 0.32F;
+    private static final float CRAFT_GLOW_SWING = 0.14F;
     private static final float GLOW_PERIOD = 56.0F;
     private static final float GLOW_PHASE_STEP = 0.8F;
     private static final int SPIKE_COUNT = 40;
@@ -58,8 +60,10 @@ final class InfusionMatrixRenderMath {
         return Mth.lerp(ramp, 1.0F, target);
     }
 
-    static float glow(float time, float startUp, int index) {
-        return startUp * (GLOW_BASE + GLOW_SWING * Mth.sin(Mth.TWO_PI * time / GLOW_PERIOD + index * GLOW_PHASE_STEP));
+    static float glow(float time, float startUp, float craftBlend, int index) {
+        float base = Mth.lerp(craftBlend, IDLE_GLOW_BASE, CRAFT_GLOW_BASE);
+        float swing = Mth.lerp(craftBlend, IDLE_GLOW_SWING, CRAFT_GLOW_SWING);
+        return startUp * (base + swing * Mth.sin(Mth.TWO_PI * time / GLOW_PERIOD + index * GLOW_PHASE_STEP));
     }
 
     static float[] buildSpikes() {
