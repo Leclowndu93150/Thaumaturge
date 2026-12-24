@@ -934,10 +934,10 @@ public final class TTRecipeProvider extends RecipeProvider {
         clusterRecipe(TTItems.CLUSTER_CINNABAR, TTItemTags.RAW_MATERIALS_CINNABAR);
         clusterRecipe(TTItems.CLUSTER_QUARTZ, Tags.Items.ORES_QUARTZ);
 
-        commit(priced(crucible(RecipeCategory.MISC, new ItemStackTemplate(Items.IRON_NUGGET, 3), tagged(Tags.Items.NUGGETS_IRON)), cost(TTAspects.METALLUM, 2)).gate(gate("metal_purification"))
+        commit(priced(crucible(RecipeCategory.MISC, new ItemStackTemplate(Items.IRON_NUGGET, 3), tagged(Tags.Items.NUGGETS_IRON)), cost(TTAspects.METALLUM, 7)).gate(gate("metal_purification"))
                 .unlockedBy("has", has(Tags.Items.NUGGETS_IRON)), TTIds.MODID + ":crucible/iron_nugget_transmutation");
 
-        commit(priced(crucible(RecipeCategory.MISC, new ItemStackTemplate(Items.GOLD_NUGGET, 3), tagged(Tags.Items.NUGGETS_GOLD)), cost(TTAspects.METALLUM, 2), cost(TTAspects.DESIDERIUM, 1))
+        commit(priced(crucible(RecipeCategory.MISC, new ItemStackTemplate(Items.GOLD_NUGGET, 3), tagged(Tags.Items.NUGGETS_GOLD)), cost(TTAspects.METALLUM, 5), cost(TTAspects.DESIDERIUM, 3))
                 .gate(gate("metal_purification")).unlockedBy("has", has(Tags.Items.NUGGETS_GOLD)), TTIds.MODID + ":crucible/gold_nugget_transmutation");
 
         commit(priced(crucible(RecipeCategory.MISC, new ItemStackTemplate(TTItems.ALUMENTUM), tagged(ItemTags.COALS)).gate(gate("alumentum")), cost(TTAspects.IGNIS, 10), cost(TTAspects.POTENTIA, 10),
