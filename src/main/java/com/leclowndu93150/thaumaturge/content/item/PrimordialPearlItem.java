@@ -32,6 +32,11 @@ public final class PrimordialPearlItem extends Item {
     }
 
     @Override
+    public boolean isCombineRepairable(ItemStack stack) {
+        return false;
+    }
+
+    @Override
     public Component getName(ItemStack stack) {
         int damage = stack.getOrDefault(DataComponents.DAMAGE, 0);
         String suffix = damage <= PEARL_MAX_DAMAGE ? PEARL_SUFFIX : damage <= NODULE_MAX_DAMAGE ? NODULE_SUFFIX : MOTE_SUFFIX;
