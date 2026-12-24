@@ -128,7 +128,7 @@ public final class SpellPartBootstrap {
     }
 
     private static void effects(BootstrapContext<SpellPart> ctx) {
-        PartBuilder.of(new AspectStrikeEffect(2.0F)).glyph("burst").color(0xFF5A01).complexity(4).chooses(AffinityReaction.STRIKE, TTAspects.IGNIS).research("focus_burst")
+        PartBuilder.of(new AspectStrikeEffect(2.0F)).glyph("strike").color(0xFF5A01).complexity(4).chooses(AffinityReaction.STRIKE, TTAspects.IGNIS).research("focus_burst")
                 .setting("power", 1, 5, 1, 1, 2.0F).setting("duration", 1, 10, 1, 2, 1.0F).register(ctx, TTSpellParts.ELEMENTAL_STRIKE);
         PartBuilder.of(new AspectBurstEffect(2.0F, 0.75F)).glyph("burst").color(0xFF5A01).complexity(6).chooses(AffinityReaction.STRIKE, TTAspects.IGNIS).research("focus_burst")
                 .setting("power", 1, 5, 1, 2, 2.0F).setting("radius", 1, 4, 1, 2, 2.0F).register(ctx, TTSpellParts.BURST);
