@@ -71,7 +71,6 @@ public final class BlockTaskGoal extends TaskGoal {
                 }
                 continue;
             }
-            // TaskBoard already ranks candidates. Evaluate at most one expensive path per claim.
             PathResult result = pathEndsNear(target);
             if (result == PathResult.REACHABLE || result == PathResult.REACHABLE_COOPERATIVE) {
                 // A cooperative route already ends on a supported, reachable
@@ -84,12 +83,16 @@ public final class BlockTaskGoal extends TaskGoal {
                 take(task);
                 return true;
             }
-            // A partial path may become usable as the deck moves. Neither partial
-            // routes nor budget-deferred searches should be cached as failures.
-            if (result == PathResult.NO_ROUTE && !GolemPathSearchBudget.wasDeferred(level, golem.getUUID())) {
+            if (GolemPathSearchBudget.wasDeferred(level, golem.getUUID())) {
+                break;
+            }
+            boolean fixedRoute = standsInWorld() && !LevelSpaces.isDetached(level, target);
+            if (fixedRoute || result == PathResult.NO_ROUTE) {
                 rememberFailedPath(target);
             }
-            break;
+            if (!fixedRoute) {
+                break;
+            }
         }
         return false;
     }

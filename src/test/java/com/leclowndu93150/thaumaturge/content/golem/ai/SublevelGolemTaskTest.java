@@ -183,6 +183,7 @@ class SublevelGolemTaskTest {
                 var boards = mockStatic(TaskBoard.class)) {
             boards.when(() -> TaskBoard.of(level)).thenReturn(board);
             spaces.when(() -> LevelSpaces.worldCenter(level, target)).thenReturn(center);
+            spaces.when(() -> LevelSpaces.trackedFrame(golem)).thenReturn(mock(SpaceFrame.class));
             assertFalse(new BlockTaskGoal(golem).claim(level));
             verify(navigation).createPath(target, 1);
         }

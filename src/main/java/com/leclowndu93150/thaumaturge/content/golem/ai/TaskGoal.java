@@ -157,6 +157,10 @@ public abstract class TaskGoal extends Goal {
         unreachableUntil.put(target.immutable(), golem.level().getGameTime() + cooldownTicks);
     }
 
+    protected boolean standsInWorld() {
+        return LevelSpaces.trackedFrame(golem).isWorld();
+    }
+
     protected void take(Task task) {
         TaskHandoff.assign(golem, task);
     }
