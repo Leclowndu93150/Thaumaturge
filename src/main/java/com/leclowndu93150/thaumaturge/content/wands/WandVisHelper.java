@@ -195,7 +195,7 @@ public final class WandVisHelper {
     }
 
     public static boolean consumeVisFromHotbar(Player player, float amount, @Nullable ResourceKey<IAspect> aspect, boolean apply) {
-        if (amount <= 0.0F) {
+        if (amount <= 0.0F || player.hasInfiniteMaterials()) {
             return true;
         }
         AspectList basis = unitOf(player.level().registryAccess(), aspect);
