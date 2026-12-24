@@ -64,18 +64,17 @@ public final class FortressArmorEvents {
     }
 
     private static void refreshSetBonus(LivingEntity wearer) {
-        boolean anyWorn = false;
+        int worn = 0;
         int maskedPieces = 0;
         for (EquipmentSlot slot : SET_SLOTS) {
             ItemStack stack = wearer.getItemBySlot(slot);
             if (stack.getItem() instanceof FortressArmorItem) {
-                anyWorn = true;
+                worn++;
                 maskedPieces += FortressArmorItem.mask(stack) == FortressArmorItem.NO_MASK ? 0 : 1;
             }
         }
-        int toughness = anyWorn ? 1 : 0;
-        applyBonus(wearer, Attributes.ARMOR_TOUGHNESS, SET_TOUGHNESS_ID, toughness);
-        applyBonus(wearer, Attributes.ARMOR, SET_ARMOR_ID, toughness + maskedPieces);
+        applyBonus(wearer, Attributes.ARMOR_TOUGHNESS, SET_TOUGHNESS_ID, worn);
+        applyBonus(wearer, Attributes.ARMOR, SET_ARMOR_ID, worn * (1 + maskedPieces));
     }
 
     private static void applyBonus(LivingEntity wearer, Holder<Attribute> attribute, Identifier id, int bonus) {

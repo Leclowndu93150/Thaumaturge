@@ -23,6 +23,14 @@ public final class FortressArmorItem extends Item {
         return stack.has(TTDataComponents.GOGGLES_UPGRADE.get());
     }
 
+    public static int countWorn(ItemStack... armor) {
+        int worn = 0;
+        for (ItemStack stack : armor) {
+            worn += stack.getItem() instanceof FortressArmorItem ? 1 : 0;
+        }
+        return worn;
+    }
+
     public static int mask(ItemStack stack) {
         return stack.getOrDefault(TTDataComponents.FORTRESS_MASK.get(), NO_MASK);
     }
