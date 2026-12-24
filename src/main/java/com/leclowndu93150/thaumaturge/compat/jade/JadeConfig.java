@@ -41,10 +41,12 @@ final class JadeConfig {
     static final Identifier EVERFULL_URNS = option("everfull_urns");
     static final Identifier INFERNAL_FURNACES = option("infernal_furnaces");
     static final Identifier FOCAL_MANIPULATORS = option("focal_manipulators");
+    static final Identifier MIRRORS = option("mirrors");
+    static final Identifier ESSENTIA_MIRRORS = option("essentia_mirrors");
 
     private static final List<Identifier> OPTIONS = List.of(NODES, GOLEMS, VIS_RELAYS, NODE_TRANSDUCERS, SMELTERS, ADVANCED_ALCHEMICAL_FURNACES, JARS, ALEMBICS, CRUCIBLES, TUBES, VALVES,
             RESTRICTED_TUBES, FILTER_TUBES, ONE_WAY_TUBES, BUFFERS, THAUMATORIUMS, CENTRIFUGES, CRYSTALIZERS, RESERVOIRS, BRAIN_JARS, FLUX_SCRUBBERS, GOLEM_BUILDERS, VOID_SIPHONS,
-            DECONSTRUCTION_TABLES, SPAS, POTION_SPRAYERS, EVERFULL_URNS, INFERNAL_FURNACES, FOCAL_MANIPULATORS);
+            DECONSTRUCTION_TABLES, SPAS, POTION_SPRAYERS, EVERFULL_URNS, INFERNAL_FURNACES, FOCAL_MANIPULATORS, MIRRORS, ESSENTIA_MIRRORS);
 
     private JadeConfig() {}
 

@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.content.aura.node.BlockEntityNode;
 import com.leclowndu93150.thaumaturge.content.aura.node.BlockEntityNodeTransducer;
 import com.leclowndu93150.thaumaturge.content.aura.relay.BlockEntityVisRelay;
+import com.leclowndu93150.thaumaturge.content.device.mirror.BlockEntityMirrorBase;
 import com.leclowndu93150.thaumaturge.content.spell.manipulator.BlockEntityFocalManipulator;
 import com.leclowndu93150.thaumaturge.content.device.BlockEntityVoidSiphon;
 import com.leclowndu93150.thaumaturge.content.device.fluxscrubber.BlockEntityFluxScrubber;
@@ -16,6 +17,7 @@ import com.leclowndu93150.thaumaturge.content.golem.press.BlockEntityGolemBuilde
 import com.leclowndu93150.thaumaturge.content.infernalfurnace.BlockEntityInfernalFurnace;
 import com.leclowndu93150.thaumaturge.content.research.decon.BlockEntityDeconstructionTable;
 import com.leclowndu93150.thaumaturge.content.spa.BlockEntitySpa;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 
@@ -138,6 +140,14 @@ final class JadeMachineDetails {
             data.summary("jade.thaumaturge.focal.focus_inserted");
         else
             data.summary("jade.thaumaturge.focal.focus", machine.name());
+    }
+    static void mirror(BlockEntityMirrorBase mirror, JadeDetailBuilder data) {
+        GlobalPos link = mirror.paired ? mirror.link : null;
+        data.summary(link == null ? "jade.thaumaturge.mirror.unlinked" : "jade.thaumaturge.mirror.linked");
+        if (link != null) {
+            data.detail("jade.thaumaturge.mirror.destination", link.dimension().identifier().toString(), link.pos().getX(), link.pos().getY(), link.pos().getZ());
+        }
+        data.detail("jade.thaumaturge.mirror.instability", mirror.stress);
     }
     private static void progress(JadeDetailBuilder data, int value, int maximum) {
         if (maximum > 0)

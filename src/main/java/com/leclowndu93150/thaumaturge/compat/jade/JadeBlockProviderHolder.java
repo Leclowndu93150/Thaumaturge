@@ -2,6 +2,9 @@ package com.leclowndu93150.thaumaturge.compat.jade;
 
 import com.leclowndu93150.thaumaturge.content.aura.node.BlockEntityNodeTransducer;
 import com.leclowndu93150.thaumaturge.content.aura.relay.BlockEntityVisRelay;
+import com.leclowndu93150.thaumaturge.content.device.mirror.BlockEntityMirror;
+import com.leclowndu93150.thaumaturge.content.device.mirror.BlockEntityMirrorEssentia;
+import com.leclowndu93150.thaumaturge.content.essentia.thaumatorium.BlockEntityThaumatoriumTop;
 import com.leclowndu93150.thaumaturge.content.spell.manipulator.BlockEntityFocalManipulator;
 import com.leclowndu93150.thaumaturge.content.crucible.BlockEntityCrucible;
 import com.leclowndu93150.thaumaturge.content.device.BlockEntityEverfullUrn;
@@ -63,7 +66,9 @@ final class JadeBlockProviderHolder {
             new JadeBlockHandler<>(BlockEntityPotionSprayer.class, JadeConfig.POTION_SPRAYERS, JadeMachineDetails::potionSprayer),
             new JadeBlockHandler<>(BlockEntityEverfullUrn.class, JadeConfig.EVERFULL_URNS, (urn, data) -> data.hideFluid()),
             new JadeBlockHandler<>(BlockEntityInfernalFurnace.class, JadeConfig.INFERNAL_FURNACES, JadeMachineDetails::furnace),
-            new JadeBlockHandler<>(BlockEntityFocalManipulator.class, JadeConfig.FOCAL_MANIPULATORS, JadeMachineDetails::focal));
+            new JadeBlockHandler<>(BlockEntityFocalManipulator.class, JadeConfig.FOCAL_MANIPULATORS, JadeMachineDetails::focal),
+            new JadeBlockHandler<>(BlockEntityMirror.class, JadeConfig.MIRRORS, JadeMachineDetails::mirror),
+            new JadeBlockHandler<>(BlockEntityMirrorEssentia.class, JadeConfig.ESSENTIA_MIRRORS, JadeMachineDetails::mirror));
     private static final Map<Block, Class<? extends BlockEntity>> CONTROLLERS = Map.of(TTBlocks.PLACEHOLDER_IRON_BARS.get(), BlockEntityGolemBuilder.class, TTBlocks.PLACEHOLDER_ANVIL.get(),
             BlockEntityGolemBuilder.class, TTBlocks.PLACEHOLDER_CAULDRON.get(), BlockEntityGolemBuilder.class, TTBlocks.PLACEHOLDER_TABLE.get(), BlockEntityGolemBuilder.class,
             TTBlocks.NETHER_BRICKS_PLACEHOLDER.get(), BlockEntityInfernalFurnace.class, TTBlocks.OBSIDIAN_PLACEHOLDER.get(), BlockEntityInfernalFurnace.class,
@@ -75,11 +80,12 @@ final class JadeBlockProviderHolder {
 
     static @Nullable BlockEntity resolve(BlockAccessor accessor) {
         BlockEntity direct = accessor.getBlockEntity();
-        if (direct != null)
-            return direct;
+        BlockEntityThaumatorium thaumatorium = thaumatoriumOf(accessor, direct);
+        if (thaumatorium != null)
+            return thaumatorium;
         Class<? extends BlockEntity> type = CONTROLLERS.get(accessor.getBlockState().getBlock());
-        if (type == null)
-            return null;
+        if (type == null || type.isInstance(direct))
+            return direct;
         BlockPos origin = accessor.getPosition();
         for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-1, -1, -1), origin.offset(1, 1, 1))) {
             if (!accessor.getLevel().hasChunkAt(pos))
@@ -89,5 +95,13 @@ final class JadeBlockProviderHolder {
                 return entity;
         }
         return null;
+    }
+
+    private static @Nullable BlockEntityThaumatorium thaumatoriumOf(BlockAccessor accessor, @Nullable BlockEntity direct) {
+        BlockPos controller = direct instanceof BlockEntityThaumatoriumTop ? accessor.getPosition().below() : direct instanceof BlockEntityCrucible ? accessor.getPosition().above() : null;
+        if (controller == null || !accessor.getLevel().hasChunkAt(controller)) {
+            return null;
+        }
+        return accessor.getLevel().getBlockEntity(controller) instanceof BlockEntityThaumatorium machine ? machine : null;
     }
 }

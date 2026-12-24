@@ -1642,9 +1642,16 @@ public final class TTEnglishProvider extends LanguageProvider {
         addJadeMode("everfull_urns", "Everfull Urns");
         addJadeMode("infernal_furnaces", "Infernal Furnaces");
         addJadeMode("focal_manipulators", "Focal Manipulators");
+        addJadeMode("mirrors", "Magic Mirrors");
+        addJadeMode("essentia_mirrors", "Essentia Mirrors");
+        add("config.jade.plugin_thaumaturge.machine_icon", "Multiblock Preview Icon");
+        add("jade.thaumaturge.mirror.linked", "Link established");
+        add("jade.thaumaturge.mirror.unlinked", "Not linked");
+        add("jade.thaumaturge.mirror.destination", "Destination: %s at %s, %s, %s");
+        add("jade.thaumaturge.mirror.instability", "Instability: %s");
         addJadeMode("brain_jars", "Brains in Jars");
-        add("config.jade.thaumaturge", "Thaumcraft");
-        add("config.jade.plugin_thaumaturge.display", "Thaumcraft Overlay Information");
+        add("config.jade.thaumaturge", "Thaumaturge");
+        add("config.jade.plugin_thaumaturge.display", "Thaumaturge Overlay Information");
         add("jade.thaumaturge.essentia.none", "Essentia: None");
         add("jade.thaumaturge.essentia.empty_capacity", "Essentia: Empty (0 / %s)");
         add("jade.thaumaturge.essentia.amount", "Essentia stored: %s / %s");
