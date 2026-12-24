@@ -34,9 +34,10 @@ public final class LabelledVesselActions {
     }
 
     public static void pourOut(Level level, BlockPos pos, int amount) {
-        if (amount > 0) {
-            AuraHelper.addFlux(level, pos, amount);
+        if (amount <= 0) {
+            return;
         }
+        AuraHelper.addFlux(level, pos, amount);
         RandomSource random = level.getRandom();
         level.playSound(null, pos, TTSounds.JAR.get(), SoundSource.BLOCKS, POUR_JAR_VOLUME, NEUTRAL_PITCH);
         level.playSound(

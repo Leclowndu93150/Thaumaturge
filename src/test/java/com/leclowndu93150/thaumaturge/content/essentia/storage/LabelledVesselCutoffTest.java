@@ -150,19 +150,13 @@ class LabelledVesselCutoffTest {
     }
 
     @Test
-    void zeroAndNegativePourStillPlaySoundsWithoutAddingFlux() {
+    void zeroAndNegativePourAreSilentAndAddNoFlux() {
         Level level = mock(Level.class);
-        RandomSource random = mock(RandomSource.class);
-        when(level.getRandom()).thenReturn(random);
-        when(random.nextFloat()).thenReturn(0.0F);
         try (var aura = mockStatic(AuraHelper.class)) {
             LabelledVesselActions.pourOut(level, BlockPos.ZERO, 0);
             LabelledVesselActions.pourOut(level, BlockPos.ZERO, -7);
             aura.verifyNoInteractions();
         }
-        verify(level, times(2)).playSound(null, BlockPos.ZERO, TTSounds.JAR.get(), SoundSource.BLOCKS, 0.4F, 1.0F);
-        verify(level, times(2))
-                .playSound(null, BlockPos.ZERO, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 0.6F, 0.85F);
-        verify(random, times(2)).nextFloat();
+        verifyNoInteractions(level);
     }
 }
