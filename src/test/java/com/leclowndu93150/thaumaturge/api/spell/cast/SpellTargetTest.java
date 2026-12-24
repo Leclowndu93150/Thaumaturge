@@ -37,9 +37,9 @@ class SpellTargetTest {
                 boolean right = (hand == InteractionHand.MAIN_HAND) == (arm == HumanoidArm.RIGHT);
                 Vec3 tip = SpellTarget.visualWandOrigin(caster, hand);
 
-                assertEquals(right ? 9.7 : 10.3, tip.x, 1.0E-6);
-                assertEquals(64.55, tip.y, 1.0E-6);
-                assertEquals(-1.65, tip.z, 1.0E-6);
+                assertEquals(right ? 9.55 : 10.45, tip.x, 1.0E-6);
+                assertEquals(65.15, tip.y, 1.0E-6);
+                assertEquals(-1.5, tip.z, 1.0E-6);
                 assertEquals(
                         new Vec3(10.0, 65.0, -2.0),
                         SpellTarget.wandOrigin(caster, hand).position());
