@@ -591,7 +591,7 @@ public final class InvHelper {
     }
 
     private static boolean sharesItemOrTag(ItemStack first, ItemStack second) {
-        return first.getItem() == second.getItem() || first.typeHolder().tags().anyMatch(second::is);
+        return first.getItem() == second.getItem() || EquivalentTags.shared(first, second);
     }
 
     private static int matchingAmount(ResourceHandler<ItemResource> handler, int slot, ItemStack wanted, InvFilter filter) {
