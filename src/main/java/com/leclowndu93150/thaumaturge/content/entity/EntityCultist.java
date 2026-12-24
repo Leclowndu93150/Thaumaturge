@@ -17,6 +17,7 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal;
 import net.minecraft.world.entity.ai.goal.OpenDoorGoal;
@@ -35,6 +36,7 @@ public abstract class EntityCultist extends Monster implements CloakWearer {
     public static final byte ARRIVAL_EVENT = 20;
     private static final float GEAR_DROP_CHANCE = 0.05F;
     private static final int ARRIVAL_PARTICLES = 20;
+    private static final int FLOAT_PRIORITY = 0;
     private static final int DOOR_PRIORITY = 5;
     private static final int RESTRICTION_PRIORITY = 6;
     private static final int STROLL_PRIORITY = 7;
@@ -68,6 +70,7 @@ public abstract class EntityCultist extends Monster implements CloakWearer {
     }
 
     protected final void addIdleGoals() {
+        this.goalSelector.addGoal(FLOAT_PRIORITY, new FloatGoal(this));
         this.goalSelector.addGoal(DOOR_PRIORITY, new OpenDoorGoal(this, true));
         this.goalSelector.addGoal(RESTRICTION_PRIORITY, new MoveTowardsRestrictionGoal(this, WALK_SPEED));
         this.goalSelector.addGoal(RESTRICTION_PRIORITY, new CultistSquatGoal(this));
