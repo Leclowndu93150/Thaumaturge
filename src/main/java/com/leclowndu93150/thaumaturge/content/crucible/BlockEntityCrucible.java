@@ -29,7 +29,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
@@ -385,8 +384,7 @@ public class BlockEntityCrucible extends AbstractSyncedBlockEntity implements Re
 
     private void drawWater() {
         try (Transaction tx = Transaction.openRoot()) {
-            FluidResource water = FluidResource.of(Fluids.WATER);
-            tank.extract(TANK_SLOT, water, CRAFT_WATER_COST, tx);
+            tank.extract(TANK_SLOT, tank.getResource(TANK_SLOT), CRAFT_WATER_COST, tx);
             tx.commit();
         }
     }
