@@ -76,11 +76,7 @@ public final class RelayTextOverlay {
     }
 
     private static void drawTextInAir(
-            PoseStack poseStack,
-            Minecraft mc,
-            MultiBufferSource buffers,
-            Vec3 anchor,
-            Component text) {
+            PoseStack poseStack, Minecraft mc, MultiBufferSource buffers, Vec3 anchor, Component text) {
         Camera camera = mc.gameRenderer.getMainCamera();
         Vec3 cam = camera.getPosition();
         Vec3 at = ClientSpaces.renderPosition(mc.level, anchor);

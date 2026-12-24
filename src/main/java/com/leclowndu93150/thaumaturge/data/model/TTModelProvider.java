@@ -1468,13 +1468,19 @@ public final class TTModelProvider implements DataProvider {
 
         registerUnseenBlock(TTBlocks.GOLEM_BUILDER.get(), ResourceLocation.withDefaultNamespace("block/piston_side"));
         delegateItem(TTItems.GOLEM_BUILDER.get(), TTIds.rl("item/golem_builder_base"));
-        registerUnseenBlock(TTBlocks.PLACEHOLDER_IRON_BARS.get(), ResourceLocation.withDefaultNamespace("block/iron_bars"));
-        registerUnseenBlock(TTBlocks.PLACEHOLDER_CAULDRON.get(), ResourceLocation.withDefaultNamespace("block/cauldron_side"));
+        registerUnseenBlock(
+                TTBlocks.PLACEHOLDER_IRON_BARS.get(), ResourceLocation.withDefaultNamespace("block/iron_bars"));
+        registerUnseenBlock(
+                TTBlocks.PLACEHOLDER_CAULDRON.get(), ResourceLocation.withDefaultNamespace("block/cauldron_side"));
         registerUnseenBlock(TTBlocks.PLACEHOLDER_ANVIL.get(), ResourceLocation.withDefaultNamespace("block/anvil"));
         registerUnseenBlock(TTBlocks.PLACEHOLDER_TABLE.get(), blockTexture("table_stone_side"));
-        registerUnseenBlock(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_ALEMBIC_PLACEHOLDER.get(), blockTexture("metal_alchemical"));
-        registerUnseenBlock(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_CONSTRUCT_PLACEHOLDER.get(), blockTexture("alchemical_construct"));
-        registerUnseenBlock(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_ADVANCED_CONSTRUCT_PLACEHOLDER.get(), blockTexture("advanced_alchemical_construct"));
+        registerUnseenBlock(
+                TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_ALEMBIC_PLACEHOLDER.get(), blockTexture("metal_alchemical"));
+        registerUnseenBlock(
+                TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_CONSTRUCT_PLACEHOLDER.get(), blockTexture("alchemical_construct"));
+        registerUnseenBlock(
+                TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_ADVANCED_CONSTRUCT_PLACEHOLDER.get(),
+                blockTexture("advanced_alchemical_construct"));
         registerUnseenBlock(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_NOZZLE.get(), blockTexture("al_furnace_side"));
     }
 

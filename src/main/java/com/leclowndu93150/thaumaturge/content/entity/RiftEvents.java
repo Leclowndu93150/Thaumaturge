@@ -84,7 +84,8 @@ final class RiftEvents {
             wisp.setAspect(TTAspects.VITIUM.location());
         }
         if (!level.noCollision(wisp)
-                || !WispEntity.checkWispSpawnRules(TTEntities.WISP.get(), level, MobSpawnType.EVENT, wisp.blockPosition(), level.getRandom())) {
+                || !WispEntity.checkWispSpawnRules(
+                        TTEntities.WISP.get(), level, MobSpawnType.EVENT, wisp.blockPosition(), level.getRandom())) {
             wisp.discard();
             return false;
         }

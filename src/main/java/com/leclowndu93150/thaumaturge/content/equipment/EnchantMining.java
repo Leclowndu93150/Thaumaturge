@@ -54,7 +54,12 @@ public final class EnchantMining {
         if (removed && canHarvest) {
             state.getBlock()
                     .playerDestroy(
-                            level, player, pos, state, blockEntity, player.getMainHandItem().copy());
+                            level,
+                            player,
+                            pos,
+                            state,
+                            blockEntity,
+                            player.getMainHandItem().copy());
         }
         return removed;
     }
