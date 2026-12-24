@@ -209,7 +209,7 @@ public final class WandVisHelper {
 
     public static boolean consumeVisFromHotbar(
             Player player, float vis, @Nullable ResourceKey<IAspect> aspect, boolean doit) {
-        if (vis <= 0.0F) {
+        if (vis <= 0.0F || player.hasInfiniteMaterials()) {
             return true;
         }
         AspectList aspects = aspect == null
