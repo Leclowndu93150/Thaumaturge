@@ -2,10 +2,11 @@ package com.leclowndu93150.thaumaturge.client.render.blockentity;
 
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.eldritch.OuterLands;
+import com.leclowndu93150.thaumaturge.content.eldritch.altar.AltarEyes;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import java.util.function.ToIntFunction;
+import java.util.function.Function;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -16,6 +17,7 @@ import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -32,9 +34,6 @@ public final class EldritchCapRenderer<T extends BlockEntity> implements BlockEn
 
     private static final float CENTER = 0.5F;
     private static final float UPRIGHT_DEGREES = 90.0F;
-    private static final int MAX_EYES = 4;
-    private static final float EYE_SIDE_DEGREES = 90.0F;
-    private static final float EYE_BASE_YAW = 90.0F;
     private static final float EYE_HEIGHT = 0.2F;
     private static final float EYE_REACH = 0.46F;
     private static final float EYE_TILT_DEGREES = -18.0F;
@@ -47,15 +46,15 @@ public final class EldritchCapRenderer<T extends BlockEntity> implements BlockEn
     private final Identifier meshId;
     private final Identifier texture;
     private final Identifier outerTexture;
-    private final ToIntFunction<T> eyeCount;
+    private final Function<T, AltarEyes> eyes;
     private final ItemModelResolver itemModelResolver;
     private @Nullable ItemStack eyeStack;
 
-    public EldritchCapRenderer(BlockEntityRendererProvider.Context context, Identifier meshId, Identifier texture, Identifier outerTexture, ToIntFunction<T> eyeCount) {
+    public EldritchCapRenderer(BlockEntityRendererProvider.Context context, Identifier meshId, Identifier texture, Identifier outerTexture, Function<T, AltarEyes> eyes) {
         this.meshId = meshId;
         this.texture = texture;
         this.outerTexture = outerTexture;
-        this.eyeCount = eyeCount;
+        this.eyes = eyes;
         this.itemModelResolver = context.itemModelResolver();
     }
 
@@ -69,8 +68,8 @@ public final class EldritchCapRenderer<T extends BlockEntity> implements BlockEn
         BlockEntityRenderer.super.extractRenderState(blockEntity, state, partialTicks, cameraPosition, breakProgress);
         Level level = blockEntity.getLevel();
         state.outerLands = level != null && OuterLands.DIMENSION.equals(level.dimension());
-        state.eyes = Math.min(MAX_EYES, eyeCount.applyAsInt(blockEntity));
-        state.eye = state.eyes > 0 ? resolveEye(level) : null;
+        state.eyes = eyes.apply(blockEntity).sides();
+        state.eye = state.eyes.isEmpty() ? null : resolveEye(level);
     }
 
     private ItemStackRenderState resolveEye(@Nullable Level level) {
@@ -89,7 +88,7 @@ public final class EldritchCapRenderer<T extends BlockEntity> implements BlockEn
         if (eye == null) {
             return;
         }
-        for (int side = 0; side < state.eyes; side++) {
+        for (Direction side : state.eyes) {
             poseStack.pushPose();
             placeEye(poseStack, side);
             eye.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, OUTLINE_NONE);
@@ -106,9 +105,9 @@ public final class EldritchCapRenderer<T extends BlockEntity> implements BlockEn
         poseStack.popPose();
     }
 
-    private static void placeEye(PoseStack poseStack, int side) {
+    private static void placeEye(PoseStack poseStack, Direction side) {
         poseStack.translate(CENTER, 0.0F, CENTER);
-        poseStack.mulPose(Axis.YP.rotationDegrees(EYE_BASE_YAW + side * EYE_SIDE_DEGREES));
+        poseStack.mulPose(Axis.YN.rotationDegrees(side.toYRot()));
         poseStack.translate(0.0F, EYE_HEIGHT, EYE_REACH);
         poseStack.mulPose(Axis.XP.rotationDegrees(EYE_TILT_DEGREES));
         poseStack.scale(ITEM_SCALE, ITEM_SCALE, ITEM_SCALE);

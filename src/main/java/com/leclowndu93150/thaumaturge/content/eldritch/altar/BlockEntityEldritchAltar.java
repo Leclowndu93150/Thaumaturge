@@ -15,16 +15,17 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 public final class BlockEntityEldritchAltar extends AbstractSyncedBlockEntity {
-    static final int MAX_EYES = 4;
+    static final int MAX_EYES = AltarEyes.MAX;
     private static final int SITE_INTERVAL = 20;
     private static final String EYES = "eyes";
+    private static final String EYE_SIDES = "eye_sides";
     private static final String SITE = "site";
     private static final String GARRISON = "garrison";
     private static final String RITUAL = "ritual";
     private static final String LINK = "link";
     private static final String AWAKENED_AT = "awakened_at";
 
-    private int eyes;
+    private AltarEyes eyes = AltarEyes.NONE;
     private Optional<ResourceKey<ObeliskSite>> site = Optional.empty();
     private GarrisonState garrison = GarrisonState.FRESH;
     private Optional<AltarRitual> ritual = Optional.empty();
@@ -54,10 +55,14 @@ public final class BlockEntityEldritchAltar extends AbstractSyncedBlockEntity {
     }
 
     public int getEyes() {
+        return eyes.count();
+    }
+
+    public AltarEyes eyes() {
         return eyes;
     }
 
-    void setEyes(int eyes) {
+    void setEyes(AltarEyes eyes) {
         this.eyes = eyes;
         setChangedAndSync();
     }
@@ -123,7 +128,7 @@ public final class BlockEntityEldritchAltar extends AbstractSyncedBlockEntity {
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
-        eyes = input.getIntOr(EYES, 0);
+        eyes = input.read(EYE_SIDES, AltarEyes.CODEC).orElseGet(() -> AltarEyes.unsided(input.getIntOr(EYES, 0)));
         site = input.read(SITE, ResourceKey.codec(ObeliskSite.REGISTRY_KEY));
         garrison = input.read(GARRISON, GarrisonState.CODEC).orElse(GarrisonState.FRESH);
         ritual = input.read(RITUAL, AltarRitual.CODEC);
@@ -134,7 +139,7 @@ public final class BlockEntityEldritchAltar extends AbstractSyncedBlockEntity {
     @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
-        output.putInt(EYES, eyes);
+        output.store(EYE_SIDES, AltarEyes.CODEC, eyes);
         site.ifPresent(value -> output.store(SITE, ResourceKey.codec(ObeliskSite.REGISTRY_KEY), value));
         output.store(GARRISON, GarrisonState.CODEC, garrison);
         ritual.ifPresent(value -> output.store(RITUAL, AltarRitual.CODEC, value));

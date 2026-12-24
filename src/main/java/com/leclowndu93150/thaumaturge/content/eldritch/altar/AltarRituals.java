@@ -117,7 +117,7 @@ final class AltarRituals {
             return;
         }
         altar.setRitual(Optional.empty());
-        altar.setEyes(0);
+        altar.setEyes(AltarEyes.NONE);
         altar.link().ifPresent(previous -> LabyrinthService.unlink(level.getServer(), previous));
         altar.setLink(Optional.of(record.get().plan().id()));
         EldritchPlacement.place(level, pos.above(), TTBlocks.ELDRITCH_PORTAL.get().defaultBlockState(), TTBlockEntities.ELDRITCH_PORTAL.get())

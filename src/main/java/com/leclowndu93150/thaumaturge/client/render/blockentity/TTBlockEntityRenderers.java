@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.client.render.blockentity;
 
 import com.leclowndu93150.thaumaturge.TTIds;
+import com.leclowndu93150.thaumaturge.content.eldritch.altar.AltarEyes;
 import com.leclowndu93150.thaumaturge.content.eldritch.altar.BlockEntityEldritchAltar;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import net.minecraft.resources.Identifier;
@@ -47,9 +48,9 @@ public final class TTBlockEntityRenderers {
         event.registerBlockEntityRenderer(TTBlockEntities.ARCANE_WORKBENCH.get(), WorkbenchWandRenderer::new);
         event.registerBlockEntityRenderer(TTBlockEntities.DECONSTRUCTION_TABLE.get(), DeconstructionTableRenderer::new);
         event.registerBlockEntityRenderer(TTBlockEntities.ELDRITCH_CAP.get(),
-                context -> new EldritchCapRenderer<>(context, EldritchObeliskRenderer.CAP_MODEL, EldritchCapRenderer.CAP_TEXTURE, EldritchCapRenderer.CAP_TEXTURE_OUTER, cap -> 0));
+                context -> new EldritchCapRenderer<>(context, EldritchObeliskRenderer.CAP_MODEL, EldritchCapRenderer.CAP_TEXTURE, EldritchCapRenderer.CAP_TEXTURE_OUTER, cap -> AltarEyes.NONE));
         event.registerBlockEntityRenderer(TTBlockEntities.ELDRITCH_ALTAR.get(), context -> new EldritchCapRenderer<>(context, EldritchCapRenderer.ALTAR_MODEL, EldritchCapRenderer.ALTAR_TEXTURE,
-                EldritchCapRenderer.ALTAR_TEXTURE, BlockEntityEldritchAltar::getEyes));
+                EldritchCapRenderer.ALTAR_TEXTURE, BlockEntityEldritchAltar::eyes));
         event.registerBlockEntityRenderer(TTBlockEntities.ELDRITCH_PORTAL.get(), EldritchPortalRenderer::new);
         event.registerBlockEntityRenderer(TTBlockEntities.ELDRITCH_NOTHING.get(), EldritchNothingRenderer::new);
         event.registerBlockEntityRenderer(TTBlockEntities.HOLE.get(), HoleRenderer::new);
