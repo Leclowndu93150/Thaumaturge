@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.recipe.label;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities;
 import com.leclowndu93150.thaumaturge.api.essentia.IItemEssentia;
+import com.leclowndu93150.thaumaturge.content.essentia.jar.JarItem;
 import com.leclowndu93150.thaumaturge.content.item.LabelItem;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.mojang.serialization.MapCodec;
@@ -31,7 +32,7 @@ public final class LabelFilterRecipe extends CustomRecipe {
 
     private @Nullable Holder<IAspect> checkAndGetAspectFromInput(CraftingInput input) {
         int labelCount = 0;
-        int phialCount = 0;
+        int vesselCount = 0;
         Holder<IAspect> found = null;
         for (int index = 0; index < input.size(); index++) {
             ItemStack stack = input.getItem(index);
@@ -40,8 +41,8 @@ public final class LabelFilterRecipe extends CustomRecipe {
             }
             if (stack.is(TTItems.LABEL)) {
                 labelCount++;
-            } else if (stack.is(TTItems.PHIAL)) {
-                phialCount++;
+            } else if (isVessel(stack)) {
+                vesselCount++;
                 found = firstAspectOf(stack);
                 if (found == null) {
                     return null;
@@ -49,15 +50,19 @@ public final class LabelFilterRecipe extends CustomRecipe {
             } else {
                 return null;
             }
-            if (labelCount > 1 || phialCount > 1) {
+            if (labelCount > 1 || vesselCount > 1) {
                 return null;
             }
         }
         return labelCount == 1 ? found : null;
     }
 
-    private static @Nullable Holder<IAspect> firstAspectOf(ItemStack phial) {
-        IItemEssentia essentia = phial.getCapability(EssentiaCapabilities.CONTAINER);
+    private static boolean isVessel(ItemStack stack) {
+        return stack.is(TTItems.PHIAL) || stack.getItem() instanceof JarItem;
+    }
+
+    private static @Nullable Holder<IAspect> firstAspectOf(ItemStack vessel) {
+        IItemEssentia essentia = vessel.getCapability(EssentiaCapabilities.CONTAINER);
         if (essentia == null || essentia.getAspects().isEmpty()) {
             return null;
         }
@@ -87,7 +92,7 @@ public final class LabelFilterRecipe extends CustomRecipe {
     }
 
     private static ItemStack remainderOf(ItemStack stack) {
-        if (stack.is(TTItems.PHIAL)) {
+        if (isVessel(stack)) {
             return stack.copyWithCount(1);
         }
         ItemStackTemplate template = stack.getCraftingRemainder();
