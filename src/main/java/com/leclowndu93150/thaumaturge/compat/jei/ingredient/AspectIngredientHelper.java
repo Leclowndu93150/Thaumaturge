@@ -3,10 +3,12 @@ package com.leclowndu93150.thaumaturge.compat.jei.ingredient;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectComponents;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
+import com.leclowndu93150.thaumaturge.api.aspect.Aspects;
 import com.leclowndu93150.thaumaturge.content.item.PhialItem;
 import mezz.jei.api.ingredients.IIngredientHelper;
 import mezz.jei.api.ingredients.IIngredientType;
 import mezz.jei.api.ingredients.subtypes.UidContext;
+import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStack;
@@ -58,6 +60,6 @@ public final class AspectIngredientHelper implements IIngredientHelper<AspectIns
 
     @Override
     public ItemStack getCheatItemStack(AspectInstance ingredient) {
-        return PhialItem.makeFilled(ingredient.aspect());
+        return ingredient.aspect().unwrapKey().map(key -> Aspects.resolve(Minecraft.getInstance().level, key)).map(PhialItem::makeFilled).orElse(ItemStack.EMPTY);
     }
 }
