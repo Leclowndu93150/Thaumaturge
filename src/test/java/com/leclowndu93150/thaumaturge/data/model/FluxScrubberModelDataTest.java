@@ -38,16 +38,22 @@ class FluxScrubberModelDataTest {
             assertEquals("minecraft:cutout", wrapper.get("render_type").getAsString());
             assertEquals(
                     "thaumaturge:block/flux_scrubber",
-                    wrapper.getAsJsonObject("textures").get("texture0").getAsString());
+                    wrapper.getAsJsonObject("textures").get("legacy").getAsString());
         }
         assertFalse(block.getAsJsonObject("visibility").get("Tip").getAsBoolean());
         assertNotNull(item.get("transform"));
-        assertEquals("corner", item.getAsJsonObject("transform").get("origin").getAsString());
+        assertEquals("center", item.getAsJsonObject("transform").get("origin").getAsString());
         assertEquals(
                 "-0.5",
                 item.getAsJsonObject("transform")
                         .getAsJsonArray("translation")
-                        .get(2)
+                        .get(1)
+                        .getAsString());
+        assertEquals(
+                "-90.0",
+                item.getAsJsonObject("transform")
+                        .getAsJsonArray("rotation")
+                        .get(0)
                         .getAsString());
     }
 
