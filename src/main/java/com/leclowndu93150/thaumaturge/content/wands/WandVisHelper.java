@@ -213,7 +213,8 @@ public final class WandVisHelper {
                 return candidate;
             }
         }
-        return null;
+        ItemStack offhand = player.getOffhandItem();
+        return offhand.getItem() instanceof ItemWand && accepts.test(offhand) ? offhand : null;
     }
 
     private static Optional<Holder<IAspect>> holderOf(HolderLookup.Provider registries, ResourceKey<IAspect> aspect) {
