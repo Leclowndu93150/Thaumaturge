@@ -33,10 +33,12 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
@@ -133,7 +135,6 @@ public final class ThaumonomiconBrowserScreen extends AbstractTTScreen {
     private static final int SCROLL_DOWN_V = 71;
     private static final int SCROLL_IDLE_TINT = 0xFFB3B3B3;
 
-    private static final float CLACK_VOLUME = 0.4F;
     private static final float PAGE_VOLUME = 0.66F;
     private static final float SOUND_PITCH = 1.0F;
 
@@ -278,7 +279,7 @@ public final class ThaumonomiconBrowserScreen extends AbstractTTScreen {
         double mx = event.x();
         double my = event.y();
         if (inRect(mx, my, SEARCH_BUTTON_X, searchButtonY(), SEARCH_BUTTON_SIZE, SEARCH_BUTTON_SIZE)) {
-            playSound(TTSounds.CLACK, CLACK_VOLUME);
+            playClick();
             setSearchMode(!searching);
             return true;
         }
@@ -403,6 +404,10 @@ public final class ThaumonomiconBrowserScreen extends AbstractTTScreen {
         return x >= left && y >= top && x < left + w && y < top + h;
     }
 
+    private static void playClick() {
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+    }
+
     private void playSound(Supplier<SoundEvent> sound, float volume) {
         model().player().playSound(sound.get(), volume, SOUND_PITCH);
     }
@@ -442,7 +447,7 @@ public final class ThaumonomiconBrowserScreen extends AbstractTTScreen {
     private void shiftScroll(int delta) {
         int target = scroll + delta;
         if (target >= 0 && (delta < 0 || scroll < maxScroll())) {
-            playSound(TTSounds.CLACK, CLACK_VOLUME);
+            playClick();
             scroll = target;
         }
     }
@@ -467,7 +472,7 @@ public final class ThaumonomiconBrowserScreen extends AbstractTTScreen {
     }
 
     private void selectCategory(CategoryRef category) {
-        playSound(TTSounds.CLACK, CLACK_VOLUME);
+        playClick();
         setSearchMode(false);
         active = category;
         computeBounds();
