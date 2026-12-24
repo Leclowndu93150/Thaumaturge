@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.warding;
 
+import com.leclowndu93150.thaumaturge.config.ThaumaturgeCommonConfig;
 import com.leclowndu93150.thaumaturge.network.ClientboundWardChunkPayload;
 import com.leclowndu93150.thaumaturge.network.ClientboundWardUpdatePayload;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
@@ -12,6 +13,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.FallingBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
@@ -37,7 +39,12 @@ public final class WardHandler {
 
     public static boolean canWard(BlockGetter level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
-        return !state.isAir() && !state.hasBlockEntity() && (!state.getCollisionShape(level, pos).isEmpty() || state.is(TTBlockTags.WARDABLE_NON_SOLID)) && state.getDestroySpeed(level, pos) >= 0.0F;
+        return holdsWard(level, pos, state) && !state.is(TTBlockTags.UNWARDABLE) && !(state.getBlock() instanceof FallingBlock)
+                && (!state.hasBlockEntity() || ThaumaturgeCommonConfig.ALLOW_WARDING_BLOCK_ENTITIES.get());
+    }
+
+    public static boolean holdsWard(BlockGetter level, BlockPos pos, BlockState state) {
+        return !state.isAir() && (!state.getCollisionShape(level, pos).isEmpty() || state.is(TTBlockTags.WARDABLE_NON_SOLID)) && state.getDestroySpeed(level, pos) >= 0.0F;
     }
 
     public static boolean ward(ServerLevel level, BlockPos pos, UUID owner) {
@@ -49,6 +56,11 @@ public final class WardHandler {
         chunk.markUnsaved();
         PacketDistributor.sendToPlayersTrackingChunk(level, chunk.getPos(), new ClientboundWardUpdatePayload(pos, Optional.of(owner)));
         return true;
+    }
+
+    public static void claim(ServerLevel level, BlockPos pos, UUID owner) {
+        clear(level, pos);
+        ward(level, pos, owner);
     }
 
     public static boolean unward(ServerLevel level, BlockPos pos, UUID owner) {
@@ -96,7 +108,7 @@ public final class WardHandler {
         }
         WardChunkData data = chunk.getData(TTAttachments.WARDS.get());
         Map<BlockPos, UUID> owners = data.owners();
-        if (owners.keySet().removeIf(pos -> !canWard(chunk, pos))) {
+        if (owners.keySet().removeIf(pos -> !holdsWard(chunk, pos, chunk.getBlockState(pos)))) {
             chunk.markUnsaved();
         }
     }

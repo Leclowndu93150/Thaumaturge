@@ -21,7 +21,7 @@ import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 
-public final class BlockArcaneDoor extends DoorBlock {
+public final class BlockArcaneDoor extends DoorBlock implements SelfWardingBlock {
     public static final MapCodec<BlockArcaneDoor> CODEC = simpleCodec(BlockArcaneDoor::new);
     private static final BlockSetType ARCANE = new BlockSetType("thaumaturge_arcane", false, false, true, BlockSetType.PressurePlateSensitivity.EVERYTHING, SoundType.WOOD,
             SoundEvents.WOODEN_DOOR_CLOSE, SoundEvents.WOODEN_DOOR_OPEN, SoundEvents.WOODEN_TRAPDOOR_CLOSE, SoundEvents.WOODEN_TRAPDOOR_OPEN, SoundEvents.WOODEN_PRESSURE_PLATE_CLICK_OFF,
@@ -46,8 +46,8 @@ public final class BlockArcaneDoor extends DoorBlock {
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
         super.setPlacedBy(level, pos, state, placer, stack);
         if (level instanceof ServerLevel serverLevel && placer instanceof Player player) {
-            WardHandler.ward(serverLevel, pos, player.getUUID());
-            WardHandler.ward(serverLevel, pos.above(), player.getUUID());
+            WardHandler.claim(serverLevel, pos, player.getUUID());
+            WardHandler.claim(serverLevel, pos.above(), player.getUUID());
             ArcaneAccess.lock(serverLevel, pos, player.getUUID());
         }
     }

@@ -5,13 +5,16 @@ import com.leclowndu93150.thaumaturge.content.particle.WardFlashParticleOptions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.util.BlockSnapshot;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDestroyBlockEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.level.ChunkEvent;
 import net.neoforged.neoforge.event.level.ChunkWatchEvent;
 import net.neoforged.neoforge.event.level.ExplosionEvent;
@@ -44,6 +47,28 @@ public final class WardEvents {
                 event.setCanceled(true);
             }
         });
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onBlockPlaced(BlockEvent.EntityPlaceEvent event) {
+        if (!(event.getLevel() instanceof ServerLevel level)) {
+            return;
+        }
+        if (event instanceof BlockEvent.EntityMultiPlaceEvent multiPlace) {
+            multiPlace.getReplacedBlockSnapshots().forEach(replaced -> clearStaleWard(level, replaced));
+            return;
+        }
+        clearStaleWard(level, event.getBlockSnapshot());
+    }
+
+    private static void clearStaleWard(ServerLevel level, BlockSnapshot replaced) {
+        BlockPos pos = replaced.getPos();
+        if (!WardHandler.isWarded(level, pos) || level.getBlockState(pos).getBlock() instanceof SelfWardingBlock) {
+            return;
+        }
+        if (!WardHandler.holdsWard(level, pos, replaced.getState())) {
+            WardHandler.clear(level, pos);
+        }
     }
 
     @SubscribeEvent

@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 
-public final class BlockArcanePressurePlate extends PressurePlateBlock {
+public final class BlockArcanePressurePlate extends PressurePlateBlock implements SelfWardingBlock {
     public static final MapCodec<BlockArcanePressurePlate> CODEC = simpleCodec(BlockArcanePressurePlate::new);
     public static final int MODE_EVERYONE = 0;
     public static final int MODE_ACCESS_ONLY = 1;
@@ -46,7 +46,7 @@ public final class BlockArcanePressurePlate extends PressurePlateBlock {
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
         super.setPlacedBy(level, pos, state, placer, stack);
         if (level instanceof ServerLevel serverLevel && placer instanceof Player player) {
-            WardHandler.ward(serverLevel, pos, player.getUUID());
+            WardHandler.claim(serverLevel, pos, player.getUUID());
             ArcaneAccess.lock(serverLevel, pos, player.getUUID());
         }
     }

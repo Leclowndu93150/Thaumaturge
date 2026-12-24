@@ -49,6 +49,7 @@ public final class ThaumaturgeCommonConfig {
     public static final ModConfigSpec.DoubleValue SHIELD_COST;
     public static final ModConfigSpec.BooleanValue ALLOW_CHAMPION_MOBS;
     public static final ModConfigSpec.BooleanValue NO_SLEEP;
+    public static final ModConfigSpec.BooleanValue ALLOW_WARDING_BLOCK_ENTITIES;
     public static final ModConfigSpec.BooleanValue NO_STRESS;
     public static final ModConfigSpec.BooleanValue SHOW_GOLEM_EMOTES;
     public static final ModConfigSpec.IntValue FLUX_SCRUBBER_CHARGES_PER_ROLL;
@@ -168,6 +169,11 @@ public final class ThaumaturgeCommonConfig {
         SHIELD_COST = percent(spec, "shieldCost", 1.0, "Vis drained from the local aura per point of runic shielding recharged. 0 makes recharging free.");
         ALLOW_CHAMPION_MOBS = flag(spec, "allowChampionMobs", true, "Setting this to false will disable spawning champion mobs.");
         NO_SLEEP = flag(spec, "noSleep", false, "Setting this to true will make you get the recipe book for salis mundus without having to sleep first.");
+        spec.pop();
+
+        spec.push("warding");
+        ALLOW_WARDING_BLOCK_ENTITIES = flag(spec, "allowBlockEntities", true,
+                "Allows the Warding focus to protect blocks with block entities, such as machines and containers. Turning this off keeps the wards they already have.");
         spec.pop();
 
         spec.push("sounds");

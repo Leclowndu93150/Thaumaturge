@@ -63,6 +63,8 @@ public final class TTBlockTagsProvider extends BlockTagsProvider {
         tag(TTBlockTags.TAINT_BLOCKS).add(TTBlocks.TAINT_ROCK.get()).add(TTBlocks.TAINT_SOIL.get()).add(TTBlocks.TAINT_CRUST.get()).add(TTBlocks.TAINT_GEYSER.get()).add(TTBlocks.TAINT_LOG.get())
                 .add(TTBlocks.TAINT_FEATURE.get()).add(TTBlocks.TAINT_FIBRE.get()).add(TTBlocks.TAINT_SPORE_STALK.get());
         tag(TTBlockTags.WARDABLE_NON_SOLID).add(TTBlocks.WARDED_GLASS.get()).add(TTBlocks.ARCANE_DOOR.get()).add(TTBlocks.ARCANE_PRESSURE_PLATE.get());
+        tag(TTBlockTags.UNWARDABLE).addTag(BlockTags.LEAVES).add(TTBlocks.NODE.get()).add(TTBlocks.JAR_NODE.get()).add(TTBlocks.OBSIDIAN_TOTEM_CHARGED.get())
+                .add(TTBlocks.SILVERWOOD_NODE_LOG.get());
         tag(TTBlockTags.ARCANE_LOCKS).add(TTBlocks.ARCANE_DOOR.get()).add(TTBlocks.ARCANE_PRESSURE_PLATE.get());
         tag(BlockTags.DOORS).add(TTBlocks.ARCANE_DOOR.get());
         tag(BlockTags.PRESSURE_PLATES).add(TTBlocks.ARCANE_PRESSURE_PLATE.get());

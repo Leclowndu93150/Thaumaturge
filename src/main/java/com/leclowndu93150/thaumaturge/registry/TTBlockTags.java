@@ -48,6 +48,7 @@ public final class TTBlockTags {
     public static final TagKey<Block> ARCANE_WORKBENCH_CHARGER_HOSTS = key("arcane_workbench_charger_hosts");
 
     public static final TagKey<Block> WARDABLE_NON_SOLID = key("wardable_non_solid");
+    public static final TagKey<Block> UNWARDABLE = key("unwardable");
     public static final TagKey<Block> PHYSICAL_FLUX = key("physical_flux");
     public static final TagKey<Block> FLUX_SCRUBBABLE = key("flux_scrubbable");
     public static final TagKey<Block> MAGICAL_CAVE_GROUND_REPLACEABLE = key("magical_cave_ground_replaceable");
