@@ -213,7 +213,7 @@ public final class TTModelProvider extends ModelProvider {
         Identifier itemModelId = TTIds.rl("item/nitor");
         int rgb = dye.getTextureDiffuseColor() & 0xFFFFFF;
         ItemModel.Unbaked flat = ItemModelUtils.tintedModel(itemModelId, new Constant(rgb));
-        ItemModel.Unbaked inHand = new SpecialModelWrapper.Unbaked(Identifier.withDefaultNamespace("block/block"), Optional.empty(), new NitorItemSpecialRenderer.Unbaked(block.dyeColor()));
+        ItemModel.Unbaked inHand = new SpecialModelWrapper.Unbaked(empty, Optional.empty(), new NitorItemSpecialRenderer.Unbaked(block.dyeColor()));
         itemModels.itemModelOutput.accept(item, ItemModelUtils.select(new DisplayContext(), flat, ItemModelUtils.when(
                 List.of(ItemDisplayContext.FIRST_PERSON_LEFT_HAND, ItemDisplayContext.FIRST_PERSON_RIGHT_HAND, ItemDisplayContext.THIRD_PERSON_LEFT_HAND, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND),
                 inHand)));
