@@ -116,6 +116,8 @@ import org.joml.Matrix4f;
 import org.jspecify.annotations.Nullable;
 
 public final class TTModelProvider extends ModelProvider {
+    private static final Identifier NITOR_HAND = TTIds.rl("item/nitor_hand");
+    private static final float NITOR_HAND_LIFT = 4.0F;
     private static final int ROBES_UNDYED_ARGB = 0xFF6A3880;
 
     private static final TextureSlot LEGACY_MESH_SLOT = TextureSlot.create("legacy");
@@ -203,6 +205,17 @@ public final class TTModelProvider extends ModelProvider {
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block, variant));
     }
 
+    private static JsonObject nitorHandModel() {
+        JsonObject hand = new JsonObject();
+        hand.add("translation", floatTriple(0.0F, NITOR_HAND_LIFT, 0.0F));
+        JsonObject display = new JsonObject();
+        display.add("firstperson_righthand", hand);
+        display.add("firstperson_lefthand", hand);
+        JsonObject model = new JsonObject();
+        model.add("display", display);
+        return model;
+    }
+
     private static void registerNitor(BlockModelGenerators blockModels, ItemModelGenerators itemModels, DyeColor dye) {
         var block = TTBlocks.NITORS.get(dye).get();
         Identifier empty = TTIds.rl("block/empty");
@@ -213,7 +226,7 @@ public final class TTModelProvider extends ModelProvider {
         Identifier itemModelId = TTIds.rl("item/nitor");
         int rgb = dye.getTextureDiffuseColor() & 0xFFFFFF;
         ItemModel.Unbaked flat = ItemModelUtils.tintedModel(itemModelId, new Constant(rgb));
-        ItemModel.Unbaked inHand = new SpecialModelWrapper.Unbaked(empty, Optional.empty(), new NitorItemSpecialRenderer.Unbaked(block.dyeColor()));
+        ItemModel.Unbaked inHand = new SpecialModelWrapper.Unbaked(NITOR_HAND, Optional.empty(), new NitorItemSpecialRenderer.Unbaked(block.dyeColor()));
         itemModels.itemModelOutput.accept(item, ItemModelUtils.select(new DisplayContext(), flat, ItemModelUtils.when(
                 List.of(ItemDisplayContext.FIRST_PERSON_LEFT_HAND, ItemDisplayContext.FIRST_PERSON_RIGHT_HAND, ItemDisplayContext.THIRD_PERSON_LEFT_HAND, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND),
                 inHand)));
@@ -840,6 +853,7 @@ public final class TTModelProvider extends ModelProvider {
         Material coreTex = new Material(TTIds.rl("block/nitor_core"));
         TextureMapping textures = TextureMapping.layered(baseTex, coreTex);
         ModelTemplates.TWO_LAYERED_ITEM.create(itemModelId, textures, itemModels.modelOutput);
+        itemModels.modelOutput.accept(NITOR_HAND, TTModelProvider::nitorHandModel);
         for (DyeColor dye : DyeColor.values()) {
             registerNitor(blockModels, itemModels, dye);
         }
