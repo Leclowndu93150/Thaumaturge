@@ -1842,8 +1842,8 @@ public final class TTEnglishProvider extends LanguageProvider {
         addJadeMode("focal_manipulators", "Focal Manipulators");
         addJadeMode("mirrors", "Magic Mirrors");
         addJadeMode("essentia_mirrors", "Essentia Mirrors");
-        add("config.jade.thaumaturge", "Thaumcraft");
-        add("config.jade.plugin_thaumaturge.display", "Thaumcraft Overlay Information");
+        add("config.jade.thaumaturge", "Thaumaturge");
+        add("config.jade.plugin_thaumaturge.display", "Thaumaturge Overlay Information");
         add("jade.thaumaturge.essentia.none", "Essentia: None");
         add("jade.thaumaturge.essentia.empty_capacity", "Essentia: Empty (0 / %s)");
         add("jade.thaumaturge.essentia.amount", "Essentia stored: %s / %s");
