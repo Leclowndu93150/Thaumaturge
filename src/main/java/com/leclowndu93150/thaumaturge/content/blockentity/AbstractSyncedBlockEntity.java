@@ -12,6 +12,8 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 public abstract class AbstractSyncedBlockEntity extends BlockEntity {
+    private static final String CLEARED_KEY = "Cleared";
+
     protected AbstractSyncedBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
     }
@@ -24,6 +26,9 @@ public abstract class AbstractSyncedBlockEntity extends BlockEntity {
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag output = new CompoundTag();
         writeClientData(output, registries);
+        if (output.isEmpty()) {
+            output.putBoolean(CLEARED_KEY, true);
+        }
         return output;
     }
 
