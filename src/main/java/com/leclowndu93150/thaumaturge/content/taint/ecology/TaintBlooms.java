@@ -29,4 +29,9 @@ public final class TaintBlooms {
         TaintBloomIndex index = level.getExistingDataOrNull(TTAttachments.TAINT_BLOOMS.get());
         return index != null && index.covers(pos, PROTECTION_RADIUS_SQ);
     }
+
+    public static boolean isProtectedColumn(ServerLevel level, int x, int z) {
+        TaintBloomIndex index = level.getExistingDataOrNull(TTAttachments.TAINT_BLOOMS.get());
+        return index != null && index.coversColumn(x, z, PROTECTION_RADIUS_SQ);
+    }
 }

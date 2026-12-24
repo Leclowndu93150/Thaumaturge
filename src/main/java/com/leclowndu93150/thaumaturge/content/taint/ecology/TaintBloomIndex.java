@@ -27,4 +27,15 @@ public final class TaintBloomIndex {
         }
         return false;
     }
+
+    public boolean coversColumn(int x, int z, double radiusSq) {
+        for (BlockPos bloom : blooms) {
+            double dx = bloom.getX() - x;
+            double dz = bloom.getZ() - z;
+            if (dx * dx + dz * dz <= radiusSq) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

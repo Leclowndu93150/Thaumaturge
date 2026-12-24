@@ -18,7 +18,7 @@ import org.jspecify.annotations.Nullable;
 public final class BlockEntityEtherealBloom extends BlockEntity {
     private static final int WORK_INTERVAL = 20;
     private static final int SAMPLES_PER_WORK = 4;
-    private static final int VERTICAL_SAMPLE_RANGE = 4;
+    private static final int VERTICAL_SAMPLE_RANGE = TaintBlooms.PROTECTION_RADIUS;
     private static final int IDLE_WORK_LIMIT = 300;
     private static final int SLEEP_RECHECK_INTERVAL = 1200;
     private static final float PRESSURE_CLEAN_AMOUNT = 0.005F;
@@ -83,11 +83,14 @@ public final class BlockEntityEtherealBloom extends BlockEntity {
     }
 
     private boolean hasNearbyEcology(ServerLevel level, BlockPos origin) {
+        if (TaintBiomeManager.hasTaintedColumnInBloomRange(level, origin)) {
+            return true;
+        }
         int radius = TaintBlooms.PROTECTION_RADIUS;
         for (int chunkX = SectionPos.blockToSectionCoord(origin.getX() - radius); chunkX <= SectionPos.blockToSectionCoord(origin.getX() + radius); chunkX++) {
             for (int chunkZ = SectionPos.blockToSectionCoord(origin.getZ() - radius); chunkZ <= SectionPos.blockToSectionCoord(origin.getZ() + radius); chunkZ++) {
                 cursor.set(SectionPos.sectionToBlockCoord(chunkX, CHUNK_CENTER), origin.getY(), SectionPos.sectionToBlockCoord(chunkZ, CHUNK_CENTER));
-                if (level.hasChunkAt(cursor) && (TaintEcology.getSaturation(level, cursor) > 0.0F || TaintBiomeManager.isTainted(level, cursor))) {
+                if (level.hasChunkAt(cursor) && TaintEcology.getSaturation(level, cursor) > 0.0F) {
                     return true;
                 }
             }
@@ -108,7 +111,7 @@ public final class BlockEntityEtherealBloom extends BlockEntity {
             if (!level.hasChunkAt(cursor)) {
                 continue;
             }
-            worked |= TaintBiomeManager.restoreColumn(level, cursor);
+            worked |= TaintBiomeManager.restoreProtectedColumn(level, cursor);
             for (int y = VERTICAL_SAMPLE_RANGE; y >= -VERTICAL_SAMPLE_RANGE; y--) {
                 if (x * x + y * y + z * z > RADIUS_SQ) {
                     continue;

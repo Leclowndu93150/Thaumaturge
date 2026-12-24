@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTBiomeTags;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.OptionalInt;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -31,12 +32,33 @@ public final class TaintBiomeManager {
     private static final int CLEAN_SEARCH_RADIUS = 256;
     private static final int CLEARED_SCAN_HEIGHT = 8;
     private static final int BLOCKS_PER_QUART = 4;
+    private static final int HALF_QUART = BLOCKS_PER_QUART / 2;
     private static final int FRONTIER_ONE_IN = 10;
 
     private TaintBiomeManager() {}
 
     public static boolean isTainted(ServerLevel level, BlockPos pos) {
         return level.hasChunkAt(pos) && level.getNoiseBiome(QuartPos.fromBlock(pos.getX()), QuartPos.fromBlock(pos.getY()), QuartPos.fromBlock(pos.getZ())).is(TTBiomeTags.IS_TAINTED);
+    }
+
+    public static boolean hasTaintedColumnInBloomRange(ServerLevel level, BlockPos bloom) {
+        int radius = TaintBlooms.PROTECTION_RADIUS;
+        int maxQuartX = QuartPos.fromBlock(bloom.getX() + radius);
+        int maxQuartZ = QuartPos.fromBlock(bloom.getZ() + radius);
+        for (int quartX = QuartPos.fromBlock(bloom.getX() - radius); quartX <= maxQuartX; quartX++) {
+            for (int quartZ = QuartPos.fromBlock(bloom.getZ() - radius); quartZ <= maxQuartZ; quartZ++) {
+                int dx = quartCenter(quartX) - bloom.getX();
+                int dz = quartCenter(quartZ) - bloom.getZ();
+                if (dx * dx + dz * dz > radius * radius) {
+                    continue;
+                }
+                LevelChunk chunk = level.getChunkSource().getChunkNow(QuartPos.toSection(quartX), QuartPos.toSection(quartZ));
+                if (chunk != null && taintedQuartY(chunk, quartX, QuartPos.fromBlock(bloom.getY()), quartZ).isPresent()) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     public static boolean isChangedColumn(ServerLevel level, BlockPos pos) {
@@ -46,7 +68,8 @@ public final class TaintBiomeManager {
     }
 
     public static boolean taintColumn(ServerLevel level, BlockPos pos) {
-        if (ThaumaturgeCommonConfig.WUSS_MODE.get() || isTainted(level, pos) || level.getBiome(pos).is(BiomeTags.IS_RIVER) || TaintBlooms.isProtected(level, pos)) {
+        if (ThaumaturgeCommonConfig.WUSS_MODE.get() || isTainted(level, pos) || level.getBiome(pos).is(BiomeTags.IS_RIVER) || TaintBlooms.isProtectedColumn(level, pos.getX(), pos.getZ())
+                || isProtectedColumn(level, pos)) {
             return false;
         }
         return replaceColumn(level, pos, TTBiomes.TAINTED_LANDS);
@@ -95,21 +118,26 @@ public final class TaintBiomeManager {
         return false;
     }
 
+    public static boolean restoreProtectedColumn(ServerLevel level, BlockPos pos) {
+        return isProtectedColumn(level, pos) && restoreColumn(level, pos);
+    }
+
     public static boolean restoreColumn(ServerLevel level, BlockPos pos) {
         LevelChunk chunk = loadedChunk(level, pos);
-        if (chunk == null || !isTainted(level, pos)) {
+        if (chunk == null) {
             return false;
         }
         int quartX = QuartPos.fromBlock(pos.getX());
         int quartZ = QuartPos.fromBlock(pos.getZ());
-        BiomeSnapshot snapshot = BiomeSnapshot.of(level, chunk);
-        if (!snapshot.columnHas(quartX, quartZ, TaintBiomeManager::isTaintedBiome)) {
+        OptionalInt taintedY = taintedQuartY(chunk, quartX, QuartPos.fromBlock(pos.getY()), quartZ);
+        if (taintedY.isEmpty()) {
             return false;
         }
+        BiomeSnapshot snapshot = BiomeSnapshot.of(level, chunk);
         BiomeSource source = level.getChunkSource().getGenerator().getBiomeSource();
         Climate.Sampler sampler = level.getChunkSource().randomState().sampler();
         boolean changed = isChangedColumn(level, pos);
-        int[] offset = changed ? new int[]{0, 0} : nearestCleanOffset(source, quartX, QuartPos.fromBlock(pos.getY()), quartZ, sampler);
+        int[] offset = changed ? new int[]{0, 0} : nearestCleanOffset(source, quartX, taintedY.getAsInt(), quartZ, sampler);
         Holder<Biome> fallback = level.registryAccess().lookupOrThrow(Registries.BIOME).getOrThrow(Biomes.PLAINS);
         rewriteColumn(level, chunk, snapshot, quartX, quartZ, (x, y, z, ignored) -> {
             Holder<Biome> current = snapshot.get(x, y, z);
@@ -156,6 +184,26 @@ public final class TaintBiomeManager {
 
     private static boolean isTaintedBiome(Holder<Biome> biome) {
         return biome.is(TTBiomeTags.IS_TAINTED);
+    }
+
+    private static boolean isProtectedColumn(ServerLevel level, BlockPos pos) {
+        return TaintBlooms.isProtectedColumn(level, quartCenter(QuartPos.fromBlock(pos.getX())), quartCenter(QuartPos.fromBlock(pos.getZ())));
+    }
+
+    private static int quartCenter(int quart) {
+        return QuartPos.toBlock(quart) + HALF_QUART;
+    }
+
+    private static OptionalInt taintedQuartY(LevelChunk chunk, int quartX, int preferredQuartY, int quartZ) {
+        if (isTaintedBiome(chunk.getNoiseBiome(quartX, preferredQuartY, quartZ))) {
+            return OptionalInt.of(preferredQuartY);
+        }
+        for (int quartY = QuartPos.fromBlock(chunk.getMaxY()); quartY >= QuartPos.fromBlock(chunk.getMinY()); quartY--) {
+            if (isTaintedBiome(chunk.getNoiseBiome(quartX, quartY, quartZ))) {
+                return OptionalInt.of(quartY);
+            }
+        }
+        return OptionalInt.empty();
     }
 
     private static int[] nearestCleanOffset(BiomeSource source, int quartX, int quartY, int quartZ, Climate.Sampler sampler) {
