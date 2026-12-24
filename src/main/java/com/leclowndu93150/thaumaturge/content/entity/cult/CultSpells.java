@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.entity.cult;
 
+import com.leclowndu93150.thaumaturge.config.ThaumaturgeServerConfig;
 import com.leclowndu93150.thaumaturge.content.entity.EntityCultist.Aiming;
 import com.leclowndu93150.thaumaturge.content.entity.EntityGolemOrb;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
@@ -11,6 +12,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.projectile.hurtingprojectile.SmallFireball;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 public final class CultSpells {
@@ -70,9 +72,27 @@ public final class CultSpells {
             double offsetX = random.nextGaussian() * spread;
             double offsetZ = random.nextGaussian() * spread;
             Vec3 direction = Aiming.launchVector(origin, aimPoint, Vec3.ZERO, 0.0, offsetX, offsetZ);
-            SmallFireball fireball = new SmallFireball(level, caster, direction);
+            SmallFireball fireball = new CultistFireball(level, caster, direction);
             fireball.setPos(fireball.getX(), originY + VOLLEY_LIFT, fireball.getZ());
             level.addFreshEntity(fireball);
+        }
+    }
+
+    private static final class CultistFireball extends SmallFireball {
+        private CultistFireball(ServerLevel level, Mob caster, Vec3 direction) {
+            super(level, caster, direction);
+        }
+
+        @Override
+        public boolean shouldBeSaved() {
+            return false;
+        }
+
+        @Override
+        protected void onHitBlock(BlockHitResult hitResult) {
+            if (ThaumaturgeServerConfig.CULTIST_FIREBALLS_IGNITE_BLOCKS.get()) {
+                super.onHitBlock(hitResult);
+            }
         }
     }
 
