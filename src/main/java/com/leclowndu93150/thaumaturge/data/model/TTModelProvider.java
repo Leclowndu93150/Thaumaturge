@@ -192,6 +192,11 @@ public final class TTModelProvider extends ModelProvider {
         return mutator.apply(base);
     }
 
+    private static void registerUnseenBlock(BlockModelGenerators blockModels, Block block, Material particles) {
+        Identifier model = ModelTemplates.PARTICLE_ONLY.create(block, TextureMapping.particle(particles), blockModels.modelOutput);
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block, BlockModelGenerators.plainVariant(model)));
+    }
+
     private static void registerInvisibleBlock(BlockModelGenerators blockModels, Block block) {
         Identifier empty = TTIds.rl("block/empty");
         MultiVariant variant = new MultiVariant(WeightedList.of(new Variant(empty)));
@@ -333,20 +338,20 @@ public final class TTModelProvider extends ModelProvider {
         registerTallowBlock(blockModels, itemModels);
         registerArcaneLocks(blockModels, itemModels);
 
-        registerInvisibleBlock(blockModels, TTBlocks.GOLEM_BUILDER.get());
+        registerUnseenBlock(blockModels, TTBlocks.GOLEM_BUILDER.get(), new Material(Identifier.withDefaultNamespace("block/piston_side")));
         itemModels.itemModelOutput.accept(TTItems.GOLEM_BUILDER.get(),
                 new SpecialModelWrapper.Unbaked(TTIds.rl("item/golem_builder_base"), Optional.empty(), new GolemBuilderItemSpecialRenderer.Unbaked()));
-        registerInvisibleBlock(blockModels, TTBlocks.PLACEHOLDER_IRON_BARS.get());
-        registerInvisibleBlock(blockModels, TTBlocks.PLACEHOLDER_CAULDRON.get());
-        registerInvisibleBlock(blockModels, TTBlocks.PLACEHOLDER_ANVIL.get());
-        registerInvisibleBlock(blockModels, TTBlocks.PLACEHOLDER_TABLE.get());
+        registerUnseenBlock(blockModels, TTBlocks.PLACEHOLDER_IRON_BARS.get(), new Material(Identifier.withDefaultNamespace("block/iron_bars")));
+        registerUnseenBlock(blockModels, TTBlocks.PLACEHOLDER_CAULDRON.get(), new Material(Identifier.withDefaultNamespace("block/cauldron_side")));
+        registerUnseenBlock(blockModels, TTBlocks.PLACEHOLDER_ANVIL.get(), new Material(Identifier.withDefaultNamespace("block/anvil")));
+        registerUnseenBlock(blockModels, TTBlocks.PLACEHOLDER_TABLE.get(), blockTexture("table_stone_side"));
     }
 
     private static void registerConstructs(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
         itemModels.generateFlatItem(TTItems.TURRET_BASIC.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TTItems.TURRET_ADVANCED.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TTItems.ARCANE_BORE.get(), ModelTemplates.FLAT_ITEM);
-        registerInvisibleBlock(blockModels, TTBlocks.ARCANE_BORE.get());
+        registerUnseenBlock(blockModels, TTBlocks.ARCANE_BORE.get(), blockTexture("plank_greatwood"));
         itemModels.generateFlatItem(TTItems.GRAPPLE_GUN_TIP.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TTItems.GRAPPLE_GUN_SPOOL.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TTItems.ELDRITCH_EYE.get(), ModelTemplates.FLAT_ITEM);
@@ -1230,11 +1235,11 @@ public final class TTModelProvider extends ModelProvider {
     }
 
     private static void registerAdvancedAlchemicalFurnace(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
-        registerInvisibleBlock(blockModels, TTBlocks.ADVANCED_ALCHEMICAL_FURNACE.get());
-        registerInvisibleBlock(blockModels, TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_ALEMBIC_PLACEHOLDER.get());
-        registerInvisibleBlock(blockModels, TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_CONSTRUCT_PLACEHOLDER.get());
-        registerInvisibleBlock(blockModels, TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_ADVANCED_CONSTRUCT_PLACEHOLDER.get());
-        registerInvisibleBlock(blockModels, TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_NOZZLE.get());
+        registerUnseenBlock(blockModels, TTBlocks.ADVANCED_ALCHEMICAL_FURNACE.get(), blockTexture("al_furnace_side"));
+        registerUnseenBlock(blockModels, TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_ALEMBIC_PLACEHOLDER.get(), blockTexture("metal_alchemical"));
+        registerUnseenBlock(blockModels, TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_CONSTRUCT_PLACEHOLDER.get(), blockTexture("alchemical_construct"));
+        registerUnseenBlock(blockModels, TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_ADVANCED_CONSTRUCT_PLACEHOLDER.get(), blockTexture("advanced_alchemical_construct"));
+        registerUnseenBlock(blockModels, TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_NOZZLE.get(), blockTexture("al_furnace_side"));
         Identifier base = BLOCK_PARTICLE.create(TTIds.rl("item/advanced_alchemical_furnace_base"), TextureMapping.particle(blockTexture("advanced_alchemical_furnace")), blockModels.modelOutput);
         itemModels.itemModelOutput.accept(TTItems.ADVANCED_ALCHEMICAL_FURNACE.get(),
                 new SpecialModelWrapper.Unbaked(base, Optional.empty(), new AdvancedAlchemicalFurnaceItemSpecialRenderer.Unbaked()));
@@ -1250,7 +1255,7 @@ public final class TTModelProvider extends ModelProvider {
     }
 
     private void registerDeconstructionTable(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
-        registerInvisibleBlock(blockModels, TTBlocks.DECONSTRUCTION_TABLE.get());
+        registerUnseenBlock(blockModels, TTBlocks.DECONSTRUCTION_TABLE.get(), blockTexture("table_wood_side"));
         itemModels.itemModelOutput.accept(TTBlocks.DECONSTRUCTION_TABLE.get().asItem(),
                 new SpecialModelWrapper.Unbaked(TTIds.rl("item/deconstruction_table_base"), Optional.empty(), new DeconTableItemSpecialRenderer.Unbaked()));
     }
@@ -1324,7 +1329,7 @@ public final class TTModelProvider extends ModelProvider {
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(TTBlocks.THAUMATORIUM.get(), new MultiVariant(WeightedList.of(new Variant(thaumatoriumModel))))
                 .with(PropertyDispatch.modify(BlockStateProperties.HORIZONTAL_FACING).generate(TTModelProvider::northYRotation)));
         itemModels.itemModelOutput.accept(TTItems.THAUMATORIUM.get(), ItemModelUtils.plainModel(thaumatoriumModel), new ClientItem.Properties(true, true, 1));
-        registerInvisibleBlock(blockModels, TTBlocks.THAUMATORIUM_TOP.get());
+        registerUnseenBlock(blockModels, TTBlocks.THAUMATORIUM_TOP.get(), blockTexture("alchemical_construct"));
         registerFacingDevice(blockModels, itemModels, TTBlocks.BRAIN_BOX.get(), "brain_box",
                 PropertyDispatch.modify(BlockStateProperties.FACING).select(Direction.DOWN, BlockModelGenerators.NOP).select(Direction.UP, BlockModelGenerators.X_ROT_180)
                         .select(Direction.SOUTH, BlockModelGenerators.X_ROT_90).select(Direction.NORTH, BlockModelGenerators.X_ROT_90.then(BlockModelGenerators.Y_ROT_180))
@@ -1336,7 +1341,7 @@ public final class TTModelProvider extends ModelProvider {
         itemModels.itemModelOutput.accept(TTItems.CENTRIFUGE.get(),
                 ItemModelUtils.composite(ItemModelUtils.plainModel(centrifugeHousing), ItemModelUtils.plainModel(TTIds.rl("block/centrifuge_spinner"))));
 
-        registerInvisibleBlock(blockModels, TTBlocks.HUNGRY_CHEST.get());
+        registerUnseenBlock(blockModels, TTBlocks.HUNGRY_CHEST.get(), blockTexture("plank_greatwood"));
         itemModels.itemModelOutput.accept(TTItems.HUNGRY_CHEST.get(),
                 new SpecialModelWrapper.Unbaked(Identifier.withDefaultNamespace("item/chest"), Optional.empty(), new ChestSpecialRenderer.Unbaked(TTIds.rl("hungry"))));
     }
