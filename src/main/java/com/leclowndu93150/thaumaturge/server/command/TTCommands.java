@@ -11,6 +11,8 @@ import com.leclowndu93150.thaumaturge.api.capability.KnowledgeAccess;
 import com.leclowndu93150.thaumaturge.api.casters.ICaster;
 import com.leclowndu93150.thaumaturge.api.entity.trait.MobTrait;
 import com.leclowndu93150.thaumaturge.api.entity.trait.MobTraits;
+import com.leclowndu93150.thaumaturge.api.essentia.EssentiaList;
+import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaJar;
 import com.leclowndu93150.thaumaturge.api.nodes.NodeModifier;
 import com.leclowndu93150.thaumaturge.api.nodes.NodeType;
 import com.leclowndu93150.thaumaturge.api.research.IResearchEntry;
@@ -22,6 +24,7 @@ import com.leclowndu93150.thaumaturge.api.taint.TaintApi;
 import com.leclowndu93150.thaumaturge.api.warp.IPlayerWarp;
 import com.leclowndu93150.thaumaturge.api.warp.WarpHelper;
 import com.leclowndu93150.thaumaturge.api.warp.WarpType;
+import com.leclowndu93150.thaumaturge.content.aura.node.NodeData;
 import com.leclowndu93150.thaumaturge.content.aura.node.NodeGenerator;
 import com.leclowndu93150.thaumaturge.content.aura.pressure.FluxPressureEvent;
 import com.leclowndu93150.thaumaturge.content.aura.pressure.FluxPressureEventTypes;
@@ -44,6 +47,7 @@ import com.leclowndu93150.thaumaturge.content.warp.roll.WarpCheck;
 import com.leclowndu93150.thaumaturge.data.worldgen.feature.TTConfiguredFeatures;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
+import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTMobEffects;
@@ -62,6 +66,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -159,6 +164,7 @@ public final class TTCommands {
     private static final DynamicCommandExceptionType ERROR_INVALID_TRAIT = new DynamicCommandExceptionType(value -> Component.translatable(KEY + "unknown_trait", String.valueOf(value)));
     private static final DynamicCommandExceptionType ERROR_NOT_LIVING = new DynamicCommandExceptionType(value -> Component.translatable(KEY + "not_living", String.valueOf(value)));
     private static final DynamicCommandExceptionType ERROR_INVALID_GATE = new DynamicCommandExceptionType(value -> Component.translatable(KEY + "unknown_research", String.valueOf(value)));
+    private static final DynamicCommandExceptionType ERROR_INVALID_NODE_MODIFIER = new DynamicCommandExceptionType(value -> Component.translatable(KEY + "node.unknown_modifier", String.valueOf(value)));
     private static final DynamicCommandExceptionType ERROR_INVALID_ASPECT = new DynamicCommandExceptionType(value -> Component.translatable(KEY + "unknown_aspect", String.valueOf(value)));
 
     private TTCommands() {}
@@ -249,6 +255,9 @@ public final class TTCommands {
                         .then(Commands.argument("size", IntegerArgumentType.integer(1, COMMAND_MAX_RIFT_SIZE))
                                 .executes(guarded("rift", ctx -> spawnRift(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "size"))))))
                 .then(admin("crystal").then(Commands.argument("aspect", StringArgumentType.word()).executes(guarded("crystal", TTCommands::giveCrystal))))
+                .then(admin("jar").then(Commands.argument("aspect", ResourceKeyArgument.key(IAspect.REGISTRY_KEY)).executes(guarded("jar", ctx -> giveJar(ctx, IEssentiaJar.DEFAULT_CAPACITY)))
+                        .then(Commands.argument("amount", IntegerArgumentType.integer(1, IEssentiaJar.DEFAULT_CAPACITY))
+                                .executes(guarded("jar", ctx -> giveJar(ctx, IntegerArgumentType.getInteger(ctx, "amount")))))))
                 .then(admin("reservoir").executes(bySource("reservoir", source -> failure(source, "reservoir.usage")))
                         .then(Commands.argument("aspects", StringArgumentType.greedyString()).executes(guarded("reservoir", TTCommands::giveReservoir))))
                 .then(admin("node").executes(guarded("node", ctx -> spawnNode(ctx, RANDOM, NO_MODIFIER, "")))
@@ -259,6 +268,15 @@ public final class TTCommands {
                                         .then(Commands.argument("aspects", StringArgumentType.greedyString())
                                                 .executes(guarded("node",
                                                         ctx -> spawnNode(ctx, StringArgumentType.getString(ctx, "type"), StringArgumentType.getString(ctx, "modifier"),
+                                                                StringArgumentType.getString(ctx, "aspects"))))))))
+                .then(admin("node_jar").executes(guarded("node_jar", ctx -> giveNodeJar(ctx, RANDOM, NO_MODIFIER, "")))
+                        .then(Commands.argument("type", StringArgumentType.word()).suggests(NODE_TYPES)
+                                .executes(guarded("node_jar", ctx -> giveNodeJar(ctx, StringArgumentType.getString(ctx, "type"), NO_MODIFIER, "")))
+                                .then(Commands.argument("modifier", StringArgumentType.word()).suggests(NODE_MODIFIERS)
+                                        .executes(guarded("node_jar", ctx -> giveNodeJar(ctx, StringArgumentType.getString(ctx, "type"), StringArgumentType.getString(ctx, "modifier"), "")))
+                                        .then(Commands.argument("aspects", StringArgumentType.greedyString())
+                                                .executes(guarded("node_jar",
+                                                        ctx -> giveNodeJar(ctx, StringArgumentType.getString(ctx, "type"), StringArgumentType.getString(ctx, "modifier"),
                                                                 StringArgumentType.getString(ctx, "aspects"))))))))
                 .then(admin("link").then(Commands.literal("unlink").executes(bySource("link", TTCommands::shareUnlink))))
                 .then(admin("focus").then(Commands.argument("tier", IntegerArgumentType.integer(1, MAX_FOCUS_TIER))
@@ -675,24 +693,64 @@ public final class TTCommands {
         return Command.SINGLE_SUCCESS;
     }
 
-    private static int spawnNode(CommandContext<CommandSourceStack> ctx, String typeName, String modifierName, String aspectSpec) {
+    private static int spawnNode(CommandContext<CommandSourceStack> ctx, String typeName, String modifierName, String aspectSpec) throws CommandSyntaxException {
         ServerLevel level = ctx.getSource().getLevel();
         BlockPos pos = BlockPos.containing(ctx.getSource().getPosition()).above(NODE_HEIGHT_ABOVE_SOURCE);
         if (RANDOM.equals(typeName)) {
             boolean placed = NodeGenerator.createRandomNodeAt(level, pos, level.getRandom(), false, false, false, NodeGenerator.DEFAULT_SPECIAL_RARITY, NodeGenerator.DEFAULT_BASE_AURA);
             return nodeResult(ctx.getSource(), placed);
         }
+        NodeData data = describedNode(ctx.getSource(), typeName, modifierName, aspectSpec);
+        return data == null ? 0 : nodeResult(ctx.getSource(), NodeGenerator.createNodeAt(level, pos, data.type(), data.modifier().orElse(null), data.aspects()));
+    }
+
+    private static int giveNodeJar(CommandContext<CommandSourceStack> ctx, String typeName, String modifierName, String aspectSpec) throws CommandSyntaxException {
+        CommandSourceStack source = ctx.getSource();
+        ServerLevel level = source.getLevel();
+        NodeData data;
+        if (RANDOM.equals(typeName)) {
+            data = NodeGenerator.rollRandomNodeData(level, BlockPos.containing(source.getPosition()), level.getRandom(), false, false, false, NodeGenerator.DEFAULT_SPECIAL_RARITY,
+                    NodeGenerator.DEFAULT_BASE_AURA);
+            if (data == null) {
+                return failure(source, "node.failed");
+            }
+        } else {
+            data = describedNode(source, typeName, modifierName, aspectSpec);
+            if (data == null) {
+                return 0;
+            }
+        }
+        ItemStack jar = new ItemStack(TTItems.JAR_NODE.get());
+        jar.set(TTDataComponents.NODE_DATA.get(), data);
+        give(source, jar);
+        success(source, "node_jar.given", data.aspects().size());
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private static @Nullable NodeData describedNode(CommandSourceStack source, String typeName, String modifierName, String aspectSpec) throws CommandSyntaxException {
         NodeType type = Arrays.stream(NodeType.values()).filter(candidate -> candidate.getSerializedName().equals(typeName)).findFirst().orElse(null);
         if (type == null) {
-            return failure(ctx.getSource(), "node.unknown_type", typeName);
+            failure(source, "node.unknown_type", typeName);
+            return null;
         }
-        NodeModifier modifier = Arrays.stream(NodeModifier.values()).filter(candidate -> candidate.getSerializedName().equals(modifierName)).findFirst().orElse(null);
-        HolderLookup.RegistryLookup<IAspect> aspects = level.registryAccess().lookupOrThrow(IAspect.REGISTRY_KEY);
-        AspectList list = aspectSpec.isBlank() ? defaultNodeAspects(aspects) : parseAspectPairs(ctx.getSource(), aspects, aspectSpec, NODE_COMMAND, Integer.MAX_VALUE);
-        if (list == null) {
-            return 0;
+        Optional<NodeModifier> modifier = Arrays.stream(NodeModifier.values()).filter(candidate -> candidate.getSerializedName().equals(modifierName)).findFirst();
+        if (modifier.isEmpty() && !NO_MODIFIER.equals(modifierName)) {
+            throw ERROR_INVALID_NODE_MODIFIER.create(modifierName);
         }
-        return nodeResult(ctx.getSource(), NodeGenerator.createNodeAt(level, pos, type, modifier, list));
+        HolderLookup.RegistryLookup<IAspect> aspects = source.registryAccess().lookupOrThrow(IAspect.REGISTRY_KEY);
+        AspectList list = aspectSpec.isBlank() ? defaultNodeAspects(aspects) : parseAspectPairs(source, aspects, aspectSpec, NODE_COMMAND, Integer.MAX_VALUE);
+        return list == null ? null : new NodeData(type, modifier, list, list);
+    }
+
+    private static int giveJar(CommandContext<CommandSourceStack> ctx, int amount) throws CommandSyntaxException {
+        ServerPlayer player = ctx.getSource().getPlayerOrException();
+        ResourceKey<IAspect> key = ResourceKeyArgument.getRegistryKey(ctx, "aspect", IAspect.REGISTRY_KEY, ERROR_INVALID_ASPECT);
+        Holder<IAspect> aspect = player.registryAccess().lookupOrThrow(IAspect.REGISTRY_KEY).getOrThrow(key);
+        ItemStack jar = new ItemStack(TTItems.JAR_NORMAL.get());
+        jar.set(TTDataComponents.ESSENTIA_CONTENTS.get(), new EssentiaList(AspectList.of(new AspectInstance(aspect, amount))));
+        give(ctx.getSource(), jar);
+        success(ctx.getSource(), "jar.given", amount, key.identifier().toString());
+        return Command.SINGLE_SUCCESS;
     }
 
     private static int nodeResult(CommandSourceStack source, boolean placed) {

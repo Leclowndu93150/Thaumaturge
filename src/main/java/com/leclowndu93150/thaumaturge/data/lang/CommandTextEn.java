@@ -107,6 +107,9 @@ public final class CommandTextEn {
         add.accept("commands.thaumaturge.tools.focus.socketed", "Socketed a focus (complexity %s/%s) into the held caster");
         add.accept("commands.thaumaturge.tools.focus.given", "Gave a focus (complexity %s/%s)");
         add.accept("commands.thaumaturge.tools.crystal", "Gave a crystal of %s");
+        add.accept("commands.thaumaturge.tools.jar.given", "Gave a jar containing %s essentia of %s");
+        add.accept("commands.thaumaturge.tools.node_jar.given", "Gave a node in a jar with %s aspect types");
+        add.accept("commands.thaumaturge.tools.node.unknown_modifier", "Unknown node modifier: %s");
         add.accept("commands.thaumaturge.tools.particle.header", "Thaumaturge particle demos");
         add.accept("commands.thaumaturge.tools.particle.usage", "Use /%s particle <name> to spawn one 3 blocks in front of you");
         add.accept("commands.thaumaturge.tools.particle.entry", "%s: %s");
