@@ -62,8 +62,8 @@ final class NodeUpkeep {
         }
         driftWithChunk(node, level, pos, random);
         List<Holder<IAspect>> eligible = new ArrayList<>();
-        for (AspectInstance entry : node.held.entries()) {
-            if (entry.amount() < node.aspectsBase.amountOf(entry.aspect())) {
+        for (AspectInstance entry : node.aspectsBase.entries()) {
+            if (node.held.amountOf(entry.aspect()) < entry.amount()) {
                 eligible.add(entry.aspect());
             }
         }
