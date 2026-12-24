@@ -514,7 +514,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .pattern("TDT")
                 .pattern("DBD")
                 .pattern("TDT")
-                .define('T', TTItems.INGOT_THAUMIUM)
+                .define('T', TTItemTags.INGOTS_THAUMIUM)
                 .define('D', TTItems.PLANK_GREATWOOD)
                 .define('B', TTItems.BRAIN)
                 .gate(wardedArcanaGate)
@@ -527,7 +527,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .aspect(TTAspects.IGNIS, 5)
                 .pattern(" B ")
                 .pattern("TDT")
-                .define('T', TTItems.INGOT_THAUMIUM)
+                .define('T', TTItemTags.INGOTS_THAUMIUM)
                 .define('D', TTItems.PLANK_GREATWOOD)
                 .define('B', TTItems.BRAIN)
                 .gate(wardedArcanaGate)
@@ -540,18 +540,19 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .pattern("IRI")
                 .pattern("BBB")
                 .define('S', TTItems.STONE_ARCANE)
-                .define('I', Items.IRON_INGOT)
-                .define('R', Items.BEACON)
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('R', Tags.Items.STORAGE_BLOCKS_REDSTONE)
                 .define('B', TTItems.STONE_ARCANE_BRICK)
-                .unlockedBy("has", has(Items.BEACON))
+                .gate(gate("golem_fetter"))
+                .unlockedBy("has", has(Items.REDSTONE_BLOCK))
                 .save(output);
         arcaneShaped(new ItemStack(TTItems.ARCANE_KEY_IRON.get(), 2), 10)
                 .aspect(TTAspects.AQUA, 5)
                 .aspect(TTAspects.ORDO, 5)
                 .pattern("NNI")
                 .pattern("N  ")
-                .define('N', Items.IRON_NUGGET)
-                .define('I', Items.IRON_INGOT)
+                .define('N', Tags.Items.NUGGETS_IRON)
+                .define('I', Tags.Items.INGOTS_IRON)
                 .gate(wardedArcanaGate)
                 .unlockedBy("has", has(Items.IRON_INGOT))
                 .save(output);
@@ -560,8 +561,8 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .aspect(TTAspects.ORDO, 5)
                 .pattern("NNI")
                 .pattern("N  ")
-                .define('N', Items.GOLD_NUGGET)
-                .define('I', Items.GOLD_INGOT)
+                .define('N', Tags.Items.NUGGETS_GOLD)
+                .define('I', Tags.Items.INGOTS_GOLD)
                 .gate(wardedArcanaGate)
                 .unlockedBy("has", has(Items.GOLD_INGOT))
                 .save(output);
@@ -572,6 +573,10 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .define('T', TTItems.TALLOW)
                 .unlockedBy("has", has(TTItems.TALLOW))
                 .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, TTItems.TALLOW, 9)
+                .requires(TTItems.TALLOW_BLOCK)
+                .unlockedBy("has", has(TTItems.TALLOW_BLOCK))
+                .save(output, TTIds.rl("tallow_from_tallow_block"));
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, TTItems.ITEM_GRATE)
                 .pattern("#")
                 .pattern("H")
@@ -941,7 +946,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                         Ingredient.of(TTItems.THAUMIUM_AXE.get()))
                 .component(crystal(TTAspects.AQUA))
                 .component(crystal(TTAspects.AQUA))
-                .component(Ingredient.of(TTItemTags.NUGGETS_QUARTZ))
+                .component(Ingredient.of(TTItems.RARE_EARTH))
                 .component(Ingredient.of(TTItemTags.PLANKS_GREATWOOD))
                 .aspect(TTAspects.AQUA, 60)
                 .aspect(TTAspects.HERBA, 30)
@@ -958,7 +963,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                         Ingredient.of(TTItems.THAUMIUM_PICKAXE.get()))
                 .component(crystal(TTAspects.IGNIS))
                 .component(crystal(TTAspects.IGNIS))
-                .component(Ingredient.of(TTItemTags.NUGGETS_QUARTZ))
+                .component(Ingredient.of(TTItems.RARE_EARTH))
                 .component(Ingredient.of(TTItemTags.PLANKS_GREATWOOD))
                 .aspect(TTAspects.IGNIS, 30)
                 .aspect(TTAspects.METALLUM, 30)
@@ -974,7 +979,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                         Ingredient.of(TTItems.THAUMIUM_SWORD.get()))
                 .component(crystal(TTAspects.AER))
                 .component(crystal(TTAspects.AER))
-                .component(Ingredient.of(TTItemTags.NUGGETS_QUARTZ))
+                .component(Ingredient.of(TTItems.RARE_EARTH))
                 .component(Ingredient.of(TTItemTags.PLANKS_GREATWOOD))
                 .aspect(TTAspects.AER, 30)
                 .aspect(TTAspects.AVERSIO, 30)
@@ -990,7 +995,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                         Ingredient.of(TTItems.THAUMIUM_SHOVEL.get()))
                 .component(crystal(TTAspects.TERRA))
                 .component(crystal(TTAspects.TERRA))
-                .component(Ingredient.of(TTItemTags.NUGGETS_QUARTZ))
+                .component(Ingredient.of(TTItems.RARE_EARTH))
                 .component(Ingredient.of(TTItemTags.PLANKS_GREATWOOD))
                 .aspect(TTAspects.TERRA, 60)
                 .aspect(TTAspects.FABRICO, 30)
@@ -1005,7 +1010,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                         Ingredient.of(TTItems.THAUMIUM_HOE.get()))
                 .component(crystal(TTAspects.ORDO))
                 .component(crystal(TTAspects.PERDITIO))
-                .component(Ingredient.of(TTItemTags.NUGGETS_QUARTZ))
+                .component(Ingredient.of(TTItems.RARE_EARTH))
                 .component(Ingredient.of(TTItemTags.PLANKS_GREATWOOD))
                 .aspect(TTAspects.HERBA, 30)
                 .aspect(TTAspects.ORDO, 30)
@@ -1458,7 +1463,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .pattern(" G ")
                 .define('G', Tags.Items.GLASS_PANES)
                 .define('B', TTItemTags.PLATES_BRASS)
-                .define('S', TTItemTags.NUGGETS_QUICKSILVER)
+                .define('S', TTItems.RARE_EARTH)
                 .gate(gate("base_alchemy"))
                 .unlockedBy("has", has(TTItemTags.PLATES_BRASS))
                 .save(output);
@@ -1509,13 +1514,13 @@ public final class TTRecipeProvider extends RecipeProvider {
                         aspects,
                         RecipeCategory.MISC,
                         new ItemStack(TTItems.SANITY_SOAP.get()),
-                        Ingredient.of(Items.ROTTEN_FLESH))
+                        Ingredient.of(TTItems.FLESH_BLOCK))
                 .aspect(TTAspects.COGNITIO, 75)
                 .aspect(TTAspects.ALIENIS, 50)
                 .aspect(TTAspects.ORDO, 75)
                 .aspect(TTAspects.VICTUS, 50)
                 .gate(gate("sane_soap"))
-                .unlockedBy("has", has(Items.ROTTEN_FLESH))
+                .unlockedBy("has", has(TTItems.FLESH_BLOCK))
                 .save(output);
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, TTItems.TRIPLE_MEAT_TREAT)
@@ -1869,6 +1874,13 @@ public final class TTRecipeProvider extends RecipeProvider {
         clusterRecipe(TTItems.CLUSTER_LEAD, TTItemTags.ORES_LEAD);
         clusterRecipe(TTItems.CLUSTER_CINNABAR, TTItemTags.RAW_MATERIALS_CINNABAR);
         clusterRecipe(TTItems.CLUSTER_QUARTZ, Tags.Items.ORES_QUARTZ);
+        clusterRecipe(TTItems.CLUSTER_IRON, Tags.Items.ORES_IRON, "iron_from_ore");
+        clusterRecipe(TTItems.CLUSTER_GOLD, Tags.Items.ORES_GOLD, "gold_from_ore");
+        clusterRecipe(TTItems.CLUSTER_COPPER, Tags.Items.ORES_COPPER, "copper_from_ore");
+        clusterRecipe(TTItems.CLUSTER_TIN, TTItemTags.RAW_MATERIALS_TIN, "tin_from_raw");
+        clusterRecipe(TTItems.CLUSTER_SILVER, TTItemTags.RAW_MATERIALS_SILVER, "silver_from_raw");
+        clusterRecipe(TTItems.CLUSTER_LEAD, TTItemTags.RAW_MATERIALS_LEAD, "lead_from_raw");
+        clusterRecipe(TTItems.CLUSTER_CINNABAR, TTItemTags.ORES_CINNABAR, "cinnabar_from_ore");
 
         transmutationRecipe(Items.IRON_NUGGET, Tags.Items.NUGGETS_IRON)
                 .aspect(TTAspects.METALLUM, 7)
@@ -1896,13 +1908,25 @@ public final class TTRecipeProvider extends RecipeProvider {
     }
 
     private void clusterRecipe(ItemLike cluster, TagKey<Item> oreTag) {
+        clusterBuilder(cluster, oreTag).save(output.withConditions(new NotCondition(new TagEmptyCondition(oreTag))));
+    }
+
+    private void clusterRecipe(ItemLike cluster, TagKey<Item> oreTag, String name) {
+        clusterBuilder(cluster, oreTag)
+                .save(
+                        output.withConditions(new NotCondition(new TagEmptyCondition(oreTag))),
+                        TTIds.MODID + ":crucible/cluster_" + name);
+    }
+
+    private CrucibleRecipeBuilder clusterBuilder(ItemLike cluster, TagKey<Item> oreTag) {
         HolderLookup<IAspect> aspects = registries.lookupOrThrow(IAspect.REGISTRY_KEY);
-        new CrucibleRecipeBuilder(aspects, RecipeCategory.MISC, new ItemStack(cluster.asItem()), Ingredient.of(oreTag))
+        CrucibleRecipeBuilder builder = new CrucibleRecipeBuilder(
+                        aspects, RecipeCategory.MISC, new ItemStack(cluster.asItem()), Ingredient.of(oreTag))
                 .aspect(TTAspects.METALLUM, 5)
                 .aspect(TTAspects.ORDO, 5)
-                .gate(gate("metal_purification"))
-                .unlockedBy("has", has(oreTag))
-                .save(output.withConditions(new NotCondition(new TagEmptyCondition(oreTag))));
+                .gate(gate("metal_purification"));
+        builder.unlockedBy("has", has(oreTag));
+        return builder;
     }
 
     private CrucibleRecipeBuilder transmutationRecipe(ItemLike result, TagKey<Item> catalyst) {
@@ -2006,9 +2030,9 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .define('C', TTItemTags.PLATES_VOID_METAL)
                 .define('F', TTItems.ADVANCED_ALCHEMICAL_CONSTRUCT)
                 .define('P', TTItemTags.PLATES_BRASS)
-                .define('R', TTItems.SMELTER_THAUMIUM)
+                .define('R', TTItems.SMELTER_BASIC)
                 .gate(gate("essentia_smelter_void"))
-                .unlockedBy("has", has(TTItems.SMELTER_THAUMIUM))
+                .unlockedBy("has", has(TTItems.SMELTER_BASIC))
                 .save(output);
 
         arcaneShaped(new ItemStack(TTItems.JAR_NORMAL.get()), 5)
@@ -2746,12 +2770,12 @@ public final class TTRecipeProvider extends RecipeProvider {
                         aspects,
                         RecipeCategory.MISC,
                         new ItemStack(TTItems.EVERFULL_URN.get()),
-                        Ingredient.of(Items.DECORATED_POT))
+                        Ingredient.of(Items.FLOWER_POT))
                 .aspect(TTAspects.AQUA, 30)
                 .aspect(TTAspects.FABRICO, 10)
                 .aspect(TTAspects.TERRA, 10)
                 .gate(gate("everfull_urn"))
-                .unlockedBy("has", has(Items.DECORATED_POT))
+                .unlockedBy("has", has(Items.FLOWER_POT))
                 .save(output);
 
         arcaneShaped(new ItemStack(TTItems.VIS_GENERATOR.get()), 25)
@@ -2761,7 +2785,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .pattern("EPE")
                 .pattern("WRW")
                 .define('R', TTItems.VIS_RESONATOR)
-                .define('E', TTItemTags.NUGGETS_BRASS)
+                .define('E', TTItems.RARE_EARTH)
                 .define('S', Tags.Items.DUSTS_REDSTONE)
                 .define('P', Items.PISTON)
                 .define('W', ItemTags.PLANKS)
@@ -2904,7 +2928,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .define('B', TTItems.STONE_ARCANE)
                 .define('M', TTItems.MECHANISM_COMPLEX)
                 .define('V', TTItems.VIS_RESONATOR)
-                .define('I', TTItemTags.PLATES_IRON)
+                .define('I', TTItems.INLAY)
                 .gate(gate("infusion_stable"))
                 .unlockedBy("has", has(TTItems.VIS_RESONATOR))
                 .save(output);
@@ -3411,7 +3435,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                         RecipeCategory.MISC,
                         new ItemStack(TTItems.VERDANT_CHARM.get()),
                         Ingredient.of(TTItems.AMULET_FANCY.get()))
-                .component(Ingredient.of(TTItemTags.NUGGETS_QUICKSILVER))
+                .component(Ingredient.of(TTItems.RARE_EARTH))
                 .component(crystal(TTAspects.VICTUS))
                 .component(Ingredient.of(Tags.Items.BUCKETS_MILK))
                 .component(crystal(TTAspects.HERBA))
@@ -3745,7 +3769,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 new DustTriggerMultiblockRecipe(
                         TTIds.rl("advanced_alchemical_furnace"),
                         new ItemStack(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE.get().asItem()),
-                        Optional.of(gate("essentia_smelter_void"))));
+                        Optional.of(gate("advanced_alchemical_furnace"))));
         dustTrigger(
                 "infernal_furnace",
                 new DustTriggerMultiblockRecipe(
