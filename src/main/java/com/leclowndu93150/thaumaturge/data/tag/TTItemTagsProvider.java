@@ -356,6 +356,12 @@ public final class TTItemTagsProvider extends ItemTagsProvider {
                         TTItems.VOID_PICKAXE.get(),
                         TTItems.ELEMENTAL_PICKAXE.get(),
                         TTItems.PRIMAL_CRUSHER.get());
+        tag(ItemTags.CLUSTER_MAX_HARVESTABLES)
+                .add(
+                        TTItems.THAUMIUM_PICKAXE.get(),
+                        TTItems.VOID_PICKAXE.get(),
+                        TTItems.ELEMENTAL_PICKAXE.get(),
+                        TTItems.PRIMAL_CRUSHER.get());
         tag(ItemTags.AXES).add(TTItems.THAUMIUM_AXE.get(), TTItems.VOID_AXE.get(), TTItems.ELEMENTAL_AXE.get());
         tag(ItemTags.SHOVELS)
                 .add(TTItems.THAUMIUM_SHOVEL.get(), TTItems.VOID_SHOVEL.get(), TTItems.ELEMENTAL_SHOVEL.get());
