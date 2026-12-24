@@ -46,7 +46,8 @@ public final class SpellSummaryPanel {
         this.notes = new SpellNotes(host);
     }
 
-    public void render(GuiGraphics graphics, FocalLayout layout, int top, InscriptionProgress progress, int mouseX, int mouseY) {
+    public void render(
+            GuiGraphics graphics, FocalLayout layout, int top, InscriptionProgress progress, int mouseX, int mouseY) {
         int x = layout.rightX0();
         int right = layout.rightX1();
         int y = top;

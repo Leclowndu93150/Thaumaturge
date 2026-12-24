@@ -24,8 +24,9 @@ public final class SpellNotes {
         int x = layout.rightX0();
         int start = Math.min(top, layout.bodyY1() - LINE_STEP);
         int room = layout.bodyY1() - start;
-        List<List<FormattedCharSequence>> wrapped =
-                notes.stream().map(note -> host.font().split(note.text(), FocalLayout.RIGHT_W - TEXT_X)).toList();
+        List<List<FormattedCharSequence>> wrapped = notes.stream()
+                .map(note -> host.font().split(note.text(), FocalLayout.RIGHT_W - TEXT_X))
+                .toList();
         int shown = fitting(wrapped, room);
         int y = start;
         for (int index = 0; index < shown; index++) {
@@ -34,7 +35,12 @@ public final class SpellNotes {
         if (shown == notes.size()) {
             return;
         }
-        draw(graphics, x, y, List.of(SpellText.moreNotes(notes.size() - shown).getVisualOrderText()), FocalColors.ERROR);
+        draw(
+                graphics,
+                x,
+                y,
+                List.of(SpellText.moreNotes(notes.size() - shown).getVisualOrderText()),
+                FocalColors.ERROR);
         if (FocalDraw.over(mouseX, mouseY, x, start, FocalLayout.RIGHT_W, room)) {
             host.tooltip(notes.stream().map(Note::text).toList(), mouseX, mouseY);
         }

@@ -146,7 +146,8 @@ public final class SpellText {
         if (check.missingLevels() > 0) {
             lines.add(gui("inscribe_xp_short", summary.xp(), check.missingLevels()));
         }
-        for (Map.Entry<ResourceKey<IAspect>, Integer> entry : check.missingCrystals().entrySet()) {
+        for (Map.Entry<ResourceKey<IAspect>, Integer> entry :
+                check.missingCrystals().entrySet()) {
             int needed = summary.crystals().getOrDefault(entry.getKey(), entry.getValue());
             lines.add(gui("inscribe_crystal_short", needed, aspectName(entry.getKey()), entry.getValue()));
         }
@@ -164,9 +165,7 @@ public final class SpellText {
                 .filter(SpellProblem::fatal)
                 .map(SpellProblem::message)
                 .findFirst();
-        return blocker.isPresent()
-                ? blocker
-                : missing(summary, check).stream().findFirst();
+        return blocker.isPresent() ? blocker : missing(summary, check).stream().findFirst();
     }
 
     public static Component noRoom(ResourceKey<SpellPart> part, int slots) {

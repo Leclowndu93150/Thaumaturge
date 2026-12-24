@@ -20,7 +20,9 @@ public final class SpellLimits {
     public static Trimmed trim(Spell spell, HolderLookup.Provider registries) {
         Trimmer trimmer = new Trimmer(registries);
         List<SpellNode> kept = trimmer.keep(spell.root().children());
-        return trimmer.ignored.isEmpty() ? new Trimmed(spell, List.of()) : new Trimmed(spell.withRoot(spell.root().withChildren(kept)), trimmer.ignored);
+        return trimmer.ignored.isEmpty()
+                ? new Trimmed(spell, List.of())
+                : new Trimmed(spell.withRoot(spell.root().withChildren(kept)), trimmer.ignored);
     }
 
     static boolean spreadsAim(SpellNode spreader, HolderLookup.Provider registries) {
@@ -32,7 +34,9 @@ public final class SpellLimits {
         if (part.isEmpty() || part.get().kind() == SpellPartKind.EFFECT) {
             return false;
         }
-        return part.get().kind() == SpellPartKind.DELIVERY ? part.get().behavior().aimed() : spreadsAim(node, registries);
+        return part.get().kind() == SpellPartKind.DELIVERY
+                ? part.get().behavior().aimed()
+                : spreadsAim(node, registries);
     }
 
     public record Trimmed(Spell spell, List<ResourceKey<SpellPart>> ignored) {

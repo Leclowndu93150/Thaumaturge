@@ -164,7 +164,9 @@ public final class SpellTextEn {
         add.accept(problem + "hidden_part", "%s cannot be inscribed");
         add.accept(problem + "repeated", "Too many %1$s parts: a spell takes %2$s at most");
         add.accept(problem + "spread_conflict", "%1$s cannot be combined with %2$s");
-        add.accept(problem + "spread_needs_delivery", "%s has to come before an aimed delivery, such as Bolt or Projectile");
+        add.accept(
+                problem + "spread_needs_delivery",
+                "%s has to come before an aimed delivery, such as Bolt or Projectile");
         add.accept(problem + "part_locked", "%s needs the research %s");
         add.accept(problem + "too_many_children", "%s can lead to %s parts at most");
         add.accept(problem + "empty_branch", "A branch is empty: fill it or remove the split");

@@ -117,7 +117,8 @@ public final class InfusionMatrixRenderer implements BlockEntityRenderer<BlockEn
                     poseStack.mulPose(Axis.YP.rotationDegrees(quarterTurn(index, InfusionMatrixRenderMath.SALT_Y)));
                     poseStack.mulPose(Axis.ZP.rotationDegrees(quarterTurn(index, InfusionMatrixRenderMath.SALT_Z)));
                     poseStack.scale(CUBE_SCALE, CUBE_SCALE, CUBE_SCALE);
-                    renderCube(poseStack, buffers, type, glowType, light, animationTime, startUp, craftBlend, index + 1);
+                    renderCube(
+                            poseStack, buffers, type, glowType, light, animationTime, startUp, craftBlend, index + 1);
                     poseStack.popPose();
                 }
             }

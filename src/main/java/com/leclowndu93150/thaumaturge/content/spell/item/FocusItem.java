@@ -54,7 +54,8 @@ public class FocusItem extends Item {
                 break;
             }
         }
-        List<ResourceKey<SpellPart>> ignored = SpellLimits.trim(spell, registries).ignored();
+        List<ResourceKey<SpellPart>> ignored =
+                SpellLimits.trim(spell, registries).ignored();
         if (!ignored.isEmpty()) {
             builder.accept(SpellText.ignored(ignored));
         }

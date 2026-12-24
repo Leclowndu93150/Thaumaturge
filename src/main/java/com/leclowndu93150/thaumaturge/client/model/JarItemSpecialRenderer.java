@@ -68,12 +68,7 @@ public final class JarItemSpecialRenderer extends BlockEntityWithoutLevelRendere
         var filter = filterKey == null ? null : Aspects.resolve(Minecraft.getInstance().level, filterKey);
         if (filter != null) {
             JarRenderer.submitFilterLabel(
-                    Direction.SOUTH,
-                    filter.value().texture(),
-                    BlockPos.ZERO,
-                    poseStack,
-                    buffers,
-                    light);
+                    Direction.SOUTH, filter.value().texture(), BlockPos.ZERO, poseStack, buffers, light);
         }
     }
 
