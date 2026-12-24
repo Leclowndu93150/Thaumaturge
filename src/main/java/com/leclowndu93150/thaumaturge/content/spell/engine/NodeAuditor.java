@@ -26,6 +26,7 @@ final class NodeAuditor {
     private final @Nullable Player player;
     private final SpellProblemLog log;
     private final SpellTally tally;
+    private @Nullable ResourceKey<SpellPart> spreader;
 
     NodeAuditor(HolderLookup.Provider registries, @Nullable Player player, SpellProblemLog log, SpellTally tally) {
         this.registries = registries;
@@ -60,6 +61,7 @@ final class NodeAuditor {
         }
         SpellPart part = found.get();
         checkPlacement(node, part);
+        checkSpread(node, part);
         if (part.kind() == SpellPartKind.EFFECT) {
             tally.markEffect();
         }
@@ -78,6 +80,20 @@ final class NodeAuditor {
             log.blockerAt(node, "misplaced_origin");
         } else if (part.hidden()) {
             log.blockerAt(node, "hidden_part", SpellText.partName(node.part()));
+        }
+    }
+
+    private void checkSpread(SpellNode node, SpellPart part) {
+        if (!part.behavior().spreads()) {
+            return;
+        }
+        if (spreader == null) {
+            spreader = node.part();
+        } else if (!spreader.equals(node.part())) {
+            log.blockerAt(node, "spread_conflict", SpellText.partName(node.part()), SpellText.partName(spreader));
+        }
+        if (!SpellLimits.spreadsAim(node, registries)) {
+            log.blockerAt(node, "spread_needs_delivery", SpellText.partName(node.part()));
         }
     }
 

@@ -149,9 +149,9 @@ public final class SpellPartBootstrap {
     }
 
     private static void modifiers(BootstrapContext<SpellPart> ctx) {
-        levelled(change(SpellStats.POWER, StatChange.Operation.MULTIPLY, 1.0F, 0.25F, true), 3.0F).glyph("potency").complexity(3).aspect(TTAspects.POTENTIA).research("focus_amplify").register(ctx,
+        levelled(change(SpellStats.POWER, StatChange.Operation.MULTIPLY, 1.0F, 0.25F, true), 3.0F).glyph("potency").complexity(3).aspect(TTAspects.POTENTIA).research("focus_amplify").max(1).register(ctx,
                 TTSpellParts.AMPLIFY);
-        levelled(change(SpellStats.DURATION, StatChange.Operation.MULTIPLY, 1.0F, 0.5F, true), 2.0F).glyph("lingering").complexity(2).aspect(TTAspects.VINCULUM).research("focus_amplify").register(ctx,
+        levelled(change(SpellStats.DURATION, StatChange.Operation.MULTIPLY, 1.0F, 0.5F, true), 2.0F).glyph("lingering").complexity(2).aspect(TTAspects.VINCULUM).research("focus_amplify").max(1).register(ctx,
                 TTSpellParts.EXTEND);
         levelled(change(SpellStats.RADIUS, StatChange.Operation.ADD, 0.0F, 1.0F, true), 3.0F).glyph("spread").complexity(3).aspect(TTAspects.AER).research("focus_amplify").register(ctx,
                 TTSpellParts.WIDEN);
@@ -166,7 +166,7 @@ public final class SpellPartBootstrap {
         PartBuilder.of(new StatModifier(List.of(change(SpellStats.SILK_TOUCH, StatChange.Operation.SET, 1.0F, 0.0F, false)))).glyph("silk").color(MODIFIER).complexity(4).aspect(TTAspects.INSTRUMENTUM)
                 .research("focus_silk").register(ctx, TTSpellParts.SILK_TOUCH);
         PartBuilder.of(new StatModifier(List.of(change(SpellStats.SPEED, StatChange.Operation.MULTIPLY, 1.5F, 0.0F, false)))).glyph("quicken").color(MODIFIER).complexity(2).cooldownMultiplier(0.8F)
-                .aspect(TTAspects.MOTUS).research("focus_amplify").register(ctx, TTSpellParts.QUICKEN);
+                .aspect(TTAspects.MOTUS).research("focus_amplify").max(1).register(ctx, TTSpellParts.QUICKEN);
         PartBuilder.of(new StatModifier(List.of(change(SpellStats.POWER, StatChange.Operation.MULTIPLY, 0.85F, 0.0F, false)))).glyph("frugal").color(MODIFIER).complexity(1).visMultiplier(0.7F)
                 .aspect(TTAspects.ORDO).research("focus_amplify").max(1).register(ctx, TTSpellParts.EFFICIENT);
         PartBuilder.of(new ScatterModifier(2.0F)).glyph("scatter").color(MODIFIER).complexity(2).aspect(TTAspects.PERMUTATIO).research("focus_scatter").max(1).setting("forks", 2, 8, 1, 3, 1.0F)

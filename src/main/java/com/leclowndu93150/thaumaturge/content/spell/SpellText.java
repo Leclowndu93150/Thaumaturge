@@ -132,6 +132,14 @@ public final class SpellText {
         return Component.translatable("gui.thaumaturge.focal_manipulator." + key, args);
     }
 
+    public static Component ignored(List<ResourceKey<SpellPart>> parts) {
+        MutableComponent names = partName(parts.getFirst());
+        for (ResourceKey<SpellPart> part : parts.subList(1, parts.size())) {
+            names = Component.translatable("tooltip.thaumaturge.list", names, partName(part));
+        }
+        return Component.translatable(TOOLTIP + "ignored", names).withStyle(ChatFormatting.GOLD);
+    }
+
     public static Component invalid() {
         return Component.translatable(TOOLTIP + "invalid").withStyle(ChatFormatting.RED);
     }
