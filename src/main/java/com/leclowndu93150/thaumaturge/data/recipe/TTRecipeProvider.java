@@ -3765,6 +3765,12 @@ public final class TTRecipeProvider extends RecipeProvider {
                         new ItemStack(TTBlocks.GOLEM_BUILDER.get().asItem()),
                         Optional.of(gate("mind_clockwork"))));
         dustTrigger(
+                "golem_press_mirrored",
+                new DustTriggerMultiblockRecipe(
+                        TTIds.rl("golem_press_mirrored"),
+                        new ItemStack(TTBlocks.GOLEM_BUILDER.get().asItem()),
+                        Optional.of(gate("mind_clockwork"))));
+        dustTrigger(
                 "advanced_alchemical_furnace",
                 new DustTriggerMultiblockRecipe(
                         TTIds.rl("advanced_alchemical_furnace"),
