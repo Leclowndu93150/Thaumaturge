@@ -16,5 +16,6 @@ public final class TTDamageTypeBootstrap {
         context.register(TTDamageTypes.SWARM, new DamageType("thaumaturge.swarm", DamageScaling.WHEN_CAUSED_BY_LIVING_NON_PLAYER, 0.1F, DamageEffects.HURT));
         context.register(TTDamageTypes.DISSOLVE, new DamageType("thaumaturge.dissolve", DamageScaling.WHEN_CAUSED_BY_LIVING_NON_PLAYER, 0.0F, DamageEffects.HURT));
         context.register(TTDamageTypes.FOCUS_FIRE, new DamageType("thaumaturge.focus_fire", DamageScaling.WHEN_CAUSED_BY_LIVING_NON_PLAYER, 0.1F, DamageEffects.BURNING));
+        context.register(TTDamageTypes.FOCUS_FROST, new DamageType("thaumaturge.focus_frost", DamageScaling.WHEN_CAUSED_BY_LIVING_NON_PLAYER, 0.1F, DamageEffects.HURT));
     }
 }

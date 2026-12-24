@@ -49,7 +49,7 @@ public final class AffinityBootstrap {
                 List.of(new DamageAction(TTDamageTypes.FOCUS_FIRE, 3.0F, 1.0F, 1.0F, false), new IgniteAction(1.0F, 2.0F)), List.of(new PlaceBlockAction(Blocks.FIRE.defaultBlockState(), 0.5F, true)),
                 List.of(effect(MobEffects.FIRE_RESISTANCE, 5, 5, 0.0F, 0.0F, 0)));
         register(ctx, TTAspects.GELUM, "frost", 0, "focus_elemental", sound(SoundEvents.POWDER_SNOW_BREAK),
-                List.of(new DamageAction(DamageTypes.FREEZE, 3.0F, 1.0F, 1.0F, false), new FreezeAction(0.0F, SECOND), effect(MobEffects.SLOWNESS, 0, 0.5F, 0.0F, 0.3F, 2)),
+                List.of(new DamageAction(TTDamageTypes.FOCUS_FROST, 3.0F, 1.0F, 1.0F, false), new FreezeAction(0.0F, SECOND), effect(MobEffects.SLOWNESS, 0, 0.5F, 0.0F, 0.3F, 2)),
                 List.of(new FreezeWaterAction(0.0F, 1.5F, 8.0F)), List.of());
         register(ctx, TTAspects.AER, "gust", 0, "focus_elemental", TTSounds.WIND, List.of(new KnockbackAction(0.6F, 0.25F, 0.35F, false)), List.of(new WindBurstAction(1.0F, 0.4F, 3.0F)),
                 List.of(effect(MobEffects.SLOW_FALLING, 5, 5, 0.0F, 0.0F, 0), effect(MobEffects.JUMP_BOOST, 5, 5, 0.0F, 0.5F, 2)));
