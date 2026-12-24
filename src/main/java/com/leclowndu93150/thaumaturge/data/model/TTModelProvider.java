@@ -527,7 +527,7 @@ public final class TTModelProvider implements DataProvider {
         modelOutput.accept(TTIds.rl("item/flux_scrubber"), () -> fluxScrubberModel(false));
     }
 
-    private static JsonObject fluxScrubberModel(boolean hideTip) {
+    private static JsonObject fluxScrubberModel(boolean onWall) {
         JsonObject model = new JsonObject();
         model.addProperty("parent", "minecraft:block/block");
         model.addProperty("loader", "thaumaturge:mesh");
@@ -535,18 +535,24 @@ public final class TTModelProvider implements DataProvider {
         model.addProperty("model", "thaumaturge:models/mesh/flux_scrubber.ttmesh");
 
         JsonObject textures = new JsonObject();
-        textures.addProperty("texture0", "thaumaturge:block/flux_scrubber");
+        textures.addProperty("legacy", "thaumaturge:block/flux_scrubber");
         textures.addProperty("particle", "thaumaturge:block/al_furnace_side");
         model.add("textures", textures);
         model.addProperty("render_type", "minecraft:cutout");
         model.addProperty("flip_v", true);
 
         JsonObject transform = new JsonObject();
-        transform.add("translation", floatTriple(0, 0, -0.5F));
-        transform.addProperty("origin", "corner");
+        if (onWall) {
+            transform.add("translation", floatTriple(0, 0, -0.5F));
+            transform.addProperty("origin", "corner");
+        } else {
+            transform.add("translation", floatTriple(0, -0.5F, 0));
+            transform.add("rotation", floatTriple(-90, 0, 0));
+            transform.addProperty("origin", "center");
+        }
         model.add("transform", transform);
 
-        if (hideTip) {
+        if (onWall) {
             JsonObject visibility = new JsonObject();
             visibility.addProperty("Tip", false);
             model.add("visibility", visibility);
