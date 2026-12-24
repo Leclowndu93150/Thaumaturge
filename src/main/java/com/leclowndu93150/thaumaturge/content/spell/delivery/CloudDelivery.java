@@ -23,6 +23,11 @@ public final class CloudDelivery extends AbstractCarrierDelivery {
     }
 
     @Override
+    public boolean aimed() {
+        return false;
+    }
+
+    @Override
     protected void launch(CastContext ctx, LivingEntity caster, CarrierPayload payload, SpellTarget origin) {
         float radius = Math.min(
                 MAX_RADIUS, Math.max(1, ctx.setting(RADIUS)) + ctx.state().get(SpellStats.RADIUS));

@@ -162,9 +162,9 @@ public final class SpellTextEn {
         add.accept(problem + "unknown_part", "Unknown part %s");
         add.accept(problem + "misplaced_origin", "The caster can only be the root");
         add.accept(problem + "hidden_part", "%s cannot be inscribed");
-        add.accept(problem + "repeated", "%s at most %s times");
-        add.accept(problem + "spread_conflict", "Fan and Scatter cannot be combined");
-        add.accept(problem + "spread_needs_delivery", "%s must lead to a directional delivery before any effect");
+        add.accept(problem + "repeated", "Too many %1$s parts: a spell takes %2$s at most");
+        add.accept(problem + "spread_conflict", "%1$s cannot be combined with %2$s");
+        add.accept(problem + "spread_needs_delivery", "%s has to come before an aimed delivery, such as Bolt or Projectile");
         add.accept(problem + "part_locked", "%s needs %s");
         add.accept(problem + "too_many_children", "%s holds at most %s");
         add.accept(problem + "empty_branch", "A branch is empty");
@@ -181,6 +181,7 @@ public final class SpellTextEn {
         add.accept(tooltip + "complexity", "Complexity %s of %s");
         add.accept(tooltip + "node_complexity", "Complexity %s");
         add.accept(tooltip + "invalid", "Unstable spell");
+        add.accept(tooltip + "ignored", "Extra parts have no effect: %s");
         add.accept(tooltip + "blank", "No spell inscribed");
         add.accept(tooltip + "empty_slot", "Empty slot");
         add.accept(tooltip + "remove_hint", "Right-click to remove");

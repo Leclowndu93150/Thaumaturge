@@ -53,6 +53,8 @@ public final class SpellAnalyzer {
     private int repeats;
     private boolean hasEffect;
 
+    private @Nullable ResourceKey<SpellPart> spreader;
+
     private SpellAnalyzer(HolderLookup.Provider registries, @Nullable Player player) {
         this.registries = registries;
         this.player = player;
@@ -109,17 +111,7 @@ public final class SpellAnalyzer {
             return;
         }
         SpellPart part = found.get();
-        if (node.part().equals(TTSpellParts.FAN) || node.part().equals(TTSpellParts.SCATTER)) {
-            ResourceKey<SpellPart> other =
-                    node.part().equals(TTSpellParts.FAN) ? TTSpellParts.SCATTER : TTSpellParts.FAN;
-            if (occurrences.containsKey(other)) {
-                problems.add(SpellProblem.at(node, SpellText.problem("spread_conflict"), true));
-            }
-            if (!node.children().stream().allMatch(this::leadsToDelivery)) {
-                problems.add(SpellProblem.at(
-                        node, SpellText.problem("spread_needs_delivery", SpellText.partName(node.part())), true));
-            }
-        }
+        checkSpread(node, part);
         if (node.part().equals(Spell.ORIGIN)) {
             problems.add(SpellProblem.at(node, SpellText.problem("misplaced_origin"), true));
         } else if (part.hidden()) {
@@ -179,14 +171,22 @@ public final class SpellAnalyzer {
         }
     }
 
-    private boolean leadsToDelivery(SpellNode node) {
-        Optional<SpellPart> part = Spells.part(registries, node.part());
-        if (part.isEmpty()) return false;
-        if (part.get().kind() == SpellPartKind.DELIVERY) {
-            return !node.part().equals(TTSpellParts.CLOUD) && !node.part().equals(TTSpellParts.SPRITE);
+    private void checkSpread(SpellNode node, SpellPart part) {
+        if (!part.behavior().spreads()) {
+            return;
         }
-        if (part.get().kind() == SpellPartKind.EFFECT) return false;
-        return node.children().stream().allMatch(this::leadsToDelivery);
+        if (spreader == null) {
+            spreader = node.part();
+        } else if (!spreader.equals(node.part())) {
+            problems.add(SpellProblem.at(
+                    node,
+                    SpellText.problem("spread_conflict", SpellText.partName(node.part()), SpellText.partName(spreader)),
+                    true));
+        }
+        if (!SpellLimits.spreadsAim(node, registries)) {
+            problems.add(SpellProblem.at(
+                    node, SpellText.problem("spread_needs_delivery", SpellText.partName(node.part())), true));
+        }
     }
 
     private void checkAspect(SpellNode node, SpellPart part) {

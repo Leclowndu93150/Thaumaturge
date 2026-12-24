@@ -69,4 +69,27 @@ public interface SpellBehavior {
     default int repeats(ToIntFunction<String> settings) {
         return 0;
     }
+
+    /**
+     * Whether the node multiplies the targets it passes on by turning their directions, like a fan
+     * or a scatter. A spell holds at most one kind of spreading part, and the part has to lead to a
+     * delivery that is {@link #aimed()}.
+     *
+     * @return true for spreading parts, false by default
+     * @since 1.2.0
+     */
+    default boolean spreads() {
+        return false;
+    }
+
+    /**
+     * Whether a delivery follows the direction of the targets handed to it. Only read for parts of
+     * kind {@link SpellPartKind#DELIVERY}.
+     *
+     * @return false for deliveries that ignore direction, true by default
+     * @since 1.2.0
+     */
+    default boolean aimed() {
+        return true;
+    }
 }

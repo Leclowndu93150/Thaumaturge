@@ -39,7 +39,7 @@ public final class SpellCasting {
 
     public static InteractionResult use(
             Level level, Player player, InteractionHand hand, ItemStack wand, ItemStack focus) {
-        Spell spell = Spells.spellOf(focus);
+        Spell spell = FocusItems.castable(focus, level.registryAccess());
         if (spell == null || CasterManager.isOnCooldown(player)) {
             return InteractionResult.PASS;
         }
@@ -67,7 +67,7 @@ public final class SpellCasting {
     }
 
     public static void tick(ServerLevel level, Player player, ItemStack wand, ItemStack focus, int usedTicks) {
-        Spell spell = Spells.spellOf(focus);
+        Spell spell = FocusItems.castable(focus, level.registryAccess());
         if (spell == null || spell.style() != CastStyle.CHANNELED || usedTicks <= 0) {
             return;
         }
@@ -84,7 +84,7 @@ public final class SpellCasting {
     }
 
     public static void release(ServerLevel level, Player player, ItemStack wand, ItemStack focus, int usedTicks) {
-        Spell spell = Spells.spellOf(focus);
+        Spell spell = FocusItems.castable(focus, level.registryAccess());
         if (spell == null || spell.style() != CastStyle.CHARGED) {
             return;
         }

@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.api.spell.FocusTier;
 import com.leclowndu93150.thaumaturge.api.spell.Spell;
 import com.leclowndu93150.thaumaturge.api.spell.SpellSummary;
 import com.leclowndu93150.thaumaturge.api.spell.Spells;
+import com.leclowndu93150.thaumaturge.content.spell.engine.SpellLimits;
 import com.leclowndu93150.thaumaturge.content.wands.WandEconomy;
 import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
 import java.util.Map;
@@ -35,9 +36,14 @@ public final class FocusItems {
         return Spells.spellOf(focus);
     }
 
+    public static @Nullable Spell castable(ItemStack focus, HolderLookup.Provider registries) {
+        Spell spell = Spells.spellOf(focus);
+        return spell == null ? null : SpellLimits.trim(spell, registries).spell();
+    }
+
     public static Optional<SpellSummary> summary(
             ItemStack focus, HolderLookup.Provider registries, @Nullable Player player) {
-        Spell spell = Spells.spellOf(focus);
+        Spell spell = castable(focus, registries);
         if (spell == null) {
             return Optional.empty();
         }
