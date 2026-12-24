@@ -63,12 +63,20 @@ public final class GolemNavigationGameTests {
         stairs(helper, false, false, 3, false, true);
     }
 
-    @GameTest(templateNamespace = TTIds.MODID, template = "golem_navigation", batch = "collect-detour", timeoutTicks = 600)
+    @GameTest(
+            templateNamespace = TTIds.MODID,
+            template = "golem_navigation",
+            batch = "collect-detour",
+            timeoutTicks = 600)
     public static void collectsDirectlyAboveViaStairs(GameTestHelper helper) {
         stairs(helper, false, false, 3, false, true, true);
     }
 
-    @GameTest(templateNamespace = TTIds.MODID, template = "golem_navigation", batch = "saved-layout", timeoutTicks = 600)
+    @GameTest(
+            templateNamespace = TTIds.MODID,
+            template = "golem_navigation",
+            batch = "saved-layout",
+            timeoutTicks = 600)
     public static void collectsOnSavedPlatformLayout(GameTestHelper helper) {
         var level = helper.getLevel();
         for (int x = 1; x <= 6; x++)
@@ -145,77 +153,137 @@ public final class GolemNavigationGameTests {
         });
     }
 
-    @GameTest(templateNamespace = TTIds.MODID, template = "golem_navigation", batch = "world-stone-vanilla", timeoutTicks = 600)
+    @GameTest(
+            templateNamespace = TTIds.MODID,
+            template = "golem_navigation",
+            batch = "world-stone-vanilla",
+            timeoutTicks = 600)
     public static void worldStoneVanilla(GameTestHelper helper) {
         worldPlatform(helper, 0, false);
     }
 
-    @GameTest(templateNamespace = TTIds.MODID, template = "golem_navigation", batch = "world-stone-sublevel", timeoutTicks = 600)
+    @GameTest(
+            templateNamespace = TTIds.MODID,
+            template = "golem_navigation",
+            batch = "world-stone-sublevel",
+            timeoutTicks = 600)
     public static void worldStoneSublevel(GameTestHelper helper) {
         worldPlatform(helper, 0, true);
     }
 
-    @GameTest(templateNamespace = TTIds.MODID, template = "golem_navigation", batch = "world-gold-vanilla", timeoutTicks = 600)
+    @GameTest(
+            templateNamespace = TTIds.MODID,
+            template = "golem_navigation",
+            batch = "world-gold-vanilla",
+            timeoutTicks = 600)
     public static void worldGoldVanilla(GameTestHelper helper) {
         worldPlatform(helper, 1, false);
     }
 
-    @GameTest(templateNamespace = TTIds.MODID, template = "golem_navigation", batch = "world-gold-sublevel", timeoutTicks = 600)
+    @GameTest(
+            templateNamespace = TTIds.MODID,
+            template = "golem_navigation",
+            batch = "world-gold-sublevel",
+            timeoutTicks = 600)
     public static void worldGoldSublevel(GameTestHelper helper) {
         worldPlatform(helper, 1, true);
     }
 
-    @GameTest(templateNamespace = TTIds.MODID, template = "golem_navigation", batch = "world-purpur-vanilla", timeoutTicks = 600)
+    @GameTest(
+            templateNamespace = TTIds.MODID,
+            template = "golem_navigation",
+            batch = "world-purpur-vanilla",
+            timeoutTicks = 600)
     public static void worldPurpurVanilla(GameTestHelper helper) {
         worldPlatform(helper, 2, false);
     }
 
-    @GameTest(templateNamespace = TTIds.MODID, template = "golem_navigation", batch = "world-purpur-sublevel", timeoutTicks = 600)
+    @GameTest(
+            templateNamespace = TTIds.MODID,
+            template = "golem_navigation",
+            batch = "world-purpur-sublevel",
+            timeoutTicks = 600)
     public static void worldPurpurSublevel(GameTestHelper helper) {
         worldPlatform(helper, 2, true);
     }
 
-    @GameTest(templateNamespace = TTIds.MODID, template = "golem_navigation", batch = "world-tuff-vanilla", timeoutTicks = 600)
+    @GameTest(
+            templateNamespace = TTIds.MODID,
+            template = "golem_navigation",
+            batch = "world-tuff-vanilla",
+            timeoutTicks = 600)
     public static void worldTuffVanilla(GameTestHelper helper) {
         worldPlatform(helper, 3, false);
     }
 
-    @GameTest(templateNamespace = TTIds.MODID, template = "golem_navigation", batch = "world-tuff-sublevel", timeoutTicks = 600)
+    @GameTest(
+            templateNamespace = TTIds.MODID,
+            template = "golem_navigation",
+            batch = "world-tuff-sublevel",
+            timeoutTicks = 600)
     public static void worldTuffSublevel(GameTestHelper helper) {
         worldPlatform(helper, 3, true);
     }
 
-    @GameTest(templateNamespace = TTIds.MODID, template = "golem_navigation", batch = "world-diorite-vanilla", timeoutTicks = 600)
+    @GameTest(
+            templateNamespace = TTIds.MODID,
+            template = "golem_navigation",
+            batch = "world-diorite-vanilla",
+            timeoutTicks = 600)
     public static void worldDioriteVanilla(GameTestHelper helper) {
         worldPlatform(helper, 4, false);
     }
 
-    @GameTest(templateNamespace = TTIds.MODID, template = "golem_navigation", batch = "world-diorite-sublevel", timeoutTicks = 600)
+    @GameTest(
+            templateNamespace = TTIds.MODID,
+            template = "golem_navigation",
+            batch = "world-diorite-sublevel",
+            timeoutTicks = 600)
     public static void worldDioriteSublevel(GameTestHelper helper) {
         worldPlatform(helper, 4, true);
     }
 
-    @GameTest(templateNamespace = TTIds.MODID, template = "golem_navigation", batch = "world-diorite-offset", timeoutTicks = 600)
+    @GameTest(
+            templateNamespace = TTIds.MODID,
+            template = "golem_navigation",
+            batch = "world-diorite-offset",
+            timeoutTicks = 600)
     public static void worldDioriteOffset(GameTestHelper helper) {
         worldPlatform(helper, 4, true, 0.19, -0.16, 0);
     }
 
-    @GameTest(templateNamespace = TTIds.MODID, template = "golem_navigation", batch = "world-tuff-offset", timeoutTicks = 600)
+    @GameTest(
+            templateNamespace = TTIds.MODID,
+            template = "golem_navigation",
+            batch = "world-tuff-offset",
+            timeoutTicks = 600)
     public static void worldTuffOffset(GameTestHelper helper) {
         worldPlatform(helper, 3, true, -0.15, 0.18, 0);
     }
 
-    @GameTest(templateNamespace = TTIds.MODID, template = "golem_navigation", batch = "world-diorite-turned", timeoutTicks = 600)
+    @GameTest(
+            templateNamespace = TTIds.MODID,
+            template = "golem_navigation",
+            batch = "world-diorite-turned",
+            timeoutTicks = 600)
     public static void worldDioriteTurned(GameTestHelper helper) {
         worldPlatform(helper, 4, true, 0.13, 0.17, Math.PI / 2);
     }
 
-    @GameTest(templateNamespace = TTIds.MODID, template = "golem_navigation", batch = "world-tuff-repeated", timeoutTicks = 1800)
+    @GameTest(
+            templateNamespace = TTIds.MODID,
+            template = "golem_navigation",
+            batch = "world-tuff-repeated",
+            timeoutTicks = 1800)
     public static void worldTuffRepeated(GameTestHelper helper) {
         worldPlatform(helper, 3, true, -0.15, 0.18, 0, 4);
     }
 
-    @GameTest(templateNamespace = TTIds.MODID, template = "golem_navigation", batch = "world-diorite-repeated", timeoutTicks = 1800)
+    @GameTest(
+            templateNamespace = TTIds.MODID,
+            template = "golem_navigation",
+            batch = "world-diorite-repeated",
+            timeoutTicks = 1800)
     public static void worldDioriteRepeated(GameTestHelper helper) {
         worldPlatform(helper, 4, true, 0.13, 0.17, Math.PI / 2, 4);
     }

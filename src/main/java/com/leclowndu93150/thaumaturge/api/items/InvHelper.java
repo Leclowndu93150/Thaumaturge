@@ -16,6 +16,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -324,8 +325,7 @@ public final class InvHelper {
 
     /**
      * Removes the requested stack from adjacent inventories, excluding the top face.
-     * The operation is atomic and fails without mutation if the amount is unavailable or
-     * any required provider cannot be safely restored after a failed extraction.
+     * The operation is atomic and fails without mutation if the amount is unavailable.
      */
     public static boolean takeFromNeighbours(Level level, BlockPos pos, ItemStack wanted) {
         return !level.isClientSide() && takeFromSources(level, pos, null, false, wanted);
@@ -336,8 +336,10 @@ public final class InvHelper {
      * Each ingredient must be independently available from either the adjacent inventories or
      * the player. The complete draw is atomic across all ingredients.
      *
-     * <p>Simulation can inspect any item-handler provider. An executing draw fails closed if
-     * it would need to mutate a provider that does not implement {@link IItemHandlerModifiable}.
+     * <p>Only items a provider offers through a simulated extraction count as available.
+     * Providers that do not implement {@link IItemHandlerModifiable} are drawn from last. If one
+     * gives less than it offered, the draw fails and the items it already gave are returned to
+     * it, or dropped at the position when it no longer accepts them.
      */
     public static boolean takeFromNeighboursOrPlayer(
             Level level, BlockPos pos, Player player, boolean simulate, ItemStack... wanted) {
@@ -763,12 +765,6 @@ public final class InvHelper {
         if (simulate) {
             return true;
         }
-        for (PlannedHandlerDrain drain : handlerDrains) {
-            if (!(drain.handler() instanceof IItemHandlerModifiable)) {
-                return false;
-            }
-        }
-
         Map<IItemHandlerModifiable, HandlerSnapshotJournal> journals = new IdentityHashMap<>();
         try (Transaction transaction = Transaction.openRoot()) {
             PlayerInventoryJournal playerJournal = null;
@@ -776,14 +772,15 @@ public final class InvHelper {
                 playerJournal = new PlayerInventoryJournal(player.getInventory());
                 playerJournal.updateSnapshots(transaction);
             }
+            List<PlannedHandlerDrain> irreversibleDrains = new ArrayList<>();
             for (PlannedHandlerDrain drain : handlerDrains) {
-                IItemHandlerModifiable handler = (IItemHandlerModifiable) drain.handler();
+                if (!(drain.handler() instanceof IItemHandlerModifiable handler)) {
+                    irreversibleDrains.add(drain);
+                    continue;
+                }
                 HandlerSnapshotJournal journal = journals.computeIfAbsent(handler, HandlerSnapshotJournal::new);
                 journal.updateSnapshots(transaction);
-                ItemStack extracted = handler.extractItem(drain.slot(), drain.amount(), false);
-                if (extracted.isEmpty()
-                        || extracted.getCount() != drain.amount()
-                        || !ItemMatch.ITEM_OR_TAG.test(drain.wanted(), extracted)) {
+                if (!drain.isSatisfiedBy(handler.extractItem(drain.slot(), drain.amount(), false))) {
                     return false;
                 }
             }
@@ -796,9 +793,29 @@ public final class InvHelper {
                     }
                 }
             }
+            if (!drainIrreversible(level, pos, irreversibleDrains)) {
+                return false;
+            }
             transaction.commit();
             return true;
         }
+    }
+
+    private static boolean drainIrreversible(Level level, BlockPos pos, List<PlannedHandlerDrain> drains) {
+        List<ItemStack> taken = new ArrayList<>();
+        for (PlannedHandlerDrain drain : drains) {
+            ItemStack extracted = drain.handler().extractItem(drain.slot(), drain.amount(), false);
+            taken.add(extracted);
+            if (!drain.isSatisfiedBy(extracted)) {
+                for (int i = 0; i < taken.size(); i++) {
+                    ItemStack rejected =
+                            ItemHandlerHelper.insertItem(drains.get(i).handler(), taken.get(i), false);
+                    Block.popResource(level, pos, rejected);
+                }
+                return false;
+            }
+        }
+        return true;
     }
 
     private static void drainVirtualPlayer(List<ItemStack> stacks, ItemStack wanted, ItemMatch match, int amount) {
@@ -854,10 +871,22 @@ public final class InvHelper {
             }
             IItemHandler handler = handlerAt(level, neighbour, face.getOpposite());
             if (handler != null && seen.put(handler, Boolean.TRUE) == null) {
-                sources.add(new HandlerSource(handler, copyHandlerStacks(handler)));
+                sources.add(new HandlerSource(handler, offeredStacks(handler)));
             }
         }
         return sources;
+    }
+
+    private static List<ItemStack> offeredStacks(IItemHandler handler) {
+        List<ItemStack> stacks = new ArrayList<>(handler.getSlots());
+        for (int slot = 0; slot < handler.getSlots(); slot++) {
+            ItemStack held = handler.getStackInSlot(slot);
+            stacks.add(
+                    held.isEmpty()
+                            ? ItemStack.EMPTY
+                            : handler.extractItem(slot, held.getCount(), true).copy());
+        }
+        return stacks;
     }
 
     private static List<ItemStack> copyHandlerStacks(IItemHandler handler) {
@@ -870,7 +899,13 @@ public final class InvHelper {
 
     private record HandlerSource(IItemHandler handler, List<ItemStack> slots) {}
 
-    private record PlannedHandlerDrain(IItemHandler handler, int slot, ItemStack wanted, int amount) {}
+    private record PlannedHandlerDrain(IItemHandler handler, int slot, ItemStack wanted, int amount) {
+        private boolean isSatisfiedBy(ItemStack extracted) {
+            return !extracted.isEmpty()
+                    && extracted.getCount() == amount
+                    && ItemMatch.ITEM_OR_TAG.test(wanted, extracted);
+        }
+    }
 
     private record PlannedPlayerDrain(ItemStack wanted, int amount) {}
 

@@ -83,7 +83,13 @@ public final class SpellSummaryPanel {
                     ? SpellText.waitingForVis()
                     : SpellText.inscribing(Math.round(progress.done() * PERCENT));
             int color = progress.stalled() ? FocalColors.ERROR : FocalColors.AQUA;
-            notes.render(graphics, layout, y, List.of(new SpellNotes.Note(status, color, progress.stalled())), mouseX, mouseY);
+            notes.render(
+                    graphics,
+                    layout,
+                    y,
+                    List.of(new SpellNotes.Note(status, color, progress.stalled())),
+                    mouseX,
+                    mouseY);
             return;
         }
         notes.render(graphics, layout, y, notes(summary), mouseX, mouseY);
@@ -92,7 +98,8 @@ public final class SpellSummaryPanel {
     private List<SpellNotes.Note> notes(SpellSummary summary) {
         List<SpellNotes.Note> found = new ArrayList<>();
         for (SpellProblem problem : summary.problems()) {
-            found.add(new SpellNotes.Note(problem.message(), problem.fatal() ? FocalColors.ERROR : FocalColors.LABEL, true));
+            found.add(new SpellNotes.Note(
+                    problem.message(), problem.fatal() ? FocalColors.ERROR : FocalColors.LABEL, true));
         }
         if (summary.valid()) {
             for (Component missing : SpellText.missing(summary, host.inscribeCheck())) {

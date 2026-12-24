@@ -30,7 +30,13 @@ public final class SpellNotes {
         int shown = fitting(wrapped, room);
         int y = start;
         for (int index = 0; index < shown; index++) {
-            y = draw(graphics, x, y, wrapped.get(index), notes.get(index).color(), notes.get(index).warning());
+            y = draw(
+                    graphics,
+                    x,
+                    y,
+                    wrapped.get(index),
+                    notes.get(index).color(),
+                    notes.get(index).warning());
         }
         if (shown == notes.size()) {
             return;
@@ -59,7 +65,8 @@ public final class SpellNotes {
         return wrapped.size();
     }
 
-    private int draw(GuiGraphics graphics, int x, int top, List<FormattedCharSequence> lines, int color, boolean warning) {
+    private int draw(
+            GuiGraphics graphics, int x, int top, List<FormattedCharSequence> lines, int color, boolean warning) {
         if (warning) {
             FocalDraw.sprite(graphics, FocalSprites.WARN, x, top, FocalSprites.WARN_SIZE, FocalSprites.WARN_SIZE);
         }
