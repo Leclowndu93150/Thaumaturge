@@ -87,6 +87,8 @@ import net.minecraft.world.level.block.state.properties.StairsShape;
 import net.minecraft.world.level.block.state.properties.WallSide;
 
 public final class TTModelProvider implements DataProvider {
+    private static final ResourceLocation NITOR_HAND = TTIds.rl("item/nitor_hand");
+    private static final float NITOR_HAND_LIFT = 4.0F;
     private static final ResourceLocation DEEPSLATE_TEXTURE = ResourceLocation.withDefaultNamespace("block/deepslate");
     private static final ResourceLocation BLOCK_PARENT = ResourceLocation.withDefaultNamespace("block/block");
     private static final int FULL_CUBE = 16;
@@ -396,6 +398,7 @@ public final class TTModelProvider implements DataProvider {
                 TTIds.rl("item/nitor"),
                 TextureMapping.layered(TTIds.rl("block/nitor"), TTIds.rl("block/nitor_core")),
                 modelOutput);
+        modelOutput.accept(NITOR_HAND, TTModelProvider::nitorHandModel);
         for (DyeColor dye : DyeColor.values()) {
             registerNitor(dye);
         }
@@ -1325,6 +1328,18 @@ public final class TTModelProvider implements DataProvider {
         simpleBlock(block, TTIds.rl("block/empty"));
     }
 
+    private static JsonObject nitorHandModel() {
+        JsonObject hand = new JsonObject();
+        hand.add("translation", floatTriple(0.0F, NITOR_HAND_LIFT, 0.0F));
+        JsonObject display = new JsonObject();
+        display.add("firstperson_righthand", hand);
+        display.add("firstperson_lefthand", hand);
+        JsonObject model = new JsonObject();
+        model.addProperty("parent", "minecraft:builtin/entity");
+        model.add("display", display);
+        return model;
+    }
+
     private void registerNitor(DyeColor dye) {
         registerInvisibleBlock(TTBlocks.NITORS.get(dye).get());
         modelOutput.accept(
@@ -1336,7 +1351,7 @@ public final class TTModelProvider implements DataProvider {
                     flat.addProperty("parent", TTIds.rl("item/nitor").toString());
                     model.add("base", flat);
                     JsonObject inHand = new JsonObject();
-                    inHand.addProperty("parent", "minecraft:builtin/entity");
+                    inHand.addProperty("parent", NITOR_HAND.toString());
                     JsonObject perspectives = new JsonObject();
                     perspectives.add("firstperson_lefthand", inHand);
                     perspectives.add("firstperson_righthand", inHand);
