@@ -53,6 +53,8 @@ public final class FocalManipulatorScreen extends AbstractContainerScreen<MenuFo
     private final SpellCanvas canvas = new SpellCanvas(this);
     private final NodeInspector inspector = new NodeInspector(this);
     private final SpellSummaryPanel summaryPanel = new SpellSummaryPanel(this);
+    private final InscriptionProgress progress = new InscriptionProgress();
+    private final CanvasNotice notice = new CanvasNotice();
     private FocalLayout layout = FocalLayout.of(0, 0);
     private Spell draft = Spell.empty();
     private String name = "";
@@ -77,6 +79,7 @@ public final class FocalManipulatorScreen extends AbstractContainerScreen<MenuFo
         leftPos = 0;
         topPos = 0;
         layout = FocalLayout.of(width, height);
+        progress.tick(clientTable());
         if (!adopted) {
             menu.table().or(this::clientTable).ifPresent(table -> {
                 draft = table.draft();
@@ -162,7 +165,8 @@ public final class FocalManipulatorScreen extends AbstractContainerScreen<MenuFo
         palette.render(graphics, layout, hoverX, hoverY);
         canvas.render(graphics, layout, hoverX, hoverY);
         int top = inspector.render(graphics, layout, hoverX, hoverY);
-        summaryPanel.render(graphics, layout, top, inscription(), hoverX, hoverY);
+        summaryPanel.render(graphics, layout, top, progress, hoverX, hoverY);
+        notice.render(graphics, font, layout);
     }
 
     @Override
@@ -189,6 +193,15 @@ public final class FocalManipulatorScreen extends AbstractContainerScreen<MenuFo
                 hovered,
                 check.busy(),
                 check.ready() || check.busy());
+        if (!check.busy() && !check.valid()) {
+            FocalDraw.sprite(
+                    graphics,
+                    FocalSprites.WARN,
+                    layout.confirmX() - FocalSprites.WARN_SIZE / 2,
+                    layout.confirmY() - FocalSprites.WARN_SIZE / 2,
+                    FocalSprites.WARN_SIZE,
+                    FocalSprites.WARN_SIZE);
+        }
         if (hovered) {
             tooltip(SpellText.inscribeTooltip(summary(), check), mouseX, mouseY);
         }
@@ -199,18 +212,11 @@ public final class FocalManipulatorScreen extends AbstractContainerScreen<MenuFo
         ItemStack focus = menu.getSlot(BlockEntityFocalManipulator.SLOT_FOCUS).getItem();
         boolean focused = !focus.isEmpty() && Spells.tierOf(focus).isPresent();
         return InscriptionCheck.of(
-                player(), focused, inscription() > 0.0F, summary(), FocusItems.aspects(summary(), registries()));
+                player(), focused, progress.busy(), summary(), FocusItems.aspects(summary(), registries()));
     }
 
     private boolean canInscribe() {
         return inscribeCheck().ready();
-    }
-
-    private float inscription() {
-        return clientTable()
-                .filter(BlockEntityFocalManipulator::inscribing)
-                .map(BlockEntityFocalManipulator::progress)
-                .orElse(0.0F);
     }
 
     @Override
@@ -224,6 +230,11 @@ public final class FocalManipulatorScreen extends AbstractContainerScreen<MenuFo
     @Override
     protected void containerTick() {
         super.containerTick();
+        progress.tick(clientTable());
+        notice.tick();
+        if (nameBox != null) {
+            nameBox.setEditable(!progress.busy());
+        }
         ItemStack focus = menu.getSlot(BlockEntityFocalManipulator.SLOT_FOCUS).getItem();
         if (!ItemStack.isSameItemSameComponents(focus, lastFocus)) {
             lastFocus = focus.copy();
@@ -347,6 +358,7 @@ public final class FocalManipulatorScreen extends AbstractContainerScreen<MenuFo
 
     private void inscribe() {
         if (!canInscribe() || minecraft == null || minecraft.gameMode == null) {
+            SpellText.refusal(summary(), inscribeCheck()).ifPresent(notice::show);
             playSound(SoundEvents.UI_BUTTON_CLICK.value(), REFUSE_PITCH);
             return;
         }
@@ -370,7 +382,8 @@ public final class FocalManipulatorScreen extends AbstractContainerScreen<MenuFo
 
     @Override
     public void edit(UnaryOperator<Spell> change) {
-        if (inscription() > 0.0F) {
+        if (progress.busy()) {
+            notice.show(SpellText.inspectorLabel("busy"));
             return;
         }
         Spell next = change.apply(draft);
@@ -473,6 +486,7 @@ public final class FocalManipulatorScreen extends AbstractContainerScreen<MenuFo
             edit(spell -> spell.withRoot(SpellPaths.insertBelow(spell.root(), path, fresh)));
             select(Selection.node(SpellPaths.child(path, 0)));
         } else {
+            notice.show(SpellText.noRoom(at.part(), maxChildren(at)));
             playSound(TTSounds.CRAFTFAIL.get(), 1.0F);
             return;
         }
