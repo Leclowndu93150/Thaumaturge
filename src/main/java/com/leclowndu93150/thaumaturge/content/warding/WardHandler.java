@@ -62,7 +62,10 @@ public final class WardHandler {
     }
 
     public static boolean canWard(BlockGetter level, BlockPos pos) {
-        BlockState state = level.getBlockState(pos);
+        return canWard(level, pos, level.getBlockState(pos));
+    }
+
+    public static boolean canWard(BlockGetter level, BlockPos pos, BlockState state) {
         return !state.isAir()
                 && !isLeaves(state)
                 && !(state.getBlock() instanceof FallingBlock)

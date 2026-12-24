@@ -23,6 +23,7 @@ import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.neoforge.common.util.BlockSnapshot;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.junit.jupiter.api.Test;
@@ -132,6 +133,10 @@ class WardBlockEntityTest {
         when(chunk.getData(TTAttachments.WARDS.get())).thenReturn(wards);
         when(event.getLevel()).thenReturn(level);
         when(event.getPos()).thenReturn(pos);
+        BlockSnapshot replaced = mock(BlockSnapshot.class);
+        when(replaced.getPos()).thenReturn(pos);
+        when(replaced.getState()).thenReturn(Blocks.AIR.defaultBlockState());
+        when(event.getBlockSnapshot()).thenReturn(replaced);
         when(event.isCanceled()).thenReturn(true, false);
 
         UUID owner = UUID.randomUUID();
