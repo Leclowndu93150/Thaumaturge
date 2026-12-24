@@ -1870,9 +1870,17 @@ public final class TTRecipeProvider extends RecipeProvider {
         clusterRecipe(TTItems.CLUSTER_CINNABAR, TTItemTags.RAW_MATERIALS_CINNABAR);
         clusterRecipe(TTItems.CLUSTER_QUARTZ, Tags.Items.ORES_QUARTZ);
 
-        transmutationRecipe("iron_nugget", Items.IRON_NUGGET, Tags.Items.NUGGETS_IRON, TTAspects.METALLUM);
-        transmutationRecipe(
-                "gold_nugget", Items.GOLD_NUGGET, Tags.Items.NUGGETS_GOLD, TTAspects.METALLUM, TTAspects.DESIDERIUM);
+        transmutationRecipe(Items.IRON_NUGGET, Tags.Items.NUGGETS_IRON)
+                .aspect(TTAspects.METALLUM, 7)
+                .save(
+                        output.withConditions(new NotCondition(new TagEmptyCondition(Tags.Items.NUGGETS_IRON))),
+                        TTIds.MODID + ":crucible/iron_nugget_transmutation");
+        transmutationRecipe(Items.GOLD_NUGGET, Tags.Items.NUGGETS_GOLD)
+                .aspect(TTAspects.METALLUM, 5)
+                .aspect(TTAspects.DESIDERIUM, 3)
+                .save(
+                        output.withConditions(new NotCondition(new TagEmptyCondition(Tags.Items.NUGGETS_GOLD))),
+                        TTIds.MODID + ":crucible/gold_nugget_transmutation");
 
         new CrucibleRecipeBuilder(
                         aspects,
@@ -1897,22 +1905,13 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .save(output.withConditions(new NotCondition(new TagEmptyCondition(oreTag))));
     }
 
-    private void transmutationRecipe(
-            String name, ItemLike result, TagKey<Item> catalyst, ResourceKey<IAspect>... costs) {
+    private CrucibleRecipeBuilder transmutationRecipe(ItemLike result, TagKey<Item> catalyst) {
         HolderLookup<IAspect> aspects = registries.lookupOrThrow(IAspect.REGISTRY_KEY);
         CrucibleRecipeBuilder builder = new CrucibleRecipeBuilder(
                         aspects, RecipeCategory.MISC, new ItemStack(result, 3), Ingredient.of(catalyst))
-                .aspect(TTAspects.METALLUM, 2)
                 .gate(gate("metal_purification"));
         builder.unlockedBy("has", has(catalyst));
-        for (ResourceKey<IAspect> cost : costs) {
-            if (!cost.equals(TTAspects.METALLUM)) {
-                builder.aspect(cost, 1);
-            }
-        }
-        builder.save(
-                output.withConditions(new NotCondition(new TagEmptyCondition(catalyst))),
-                TTIds.MODID + ":crucible/" + name + "_transmutation");
+        return builder;
     }
 
     private void buildArcaneWorkbenchRecipes() {
