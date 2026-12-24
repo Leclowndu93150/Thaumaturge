@@ -102,7 +102,7 @@ public final class TTEntityLootSubProvider extends EntityLootSubProvider {
                                 OCCULT_TEMPLATE_CHANCE,
                                 OCCULT_TEMPLATE_LOOTING_BONUS)));
         add(TTEntities.MIND_SPIDER.get(), LootTable.lootTable());
-        add(TTEntities.FIRE_BAT.get(), LootTable.lootTable());
+        add(TTEntities.FIRE_BAT.get(), LootTable.lootTable().withPool(commonDropPool(Items.GUNPOWDER)));
         add(
                 TTEntities.GIANT_BRAINY_ZOMBIE.get(),
                 LootTable.lootTable()
@@ -252,18 +252,17 @@ public final class TTEntityLootSubProvider extends EntityLootSubProvider {
     }
 
     private LootPool.Builder goldNuggetPool() {
-        return LootPool.lootPool()
-                .setRolls(ConstantValue.exactly(1))
-                .add(LootItem.lootTableItem(Items.GOLD_NUGGET)
-                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
-                        .apply(EnchantedCountIncreaseFunction.lootingMultiplier(
-                                this.registries, UniformGenerator.between(0.0F, 1.0F))));
+        return commonDropPool(Items.GOLD_NUGGET);
     }
 
     private LootPool.Builder fleshPool() {
+        return commonDropPool(Items.ROTTEN_FLESH);
+    }
+
+    private LootPool.Builder commonDropPool(ItemLike item) {
         return LootPool.lootPool()
                 .setRolls(ConstantValue.exactly(1))
-                .add(LootItem.lootTableItem(Items.ROTTEN_FLESH)
+                .add(LootItem.lootTableItem(item)
                         .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
                         .apply(EnchantedCountIncreaseFunction.lootingMultiplier(
                                 this.registries, UniformGenerator.between(0.0F, 1.0F))));
