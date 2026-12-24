@@ -25,7 +25,7 @@ public final class TTEntityTypeTagsProvider extends TagsProvider<EntityType<?>> 
 
     @Override
     protected void addTags(HolderLookup.Provider lookupProvider) {
-        tag(TTEntityTags.TAINT_CONVERSION_IMMUNE);
+        tag(TTEntityTags.TAINT_CONVERSION_IMMUNE).add(key(TTEntities.THAUMATURGE_GOLEM.get()));
         tag(TTEntityTags.SABLE_RETAIN_IN_SUB_LEVEL)
                 .add(key(TTEntities.TAINT_SEED.get()))
                 .add(key(TTEntities.TAINT_SEED_PRIME.get()))
