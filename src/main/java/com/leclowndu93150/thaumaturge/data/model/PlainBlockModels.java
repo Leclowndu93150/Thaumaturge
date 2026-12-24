@@ -47,6 +47,7 @@ final class PlainBlockModels {
                 Map.of("side", TTIds.rl("block/pedestal_ancient_side"), "top", TTIds.rl("block/pedestal_ancient_top"), "particle", TTIds.rl("block/pedestal_ancient_side")));
         model(output, "plank_greatwood", Optional.of(Identifier.withDefaultNamespace("block/cube_all")), Map.of("all", TTIds.rl("block/plank_greatwood")));
         model(output, "plank_silverwood", Optional.of(Identifier.withDefaultNamespace("block/cube_all")), Map.of("all", TTIds.rl("block/plank_silverwood")));
+        model(output, "plank_silverwood_chiseled", Optional.of(Identifier.withDefaultNamespace("block/cube_all")), Map.of("all", TTIds.rl("block/plank_silverwood_chiseled")));
         model(output, "purifying_fluid", Optional.empty(), Map.of("particle", Identifier.withDefaultNamespace("block/water_still")));
         model(output, "sapling_greatwood", Optional.of(Identifier.withDefaultNamespace("block/cross")), Map.of("cross", TTIds.rl("block/sapling_greatwood")));
         model(output, "sapling_silverwood", Optional.of(Identifier.withDefaultNamespace("block/cross")), Map.of("cross", TTIds.rl("block/sapling_silverwood")));

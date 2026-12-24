@@ -265,6 +265,7 @@ public final class TTRecipeProvider extends RecipeProvider {
         commit(shapeless(RecipeCategory.BUILDING_BLOCKS, TTItems.PLANK_GREATWOOD, 4).requires(TTItemTags.GREATWOOD_LOGS).unlockedBy("has", has(TTItemTags.GREATWOOD_LOGS)));
 
         commit(shapeless(RecipeCategory.BUILDING_BLOCKS, TTItems.PLANK_SILVERWOOD, 4).requires(TTItemTags.SILVERWOOD_LOGS).unlockedBy("has", has(TTItemTags.SILVERWOOD_LOGS)));
+        stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, TTItems.PLANK_SILVERWOOD_CHISELED, TTItems.PLANK_SILVERWOOD, 1);
 
         commit(rows(shaped(RecipeCategory.MISC, TTItems.PHIAL, 8), " C ", "P P", " P ").define('C', Items.CLAY_BALL).define('P', Tags.Items.GLASS_BLOCKS).unlockedBy("has",
                 has(Tags.Items.GLASS_BLOCKS)));

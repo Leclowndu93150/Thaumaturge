@@ -682,6 +682,9 @@ public final class TTBlocks {
     public static final DeferredBlock<Block> PLANK_SILVERWOOD = BLOCKS.registerBlock("plank_silverwood", Block::new,
             props -> props.mapColor(MapColor.WOOD).strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava());
 
+    public static final DeferredBlock<Block> PLANK_SILVERWOOD_CHISELED = BLOCKS.registerBlock("plank_silverwood_chiseled", Block::new,
+            props -> props.mapColor(MapColor.WOOD).strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava());
+
     private static BlockBehaviour.Properties leavesProps(BlockBehaviour.Properties props) {
         return props.mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().ignitedByLava().pushReaction(PushReaction.DESTROY);
     }
