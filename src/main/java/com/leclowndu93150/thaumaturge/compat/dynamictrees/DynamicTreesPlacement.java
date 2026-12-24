@@ -23,7 +23,6 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 
-/** Generates dynamic trees at the positions selected by Thaumaturge's normal placed features. */
 public final class DynamicTreesPlacement {
     private static final int MIN_BRANCH_RADIUS_FOR_MANA_POD = 1;
 
@@ -58,7 +57,6 @@ public final class DynamicTreesPlacement {
         int radius = greatwood ? 8 : 6;
         JoCode template = JoCodeRegistry.getRandomCode(species.getRegistryName(), radius, context.random());
         if (template == null) return false;
-        // JoCodes keep mutable rotation state. Each placement owns its copy during parallel generation.
         JoCode code = new JoCode(template.toString()).setCareful(true);
         Direction facing = Direction.from2DDataValue(context.random().nextInt(4));
         code.generate(new DynamicTreeGenerationContext(
@@ -106,7 +104,6 @@ public final class DynamicTreesPlacement {
         return true;
     }
 
-    /** Dynamic branch support is paired with a raised mana-pod model to close the visual gap. */
     public static boolean supportsManaPod(LevelReader level, BlockPos branchPos) {
         BlockState state = level.getBlockState(branchPos);
         return TreeHelper.getBranchOpt(state)

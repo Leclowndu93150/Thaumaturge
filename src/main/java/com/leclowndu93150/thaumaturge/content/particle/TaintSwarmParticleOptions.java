@@ -10,7 +10,6 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
-/** Client-local particle bound to the entity it visually represents. */
 public record TaintSwarmParticleOptions(int entityId) implements ParticleOptions {
     public static final MapCodec<TaintSwarmParticleOptions> CODEC = RecordCodecBuilder.mapCodec(
             inst -> inst.group(Codec.INT.fieldOf("entity_id").forGetter(TaintSwarmParticleOptions::entityId))

@@ -93,7 +93,6 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGolemAPI, RangedAttackMob {
-
     private static final EntityDataAccessor<GolemProperties> PROPS =
             SynchedEntityData.defineId(EntityThaumaturgeGolem.class, TTEntityDataSerializers.GOLEM_PROPERTIES.get());
     private static final EntityDataAccessor<Byte> COLOR =
@@ -116,8 +115,6 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
     private static final int HOME_RANGE = 32;
     private static final int HOME_RANGE_SCOUT = 48;
     private static final double FETTER_CONTACT_DEPTH = 0.2;
-    // Walking speed is intentionally capped below a sprinting player. Trait and
-    // accessory bonuses must not turn routine navigation into a dash between waypoints.
     private static final double BASE_MOVEMENT_SPEED = 0.3;
     private static final double MAX_GROUND_MOVEMENT_ATTRIBUTE = 0.27;
     private static final float MAX_GROUND_NAVIGATION_MULTIPLIER = 1.0F;
@@ -486,8 +483,6 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
         if (props.hasTrait(TTGolemTraits.WHEELED.get())) {
             speed += WHEELED_WORK_BONUS;
         }
-        // Bonuses can affect other behavior, but ground golems should walk at
-        // roughly a player's normal pace instead of sprinting between tasks.
         return props.hasTrait(TTGolemTraits.FLYER.get())
                 ? (float) speed
                 : Math.min((float) speed, MAX_GROUND_NAVIGATION_MULTIPLIER);
@@ -591,9 +586,6 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
             setNoGravity(true);
         }
         if (!level().isClientSide()) {
-            // Never snap a loaded golem to its exact home block. Home is a work radius,
-            // not a spawn coordinate; ReturnHomeGoal can navigate back when idle.
-            // Keep goHome() reserved for genuine emergencies (in-wall/void damage).
             if (task != null && task.isEnded()) {
                 task = null;
             }
@@ -665,7 +657,6 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
 
     public boolean isFettered() {
         var frame = LevelSpaces.trackedFrame(this);
-        // Sample below the feet in deck coordinates so contact survives small gaps in collision resolution.
         BlockPos support = frame.isWorld()
                 ? blockPosition().below()
                 : BlockPos.containing(fetterFeet(frame).add(0.0, -FETTER_CONTACT_DEPTH, 0.0));
@@ -682,7 +673,6 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
         if (frame.isWorld()) {
             deckFetter = null;
         } else {
-            // Hold the same point on the deck when ship motion moves the collision contact.
             Vec3 feet = fetterFeet(frame);
             if (deckFetter == null || !deckFetter.frame().equals(frame)) {
                 deckFetter = new DeckFetter(frame, feet);
@@ -1010,7 +1000,6 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
         HolderLookup.Provider registries = registryAccess();
         super.readAdditionalSaveData(input);
         TTNbt.read(input, "props", GolemProperties.CODEC, registries).ifPresent(this::applyBuild);
-        // A Sable home can move while this entity is unloaded. Keep the saved position as a fallback.
         super.restrictTo(
                 TTNbt.read(input, "homepos", BlockPos.CODEC, registries).orElse(blockPosition()), HOME_RANGE);
         entityData.set(FLAGS, (input.contains("gflags") ? input.getByte("gflags") : (byte) 0));

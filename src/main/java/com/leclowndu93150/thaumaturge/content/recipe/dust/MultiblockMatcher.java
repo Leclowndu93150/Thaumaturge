@@ -19,8 +19,6 @@ public final class MultiblockMatcher {
         BlockPos.MutableBlockPos probe = new BlockPos.MutableBlockPos();
         for (Direction facing : HORIZONTALS) {
             List<BlueprintCell> cells = new RotatedBlueprint(blueprint, rotationsFor(facing)).cells();
-            // The clicked block must be one of the blueprint's occupied cells.
-            // Search only those candidate origins, not an entire cubic volume.
             for (BlueprintCell anchor : cells) {
                 if (!anchor.part().source().matches(clickedState)) continue;
                 BlockPos origin = clicked.subtract(anchor.offset());

@@ -47,8 +47,6 @@ public final class NodeRenderer implements BlockEntityRenderer<BlockEntityNode> 
     private static final double VIEW_DISTANCE = 64.0;
     private static final double THAUMOMETER_VIEW_DISTANCE = 48.0;
     private static final float FAINT_ALPHA = 0.0066F;
-    // Iris routes this through its translucent particle program instead of the normal additive
-    // path, so it needs a stronger source alpha to retain the same faint, unaided visibility.
     private static final float IRIS_FAINT_ALPHA = 0.4F;
     private static final float FAINT_SCALE = 0.5F;
     private static final float JARRED_SIZE = 0.7F;
@@ -131,8 +129,6 @@ public final class NodeRenderer implements BlockEntityRenderer<BlockEntityNode> 
             }
             return;
         }
-        // These layers retain depth testing, but do not write depth. Draw after water so
-        // it cannot paint over a faint node that is closer to the camera.
         LateWorldRenderQueue.enqueueBlockEntityAfterTranslucent(
                 origin, (latePose, lateBuffers) -> drawDeferredLayers(data, latePose, lateBuffers));
         if (data.draining) {

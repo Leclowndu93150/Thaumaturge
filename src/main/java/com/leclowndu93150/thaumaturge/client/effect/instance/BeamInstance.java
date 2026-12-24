@@ -286,16 +286,12 @@ public final class BeamInstance implements IFXInstance {
         this.channelBranch = branch;
         this.channelRange = range;
         this.localChannelHit = this.hitTicks > 0;
-        // Only the initial packet determines relative branch spread. Recomputing these
-        // offsets on every server pulse mixes an old server aim with the current camera.
         if (isChannel() && this.wandSource != null) {
             LocalPlayer player = this.wandSource.player();
             Vec3 aim = new Vec3(this.targetX, this.targetY, this.targetZ).subtract(player.getEyePosition());
             if (aim.lengthSqr() > 1.0E-6) {
                 float yaw = Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(-aim.x, aim.z)) - player.getYRot());
                 float pitch = (float) -Math.toDegrees(Math.atan2(aim.y, aim.horizontalDistance())) - player.getXRot();
-                // A single channel ray should track the live camera, not delayed server aim.
-                // Preserve intentional spread on additional channel branches.
                 this.channelYawOffset = (branch - 1) % 8 == 0 ? 0.0F : Mth.clamp(yaw, -15.0F, 15.0F);
                 this.channelPitchOffset = (branch - 1) % 8 == 0 ? 0.0F : Mth.clamp(pitch, -15.0F, 15.0F);
             }
@@ -323,7 +319,6 @@ public final class BeamInstance implements IFXInstance {
         this.channelStopped = true;
         this.hitTicks = 0;
         this.localChannelHit = false;
-        // Stop tracking instantly; retain only a very short, stationary afterglow.
         this.maxAge = Math.min(this.maxAge, this.age + 2);
     }
 
@@ -350,7 +345,6 @@ public final class BeamInstance implements IFXInstance {
             this.maxAge = Math.max(this.maxAge, this.age + newer.maxAge);
             this.hitTicks = isChannel() ? newer.hitTicks : Math.max(this.hitTicks, newer.hitTicks);
             this.channelRange = newer.channelRange;
-            // Keep the initial channel aim offset stable across asynchronous server pulses.
             this.expired = false;
         }
         refreshGeometry();
@@ -445,8 +439,6 @@ public final class BeamInstance implements IFXInstance {
                 HitResult hit = SpellRayTrace.trace(
                         anchor.level(), anchor, anchor.getEyePosition(partial), direction, this.channelRange);
                 this.localChannelHit = hit.getType() != HitResult.Type.MISS;
-                // Sable block clips return plot coordinates; entities and misses are world-space.
-                // Use the interpolated render pose so moving decks do not wobble each tick.
                 Vec3 result = hit.getType() == HitResult.Type.BLOCK
                         ? ClientSpaces.renderPosition(anchor.level(), hit.getLocation())
                         : hit.getLocation();
@@ -476,7 +468,6 @@ public final class BeamInstance implements IFXInstance {
                 : anchor.getViewVector(partial);
     }
 
-    /** Parallel-transport a ribbon axis between render frames instead of flipping at vertical aim. */
     public Vec3 ribbonSide(Vec3 axis) {
         Vec3 candidate = this.ribbonSide == null
                 ? (Math.abs(axis.y) < 0.9 ? axis.cross(new Vec3(0.0, 1.0, 0.0)) : axis.cross(new Vec3(1.0, 0.0, 0.0)))

@@ -7,7 +7,6 @@ import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
-/** Preserves Thaumaturge node blending when Iris has to use its fallback particle shader. */
 @Pseudo
 @Mixin(targets = "net.irisshaders.iris.pipeline.programs.FallbackShader", remap = false)
 public abstract class FallbackShaderMixin {

@@ -4,7 +4,6 @@ import java.util.List;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
-/** Builds the animated centerline and continuous tube frames used by the rift renderer. */
 final class FluxRiftGeometry {
     private static final int SIDES = 6;
     private static final int COMPONENTS = 3;

@@ -48,7 +48,6 @@ public final class BlockEntityEldritchAltar extends AbstractSyncedBlockEntity {
         }
         AltarRituals.updateSeal(serverLevel, this);
         if (portalOpen()) {
-            // Also registers portals from older saves when their altar first ticks.
             link.ifPresent(id -> LabyrinthService.byId(serverLevel.getServer(), id)
                     .ifPresent(record ->
                             LevelSpaces.rememberBlock(serverLevel, LabyrinthService.originTrackingId(id), pos)));

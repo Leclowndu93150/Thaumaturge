@@ -8,14 +8,6 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/**
- * Iris's translucent-particle program uses a 0.1 alpha test. The node atlas deliberately uses alpha 0.1 for its
- * unrevealed aura and contains still softer texels in the revealed aspect layer, so the stock Iris cutoff erases those
- * parts. Shader packs may also replace the RenderType's blend mode after it has been configured.
- *
- * <p>This compatibility hook is texture-scoped to Thaumaturge's node atlas. It therefore leaves ordinary particles
- * and other shader-pack effects untouched.</p>
- */
 @Pseudo
 @Mixin(targets = "net.irisshaders.iris.pipeline.programs.ExtendedShader", remap = false)
 public abstract class ExtendedShaderMixin {

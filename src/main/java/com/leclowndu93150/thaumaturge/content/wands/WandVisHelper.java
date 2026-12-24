@@ -15,7 +15,6 @@ import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 public final class WandVisHelper {
-
     private WandVisHelper() {}
 
     public static WandParts getParts(ItemStack stack) {
@@ -54,7 +53,6 @@ public final class WandVisHelper {
     }
 
     public static int addVis(ItemStack stack, ResourceKey<IAspect> aspect, int vis, boolean doit) {
-        // Keep whole-vis transfers atomic: a half-vis gap cannot accept one whole vis.
         long offered = (long) vis * WandEconomy.CENTIVIS_PER_VIS;
         return (int) (addCentivis(stack, aspect, offered, WandEconomy.CENTIVIS_PER_VIS, doit)
                 / WandEconomy.CENTIVIS_PER_VIS);
@@ -71,7 +69,6 @@ public final class WandVisHelper {
         }
         int stored = getVis(stack, aspect);
         if (offered < 0L) {
-            // Preserve the historical negative-add (drain) behavior without wrapping below zero.
             if (doit) {
                 storeVis(stack, aspect, WandVisNumbers.clampToStorage((long) stored + offered));
             }

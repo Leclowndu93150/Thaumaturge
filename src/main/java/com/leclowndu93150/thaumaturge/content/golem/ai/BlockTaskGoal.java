@@ -35,12 +35,6 @@ public final class BlockTaskGoal extends TaskGoal {
             }
             PathResult result = pathEndsNear(target);
             if (result == PathResult.REACHABLE || result == PathResult.REACHABLE_COOPERATIVE) {
-                // A cooperative route already ends on a supported, reachable
-                // foothold beside the block. Requesting a different open-side
-                // block after claiming it discards this finished search and
-                // repeats the whole cross-frame A* (up to ~100 extra ticks in
-                // the slanted-deck tests). Keep its original block target so
-                // the navigator can hand the completed route directly to us.
                 standingSpot = result == PathResult.REACHABLE_COOPERATIVE ? null : nearestOpenSide(target);
                 take(task);
                 return true;
@@ -64,11 +58,6 @@ public final class BlockTaskGoal extends TaskGoal {
         BlockPos block = destination(task);
         var frame = LevelSpaces.frameOf(golem.level(), block);
         if (!frame.isWorld() && golem.getNavigation() instanceof GolemSpaceNavigation spaces) {
-            // A block task is stored as a plot-local block key. Converting it
-            // to world coordinates and passing those to PathNavigation.moveTo
-            // loses the Sable frame. On a rotating deck this creates a new
-            // target block every few ticks, discarding each successful A* result.
-            // Keep both the frame and the exact local destination stable.
             spaces.moveToFrame(frame, Vec3.atCenterOf(block), golem.getGolemMoveSpeed());
         } else {
             Vec3 goal = LevelSpaces.worldCenter(golem.level(), block);
@@ -114,18 +103,11 @@ public final class BlockTaskGoal extends TaskGoal {
                 .orElse(null);
     }
 
-    /**
-     * Compare actual world-space feet to the rotating target, not integer
-     * floors of two independently moving positions. A 1 cm pose change can
-     * change a floored X/Z cell and incorrectly reject a valid delivery path.
-     */
     static boolean pathEndpointReaches(Vec3 endpoint, Vec3 target) {
         if (endpoint.distanceToSqr(target) < PATH_SLACK_SQR) return true;
         double dx = endpoint.x - target.x;
         double dz = endpoint.z - target.z;
         double dy = Math.abs(endpoint.y - target.y);
-        // Preserve the historical tolerance for a path endpoint above a
-        // two-block-high target, but only when centered horizontally.
         return Math.abs(dx) < 0.7
                 && Math.abs(dz) < 0.7
                 && dy >= 1.75

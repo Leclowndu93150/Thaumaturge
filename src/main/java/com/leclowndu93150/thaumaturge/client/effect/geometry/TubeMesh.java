@@ -5,7 +5,6 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.util.Mth;
 import org.joml.Matrix4f;
 
-/** Builds a smoothly framed tube around a sampled 3D path. */
 public final class TubeMesh {
     public static final int ROUND_SIDES = 12;
 

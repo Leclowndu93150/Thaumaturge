@@ -12,7 +12,6 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 
-/** Renders the reservoir's aspect-cycling mixed essentia volume. */
 public final class EssentiaReservoirRenderer implements BlockEntityRenderer<BlockEntityEssentiaReservoir> {
     private static final int FLUID_ALPHA = 0xE6;
     private static final float CYCLE_TICKS = 20.0F;
@@ -33,7 +32,6 @@ public final class EssentiaReservoirRenderer implements BlockEntityRenderer<Bloc
         int amount = reservoir.getStoredAmount();
         if (amount <= 0) return;
 
-        // JarRenderer's fluid prism is widened and lifted to the reservoir's 3/16..13/16 bounds.
         poseStack.pushPose();
         poseStack.translate(0.5F, FLUID_LIFT, 0.5F);
         poseStack.scale(FLUID_WIDEN, 1.0F, FLUID_WIDEN);

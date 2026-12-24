@@ -10,7 +10,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
-/** A warded transparent block. TransparentBlock supplies seam-free same-block face culling. */
 public final class BlockWardedGlass extends TransparentBlock {
     public static final MapCodec<BlockWardedGlass> CODEC = simpleCodec(BlockWardedGlass::new);
 

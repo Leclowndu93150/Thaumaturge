@@ -16,7 +16,6 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.saveddata.SavedData;
 
-/** Persistent, dimension-local ecological taint pressure, stored only for contaminated chunks. */
 public final class TaintEcologyState extends SavedData {
     private static final String DATA_NAME = "thaumaturge_taint_ecology";
     private static final String ENTRIES_TAG = "entries";

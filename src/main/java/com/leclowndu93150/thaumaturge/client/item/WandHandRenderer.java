@@ -184,7 +184,6 @@ public final class WandHandRenderer {
     }
 
     static Quaternionf beamAimRotation(Matrix4fc modelView, float settle) {
-        // The emitting end is along model -Y. Turn that axis toward the camera's forward direction.
         Vector3f forward = modelView
                 .invert(new Matrix4f())
                 .transformDirection(new Vector3f(0, 0, -1))

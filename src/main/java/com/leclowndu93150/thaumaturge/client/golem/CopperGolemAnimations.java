@@ -5,7 +5,6 @@ import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.animation.Keyframe;
 import net.minecraft.client.animation.KeyframeAnimations;
 
-/** Copper golem clips used by the rebrand, adapted to the 1.21.1 animation engine. */
 public final class CopperGolemAnimations {
     private CopperGolemAnimations() {}
 

@@ -10,7 +10,6 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
-/** Renders the complete Advanced Alchemical Furnace multiblock in item contexts. */
 public final class AdvancedAlchemicalFurnaceItemSpecialRenderer extends BlockEntityWithoutLevelRenderer {
     private static final float SCALE = 1.0F / 3.0F;
 

@@ -44,7 +44,6 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 public final class TTBlockLootSubProvider extends BlockLootSubProvider {
     private static final float AMBER_CURIO_CHANCE = 0.1F;
     private static final float[] VENT_CURIO_CHANCES = {0.01F, 0.01F, 0.02F, 0.03F};
-    // Taint Rock rolls a Flux crystal at 1/15, plus another 1/15 for each Fortune level.
     private static final float[] TAINT_ROCK_CRYSTAL_CHANCES = {
         1.0F / 15.0F,
         2.0F / 15.0F,

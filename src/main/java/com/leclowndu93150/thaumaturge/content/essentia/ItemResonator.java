@@ -54,7 +54,6 @@ public final class ItemResonator extends Item {
         }
         if (level.getBlockEntity(pos) instanceof BlockEntityTubeBuffer) {
             int part = TubeGeometry.BUFFER.subHit(context.getClickLocation().subtract(Vec3.atLowerCornerOf(pos)));
-            // An arm's surface normal can point across the arm rather than along its connection.
             if (part != TubeGeometry.CORE_HIT) {
                 face = Direction.from3DDataValue(part);
             }

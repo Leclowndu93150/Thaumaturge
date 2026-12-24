@@ -38,7 +38,6 @@ public abstract class TaskGoal extends Goal {
     private int cooldown;
     private int pause;
     private @Nullable BlockPos lastFoothold;
-    // A task search must not retry the same expensive failed path every five ticks.
     private final Map<BlockPos, Long> unreachableUntil = new HashMap<>();
 
     protected TaskGoal(EntityThaumaturgeGolem golem) {
@@ -87,7 +86,6 @@ public abstract class TaskGoal extends Goal {
         return true;
     }
 
-    /** An entity's blockPosition is world-space, not the local block key used by a Sable home. */
     protected boolean mayTakeEntity(Task task, Entity target) {
         if (!taskAllowed(task)) return false;
         if (!golem.hasRestriction()) return true;

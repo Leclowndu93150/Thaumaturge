@@ -46,8 +46,6 @@ public final class NodeTexture {
 
     static void premultiplyGlowStrips(NativeImage image) {
         int stripHeight = image.getHeight() / GRID;
-        // ONE + ONE blending needs premultiplied glow RGB. Keep colored core strips as authored.
-        // The last strip is the wisp glow, which uses the same atlas and additive blend.
         for (int strip : new int[] {0, 6, 7, 8, 9, 25}) {
             for (int y = strip * stripHeight; y < (strip + 1) * stripHeight; y++) {
                 for (int x = 0; x < image.getWidth(); x++) {

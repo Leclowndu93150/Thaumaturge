@@ -24,7 +24,6 @@ public final class TTParticleLayers {
             if (layer == flame) break;
         }
 
-        // Draw the core first so its visible texels occlude flames behind it.
         Set<ParticleRenderType> ordered = LinkedHashSet.newLinkedHashSet(layers.size());
         for (ParticleRenderType layer : layers) {
             if (layer == flame) ordered.add(core);

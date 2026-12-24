@@ -87,17 +87,6 @@ public final class LegacyItemLift {
         return bounds;
     }
 
-    /**
-     * Returns the lift needed to put the lowest rendered vertex at Y=0.
-     *
-     * <p>The first lookup renders the item into a bounds-only vertex consumer. This follows Minecraft's actual item
-     * rendering path, so special/BEWLR renderers and third-party custom item renderers can be measured too. The result
-     * is cached by resolved model identity, item components, and display context, so subsequent frames are a cheap
-     * cache lookup.
-     *
-     * <p>If a custom renderer fails or emits unusable bounds, this falls back to the baked-model quad calculation. If
-     * neither path can provide valid geometry, zero lift is used as a safe final fallback.
-     */
     public static float bottomLift(ItemStack stack, ItemDisplayContext context) {
         if (stack.isEmpty()) {
             return 0.0F;
@@ -107,7 +96,6 @@ public final class LegacyItemLift {
         return bounds == null ? 0.0F : -bounds.minY();
     }
 
-    /** Clears cached measurements after models are rebuilt during a resource reload. */
     public static void clearBottomLiftCache() {
         MODEL_BOUNDS_CACHE.clear();
     }

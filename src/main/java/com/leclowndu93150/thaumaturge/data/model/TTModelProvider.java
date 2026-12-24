@@ -1412,7 +1412,6 @@ public final class TTModelProvider implements DataProvider {
 
         ResourceLocation inlayDot = TTIds.rl("block/inlay_dot");
         ResourceLocation inlaySide = TTIds.rl("block/inlay_side");
-        // Separate perpendicular arms slightly in height so their translucent quads do not z-fight.
         ResourceLocation inlaySideOffset = TTIds.rl("block/inlay_side_offset");
         MultiPartGenerator inlayGenerator = MultiPartGenerator.multiPart(TTBlocks.INLAY.get())
                 .with(v(inlayDot))

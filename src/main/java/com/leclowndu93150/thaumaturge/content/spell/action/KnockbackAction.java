@@ -45,7 +45,6 @@ public record KnockbackAction(float base, float perPower, float lift, boolean pu
         Vec3 push = horizontal.scale(pull ? -strength : strength).add(0.0, lift * strength, 0.0);
         Vec3 velocity = entity.getDeltaMovement();
         Vec3 nextVelocity = velocity.add(push);
-        // Repeated hits must not add the same impulse indefinitely.
         Vec3 horizontalVelocity = new Vec3(nextVelocity.x, 0.0, nextVelocity.z);
         double horizontalLimit = Math.max(MAX_STRENGTH, Math.sqrt(velocity.x * velocity.x + velocity.z * velocity.z));
         if (horizontalVelocity.lengthSqr() > horizontalLimit * horizontalLimit) {

@@ -469,7 +469,6 @@ public final class TTRecipeProvider extends RecipeProvider {
     }
 
     private void clusterSmelting(ItemLike item, ItemLike cluster, String group) {
-
         SimpleCookingRecipeBuilder.smelting(
                         Ingredient.of(cluster), RecipeCategory.MISC, new ItemStack(item.asItem(), 2), 1F, 200)
                 .group(group)
@@ -2129,8 +2128,6 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .unlockedBy("has", has(TTItemTags.PLATES_IRON))
                 .save(output);
 
-        // Retain both the total cost and each primal requirement
-        // through the modern generic-vis and crystal payment model.
         arcaneShaped(new ItemStack(TTItems.ADVANCED_ALCHEMICAL_CONSTRUCT.get(), 4), 50)
                 .aspect(TTAspects.AQUA, 10)
                 .aspect(TTAspects.ORDO, 30)
@@ -2474,7 +2471,6 @@ public final class TTRecipeProvider extends RecipeProvider {
     }
 
     private void buildAuraDeviceRecipes() {
-
         new InfusionRecipeBuilder(
                         registries.lookupOrThrow(IAspect.REGISTRY_KEY),
                         RecipeCategory.DECORATIONS,
@@ -2645,7 +2641,6 @@ public final class TTRecipeProvider extends RecipeProvider {
     }
 
     private void buildNoiseDeviceRecipes() {
-
         arcaneShaped(new ItemStack(TTItems.LAMP_ARCANE.get()), 50)
                 .aspect(TTAspects.AER, 1)
                 .aspect(TTAspects.IGNIS, 1)
@@ -2840,7 +2835,6 @@ public final class TTRecipeProvider extends RecipeProvider {
     }
 
     private void buildFluxMachineRecipes() {
-
         arcaneShaped(new ItemStack(TTItems.FLUX_SCRUBBER.get()), 200)
                 .aspect(TTAspects.AQUA, 2)
                 .aspect(TTAspects.ORDO, 2)
@@ -3309,7 +3303,6 @@ public final class TTRecipeProvider extends RecipeProvider {
     }
 
     private void buildBaubleRecipes() {
-
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, TTItems.AMULET_MUNDANE)
                 .pattern(" S ")
                 .pattern("S S")

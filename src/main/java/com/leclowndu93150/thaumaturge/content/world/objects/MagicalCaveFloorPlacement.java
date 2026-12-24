@@ -41,7 +41,6 @@ public final class MagicalCaveFloorPlacement extends PlacementModifier {
             if (section.hasOnlyAir()) {
                 airAbove = true;
             } else if (!section.maybeHas(BlockState::isAir)) {
-                // A solid section can expose a floor only at its upper boundary.
                 if (airAbove
                         && section.getBlockState(localX, y & 15, localZ)
                                 .is(TTBlockTags.MAGICAL_CAVE_GROUND_REPLACEABLE)) {

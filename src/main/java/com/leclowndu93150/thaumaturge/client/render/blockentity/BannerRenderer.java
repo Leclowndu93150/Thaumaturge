@@ -127,7 +127,6 @@ public final class BannerRenderer implements BlockEntityRenderer<BlockEntityBann
             PoseStack poseStack, MultiBufferSource buffers, ResourceLocation aspectTexture, int light) {
         VertexConsumer buffer = buffers.getBuffer(RenderType.entityTranslucentCull(aspectTexture));
         int color = ARGB32.colorFromFloat(0.75F, 1.0F, 1.0F, 1.0F);
-        // The symbol crosses the upper/middle seam, so each part must follow its own cloth bend.
         for (int segment = 0; segment < 2; segment++) {
             float offset = segment * CLOTH_SEGMENT_HEIGHT;
             float top = Math.max(ASPECT_TOP, offset);

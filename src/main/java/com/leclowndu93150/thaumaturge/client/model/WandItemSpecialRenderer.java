@@ -78,10 +78,6 @@ public final class WandItemSpecialRenderer extends BlockEntityWithoutLevelRender
         submitParts(arg, poseStack, buffers, light, false);
     }
 
-    /**
-     * Submits the wand model. First-person hands use vanilla's cutout layer so Iris can route the solid rod and caps
-     * through its dedicated hand pass.
-     */
     public static void submitParts(
             WandArg arg, PoseStack poseStack, MultiBufferSource buffers, int light, boolean firstPersonHand) {
         submitParts(arg, poseStack, buffers, light, firstPersonHand, 0xFFFFFFFF, 0xFFFFFFFF);

@@ -9,7 +9,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 import snownee.jade.api.BlockAccessor;
 
-/** Resolves every block occupied by a formed Advanced Alchemical Furnace to its controller. */
 final class AdvancedFurnaceJadeAccess {
     private AdvancedFurnaceJadeAccess() {}
 

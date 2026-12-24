@@ -12,7 +12,6 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 
-/** Full-bright inner cube used by the Swarmer model. */
 final class TaintSporeSwarmerCoreLayer
         extends RenderLayer<EntityTaintSporeSwarmer, TaintSporeSwarmerModel<EntityTaintSporeSwarmer>> {
     private final TaintSporeSwarmerModel<EntityTaintSporeSwarmer> core;

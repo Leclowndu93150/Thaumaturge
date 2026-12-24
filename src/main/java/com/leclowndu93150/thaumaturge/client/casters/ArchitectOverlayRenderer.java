@@ -185,7 +185,6 @@ public final class ArchitectOverlayRenderer {
     }
 
     static void translateToBlockCenter(PoseStack poseStack, BlockPos pos, Vec3 origin) {
-        // Sable plot coordinates are too large to add the half block in float precision.
         Vec3 center = Vec3.atCenterOf(pos).subtract(origin);
         poseStack.translate(center.x, center.y, center.z);
     }
@@ -266,7 +265,6 @@ public final class ArchitectOverlayRenderer {
     private static void drawQuad(PoseStack poseStack, VertexConsumer buffer, float r, float g, float b, float alpha) {
         int color = ARGB32.colorFromFloat(alpha, Math.min(r, 1.0F), Math.min(g, 1.0F), Math.min(b, 1.0F));
         PoseStack.Pose pose = poseStack.last();
-        // The particle format used by the arrows requires a lightmap value.
         buffer.addVertex(pose, -HALF, HALF, 0.0F)
                 .setUv(1.0F, 1.0F)
                 .setColor(color)

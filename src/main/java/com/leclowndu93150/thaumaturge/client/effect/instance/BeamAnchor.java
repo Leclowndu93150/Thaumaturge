@@ -10,7 +10,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
-/** Resolves a beam's live caster and the point from which its spell is cast. */
 public final class BeamAnchor {
     private static final double CHEST_HEIGHT_FRACTION = 0.6;
     private static final double HAND_DROP = 0.18;

@@ -26,7 +26,6 @@ public class SubLevelPlayerChunkSenderMixin {
             LevelLightEngine lighting,
             LevelChunk chunk,
             CallbackInfo ci) {
-        // Sable bypasses ChunkWatchEvent.Sent. A full snapshot also clears reused plot coordinates.
         ClientboundWardChunkPayload payload = WardHandler.chunkPayload(chunk);
         if (payload == null) {
             payload = new ClientboundWardChunkPayload(chunk.getPos(), List.of());

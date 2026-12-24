@@ -57,7 +57,6 @@ public final class EssentiaStreamManager extends AbstractFXManager<EssentiaStrea
         ClientLevel level = Minecraft.getInstance().level;
         if (level == null) return;
         SpaceFrame frame = LevelSpaces.frameOf(level, from);
-        // Keep the route and trail in plot coordinates when both ends move together.
         boolean attached = !frame.isWorld() && frame.equals(LevelSpaces.frameOf(level, to));
         if (!attached) {
             from = ClientSpaces.renderPosition(level, from);
@@ -191,7 +190,6 @@ public final class EssentiaStreamManager extends AbstractFXManager<EssentiaStrea
         }
         bufferSource.endBatch(renderType);
         if (fabulous) {
-            // Leave the Fabulous particle stage bound for the next subscriber.
             RenderStateShard.PARTICLES_TARGET.setupRenderState();
         }
     }

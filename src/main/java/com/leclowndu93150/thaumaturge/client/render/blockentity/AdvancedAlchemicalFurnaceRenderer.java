@@ -27,7 +27,6 @@ import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
 
-/** Renders the Advanced Alchemical Furnace model around its modern controller. */
 public final class AdvancedAlchemicalFurnaceRenderer
         implements BlockEntityRenderer<BlockEntityAdvancedAlchemicalFurnace> {
     private static final ResourceLocation MODEL = TTIds.rl("models/mesh/advanced_alchemical_furnace.ttmesh");
@@ -94,7 +93,6 @@ public final class AdvancedAlchemicalFurnaceRenderer
 
     public AdvancedAlchemicalFurnaceRenderer(BlockEntityRendererProvider.Context context) {}
 
-    /** Renders the inactive complete furnace for inventory and recipe-viewer previews. */
     public static void renderPreview(
             BlockState state, PoseStack poseStack, MultiBufferSource buffers, int light, int overlay) {
         renderMesh(false, false, poseStack, buffers, light, null);
@@ -324,7 +322,6 @@ public final class AdvancedAlchemicalFurnaceRenderer
             if (normal.lengthSquared() > 0.0F) {
                 normal.normalize();
             }
-            // Sample just outside each surface, rather than inside the enclosed controller cell.
             center.fma(NORMAL_OFFSET, normal);
             BlockPos lightPos = BlockPos.containing(center.x, center.y, center.z);
             if (normal.y > 0.5F

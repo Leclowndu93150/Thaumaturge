@@ -38,8 +38,6 @@ public final class GolemRenderer extends EntityRenderer<EntityThaumaturgeGolem> 
 
     private final GolemAccessoryRenderTable accessoryRenderers;
     private final CopperGolemRig model;
-    // Weak keys ensure despawned entities never remain in diagnostic state.
-
 
     public GolemRenderer(EntityRendererProvider.Context context) {
         super(context);

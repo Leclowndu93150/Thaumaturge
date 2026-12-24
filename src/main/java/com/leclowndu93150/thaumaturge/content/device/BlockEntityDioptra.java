@@ -106,7 +106,6 @@ public final class BlockEntityDioptra extends AbstractSyncedBlockEntity {
         for (int i = 0; i < GRID_LENGTH; i++) {
             out[i] = steps[i];
         }
-        // Keep the 1.21.1 key so already-saved Dioptras remain readable by older worlds/mod versions.
         output.putIntArray("grid_a", out);
     }
 }

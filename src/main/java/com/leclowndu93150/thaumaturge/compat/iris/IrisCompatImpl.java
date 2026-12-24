@@ -16,7 +16,6 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.resources.ResourceLocation;
 
-/** Iris-only implementation loaded reflectively by {@link IrisCompat}. */
 public final class IrisCompatImpl {
     private static final String ALPHA_TEST_UNIFORM = "AlphaTestValue";
     private static final ResourceLocation NODE_TEXTURE = NodeTexture.TEXTURE;

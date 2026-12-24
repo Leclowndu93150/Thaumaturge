@@ -83,8 +83,6 @@ public final class ConstructFollowOwnerGoal extends Goal {
                 && !construct.isLeashed()
                 && construct.distanceTo(owner) >= TELEPORT_MIN_DISTANCE) {
             if (construct instanceof EntityThaumaturgeGolem) {
-                // A transient NO_ROUTE on a Sable deck must never become a hard
-                // teleport. Walk toward an intermediate point and retry instead.
                 Vec3 toward = DefaultRandomPos.getPosTowards(construct, 8, 4, owner.position(), Math.PI / 2.0);
                 if (toward != null) {
                     construct.getNavigation().moveTo(toward.x, toward.y, toward.z, speed);

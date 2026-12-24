@@ -110,7 +110,6 @@ final class ResearchTableBonuses {
                 offer(resolve(row.aspect()));
             }
         }
-        // The source tag is unavailable in 1.21.1; its vanilla members available here are covered by BlockTags.DIRT.
         if (state.is(BlockTags.DIRT) && roll(SUBSTRATE_ODDS)) {
             offer(resolve(TTAspects.TERRA));
         }

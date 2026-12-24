@@ -84,7 +84,6 @@ public final class DustTriggerTickHandler {
                 if (complete(level, entry)) changed.add(entry.pos());
                 continue;
             }
-            // Due entries can wait at zero until the next tick without losing their order.
             next.add(entry.withTicks(remaining));
         }
         entries.clear();

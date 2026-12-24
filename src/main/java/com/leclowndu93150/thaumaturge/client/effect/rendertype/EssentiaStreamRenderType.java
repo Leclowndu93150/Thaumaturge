@@ -15,7 +15,6 @@ public final class EssentiaStreamRenderType {
 
     public static final RenderType RENDER_TYPE = TTRenderTypes.translucentTextured(TEXTURE);
 
-    // Fabulous composites clouds and particles from separate buffers using their depth.
     public static final RenderType FABULOUS = RenderType.create(
             "tt_essentia_stream",
             DefaultVertexFormat.POSITION_TEX_COLOR,

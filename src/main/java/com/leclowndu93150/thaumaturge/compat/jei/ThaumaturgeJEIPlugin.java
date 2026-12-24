@@ -80,9 +80,6 @@ import org.jspecify.annotations.Nullable;
 public final class ThaumaturgeJEIPlugin implements IModPlugin {
     private static final ResourceLocation PLUGIN_UID = ResourceLocation.fromNamespaceAndPath(TTIds.MODID, "jei_plugin");
 
-    /*public static Map<IRecipeType<?>,List<RecipeHolder<?>>> searchAffectedRecipes;
-    public static IJeiRuntime runtime;*/
-
     public ThaumaturgeJEIPlugin() {}
 
     @Override
@@ -257,25 +254,6 @@ public final class ThaumaturgeJEIPlugin implements IModPlugin {
     public void onRuntimeAvailable(IJeiRuntime jeiRuntime) {
         AspectJeiSync.onRuntimeAvailable(jeiRuntime);
     }
-
-    /*  @Override
-    public  void onRuntimeAvailable(IJeiRuntime jeiRuntime) {
-        runtime = jeiRuntime;
-        if (ThaumaturgeClientConfig.hideRecipesIfMissingResearch()) hideUnresearchedRecipes(jeiRuntime);
-    }
-
-    private <I extends RecipeInput, R extends Recipe<I> & ResearchGated> void hideUnresearchedRecipes(IJeiRuntime runtime){
-        searchAffectedRecipes = new HashMap<>();
-        for (RecipeType<@NonNull R> type : new RecipeType[]{TTRecipeTypes.DUST_TRIGGER.get(),TTRecipeTypes.CRUCIBLE.get()}) {
-            RecipeMap recipes = TTClientRecipes.getRecipeMapForType(Minecraft.getInstance().level, type);
-            List<RecipeHolder<@NonNull R>> holders = List.copyOf(recipes.byType(type));
-            ResourceLocation uid = BuiltInRegistries.RECIPE_TYPE.getKey(type);
-            List<RecipeHolder<@NonNull R>> hided = holders.stream().filter(r->!r.value().doesPassGate(Minecraft.getInstance().player)).toList();
-            IRecipeHolderType<@NonNull R> jeiType = (IRecipeHolderType<R>) runtime.getRecipeManager().getRecipeType(uid).get();
-            runtime.getRecipeManager().hideRecipes(jeiType,hided);
-            searchAffectedRecipes.put(jeiType,List.copyOf(holders));
-        }
-    }*/
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {

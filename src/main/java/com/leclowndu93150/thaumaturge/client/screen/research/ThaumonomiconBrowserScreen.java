@@ -639,10 +639,6 @@ public final class ThaumonomiconBrowserScreen extends AbstractTTScreen {
                         NEBULA_OVERLAY_SIZE));
     }
 
-    /**
-     * The renderer uses a fixed 256-unit texture space even though the nebula image itself is 1024px,
-     * so the full nebula is never enlarged past its native detail level.
-     */
     private static void blitLegacyBackground(
             GuiGraphics graphics,
             ResourceLocation texture,
