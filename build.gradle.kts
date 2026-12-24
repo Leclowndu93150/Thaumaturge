@@ -5,7 +5,7 @@ import org.gradle.jvm.tasks.Jar
 
 plugins {
     id("dev.prism")
-    id("com.diffplug.spotless") version "8.9.0"
+    id("com.diffplug.spotless") version "8.12.0"
 }
 
 fun prop(name: String): String = providers.gradleProperty(name).get()
@@ -71,11 +71,12 @@ prism {
             loaderVersion = prop("neo_version")
 
             dependencies {
-                implementation("maven.modrinth:XaDC71GB:84kuUpr4")
+                implementation("maven.modrinth:XaDC71GB:pLlJIqyp")
 
                 compileOnly("mezz.jei:jei-$minecraftVersion-common-api:${prop("jei_version")}")
                 compileOnly("mezz.jei:jei-$minecraftVersion-neoforge-api:${prop("jei_version")}")
                 compileOnly("mezz.jei:jei-$minecraftVersion-neoforge:${prop("jei_version")}")
+                compileOnly("net.mezzdev.config:mezz_config-$minecraftVersion-neoforge:${prop("mezz_config_version")}")
                 runtimeOnly("mezz.jei:jei-$minecraftVersion-neoforge:${prop("jei_version")}")
 
                 compileOnly("top.theillusivec4.curios:curios-neoforge:${prop("curios_version")}+$minecraftVersion:api")
