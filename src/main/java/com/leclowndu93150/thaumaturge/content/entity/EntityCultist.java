@@ -19,6 +19,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal;
 import net.minecraft.world.entity.ai.goal.OpenDoorGoal;
@@ -63,6 +64,7 @@ public abstract class EntityCultist extends Monster implements CloakWearer {
         }
     }
 
+    static final int FLOAT_PRIORITY = 0;
     static final int DOOR_PRIORITY = 4;
     static final int RESTRICTION_PRIORITY = 5;
     static final int STROLL_PRIORITY = 6;
@@ -170,6 +172,7 @@ public abstract class EntityCultist extends Monster implements CloakWearer {
 
     protected final void addIdleGoals() {
         this.getNavigation().setCanOpenDoors(true);
+        this.goalSelector.addGoal(FLOAT_PRIORITY, new FloatGoal(this));
         this.goalSelector.addGoal(DOOR_PRIORITY, new OpenDoorGoal(this, true));
         this.goalSelector.addGoal(RESTRICTION_PRIORITY, new MoveTowardsRestrictionGoal(this, WALK_SPEED));
         this.goalSelector.addGoal(RESTRICTION_PRIORITY, new CultistSquatGoal(this));
