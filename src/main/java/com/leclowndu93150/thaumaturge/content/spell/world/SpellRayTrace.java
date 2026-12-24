@@ -22,8 +22,8 @@ public final class SpellRayTrace {
 
     private SpellRayTrace() {}
 
-    public static BlockHitResult clipBlocks(Level level, @Nullable Entity source, Vec3 from, Vec3 to) {
-        return level.clip(new ClipContext(from, to, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, contextFor(source)));
+    public static BlockHitResult clipBlocks(Level level, @Nullable Entity source, Vec3 from, Vec3 to, ClipContext.Block stoppedBy) {
+        return level.clip(new ClipContext(from, to, stoppedBy, ClipContext.Fluid.NONE, contextFor(source)));
     }
 
     public static List<EntityHitResult> entitiesAlong(Level level, @Nullable Entity source, Vec3 from, Vec3 to) {
@@ -38,14 +38,14 @@ public final class SpellRayTrace {
         return hits;
     }
 
-    public static HitResult trace(Level level, @Nullable Entity source, Vec3 from, Vec3 direction, double range) {
-        BlockHitResult block = clipBlocks(level, source, from, pointAlong(from, direction, range));
+    public static HitResult trace(Level level, @Nullable Entity source, Vec3 from, Vec3 direction, double range, ClipContext.Block stoppedBy) {
+        BlockHitResult block = clipBlocks(level, source, from, pointAlong(from, direction, range), stoppedBy);
         List<EntityHitResult> entities = entitiesAlong(level, source, from, stopPoint(block, from, direction, range));
         return entities.isEmpty() ? block : entities.getFirst();
     }
 
-    public static List<HitResult> pierce(Level level, @Nullable Entity source, Vec3 from, Vec3 direction, double range, int entityCount) {
-        BlockHitResult block = clipBlocks(level, source, from, pointAlong(from, direction, range));
+    public static List<HitResult> pierce(Level level, @Nullable Entity source, Vec3 from, Vec3 direction, double range, int entityCount, ClipContext.Block stoppedBy) {
+        BlockHitResult block = clipBlocks(level, source, from, pointAlong(from, direction, range), stoppedBy);
         List<EntityHitResult> entities = entitiesAlong(level, source, from, stopPoint(block, from, direction, range));
         boolean blockReached = entities.size() <= entityCount && block.getType() != HitResult.Type.MISS;
         Stream<HitResult> struck = entities.stream().limit(Math.max(entityCount, 0)).map(HitResult.class::cast);

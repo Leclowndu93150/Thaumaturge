@@ -1,10 +1,14 @@
 package com.leclowndu93150.thaumaturge.api.spell.behavior;
 
+import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.spell.cast.CastContext;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellTarget;
 import com.leclowndu93150.thaumaturge.api.spell.part.SpellPartKind;
 import java.util.List;
+import java.util.Optional;
 import java.util.function.ToIntFunction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.resources.ResourceKey;
 
 /**
  * What a node does. Behaviours are configured once from JSON and shared by every spell using the
@@ -91,5 +95,18 @@ public interface SpellBehavior {
      */
     default boolean aimed() {
         return true;
+    }
+
+    /**
+     * Whether the part acts on blocks without collision, such as plants and torches. A ray that
+     * leads to such a part stops at those blocks, every other ray passes through them.
+     *
+     * @param registries the registry lookup
+     * @param aspect     the aspect the node works with, empty when it has none
+     * @return true for parts that need to reach such blocks, false by default
+     * @since 1.2.0
+     */
+    default boolean reachesSoftBlocks(HolderLookup.Provider registries, Optional<ResourceKey<IAspect>> aspect) {
+        return false;
     }
 }
