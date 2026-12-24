@@ -14,19 +14,26 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
+import org.jspecify.annotations.Nullable;
 
 final class SpellFxBatch implements SpellFx {
     private static final int MAX_EVENTS = 24;
     private static final int MAX_ARCS = 8;
+    private static final int NO_CASTER = -1;
     private static final double BROADCAST_RADIUS = 64.0;
 
     private final ServerLevel level;
     private final List<ClientboundSpellFxPayload.Event> events = new ArrayList<>();
+    private @Nullable WandOrigin wand;
     private Vec3 anchor;
     private int arcs;
 
     SpellFxBatch(ServerLevel level) {
         this.level = level;
+    }
+
+    void startAt(@Nullable WandOrigin wand) {
+        this.wand = wand;
     }
 
     @Override
@@ -42,14 +49,18 @@ final class SpellFxBatch implements SpellFx {
     @Override
     public void arc(Vec3 from, Vec3 to, int color, float width) {
         if (arcs++ < MAX_ARCS) {
-            Effects.boltStrike(level, from).to(to).color(color).width(width).send();
+            WandOrigin origin = wandAt(from);
+            Vec3 start = origin == null ? from : origin.tip();
+            Effects.boltStrike(level, start).sourceEntity(origin == null ? null : origin.caster()).to(to).color(color).width(width).send();
         }
     }
 
     @Override
     public void beam(Vec3 from, Vec3 to, int color, int ticks, boolean struck) {
         if (arcs++ < MAX_ARCS) {
-            Effects.drillBeam(level, from).to(to).color(color).age(ticks).struck(struck).send();
+            WandOrigin origin = wandAt(from);
+            Vec3 start = origin == null ? from : origin.tip();
+            Effects.drillBeam(level, start).heldBy(origin == null ? null : origin.caster()).to(to).color(color).age(ticks).struck(struck).send();
         }
     }
 
@@ -57,7 +68,7 @@ final class SpellFxBatch implements SpellFx {
         if (events.isEmpty()) {
             return;
         }
-        ClientboundSpellFxPayload payload = new ClientboundSpellFxPayload(anchor, List.copyOf(events));
+        ClientboundSpellFxPayload payload = new ClientboundSpellFxPayload(anchor, wand == null ? NO_CASTER : wand.caster().getId(), List.copyOf(events));
         PacketDistributor.sendToPlayersNear(level, null, anchor.x, anchor.y, anchor.z, BROADCAST_RADIUS, payload);
         events.clear();
         anchor = null;
@@ -67,11 +78,17 @@ final class SpellFxBatch implements SpellFx {
         if (events.size() >= MAX_EVENTS) {
             return;
         }
+        WandOrigin origin = directed ? wandAt(at) : null;
+        Vec3 spot = origin == null ? at : origin.tip();
         if (anchor == null) {
-            anchor = at;
+            anchor = spot;
         }
-        Vec3 offset = at.subtract(anchor);
-        events.add(new ClientboundSpellFxPayload.Event(resolve(style), (float) offset.x, (float) offset.y, (float) offset.z, (float) motion.x, (float) motion.y, (float) motion.z, color, directed));
+        Vec3 offset = spot.subtract(anchor);
+        events.add(new ClientboundSpellFxPayload.Event(resolve(style), (float) offset.x, (float) offset.y, (float) offset.z, (float) motion.x, (float) motion.y, (float) motion.z, color, directed, origin != null));
+    }
+
+    private @Nullable WandOrigin wandAt(Vec3 position) {
+        return wand != null && wand.position().equals(position) ? wand : null;
     }
 
     private static Holder<SpellFxStyle> resolve(Identifier style) {

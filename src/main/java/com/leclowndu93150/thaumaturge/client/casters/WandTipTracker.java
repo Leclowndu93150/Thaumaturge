@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.client.casters;
 import com.leclowndu93150.thaumaturge.mixin.client.renderer.GameRendererInvoker;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.state.GameRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
@@ -48,6 +49,11 @@ public final class WandTipTracker {
             invoker.thaumaturge$bobView(camera, bob);
         }
         return bob.last().pose();
+    }
+
+    public static @Nullable Vec3 firstPersonTip(int casterId) {
+        LocalPlayer player = Minecraft.getInstance().player;
+        return player != null && player.getId() == casterId ? firstPersonTip() : null;
     }
 
     public static @Nullable Vec3 firstPersonTip() {

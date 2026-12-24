@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.client.network;
 
+import com.leclowndu93150.thaumaturge.client.casters.WandTipTracker;
 import com.leclowndu93150.thaumaturge.network.effect.ClientboundSpellFxPayload;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -28,8 +29,9 @@ public final class SpellFxClientHandler {
         }
         RandomSource random = level.getRandom();
         int each = Math.clamp(PARTICLE_BUDGET / payload.events().size(), MIN_PER_EVENT, MAX_PER_EVENT);
+        Vec3 wandTip = WandTipTracker.firstPersonTip(payload.casterId());
         for (ClientboundSpellFxPayload.Event event : payload.events()) {
-            Vec3 at = payload.anchor().add(event.x(), event.y(), event.z());
+            Vec3 at = event.fromWand() && wandTip != null ? wandTip : payload.anchor().add(event.x(), event.y(), event.z());
             Vec3 heading = new Vec3(event.dx(), event.dy(), event.dz());
             for (int particle = 0; particle < each; particle++) {
                 if (event.directed()) {

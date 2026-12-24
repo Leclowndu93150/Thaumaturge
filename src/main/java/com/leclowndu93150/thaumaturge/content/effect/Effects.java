@@ -877,6 +877,7 @@ public final class Effects {
         private final Vec3 source;
         private final BeamSettings settings = new BeamSettings();
         private @Nullable Vec3 target;
+        private int casterId = NO_ENTITY;
 
         DrillBeam(ServerLevel level, Vec3 source) {
             this.level = level;
@@ -885,6 +886,11 @@ public final class Effects {
 
         public DrillBeam to(Vec3 target) {
             this.target = target;
+            return this;
+        }
+
+        public DrillBeam heldBy(@Nullable Entity caster) {
+            this.casterId = caster == null ? NO_ENTITY : caster.getId();
             return this;
         }
 
@@ -921,7 +927,8 @@ public final class Effects {
         public void send() {
             Vec3 end = target;
             if (end != null) {
-                broadcastStream(level, source, settings.toPayload(source, end, NO_ENTITY, true));
+                ClientboundStreamEffectPayload beam = settings.toPayload(source, end, NO_ENTITY, true);
+                broadcastStream(level, source, casterId == NO_ENTITY ? beam : beam.fromWand(casterId));
             }
         }
     }

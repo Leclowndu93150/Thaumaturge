@@ -2,8 +2,11 @@ package com.leclowndu93150.thaumaturge.api.spell.cast;
 
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -22,6 +25,9 @@ import net.minecraft.world.phys.Vec3;
  */
 public record SpellTarget(HitResult hit, Vec3 position, Vec3 direction) {
     private static final double EYE_OFFSET = 0.1;
+    private static final double TIP_FORWARD = 0.5;
+    private static final double TIP_SIDE = 0.45;
+    private static final double TIP_LIFT = 0.15;
 
     /**
      * A target at a hit's location.
@@ -56,6 +62,32 @@ public record SpellTarget(HitResult hit, Vec3 position, Vec3 direction) {
     public static SpellTarget origin(LivingEntity caster) {
         Vec3 eyes = caster.position().add(0.0, caster.getEyeHeight() - EYE_OFFSET, 0.0);
         return new SpellTarget(new EntityHitResult(caster, eyes), eyes, caster.getLookAngle());
+    }
+
+    /**
+     * The tip of the wand a player raises while casting, for visual effects only.
+     *
+     * @param caster the casting player
+     * @param hand   the hand that holds the wand
+     * @return the approximate tip position
+     */
+    public static Vec3 visualWandOrigin(Player caster, InteractionHand hand) {
+        HumanoidArm arm = hand == InteractionHand.MAIN_HAND ? caster.getMainArm() : caster.getMainArm().getOpposite();
+        return visualWandOrigin(caster.getEyePosition(), caster.getYRot(), arm);
+    }
+
+    /**
+     * The tip of a raised wand, for visual effects only.
+     *
+     * @param eyes the eye position of the caster
+     * @param yaw  the yaw of the caster, in degrees
+     * @param arm  the arm that holds the wand
+     * @return the approximate tip position
+     */
+    public static Vec3 visualWandOrigin(Vec3 eyes, float yaw, HumanoidArm arm) {
+        Vec3 forward = Vec3.directionFromRotation(0.0F, yaw);
+        double side = arm == HumanoidArm.RIGHT ? TIP_SIDE : -TIP_SIDE;
+        return eyes.add(forward.x * TIP_FORWARD - forward.z * side, TIP_LIFT, forward.z * TIP_FORWARD + forward.x * side);
     }
 
     /**

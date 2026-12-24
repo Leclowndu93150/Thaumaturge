@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.client.effect.instance;
 
+import com.leclowndu93150.thaumaturge.client.casters.WandTipTracker;
 import com.leclowndu93150.thaumaturge.client.effect.manager.IFXInstance;
 import java.util.ArrayList;
 import java.util.List;
@@ -34,12 +35,14 @@ public final class BoltInstance implements IFXInstance {
     public final float width;
     public final float length;
 
+    private final int casterId;
     private final Vec3 span;
     private final List<BoltNode> nodes;
     private int age;
     private boolean expired;
 
-    public BoltInstance(double startX, double startY, double startZ, double targetX, double targetY, double targetZ, int color, float width) {
+    public BoltInstance(double startX, double startY, double startZ, double targetX, double targetY, double targetZ, int color, float width, int casterId) {
+        this.casterId = casterId;
         this.startX = startX;
         this.startY = startY;
         this.startZ = startZ;
@@ -52,7 +55,7 @@ public final class BoltInstance implements IFXInstance {
         RandomSource random = StreamInstance.currentRandom();
         double phaseOffset = random.nextInt(PHASE_STEPS) * Math.PI;
         int seed = random.nextInt(SEED_RANGE);
-        this.nodes = Float.isFinite(this.length) ? buildNodes(this.span, this.length, phaseOffset, RandomSource.create(seed)) : List.of();
+        this.nodes = Float.isFinite(this.length) ? buildNodes(this.length, phaseOffset, RandomSource.create(seed)) : List.of();
     }
 
     @Override
@@ -76,15 +79,22 @@ public final class BoltInstance implements IFXInstance {
         List<PathStep> path = new ArrayList<>(this.nodes.size() + 2);
         double amplitude = (this.age + partialTick) * AMPLITUDE_PER_TICK;
         float thinWidth = (1.0F - this.age * THIN_STEP) * this.width;
-        path.add(new PathStep(0.0, 0.0, 0.0, this.width));
+        Vec3 shift = wandShift();
+        path.add(new PathStep(shift.x, shift.y, shift.z, this.width));
         for (BoltNode node : this.nodes) {
-            double x = node.baseX() + amplitude * Math.sin(node.phase() / PERIOD_X) + node.jitterX();
-            double y = node.baseY() + amplitude * Math.sin(node.phase() / PERIOD_Y) + node.jitterY();
-            double z = node.baseZ() + amplitude * Math.sin(node.phase() / PERIOD_Z) + node.jitterZ();
+            Vec3 base = shift.lerp(this.span, node.fraction());
+            double x = base.x + amplitude * Math.sin(node.phase() / PERIOD_X) + node.jitterX();
+            double y = base.y + amplitude * Math.sin(node.phase() / PERIOD_Y) + node.jitterY();
+            double z = base.z + amplitude * Math.sin(node.phase() / PERIOD_Z) + node.jitterZ();
             path.add(new PathStep(x, y, z, node.thin() ? thinWidth : this.width));
         }
         path.add(new PathStep(this.span.x, this.span.y, this.span.z, this.width));
         return path;
+    }
+
+    private Vec3 wandShift() {
+        Vec3 tip = WandTipTracker.firstPersonTip(this.casterId);
+        return tip == null ? Vec3.ZERO : tip.subtract(this.startX, this.startY, this.startZ);
     }
 
     public float alpha(float partialTick) {
@@ -95,7 +105,7 @@ public final class BoltInstance implements IFXInstance {
         return JITTER * (random.nextDouble() - random.nextDouble());
     }
 
-    private static List<BoltNode> buildNodes(Vec3 span, float length, double phaseOffset, RandomSource random) {
+    private static List<BoltNode> buildNodes(float length, double phaseOffset, RandomSource random) {
         int steps = Mth.clamp((int) length, MIN_POINTS, MAX_POINTS);
         float stride = length / steps;
         List<BoltNode> nodes = new ArrayList<>(steps);
@@ -106,7 +116,7 @@ public final class BoltInstance implements IFXInstance {
             double jitterY = jitter(random);
             double jitterZ = jitter(random);
             boolean thin = random.nextInt(THIN_ONE_IN) == 0;
-            nodes.add(new BoltNode(span.x * fraction, span.y * fraction, span.z * fraction, phase, jitterX, jitterY, jitterZ, thin));
+            nodes.add(new BoltNode(fraction, phase, jitterX, jitterY, jitterZ, thin));
         }
         return List.copyOf(nodes);
     }
@@ -114,6 +124,6 @@ public final class BoltInstance implements IFXInstance {
     public record PathStep(double x, double y, double z, float width) {
     }
 
-    private record BoltNode(double baseX, double baseY, double baseZ, double phase, double jitterX, double jitterY, double jitterZ, boolean thin) {
+    private record BoltNode(double fraction, double phase, double jitterX, double jitterY, double jitterZ, boolean thin) {
     }
 }

@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.client.effect.instance;
 
+import com.leclowndu93150.thaumaturge.client.casters.WandTipTracker;
 import com.leclowndu93150.thaumaturge.client.effect.instance.beam.BeamAnchor;
 import com.leclowndu93150.thaumaturge.client.effect.instance.beam.BeamPose;
 import com.leclowndu93150.thaumaturge.client.effect.instance.beam.BeamSourceKey;
@@ -11,6 +12,7 @@ import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 public final class BeamInstance implements IFXInstance {
     private static final float CHANNEL_SCALE = 255.0F;
@@ -27,6 +29,7 @@ public final class BeamInstance implements IFXInstance {
     private final float[] tint;
     private final float endMod;
     private final boolean reverse;
+    private final int casterId;
 
     private Vec3 target;
     private int maxAge;
@@ -36,7 +39,8 @@ public final class BeamInstance implements IFXInstance {
     private int age;
     private boolean expired;
 
-    public BeamInstance(double sourceX, double sourceY, double sourceZ, double targetX, double targetY, double targetZ, int color, int maxAge, int beamType, float endMod, boolean reverse, int sourceEntityId, boolean withSource, boolean struck) {
+    public BeamInstance(double sourceX, double sourceY, double sourceZ, double targetX, double targetY, double targetZ, int color, int maxAge, int beamType, float endMod, boolean reverse, int sourceEntityId, boolean withSource, boolean struck, int casterId) {
+        this.casterId = casterId;
         this.target = new Vec3(targetX, targetY, targetZ);
         this.tint = new float[]{ARGB.red(color) / CHANNEL_SCALE, ARGB.green(color) / CHANNEL_SCALE, ARGB.blue(color) / CHANNEL_SCALE};
         this.maxAge = maxAge;
@@ -137,6 +141,10 @@ public final class BeamInstance implements IFXInstance {
     }
 
     public Vec3 sourcePos(float partialTick) {
+        Vec3 tip = WandTipTracker.firstPersonTip(this.casterId);
+        if (tip != null) {
+            return tip;
+        }
         LivingEntity anchor = BeamAnchor.find(this.sourceKey.anchorEntityId());
         return anchor != null ? BeamAnchor.handSpan(anchor, partialTick).lerp(partialTick) : this.earlier.source().lerp(this.latest.source(), partialTick);
     }
@@ -146,11 +154,13 @@ public final class BeamInstance implements IFXInstance {
     }
 
     public float yawAt(float partialTick) {
-        return Mth.rotLerp(partialTick, this.earlier.yaw(), this.latest.yaw());
+        BeamPose held = heldPose();
+        return held != null ? held.yaw() : Mth.rotLerp(partialTick, this.earlier.yaw(), this.latest.yaw());
     }
 
     public float pitchAt(float partialTick) {
-        return Mth.rotLerp(partialTick, this.earlier.pitch(), this.latest.pitch());
+        BeamPose held = heldPose();
+        return held != null ? held.pitch() : Mth.rotLerp(partialTick, this.earlier.pitch(), this.latest.pitch());
     }
 
     public float computeSize(float partialTick) {
@@ -173,6 +183,11 @@ public final class BeamInstance implements IFXInstance {
         long clock = level == null ? 0L : level.getGameTime();
         long wrapped = clock % (FULL_CIRCLE_DEGREES / SPIN_DEGREES_PER_TICK);
         return wrapped * SPIN_DEGREES_PER_TICK + SPIN_DEGREES_PER_TICK * partialTick;
+    }
+
+    private @Nullable BeamPose heldPose() {
+        Vec3 tip = WandTipTracker.firstPersonTip(this.casterId);
+        return tip == null ? null : BeamPose.between(tip, this.target);
     }
 
     private BeamPose poseFrom(Vec3 fallbackSource) {

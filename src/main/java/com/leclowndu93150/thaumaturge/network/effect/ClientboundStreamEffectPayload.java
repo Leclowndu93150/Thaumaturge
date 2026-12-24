@@ -11,6 +11,7 @@ public record ClientboundStreamEffectPayload(StreamEffectKind kind, double sx, d
     public static final byte FLAG_REVERSE = 1;
     public static final byte FLAG_WITH_SOURCE = 2;
     public static final byte FLAG_STRUCK = 4;
+    public static final byte FLAG_FROM_WAND = 8;
 
     public static final Type<ClientboundStreamEffectPayload> TYPE = new Type<>(TTIds.rl("fx_stream"));
 
@@ -53,6 +54,10 @@ public record ClientboundStreamEffectPayload(StreamEffectKind kind, double sx, d
         if (struck)
             flags |= FLAG_STRUCK;
         return new ClientboundStreamEffectPayload(StreamEffectKind.BEAM, sx, sy, sz, tx, ty, tz, color, age, beamType, endMod, 0F, sourceEntityId, flags);
+    }
+
+    public ClientboundStreamEffectPayload fromWand(int casterId) {
+        return new ClientboundStreamEffectPayload(kind, sx, sy, sz, tx, ty, tz, color, extraInt, extraInt2, extraFloat, extraFloat2, casterId, (byte) (flags | FLAG_FROM_WAND));
     }
 
     public static ClientboundStreamEffectPayload essentia(double sx, double sy, double sz, double tx, double ty, double tz, int color, int count, float scale, int extend, double my) {
