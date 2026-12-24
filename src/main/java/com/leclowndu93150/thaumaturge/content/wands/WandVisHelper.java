@@ -9,6 +9,7 @@ import com.leclowndu93150.thaumaturge.content.casters.CasterManager;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.function.Predicate;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -173,13 +174,7 @@ public final class WandVisHelper {
 
     public static boolean consumeSpecificFromHotbar(
             Player player, Map<ResourceKey<IAspect>, Integer> centivisCosts, boolean doit) {
-        for (int slot = 0; slot < HOTBAR_SIZE; slot++) {
-            ItemStack stack = player.getInventory().getItem(slot);
-            if (stack.getItem() instanceof ItemWand && payCosts(stack, player, centivisCosts, doit, true)) {
-                return true;
-            }
-        }
-        return false;
+        return firstHotbarWand(player, wand -> payCosts(wand, player, centivisCosts, doit, true)) != null;
     }
 
     public static Map<ResourceKey<IAspect>, Integer> primalSplit(int centivis, AspectList aspects) {
@@ -230,23 +225,23 @@ public final class WandVisHelper {
             return false;
         }
         Map<ResourceKey<IAspect>, Integer> split = primalSplit((int) Math.round(centivis), aspects);
+        return firstHotbarWand(player, wand -> payCosts(wand, player, split, doit, false)) != null;
+    }
+
+    private static @Nullable ItemStack firstHotbarWand(Player player, Predicate<ItemStack> accepts) {
         for (int slot = 0; slot < HOTBAR_SIZE; slot++) {
-            ItemStack stack = player.getInventory().getItem(slot);
-            if (stack.getItem() instanceof ItemWand && payCosts(stack, player, split, doit, false)) {
-                return true;
+            ItemStack candidate = player.getInventory().getItem(slot);
+            if (candidate.getItem() instanceof ItemWand && accepts.test(candidate)) {
+                return candidate;
             }
         }
-        return false;
+        ItemStack offhand = player.getOffhandItem();
+        return offhand.getItem() instanceof ItemWand && accepts.test(offhand) ? offhand : null;
     }
 
     public static ItemStack findWandInHotbarWithRoom(Player player, ResourceKey<IAspect> aspect, int vis) {
-        for (int slot = 0; slot < HOTBAR_SIZE; slot++) {
-            ItemStack stack = player.getInventory().getItem(slot);
-            if (stack.getItem() instanceof ItemWand && addVis(stack, aspect, vis, false) < vis) {
-                return stack;
-            }
-        }
-        return ItemStack.EMPTY;
+        ItemStack found = firstHotbarWand(player, wand -> addVis(wand, aspect, vis, false) < vis);
+        return found == null ? ItemStack.EMPTY : found;
     }
 
     public static void fill(ItemStack stack) {
