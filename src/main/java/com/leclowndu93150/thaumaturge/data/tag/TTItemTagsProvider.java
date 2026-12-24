@@ -86,7 +86,7 @@ public final class TTItemTagsProvider extends BlockTagCopyingItemTagProvider {
                 TTItems.CRIMSON_ROBE_CHEST.get(), TTItems.CRIMSON_ROBE_LEGS.get(), TTItems.CRIMSON_PRAETOR_HELM.get(), TTItems.CRIMSON_PRAETOR_CHEST.get(), TTItems.CRIMSON_PRAETOR_LEGS.get());
         tag(ItemTags.TRIMMABLE_ARMOR).add(TTItems.THAUMIUM_HELM.get(), TTItems.THAUMIUM_CHEST.get(), TTItems.THAUMIUM_LEGS.get(), TTItems.THAUMIUM_BOOTS.get(), TTItems.VOID_HELM.get(),
                 TTItems.VOID_CHEST.get(), TTItems.VOID_LEGS.get(), TTItems.VOID_BOOTS.get(), TTItems.CLOTH_CHEST.get(), TTItems.CLOTH_LEGS.get(), TTItems.CLOTH_BOOTS.get(),
-                TTItems.GOGGLES_REVEALING.get(), TTItems.TRAVELLER_BOOTS.get());
+                TTItems.GOGGLES_REVEALING.get(), TTItems.TRAVELLER_BOOTS.get()).remove(TTItemTags.MODELLED_TRIMMABLE_ARMOR);
         tag(TTItemTags.MODELLED_TRIMMABLE_ARMOR).add(TTItems.CRIMSON_PLATE_HELM.get(), TTItems.CRIMSON_PLATE_CHEST.get(), TTItems.CRIMSON_PLATE_LEGS.get(), TTItems.CRIMSON_RANGER_HELM.get(),
                 TTItems.CRIMSON_RANGER_CHEST.get(), TTItems.CRIMSON_RANGER_LEGS.get(), TTItems.CRIMSON_CAPTAIN_HELM.get(), TTItems.CRIMSON_CAPTAIN_CHEST.get(), TTItems.CRIMSON_ROBE_HELM.get(),
                 TTItems.CRIMSON_ROBE_CHEST.get(), TTItems.CRIMSON_ROBE_LEGS.get(), TTItems.CRIMSON_BOOTS.get(), TTItems.CRIMSON_PRAETOR_HELM.get(), TTItems.CRIMSON_PRAETOR_CHEST.get(),
