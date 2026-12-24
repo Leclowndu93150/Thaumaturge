@@ -91,6 +91,9 @@ public final class AspectIndexBuilder {
         private final Map<Item, AspectList> resolved;
         private final Set<Item> computed = new HashSet<>();
         private final Set<Item> visiting = new HashSet<>();
+        private final Set<Item> unfinished = new HashSet<>();
+        private boolean cutShort;
+        private boolean foundAspects;
         private final RecipeManager recipes;
         private final HolderLookup.Provider registries;
 
@@ -106,12 +109,32 @@ public final class AspectIndexBuilder {
         }
 
         AspectList resolve(Item item) {
-            if (computed.contains(item)) {
-                return resolved.getOrDefault(item, AspectList.EMPTY);
+            if (!visiting.isEmpty()) {
+                return explore(item);
             }
-            if (visiting.contains(item) || visiting.size() >= MAX_RECURSION_DEPTH) {
+            foundAspects = false;
+            AspectList result = explore(item);
+            computed.add(item);
+            if (!foundAspects) {
+                computed.addAll(unfinished);
+            }
+            unfinished.clear();
+            cutShort = false;
+            return result;
+        }
+
+        private AspectList explore(Item item) {
+            if (computed.contains(item)) {
+                AspectList known = resolved.getOrDefault(item, AspectList.EMPTY);
+                foundAspects |= !known.isEmpty();
+                return known;
+            }
+            if (visiting.contains(item) || unfinished.contains(item) || visiting.size() >= MAX_RECURSION_DEPTH) {
+                cutShort = true;
                 return AspectList.EMPTY;
             }
+            boolean outerCutShort = cutShort;
+            cutShort = false;
             visiting.add(item);
             try {
                 AspectList derived = AspectList.EMPTY;
@@ -123,10 +146,14 @@ public final class AspectIndexBuilder {
                     }
                 }
                 AspectList merged = derived.merge(EquipmentAspects.bonusFor(item, registries));
-                computed.add(item);
                 if (merged.isEmpty()) {
+                    (cutShort ? unfinished : computed).add(item);
+                    cutShort |= outerCutShort;
                     return AspectList.EMPTY;
                 }
+                cutShort = outerCutShort;
+                foundAspects = true;
+                computed.add(item);
                 AspectList capped = cap(merged, registries);
                 resolved.put(item, capped);
                 return capped;
