@@ -9,7 +9,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.BlockAndLightGetter;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
@@ -23,6 +25,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockCrystal extends Block {
+    private static final int NEIGHBOUR_GLOW = 11;
     private static final int MAX_SIZE = 3;
     private static final int MAX_GENERATION = 4;
     private static final int MIN_GENERATION = 1;
@@ -267,5 +270,12 @@ public final class BlockCrystal extends Block {
 
     private enum AuraBand {
         STARVED, RICH, MIDDLE
+    }
+
+    @Override
+    public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos) {
+        int emitted = super.getLightEmission(state, level, pos);
+        boolean shadesNeighbours = level instanceof BlockAndLightGetter && !(level instanceof LevelAccessor);
+        return shadesNeighbours ? Math.max(NEIGHBOUR_GLOW, emitted) : emitted;
     }
 }
