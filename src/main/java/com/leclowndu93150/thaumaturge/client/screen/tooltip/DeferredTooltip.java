@@ -8,6 +8,8 @@ import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 public final class DeferredTooltip {
+    private static final float DEPTH = 500.0F;
+
     private static @Nullable List<Component> lines;
     private static ItemStack stack = ItemStack.EMPTY;
     private static int x;
@@ -34,11 +36,14 @@ public final class DeferredTooltip {
     }
 
     public static void render(GuiGraphics graphics, Font font) {
+        graphics.pose().pushPose();
+        graphics.pose().translate(0.0F, 0.0F, DEPTH);
         if (!stack.isEmpty()) {
             graphics.renderTooltip(font, stack, x, y);
         } else if (lines != null && !lines.isEmpty()) {
             graphics.renderComponentTooltip(font, lines, x, y);
         }
+        graphics.pose().popPose();
         lines = null;
         stack = ItemStack.EMPTY;
     }
