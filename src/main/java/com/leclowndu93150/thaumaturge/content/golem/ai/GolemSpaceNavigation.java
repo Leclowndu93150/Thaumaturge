@@ -1,6 +1,5 @@
 package com.leclowndu93150.thaumaturge.content.golem.ai;
 
-import com.leclowndu93150.thaumaturge.content.golem.GolemTrace;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
 import com.leclowndu93150.thaumaturge.content.world.space.SpaceFrame;
 import com.leclowndu93150.thaumaturge.content.world.space.WorldFrame;
@@ -81,7 +80,7 @@ public final class GolemSpaceNavigation extends PathNavigation {
         return rise <= jumpHeight + JUMP_RISE_EPSILON;
     }
 
-    private void recordFailedAscent(SpacePath route, int node, String reason) {
+    private void recordFailedAscent(SpacePath route, int node) {
         if (flying || node <= 0 || node >= route.points.size() || !route.jumpEdge(node)) return;
         GolemPathGeometry.Surface from = route.points.get(node - 1);
         GolemPathGeometry.Surface landing = route.points.get(node);
@@ -93,26 +92,15 @@ public final class GolemSpaceNavigation extends PathNavigation {
                 || sameFailedAscent(failed.frame(), failed.localFeet(), landing.frame(), landing.localFeet()));
         if (failedAscents.size() >= MAX_FAILED_ASCENTS) failedAscents.removeFirst();
         failedAscents.add(new FailedAscent(landing.frame(), landing.localFeet(), now + FAILED_ASCENT_TTL_TICKS));
-        if (GolemTrace.DEBUG_TRACE) {
-            GolemTrace.log(
-                    "[golem-move] tick={} golem={} event=avoid_failed_ascent "
-                            + "reason={} frame={} landingLocal={} expiresInTicks={}",
-                    now,
-                    mob.getUUID(),
-                    reason,
-                    landing.frame(),
-                    landing.localFeet(),
-                    FAILED_ASCENT_TTL_TICKS);
-        }
     }
 
-    private void recordRecentFailedAscent(SpacePath route, int node, String reason) {
-        recordFailedAscent(route, node, reason);
+    private void recordRecentFailedAscent(SpacePath route, int node) {
+        recordFailedAscent(route, node);
         // Stalling often occurs on the waypoint *after* a jump while the
         // golem is still in the air. Remember the actual recently launched
         // ascent rather than banning an unrelated walkable waypoint.
         if (recentJumpRoute == route && level.getGameTime() - recentJumpTick <= 32)
-            recordFailedAscent(route, recentJumpNode, reason);
+            recordFailedAscent(route, recentJumpNode);
     }
 
     private boolean recentlyFailedAscent(GolemPathGeometry.Surface landing) {
@@ -344,7 +332,7 @@ public final class GolemSpaceNavigation extends PathNavigation {
         // permission to restart the same six nodes on every AI poll.
         if (path == null || path.isDone()) {
             if (mob.distanceToSqr(nativeGoalEntity) > 3.5) {
-                rejectStalledNativeRoute("endpoint_too_far");
+                rejectStalledNativeRoute();
             } else {
                 clearNativeTracking();
             }
@@ -363,29 +351,15 @@ public final class GolemSpaceNavigation extends PathNavigation {
             return;
         }
         if (level.getGameTime() - nativeProgressTick <= NATIVE_STUCK_TICKS) return;
-        rejectStalledNativeRoute("no_local_progress");
+        rejectStalledNativeRoute();
     }
 
-    private void rejectStalledNativeRoute(String reason) {
+    private void rejectStalledNativeRoute() {
         if (nativeGoalEntity == null) return;
         // A route that makes no local progress must not be requested 40+ more
         // times. Temporarily use the collision-aware cooperative pathfinder.
         nativeBlockedEntity = nativeGoalEntity.getUUID();
         nativeBlockedUntil = level.getGameTime() + NATIVE_FALLBACK_TICKS;
-        if (GolemTrace.DEBUG_TRACE) {
-            GolemTrace.log(
-                    "[golem-move] tick={} golem={} event=native_stalled reason={} item={} "
-                            + "node={} position={} local={} collision={} fallbackTicks={}",
-                    level.getGameTime(),
-                    mob.getUUID(),
-                    reason,
-                    nativeBlockedEntity,
-                    path == null ? -1 : path.getNextNodeIndex(),
-                    mob.position(),
-                    LevelSpaces.trackedFrame(mob).toLocal(mob.position()),
-                    mob.horizontalCollision,
-                    NATIVE_FALLBACK_TICKS);
-        }
         nativeNavigation.stop();
         path = null;
         clearNativeTracking();
@@ -517,19 +491,6 @@ public final class GolemSpaceNavigation extends PathNavigation {
         if (route != path) {
             clearAwaitingJump();
             clearNativeTracking();
-            if (GolemTrace.DEBUG_TRACE) {
-                GolemTrace.log(
-                        "[golem-move] tick={} golem={} event=route_assigned target={} type={} nodes={} from={} "
-                                + "speed={} frame={}",
-                        level.getGameTime(),
-                        mob.getUUID(),
-                        route.getTarget(),
-                        route instanceof SpacePath ? "space" : "native",
-                        route.getNodeCount(),
-                        mob.position(),
-                        walkingSpeed,
-                        LevelSpaces.trackedFrame(mob));
-            }
             path = route;
             routeAge = 0;
             stalled = 0;
@@ -572,21 +533,6 @@ public final class GolemSpaceNavigation extends PathNavigation {
                 avoidedTarget = route.getTarget();
                 avoidUntil = level.getGameTime() + 160;
             }
-            if (GolemTrace.DEBUG_TRACE) {
-                GolemTrace.log(
-                        "[golem-move] tick={} golem={} event=route_invalid target={} node={} position={} "
-                                + "next={} jumpEdge={} collisionCheck={} grounded={} frame={}",
-                        level.getGameTime(),
-                        mob.getUUID(),
-                        route.getTarget(),
-                        route.getNextNodeIndex(),
-                        mob.position(),
-                        route.points.get(route.getNextNodeIndex()).worldFeet(),
-                        route.jumpEdge(route.getNextNodeIndex()),
-                        checkCollision,
-                        mob.onGround(),
-                        LevelSpaces.trackedFrame(mob));
-            }
             BlockPos target = route.getTarget();
             finishedSearch = null; // Never replay a route proven invalid.
             stop();
@@ -620,21 +566,7 @@ public final class GolemSpaceNavigation extends PathNavigation {
             bestDistance = remaining;
             stalled = 0;
         } else if (++stalled > 40) {
-            if (GolemTrace.DEBUG_TRACE) {
-                GolemTrace.log(
-                        "[golem-move] tick={} golem={} event=route_stalled target={} node={} at={} "
-                                + "next={} grounded={} velocity={} frame={}",
-                        level.getGameTime(),
-                        mob.getUUID(),
-                        route.getTarget(),
-                        route.getNextNodeIndex(),
-                        mob.position(),
-                        next,
-                        mob.onGround(),
-                        mob.getDeltaMovement(),
-                        LevelSpaces.trackedFrame(mob));
-            }
-            recordRecentFailedAscent(route, route.getNextNodeIndex(), "route_stalled");
+            recordRecentFailedAscent(route, route.getNextNodeIndex());
             avoided = route.points.get(route.getNextNodeIndex());
             avoidedTarget = route.getTarget();
             avoidUntil = level.getGameTime() + 100;
@@ -666,22 +598,9 @@ public final class GolemSpaceNavigation extends PathNavigation {
             } else {
                 long waiting = level.getGameTime() - awaitingJumpSince;
                 if (waiting >= 5 || mob.getY() < launch.y - 0.18) {
-                    if (GolemTrace.DEBUG_TRACE) {
-                        GolemTrace.log(
-                                "[golem-move] tick={} golem={} event=jump_no_lift "
-                                        + "at={} takeoff={} landing={} elapsed={} velocity={} grounded={}",
-                                level.getGameTime(),
-                                mob.getUUID(),
-                                mob.position(),
-                                launch,
-                                next,
-                                waiting,
-                                mob.getDeltaMovement(),
-                                mob.onGround());
-                    }
                     // This edge was reachable in A* but failed physically. Avoid
                     // the same landing on the next recovery search.
-                    recordFailedAscent(route, node, "jump_no_lift");
+                    recordFailedAscent(route, node);
                     avoided = route.points.get(node);
                     avoidedTarget = route.getTarget();
                     avoidUntil = level.getGameTime() + 100;
@@ -713,24 +632,6 @@ public final class GolemSpaceNavigation extends PathNavigation {
                 && readyToLaunch
                 && horizontalDistanceSqr > MIN_JUMP_FORWARD_DISTANCE_SQR
                 && (!stagedJump || horizontalDistanceSqr <= JUMP_APPROACH_DISTANCE_SQR)) {
-            if (GolemTrace.DEBUG_TRACE) {
-                GolemTrace.log(
-                        "[golem-move] tick={} golem={} event=jump_request at={} takeoff={} next={} "
-                                + "jumpEdge={} rise={} horizontalDistance={} takeoffDistance={} "
-                                + "stepHeight={} frame={} velocity={}",
-                        level.getGameTime(),
-                        mob.getUUID(),
-                        mob.position(),
-                        launch,
-                        next,
-                        needsJump,
-                        next.y - mob.getY(),
-                        Math.sqrt(horizontalDistanceSqr),
-                        Math.sqrt(mob.position().subtract(launch).horizontalDistanceSqr()),
-                        mob.maxUpStep(),
-                        frame,
-                        mob.getDeltaMovement());
-            }
             mob.getJumpControl().jump();
             if (stagedJump) {
                 awaitingJumpLift = route;
@@ -768,18 +669,6 @@ public final class GolemSpaceNavigation extends PathNavigation {
                     movingStairAirAssist(mob.position(), original, launch, next, level.getGameTime() - recentJumpTick);
             if (assisted != original) {
                 mob.setDeltaMovement(assisted);
-                if (GolemTrace.DEBUG_TRACE) {
-                    GolemTrace.log(
-                            "[golem-move] tick={} golem={} event=stair_air_assist "
-                                    + "at={} takeoff={} landing={} velocityBefore={} velocityAfter={}",
-                            level.getGameTime(),
-                            mob.getUUID(),
-                            mob.position(),
-                            launch,
-                            next,
-                            original,
-                            assisted);
-                }
             }
         }
         // Do not apply tilted-deck walking slowdown to airborne jumps. In
@@ -871,19 +760,6 @@ public final class GolemSpaceNavigation extends PathNavigation {
         }
         route.takeoffNode = node;
         route.cachedTakeoff = takeoff;
-        if (GolemTrace.DEBUG_TRACE) {
-            GolemTrace.log(
-                    "[golem-move] tick={} golem={} event=jump_takeoff_planned "
-                            + "from={} takeoff={} landing={} originalGap={} stagedGap={} frame={}",
-                    level.getGameTime(),
-                    mob.getUUID(),
-                    from,
-                    takeoff.worldFeet(),
-                    to,
-                    horizontal,
-                    Math.sqrt(takeoff.worldFeet().subtract(to).horizontalDistanceSqr()),
-                    source.frame());
-        }
         return takeoff;
     }
 
@@ -982,7 +858,7 @@ public final class GolemSpaceNavigation extends PathNavigation {
         // must replan rather than blindly following a previously valid edge.
         Vec3 deviation = mob.position().subtract(previous);
         if (deviation.horizontalDistanceSqr() > 2.25 * 2.25 || Math.abs(deviation.y) > 3.0)
-            return rejectRoute("deviated_from_planned_edge", route, node, previous, mob.position());
+            return false;
         // Validate only the next few edges. Checking the complete route every
         // tick is both expensive and invalidates distant edges on moving decks.
         for (int i = node; i < Math.min(route.points.size(), node + 3); i++) {
@@ -993,7 +869,7 @@ public final class GolemSpaceNavigation extends PathNavigation {
                     : delta.horizontalDistanceSqr() > MAX_VALID_EDGE_HORIZONTAL_SQR
                             || delta.y > route.jumpHeight + 0.01
                             || delta.y < -Math.min(3, mob.getMaxFallDistance()) - 0.01)
-                return rejectRoute("edge_exceeds_plan_limits", route, i, previous, next);
+                return false;
             if (checkCollision && i == route.getNextNodeIndex()) {
                 // Validate the planned edge, not a shortened fragment of it from the
                 // golem's current position. Otherwise a legal leap gets invalidated
@@ -1022,8 +898,8 @@ public final class GolemSpaceNavigation extends PathNavigation {
                     // A live collision/support rejection on a rotating stair
                     // is stronger evidence than a mere stale route target.
                     // Remember just this failed ascent across future tasks.
-                    if (!clear) recordFailedAscent(route, i, "collision_or_missing_support");
-                    return rejectRoute("collision_or_missing_support", route, i, takeoff, next);
+                    if (!clear) recordFailedAscent(route, i);
+                    return false;
                 }
             }
             previous = next;
@@ -1037,29 +913,10 @@ public final class GolemSpaceNavigation extends PathNavigation {
         if (route.targetEntity != null
                 && (!route.targetEntity.isAlive()
                         || !LevelSpaces.trackedFrame(route.targetEntity).equals(route.targetFrame)))
-            return rejectRoute(
-                    "target_entity_changed_frame_or_disappeared", route, route.points.size() - 1, endpoint, goal);
+            return false;
         if (endpoint.distanceToSqr(goal) > route.reachSqr)
-            return rejectRoute("target_frame_moved", route, route.points.size() - 1, endpoint, goal);
+            return false;
         return true;
-    }
-
-    private boolean rejectRoute(String reason, SpacePath route, int edge, Vec3 from, Vec3 to) {
-        if (GolemTrace.DEBUG_TRACE) {
-            GolemTrace.log(
-                    "[golem-move] tick={} golem={} event=route_rejected reason={} target={} "
-                            + "edge={} from={} to={} delta={} jumpEdge={}",
-                    level.getGameTime(),
-                    mob.getUUID(),
-                    reason,
-                    route.getTarget(),
-                    edge,
-                    from,
-                    to,
-                    to.subtract(from),
-                    route.jumpEdge(edge));
-        }
-        return false;
     }
 
     // Native paths use frame-local node coordinates. Custom paths encode world feet
@@ -1205,20 +1062,6 @@ public final class GolemSpaceNavigation extends PathNavigation {
         if (movedLocally
                 || changedDestination
                 || invalidatedByTransformDrift(job.startFrame, job.targetFrame, sourceDrift, goalDrift)) {
-            if (GolemTrace.DEBUG_TRACE) {
-                GolemTrace.log(
-                        "[golem-search] tick={} golem={} event=search_cancelled "
-                                + "target={} localMoved={} destinationChanged={} "
-                                + "startDrift={} goalDrift={} ageTicks={}",
-                        level.getGameTime(),
-                        mob.getUUID(),
-                        job.target,
-                        movedLocally,
-                        changedDestination,
-                        Math.sqrt(sourceDrift),
-                        Math.sqrt(goalDrift),
-                        level.getGameTime() - job.startedTick);
-            }
             pendingSearch = null;
             return;
         }
@@ -1249,23 +1092,6 @@ public final class GolemSpaceNavigation extends PathNavigation {
             failedStart = job.start;
             failedGoal = job.goal;
             retryAfter = level.getGameTime() + 40;
-        }
-        if (GolemTrace.DEBUG_TRACE) {
-            GolemTrace.log(
-                    "[golem-search] tick={} golem={} target={} found={} nodes={} attempts={} "
-                            + "totalMs={} ageTicks={} start={} goal={} startFrame={} targetFrame={}",
-                    level.getGameTime(),
-                    mob.getUUID(),
-                    job.target,
-                    job.result != null,
-                    job.visited,
-                    job.attempts,
-                    job.nanos / 1_000_000.0,
-                    level.getGameTime() - job.startedTick,
-                    job.start,
-                    job.goal,
-                    LevelSpaces.trackedFrame(mob),
-                    job.targetFrame);
         }
     }
 
@@ -1317,16 +1143,12 @@ public final class GolemSpaceNavigation extends PathNavigation {
         private final Vec3 goal;
         private final int accuracy;
         private final float range;
-        private final long startedTick;
         private long lastRequestedTick;
         private final List<SearchVariant> variants = new ArrayList<>();
         private int variantIndex;
         private @Nullable SearchVariant active;
         private @Nullable SpacePath result;
         private boolean finished;
-        private int visited;
-        private int attempts;
-        private long nanos;
 
         SearchJob(
                 GolemPathGeometry.Surface first,
@@ -1338,7 +1160,7 @@ public final class GolemSpaceNavigation extends PathNavigation {
                 Vec3 goal,
                 int accuracy,
                 float range,
-                long startedTick) {
+                long requestedTick) {
             this.first = first;
             this.target = target;
             this.targetFrame = targetFrame;
@@ -1351,8 +1173,7 @@ public final class GolemSpaceNavigation extends PathNavigation {
             this.goal = goal;
             this.accuracy = accuracy;
             this.range = range;
-            this.startedTick = startedTick;
-            this.lastRequestedTick = startedTick;
+            this.lastRequestedTick = requestedTick;
             // Prefer deck-aligned paths on a rotating Sable staircase.
             // World-axis sampling can choose physically awkward diagonals that
             // pass A* and then fail the real mob collision/jump controller.
@@ -1412,29 +1233,21 @@ public final class GolemSpaceNavigation extends PathNavigation {
         }
 
         void advance(long deadline) {
-            long begun = System.nanoTime();
-            try {
-                while (!finished && System.nanoTime() < deadline) {
-                    if (active == null) {
-                        if (variantIndex >= variants.size()) {
-                            finished = true;
-                            return;
-                        }
-                        active = variants.get(variantIndex++);
-                        attempts++;
-                    }
-                    active.advanceOne();
-                    if (active.found != null) {
-                        visited += active.visited;
-                        result = active.found;
+            while (!finished && System.nanoTime() < deadline) {
+                if (active == null) {
+                    if (variantIndex >= variants.size()) {
                         finished = true;
-                    } else if (active.finished) {
-                        visited += active.visited;
-                        active = null;
+                        return;
                     }
+                    active = variants.get(variantIndex++);
                 }
-            } finally {
-                nanos += System.nanoTime() - begun;
+                active.advanceOne();
+                if (active.found != null) {
+                    result = active.found;
+                    finished = true;
+                } else if (active.finished) {
+                    active = null;
+                }
             }
         }
 

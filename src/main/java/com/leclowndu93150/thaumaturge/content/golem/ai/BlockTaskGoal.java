@@ -2,9 +2,9 @@ package com.leclowndu93150.thaumaturge.content.golem.ai;
 
 import com.leclowndu93150.thaumaturge.api.golems.tasks.Task;
 import com.leclowndu93150.thaumaturge.content.golem.EntityThaumaturgeGolem;
-import com.leclowndu93150.thaumaturge.content.golem.GolemTrace;
 import com.leclowndu93150.thaumaturge.content.golem.tasks.TaskBoard;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
+import com.leclowndu93150.thaumaturge.registry.TTGolemTraits;
 import java.util.Comparator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -19,19 +19,6 @@ public final class BlockTaskGoal extends TaskGoal {
     private static final float GAZE_TURN = 10.0F;
 
     private @Nullable BlockPos standingSpot;
-    private long lastProbeTraceTick = -1000;
-
-    private boolean carryingItems() {
-        return golem.hands().contents().stream().anyMatch(stack -> !stack.isEmpty());
-    }
-
-    private boolean shouldTraceProbe() {
-        if (!GolemTrace.DEBUG_TRACE) return false;
-        long now = golem.level().getGameTime();
-        if (now - lastProbeTraceTick < 40) return false;
-        lastProbeTraceTick = now;
-        return true;
-    }
 
     public BlockTaskGoal(EntityThaumaturgeGolem golem) {
         super(golem);
@@ -41,34 +28,9 @@ public final class BlockTaskGoal extends TaskGoal {
     protected boolean claim(ServerLevel level) {
         standingSpot = null;
         var tasks = TaskBoard.of(level).openBlockTasks(golem.getUUID(), golem);
-        if (tasks.isEmpty() && carryingItems() && shouldTraceProbe()) {
-            GolemTrace.log(
-                    "[golem-block] tick={} golem={} reason=no_block_tasks hands={}",
-                    level.getGameTime(),
-                    golem.getUUID(),
-                    golem.hands().contents());
-        }
-        if ((GolemTrace.DEBUG_TRACE && GolemTrace.VERBOSE_TASK_TRACE)) {
-            GolemTrace.log(
-                    "[golem-task] tick={} golem={} openBlockTasks={}",
-                    level.getGameTime(),
-                    golem.getUUID(),
-                    tasks.size());
-        }
         for (Task task : tasks) {
             BlockPos target = task.pos();
-            boolean allowed = mayTake(task, target);
-            boolean retry = shouldTestPath(target);
-            if (!allowed || !retry) {
-                if (carryingItems() && shouldTraceProbe()) {
-                    GolemTrace.log(
-                            "[golem-block] tick={} golem={} reason=task_ineligible " + "target={} allowed={} retry={}",
-                            level.getGameTime(),
-                            golem.getUUID(),
-                            target,
-                            allowed,
-                            retry);
-                }
+            if (!mayTake(task, target) || !shouldTestPath(target)) {
                 continue;
             }
             PathResult result = pathEndsNear(target);
@@ -118,7 +80,7 @@ public final class BlockTaskGoal extends TaskGoal {
     protected double distanceSqrTo(Task task) {
         var frame = LevelSpaces.frameOf(golem.level(), destination(task));
         if (!golem.onGround()
-                && !golem.properties().hasTrait(com.leclowndu93150.thaumaturge.registry.TTGolemTraits.FLYER.get())
+                && !golem.properties().hasTrait(TTGolemTraits.FLYER.get())
                 && !frame.isWorld()
                 && frame.directionToWorld(new Vec3(0, 1, 0)).y < 0.99) {
             return Double.MAX_VALUE;
@@ -177,37 +139,10 @@ public final class BlockTaskGoal extends TaskGoal {
         Path path = golem.getNavigation().createPath(pos, 1);
         Node end = path == null ? null : path.getEndNode();
         if (end == null) {
-            if (shouldTraceProbe()) {
-                GolemSpaceNavigation space = golem.getNavigation() instanceof GolemSpaceNavigation nav ? nav : null;
-                GolemTrace.log(
-                        "[golem-block] tick={} golem={} target={} reason=no_path "
-                                + "frame={} position={} deferred={} pending={} ready={}",
-                        golem.level().getGameTime(),
-                        golem.getUUID(),
-                        pos,
-                        LevelSpaces.frameOf(golem.level(), pos),
-                        golem.position(),
-                        golem.level() instanceof ServerLevel server
-                                && GolemPathSearchBudget.wasDeferred(server, golem.getUUID()),
-                        space != null && space.hasPendingSearch(),
-                        space != null && space.hasReadySearch());
-            }
             return PathResult.NO_ROUTE;
         }
         Vec3 pathEnd = GolemSpaceNavigation.pathEndWorld(golem.level(), path);
         boolean reachable = pathEndpointReaches(pathEnd, worldTarget);
-        if (!reachable && shouldTraceProbe()) {
-            GolemTrace.log(
-                    "[golem-block] tick={} golem={} target={} reason=endpoint_too_far "
-                            + "endpoint={} worldTarget={} distance={} frame={}",
-                    golem.level().getGameTime(),
-                    golem.getUUID(),
-                    pos,
-                    pathEnd,
-                    worldTarget,
-                    Math.sqrt(pathEnd.distanceToSqr(worldTarget)),
-                    LevelSpaces.frameOf(golem.level(), pos));
-        }
         return !reachable
                 ? PathResult.PARTIAL
                 : GolemSpaceNavigation.isCooperativePath(path)

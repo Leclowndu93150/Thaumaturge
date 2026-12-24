@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.entity.construct;
 
 import com.leclowndu93150.thaumaturge.content.golem.EntityThaumaturgeGolem;
-import com.leclowndu93150.thaumaturge.content.golem.GolemTrace;
 import java.util.EnumSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
@@ -87,16 +86,6 @@ public final class ConstructFollowOwnerGoal extends Goal {
                 // A transient NO_ROUTE on a Sable deck must never become a hard
                 // teleport. Walk toward an intermediate point and retry instead.
                 Vec3 toward = DefaultRandomPos.getPosTowards(construct, 8, 4, owner.position(), Math.PI / 2.0);
-                if (GolemTrace.DEBUG_TRACE) {
-                    GolemTrace.log(
-                            "[golem-move] tick={} golem={} event=follow_path_failed "
-                                    + "owner={} distance={} fallback={} teleport_suppressed=true",
-                            construct.level().getGameTime(),
-                            construct.getUUID(),
-                            owner.getUUID(),
-                            construct.distanceTo(owner),
-                            toward);
-                }
                 if (toward != null) {
                     construct.getNavigation().moveTo(toward.x, toward.y, toward.z, speed);
                 }

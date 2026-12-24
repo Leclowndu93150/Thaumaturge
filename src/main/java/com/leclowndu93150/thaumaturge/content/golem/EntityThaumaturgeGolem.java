@@ -20,6 +20,7 @@ import com.leclowndu93150.thaumaturge.content.golem.accessory.GolemAccessoryStat
 import com.leclowndu93150.thaumaturge.content.golem.accessory.GolemAccessoryStates;
 import com.leclowndu93150.thaumaturge.content.golem.ai.BlockTaskGoal;
 import com.leclowndu93150.thaumaturge.content.golem.ai.EntityTaskGoal;
+import com.leclowndu93150.thaumaturge.content.golem.ai.GolemSpaceNavigation;
 import com.leclowndu93150.thaumaturge.content.golem.ai.ReturnHomeGoal;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
 import com.leclowndu93150.thaumaturge.content.world.space.SpaceFrame;
@@ -152,7 +153,6 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
     private Task task;
     private int lastTaskEndTick = -20;
     private @Nullable DeckFetter deckFetter;
-    private @Nullable Vec3 lastTracedPosition;
 
     public EntityThaumaturgeGolem(EntityType<? extends EntityThaumaturgeGolem> type, Level level) {
         super(type, level);
@@ -497,7 +497,7 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
         PathNavigation nativeNavigation = createNativeGolemNavigation();
         return LevelSpaces.isWorldOnly()
                 ? nativeNavigation
-                : new com.leclowndu93150.thaumaturge.content.golem.ai.GolemSpaceNavigation(
+                : new GolemSpaceNavigation(
                         this, level(), nativeNavigation, properties().hasTrait(TTGolemTraits.FLYER.get()));
     }
 
@@ -581,9 +581,6 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
             }
         }
         super.tick();
-        if (GolemTrace.DEBUG_TRACE && !level().isClientSide()) {
-            traceLargeMovement();
-        }
         if (!level().isClientSide() && isFettered()) {
             pauseForFetter();
             return;
@@ -635,67 +632,6 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
         tickAbility(props.arms().ability());
         tickAbility(props.legs().ability());
         tickAbility(props.addon().ability());
-    }
-
-    /** Catch abrupt position writes, even when they bypass our goHome() helper. */
-    @Override
-    public void setPos(double x, double y, double z) {
-        // Entity construction may call setPos before its remaining state exists.
-        if (!GolemTrace.DEBUG_TRACE || tickCount == 0) {
-            super.setPos(x, y, z);
-            return;
-        }
-        Vec3 before = position();
-        super.setPos(x, y, z);
-        Vec3 change = position().subtract(before);
-        if (change.horizontalDistanceSqr() >= 1.0 || Math.abs(change.y) >= 0.85) {
-            GolemTrace.log(
-                    "[golem-position] side={} golem={} tick={} event=position_write from={} to={} delta={} "
-                            + "velocity={} caller={}",
-                    level().isClientSide() ? "client" : "server",
-                    getUUID(),
-                    tickCount,
-                    before,
-                    position(),
-                    change,
-                    getDeltaMovement(),
-                    StackWalker.getInstance()
-                            .walk(frames -> frames.skip(1)
-                                    .limit(4)
-                                    .map(f -> f.getClassName() + "#" + f.getMethodName())
-                                    .toList()));
-        }
-    }
-
-    /** Trace unexpected world-space interpolation rather than Sable's plot coordinates. */
-    @Override
-    public void lerpTo(double x, double y, double z, float yaw, float pitch, int steps) {
-        if (GolemTrace.DEBUG_TRACE && level().isClientSide()) {
-            Vec3 before = position();
-            Vec3 rawTarget = new Vec3(x, y, z);
-            // Sable can send coordinates in its far-away plot-space frame.
-            // Compare the actual world-space target, not raw (20-million-block) values.
-            Vec3 worldTarget = LevelSpaces.frameOf(level(), rawTarget).toWorld(rawTarget);
-            Vec3 delta = worldTarget.subtract(before);
-            if (delta.horizontalDistanceSqr() >= 0.5 * 0.5 || Math.abs(delta.y) >= 0.35) {
-                // If the frame cannot yet be resolved, do not flood logs with
-                // the same raw Sable plot coordinate every tracking update.
-                if (Math.abs(worldTarget.x) < 1.0E6 && Math.abs(worldTarget.z) < 1.0E6) {
-                    GolemTrace.log(
-                            "[golem-client] event=lerp_target golem={} tick={} from={} worldTarget={} "
-                                    + "rawTarget={} worldDelta={} steps={} frame={}",
-                            getUUID(),
-                            tickCount,
-                            before,
-                            worldTarget,
-                            rawTarget,
-                            delta,
-                            steps,
-                            LevelSpaces.trackedFrame(this));
-                }
-            }
-        }
-        super.lerpTo(x, y, z, yaw, pitch, steps);
     }
 
     @Override
@@ -772,55 +708,12 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
         wheelRotation = GolemWheel.spun(wheelRotation, getX() - xo, getZ() - zo, yBodyRot);
     }
 
-    /** Tracks large server-side position corrections, including movement applied outside the golem's own tick. */
-    private void traceLargeMovement() {
-        Vec3 current = position();
-        Vec3 previous = lastTracedPosition;
-        lastTracedPosition = current;
-        if (previous == null) return;
-        Vec3 displacement = current.subtract(previous);
-        // Smaller than the original thresholds so sub-block upward snaps also
-        // show up, without reporting ordinary walking or the start of a jump.
-        if (Math.abs(displacement.y) < 0.5 && displacement.horizontalDistanceSqr() < 0.8 * 0.8) return;
-        Task currentTask = getTask();
-        GolemTrace.log(
-                "[golem-move] tick={} golem={} event=large_displacement from={} to={} displacement={} velocity={} "
-                        + "grounded={} horizontalCollision={} verticalCollision={} frame={} nav={} navTarget={} task={}",
-                level().getGameTime(),
-                getUUID(),
-                previous,
-                current,
-                displacement,
-                getDeltaMovement(),
-                onGround(),
-                horizontalCollision,
-                verticalCollision,
-                LevelSpaces.trackedFrame(this),
-                getNavigation().getClass().getSimpleName(),
-                getNavigation().getTargetPos(),
-                currentTask == null ? null : currentTask.id());
-    }
-
-    private void goHome(String reason) {
+    private void goHome() {
         Vec3 origin = position();
         for (BlockPos spot = getRestrictCenter(); spot.getY() < level().getMaxBuildHeight(); spot = spot.above()) {
             Vec3 target = Vec3.atBottomCenterOf(spot);
             if (level().noCollision(this, getBoundingBox().move(target.subtract(origin)))) {
                 Vec3 arrival = LevelSpaces.toWorld(level(), target);
-                if (GolemTrace.DEBUG_TRACE) {
-                    GolemTrace.log(
-                            "[golem-move] tick={} golem={} event=teleport_home reason={} from={} to={} home={} "
-                                    + "frame={} grounded={} navigationTarget={}",
-                            level().getGameTime(),
-                            getUUID(),
-                            reason,
-                            origin,
-                            arrival,
-                            getRestrictCenter(),
-                            LevelSpaces.trackedFrame(this),
-                            onGround(),
-                            getNavigation().getTargetPos());
-                }
                 teleportTo(arrival.x, arrival.y, arrival.z);
                 getNavigation().stop();
                 return;
@@ -850,7 +743,7 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
             return;
         }
         if (hasRestriction() && (source.is(DamageTypes.IN_WALL) || source.is(DamageTypes.FELL_OUT_OF_WORLD))) {
-            goHome(source.is(DamageTypes.IN_WALL) ? "in_wall_damage" : "fell_out_of_world");
+            goHome();
         }
         super.actuallyHurt(source, damage);
     }

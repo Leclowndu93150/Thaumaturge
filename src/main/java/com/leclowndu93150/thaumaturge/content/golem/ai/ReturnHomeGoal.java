@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.golem.ai;
 
 import com.leclowndu93150.thaumaturge.content.golem.EntityThaumaturgeGolem;
-import com.leclowndu93150.thaumaturge.content.golem.GolemTrace;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
 import com.leclowndu93150.thaumaturge.content.world.space.SpaceFrame;
 import java.util.EnumSet;
@@ -89,19 +88,6 @@ public final class ReturnHomeGoal extends Goal {
                 intermediateLocal = surface.localFeet();
             }
         }
-        if (GolemTrace.DEBUG_TRACE) {
-            GolemTrace.log(
-                    "[golem-home] tick={} golem={} event=home_goal home={} homeFrame={} "
-                            + "away={} directRange={} intermediate={} startFrame={}",
-                    golem.level().getGameTime(),
-                    golem.getUUID(),
-                    homeWorld,
-                    homeFrame,
-                    Math.sqrt(awaySqr),
-                    directRange,
-                    heading,
-                    LevelSpaces.trackedFrame(golem));
-        }
         return true;
     }
 
@@ -147,14 +133,6 @@ public final class ReturnHomeGoal extends Goal {
         if (!centering) {
             golem.getNavigation().stop();
             centering = true;
-            if (GolemTrace.DEBUG_TRACE) {
-                GolemTrace.log(
-                        "[golem-home] tick={} golem={} event=centering_started pos={} target={}",
-                        golem.level().getGameTime(),
-                        golem.getUUID(),
-                        golem.position(),
-                        worldHome());
-            }
         }
         Vec3 destination = worldHome();
         golem.getMoveControl().setWantedPosition(destination.x, destination.y, destination.z, CENTER_APPROACH_SPEED);
@@ -210,14 +188,6 @@ public final class ReturnHomeGoal extends Goal {
 
     @Override
     public void stop() {
-        if (centering && arrived() && GolemTrace.DEBUG_TRACE) {
-            GolemTrace.log(
-                    "[golem-home] tick={} golem={} event=centered pos={} target={}",
-                    golem.level().getGameTime(),
-                    golem.getUUID(),
-                    golem.position(),
-                    worldHome());
-        }
         centering = false;
         wait = CHECK_INTERVAL;
         golem.getNavigation().stop();
