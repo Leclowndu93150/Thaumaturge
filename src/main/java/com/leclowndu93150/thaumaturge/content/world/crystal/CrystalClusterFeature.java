@@ -28,6 +28,7 @@ public final class CrystalClusterFeature extends Feature<CrystalClusterConfig> {
     private static final int CLUSTER_SPREAD = 6;
     private static final int CLUSTER_OFFSET = 8;
     private static final int SURFACE_MARGIN = 5;
+    private static final int FULL_COLUMN = 256;
     private static final int CELL_REACH = 1;
     private static final int CELL_SKIP_ONE_IN = 3;
     private static final int SIZE_VARIATION = 3;
@@ -50,7 +51,8 @@ public final class CrystalClusterFeature extends Feature<CrystalClusterConfig> {
         RandomSource random = context.random();
         CenterStrategy centers = config.atOrigin() ? new OriginCenter() : new UndergroundCenter();
         CrystalSelector selector = new BiomeFlavouredSelector(config.crystals(), config.biomeAspectChance());
-        PlacementBudget budget = new PlacementBudget(config.attempts(), config.maxTotal());
+        int columns = centers.columnsAt(level, context.origin());
+        PlacementBudget budget = new PlacementBudget(config.attempts() * columns, config.maxTotal() * columns);
         boolean placed = false;
         while (budget.canStart()) {
             budget.consumeAttempt();
@@ -145,12 +147,19 @@ public final class CrystalClusterFeature extends Feature<CrystalClusterConfig> {
 
     private interface CenterStrategy {
         BlockPos pick(WorldGenLevel level, RandomSource random, BlockPos origin);
+
+        int columnsAt(WorldGenLevel level, BlockPos origin);
     }
 
     private static final class OriginCenter implements CenterStrategy {
         @Override
         public BlockPos pick(WorldGenLevel level, RandomSource random, BlockPos origin) {
             return origin;
+        }
+
+        @Override
+        public int columnsAt(WorldGenLevel level, BlockPos origin) {
+            return 1;
         }
     }
 
@@ -165,6 +174,12 @@ public final class CrystalClusterFeature extends Feature<CrystalClusterConfig> {
                 return null;
             }
             return new BlockPos(x, floor + random.nextInt(ceiling - floor + 1), z);
+        }
+
+        @Override
+        public int columnsAt(WorldGenLevel level, BlockPos origin) {
+            int surface = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, origin.getX() + CLUSTER_OFFSET, origin.getZ() + CLUSTER_OFFSET);
+            return Math.max(1, (surface - level.getMinY()) / FULL_COLUMN);
         }
     }
 
