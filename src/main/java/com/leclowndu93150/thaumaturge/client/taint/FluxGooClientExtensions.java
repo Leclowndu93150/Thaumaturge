@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.client.taint;
 
+import com.leclowndu93150.thaumaturge.config.ThaumaturgeClientConfig;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.fog.FogData;
@@ -17,12 +18,16 @@ public final class FluxGooClientExtensions implements IClientFluidTypeExtensions
 
     @Override
     public void modifyFogColor(Camera camera, float partialTick, ClientLevel level, int renderDistance, float darkenWorldAmount, Vector4f fluidFogColor) {
-        fluidFogColor.set(FOG_R, FOG_G, FOG_B, fluidFogColor.w);
+        if (ThaumaturgeClientConfig.fluxGooFog()) {
+            fluidFogColor.set(FOG_R, FOG_G, FOG_B, fluidFogColor.w);
+        }
     }
 
     @Override
     public void modifyFogRender(Camera camera, @Nullable FogEnvironment environment, float renderDistance, float partialTick, FogData fogData) {
-        fogData.environmentalStart = FOG_START;
-        fogData.environmentalEnd = FOG_END;
+        if (ThaumaturgeClientConfig.fluxGooFog()) {
+            fogData.environmentalStart = FOG_START;
+            fogData.environmentalEnd = FOG_END;
+        }
     }
 }
