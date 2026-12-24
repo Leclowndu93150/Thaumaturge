@@ -70,7 +70,6 @@ public final class JarItemSpecialRenderer extends BlockEntityWithoutLevelRendere
             JarRenderer.submitFilterLabel(
                     Direction.SOUTH,
                     filter.value().texture(),
-                    ARGB32.opaque(filter.value().color()),
                     BlockPos.ZERO,
                     poseStack,
                     buffers,

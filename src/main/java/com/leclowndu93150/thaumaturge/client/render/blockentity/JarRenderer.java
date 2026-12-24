@@ -26,6 +26,7 @@ import net.minecraft.world.level.Level;
 public final class JarRenderer implements BlockEntityRenderer<AbstractBlockEntityJar> {
     private static final ResourceLocation BRINE_TEXTURE =
             ResourceLocation.fromNamespaceAndPath("thaumaturge", "textures/entity/jarbrine.png");
+    public static final int LABEL_INK = 0xCC1A1A1A;
     private static final ResourceLocation LABEL_TEXTURE =
             ResourceLocation.fromNamespaceAndPath("thaumaturge", "textures/entity/label.png");
     public static final ResourceLocation ANIMATED_GLOW_LOCATION =
@@ -66,7 +67,6 @@ public final class JarRenderer implements BlockEntityRenderer<AbstractBlockEntit
         Level level = jar.getLevel();
         int aspectColor = -1;
         ResourceLocation filterTexture = null;
-        int filterColor = -1;
         boolean connectedAbove = false;
         if (level != null) {
             var registry = level.registryAccess();
@@ -80,7 +80,6 @@ public final class JarRenderer implements BlockEntityRenderer<AbstractBlockEntit
                 Holder<IAspect> filter = EssentiaTransportHelper.resolve(registry, jar.aspectFilterKey());
                 if (filter != null) {
                     filterTexture = filter.value().texture();
-                    filterColor = 0xFF000000 | (filter.value().color() & 0x00FFFFFF);
                 }
             }
             BlockPos above = jar.getBlockPos().above();
@@ -98,7 +97,7 @@ public final class JarRenderer implements BlockEntityRenderer<AbstractBlockEntit
                     buffers);
         }
         if (hasFilter && filterTexture != null) {
-            submitFilterLabel(facing, filterTexture, filterColor, jar.getBlockPos(), poseStack, buffers, light);
+            submitFilterLabel(facing, filterTexture, jar.getBlockPos(), poseStack, buffers, light);
         }
         if (braced) {
             submitBrace(poseStack, buffers, light);
@@ -311,7 +310,6 @@ public final class JarRenderer implements BlockEntityRenderer<AbstractBlockEntit
     public static void submitFilterLabel(
             Direction facing,
             ResourceLocation filterTexture,
-            int filterColor,
             BlockPos blockPos,
             PoseStack poseStack,
             MultiBufferSource buffers,
@@ -331,7 +329,7 @@ public final class JarRenderer implements BlockEntityRenderer<AbstractBlockEntit
             aspectIconQuad(
                     buffers.getBuffer(RenderType.entityTranslucentCull(filterTexture)),
                     poseStack.last(),
-                    filterColor,
+                    LABEL_INK,
                     light);
             poseStack.popPose();
         }

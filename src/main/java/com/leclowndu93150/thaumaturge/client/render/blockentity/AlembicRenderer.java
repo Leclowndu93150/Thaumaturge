@@ -40,8 +40,7 @@ public class AlembicRenderer implements BlockEntityRenderer<BlockEntityAlembic> 
             return;
         }
         ResourceLocation filterTexture = filter.value().texture();
-        int filterColor = 0xFF000000 | (filter.value().color() & 0x00FFFFFF);
-        submitFilterLabel(alembic.spoutSide(), filterTexture, filterColor, poseStack, buffers, light);
+        submitFilterLabel(alembic.spoutSide(), filterTexture, poseStack, buffers, light);
     }
 
     public static void addVertex(
@@ -68,7 +67,6 @@ public class AlembicRenderer implements BlockEntityRenderer<BlockEntityAlembic> 
     private void submitFilterLabel(
             Direction facing,
             ResourceLocation filterTexture,
-            int filterColor,
             PoseStack poseStack,
             MultiBufferSource buffers,
             int light) {
@@ -85,7 +83,7 @@ public class AlembicRenderer implements BlockEntityRenderer<BlockEntityAlembic> 
             aspectIconQuad(
                     buffers.getBuffer(RenderType.entityTranslucent(filterTexture)),
                     poseStack.last(),
-                    filterColor,
+                    JarRenderer.LABEL_INK,
                     light);
             poseStack.popPose();
         }
