@@ -39,8 +39,8 @@ public final class RelayTextOverlay {
         }
         Direction facing = mc.level.getBlockState(target).getValue(DiodeBlock.FACING);
         MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
-        drawKnobValue(event.getPoseStack(), mc, buffers, knobAnchor(target, facing, -1), relay.getOut());
-        drawKnobValue(event.getPoseStack(), mc, buffers, knobAnchor(target, facing, 1), relay.getIn());
+        drawKnobValue(event.getPoseStack(), mc, buffers, outputKnob(target, facing), relay.getOut());
+        drawKnobValue(event.getPoseStack(), mc, buffers, inputKnob(target, facing), relay.getIn());
         buffers.endBatch();
     }
 
@@ -55,9 +55,12 @@ public final class RelayTextOverlay {
         return null;
     }
 
-    private static Vec3 knobAnchor(BlockPos pos, Direction facing, int side) {
-        double reach = side * KNOB_OFFSET;
-        return new Vec3(pos.getX() + 0.5 + facing.getStepX() * reach, pos.getY() + TEXT_HEIGHT, pos.getZ() + 0.5 + facing.getStepZ() * reach);
+    private static Vec3 inputKnob(BlockPos pos, Direction facing) {
+        return Vec3.atBottomCenterOf(pos).add(0.0, TEXT_HEIGHT, 0.0).relative(facing, KNOB_OFFSET);
+    }
+
+    private static Vec3 outputKnob(BlockPos pos, Direction facing) {
+        return Vec3.atBottomCenterOf(pos).add(0.0, TEXT_HEIGHT, 0.0).relative(facing, -KNOB_OFFSET).relative(facing.getClockWise(), KNOB_OFFSET);
     }
 
     private static void drawKnobValue(PoseStack poseStack, Minecraft mc, MultiBufferSource buffers, Vec3 anchor, int value) {
