@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.recipe.label;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities;
 import com.leclowndu93150.thaumaturge.api.essentia.IItemEssentia;
+import com.leclowndu93150.thaumaturge.content.essentia.jar.JarItem;
 import com.leclowndu93150.thaumaturge.content.item.LabelItem;
 import com.leclowndu93150.thaumaturge.content.recipe.SimpleRecipeSerializer;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
@@ -47,7 +48,7 @@ public final class LabelFilterRecipe extends CustomRecipe {
                 continue;
             }
 
-            if (stack.is(TTItems.PHIAL)) {
+            if (isVessel(stack)) {
                 if (aspect != null) return null;
                 IItemEssentia essentia = stack.getCapability(EssentiaCapabilities.CONTAINER);
                 if (essentia == null || essentia.getAspects().isEmpty()) return null;
@@ -77,13 +78,17 @@ public final class LabelFilterRecipe extends CustomRecipe {
         return SERIALIZER;
     }
 
+    private static boolean isVessel(ItemStack stack) {
+        return stack.is(TTItems.PHIAL) || stack.getItem() instanceof JarItem;
+    }
+
     @Override
     public NonNullList<ItemStack> getRemainingItems(CraftingInput input) {
         NonNullList<ItemStack> result = NonNullList.withSize(input.size(), ItemStack.EMPTY);
 
         for (int slot = 0; slot < result.size(); ++slot) {
             ItemStack item = input.getItem(slot);
-            if (item.is(TTItems.PHIAL)) result.set(slot, item.copyWithCount(1));
+            if (isVessel(item)) result.set(slot, item.copyWithCount(1));
             else result.set(slot, item.hasCraftingRemainingItem() ? item.getCraftingRemainingItem() : ItemStack.EMPTY);
         }
 
