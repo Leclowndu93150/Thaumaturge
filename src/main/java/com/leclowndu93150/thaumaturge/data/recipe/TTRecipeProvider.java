@@ -1578,6 +1578,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 new DustTriggerTagRecipe(Tags.Blocks.PLAYER_WORKSTATIONS_CRAFTING_TABLES, new ItemStackTemplate(TTBlocks.ARCANE_WORKBENCH.get().asItem()), Optional.of(gate("first_steps", 0))));
         dustTrigger("cauldron_to_crucible", new DustTriggerSimpleRecipe(Blocks.CAULDRON, new ItemStackTemplate(TTBlocks.CRUCIBLE.get().asItem()), Optional.of(gate("unlock_alchemy", 0))));
         multiblockTrigger("golem_press", TTBlocks.GOLEM_BUILDER.get(), "mind_clockwork");
+        multiblockTrigger("golem_press_mirrored", TTBlocks.GOLEM_BUILDER.get(), "mind_clockwork");
         multiblockTrigger("advanced_alchemical_furnace", TTBlocks.ADVANCED_ALCHEMICAL_FURNACE.get(), "advanced_alchemical_furnace");
         multiblockTrigger("infernal_furnace", TTBlocks.INFERNAL_FURNACE.get(), "infernal_furnace");
         multiblockTrigger("infusion_altar", TTBlocks.INFUSION_MATRIX.get(), "infusion");

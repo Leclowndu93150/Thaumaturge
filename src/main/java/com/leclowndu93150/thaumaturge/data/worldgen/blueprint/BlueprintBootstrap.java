@@ -37,6 +37,15 @@ public final class BlueprintBootstrap {
                                 'T', part(block(TTBlocks.TABLE_STONE.get()), toBlock(TTBlocks.PLACEHOLDER_TABLE.get()))),
                         List.of(List.of("  ", "I "), List.of("CA", "PT"))));
 
+        register(ctx, "golem_press_mirrored",
+                new Blueprint(2, 2, 2,
+                        Map.of('I', part(block(Blocks.IRON_BARS), toBlock(TTBlocks.PLACEHOLDER_IRON_BARS.get())), 'C', part(block(TTBlocks.TABLE_STONE.get()), toBlock(TTBlocks.PLACEHOLDER_CAULDRON.get())), 'A',
+                                part(new BlueprintSource.TagSource(BlockTags.ANVIL), toBlock(TTBlocks.PLACEHOLDER_ANVIL.get())), 'P',
+                                part(state(Blocks.PISTON.defaultBlockState().setValue(BlockStateProperties.EXTENDED, false).setValue(BlockStateProperties.FACING, Direction.UP)),
+                                        toBlock(TTBlocks.GOLEM_BUILDER.get())),
+                                'T', part(block(Blocks.CAULDRON), toBlock(TTBlocks.PLACEHOLDER_TABLE.get()))),
+                        List.of(List.of("  ", "I "), List.of("CA", "PT"))));
+
         register(ctx, "advanced_alchemical_furnace",
                 new Blueprint(3, 2, 3,
                         Map.of('A', part(block(TTBlocks.ALEMBIC.get()), toBlock(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_ALEMBIC_PLACEHOLDER.get())), 'C',
