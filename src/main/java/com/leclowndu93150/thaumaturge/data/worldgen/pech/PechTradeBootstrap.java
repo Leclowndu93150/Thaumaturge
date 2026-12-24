@@ -61,14 +61,14 @@ public final class PechTradeBootstrap {
         mage.potion(TIER_UNCOMMON, Potions.REGENERATION).potion(TIER_UNCOMMON, Potions.HEALING).crystal(TIER_UNCOMMON, TTAspects.VITIUM)
                 .items(TIER_FAIR, Items.EXPERIENCE_BOTTLE, Items.EXPERIENCE_BOTTLE).crystal(TIER_FAIR, TTAspects.AURAM).items(TIER_FAIR, Items.GOLDEN_APPLE)
                 .items(TIER_RARE, TTItems.CLOTH_BOOTS.get(), TTItems.CLOTH_CHEST.get(), TTItems.CLOTH_LEGS.get())
-                .items(TIER_EPIC, Items.ENCHANTED_GOLDEN_APPLE, TTItems.PECH_WAND.get(), TTItems.CURIO_KNOWLEDGE.get());
+                .items(TIER_EPIC, Items.ENCHANTED_GOLDEN_APPLE, TTItems.PECH_WAND.get(), TTItems.CURIO_KNOWLEDGE.get(), TTItems.AMULET_VIS.get(), Items.TOTEM_OF_UNDYING);
         mage.registerAs(ctx, "mage");
 
         TradeListBuilder stalker = new TradeListBuilder(aspects, enchantments);
         Arrays.stream(DyeColor.values()).filter(dye -> dye != DyeColor.WHITE).forEach(dye -> stalker.items(TIER_COMMON, TTBlocks.CANDLES.get(dye).get()));
-        stalker.items(TIER_UNCOMMON, Items.GHAST_TEAR).book(TIER_UNCOMMON, Enchantments.POWER).items(TIER_FAIR, Items.EXPERIENCE_BOTTLE, Items.EXPERIENCE_BOTTLE, Items.GOLDEN_APPLE)
-                .items(TIER_RARE, TTItems.ELDRITCH_EYE.get(), Items.ENCHANTED_GOLDEN_APPLE).book(TIER_EPIC, Enchantments.FLAME).book(TIER_EPIC, Enchantments.INFINITY)
-                .items(TIER_EPIC, TTItems.CURIO_KNOWLEDGE.get());
+        stalker.items(TIER_UNCOMMON, Items.GHAST_TEAR, Items.COMPASS).book(TIER_UNCOMMON, Enchantments.POWER).items(TIER_FAIR, Items.EXPERIENCE_BOTTLE, Items.EXPERIENCE_BOTTLE, Items.GOLDEN_APPLE)
+                .items(TIER_RARE, TTItems.ELDRITCH_EYE.get(), Items.ENCHANTED_GOLDEN_APPLE, Items.SPECTRAL_ARROW).book(TIER_EPIC, Enchantments.FLAME).book(TIER_EPIC, Enchantments.INFINITY)
+                .items(TIER_EPIC, TTItems.CURIO_KNOWLEDGE.get(), TTItems.RING_APPRENTICE.get());
         stalker.registerAs(ctx, "stalker");
     }
 
