@@ -160,6 +160,7 @@ public final class TTItemTagsProvider extends BlockTagCopyingItemTagProvider {
 
         tag(ItemTags.SWORDS).add(TTItems.THAUMIUM_SWORD.get(), TTItems.VOID_SWORD.get(), TTItems.ELEMENTAL_SWORD.get(), TTItems.CRIMSON_BLADE.get());
         tag(ItemTags.PICKAXES).add(TTItems.THAUMIUM_PICKAXE.get(), TTItems.VOID_PICKAXE.get(), TTItems.ELEMENTAL_PICKAXE.get(), TTItems.PRIMAL_CRUSHER.get());
+        tag(ItemTags.CLUSTER_MAX_HARVESTABLES).add(TTItems.THAUMIUM_PICKAXE.get(), TTItems.VOID_PICKAXE.get(), TTItems.ELEMENTAL_PICKAXE.get(), TTItems.PRIMAL_CRUSHER.get());
         tag(ItemTags.AXES).add(TTItems.THAUMIUM_AXE.get(), TTItems.VOID_AXE.get(), TTItems.ELEMENTAL_AXE.get());
         tag(ItemTags.SHOVELS).add(TTItems.THAUMIUM_SHOVEL.get(), TTItems.VOID_SHOVEL.get(), TTItems.ELEMENTAL_SHOVEL.get());
         tag(ItemTags.HOES).add(TTItems.THAUMIUM_HOE.get(), TTItems.VOID_HOE.get(), TTItems.ELEMENTAL_HOE.get());
