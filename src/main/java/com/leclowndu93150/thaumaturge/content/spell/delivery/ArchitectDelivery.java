@@ -42,6 +42,9 @@ public record ArchitectDelivery(double range) implements SpellBehavior, IArchite
     private static final double MAX_RANGE = 64.0;
     private static final double DEFAULT_RANGE = 16.0;
     private static final String METHOD = "method";
+    public static final String BLOCK_TYPE = "block_type";
+    private static final int BLOCK_TYPE_ALL = 0;
+    private static final int BLOCK_TYPE_SAME = 1;
     private static final int METHOD_FULL = 0;
     private static final int METHOD_SURFACE = 1;
     private static final int DIM_ALL = 0;
@@ -71,11 +74,12 @@ public record ArchitectDelivery(double range) implements SpellBehavior, IArchite
             return;
         }
         int mode = ctx.setting(METHOD);
+        boolean sameBlock = matchesBlock(ctx.node());
         List<SpellTarget> out = new ArrayList<>();
         for (SpellTarget target : incoming) {
             BlockHitResult hit = probe(ctx.level(), player, target.position(), target.direction());
             if (hit.getType() == HitResult.Type.BLOCK) {
-                collect(out, hit, target.direction(), blocks(ctx.level(), hit.getBlockPos(), hit.getDirection(), mode, stack));
+                collect(out, hit, target.direction(), blocks(ctx.level(), hit.getBlockPos(), hit.getDirection(), mode, sameBlock, stack));
             }
         }
         ctx.proceed(out);
@@ -97,7 +101,11 @@ public record ArchitectDelivery(double range) implements SpellBehavior, IArchite
 
     @Override
     public List<BlockPos> previewBlocks(ItemStack stack, Level level, BlockPos pos, Direction side, Player player) {
-        return stack.isEmpty() ? List.of() : blocks(level, pos, side, methodOf(stack, level), stack);
+        if (stack.isEmpty()) {
+            return List.of();
+        }
+        boolean sameBlock = planOf(stack, level).filter(ArchitectDelivery::matchesBlock).isPresent();
+        return blocks(level, pos, side, methodOf(stack, level), sameBlock, stack);
     }
 
     @Override
@@ -126,22 +134,29 @@ public record ArchitectDelivery(double range) implements SpellBehavior, IArchite
     }
 
     public static int methodOf(ItemStack stack, Level level) {
+        return planOf(stack, level).map(node -> Math.clamp(node.settings().getOrDefault(METHOD, METHOD_FULL), METHOD_FULL, METHOD_SURFACE)).orElse(METHOD_FULL);
+    }
+
+    public static int blockTypeOf(SpellNode node) {
+        int method = node.settings().getOrDefault(METHOD, METHOD_FULL);
+        return Math.clamp(node.settings().getOrDefault(BLOCK_TYPE, method == METHOD_FULL ? BLOCK_TYPE_ALL : BLOCK_TYPE_SAME), BLOCK_TYPE_ALL, BLOCK_TYPE_SAME);
+    }
+
+    private static boolean matchesBlock(SpellNode node) {
+        return blockTypeOf(node) == BLOCK_TYPE_SAME;
+    }
+
+    private static Optional<SpellNode> planOf(ItemStack stack, Level level) {
         if (!(stack.getItem() instanceof ICaster caster)) {
-            return METHOD_FULL;
+            return Optional.empty();
         }
         ItemStack focus = caster.getFocusStack(stack);
         Spell spell = focus.isEmpty() ? null : Spells.spellOf(focus);
-        return spell == null ? METHOD_FULL : methodOfSpell(spell, level.registryAccess());
+        return spell == null ? Optional.empty() : spell.nodes().stream().filter(node -> isPlan(node, level.registryAccess())).findFirst();
     }
 
-    private static int methodOfSpell(Spell spell, RegistryAccess access) {
-        for (SpellNode node : spell.nodes()) {
-            Optional<SpellPart> part = Spells.part(access, node.part());
-            if (part.isPresent() && part.get().behavior() instanceof ArchitectDelivery) {
-                return part.get().setting(METHOD).map(setting -> setting.clamp(node.settings().getOrDefault(METHOD, setting.defaultValue()))).orElse(METHOD_FULL);
-            }
-        }
-        return METHOD_FULL;
+    private static boolean isPlan(SpellNode node, RegistryAccess access) {
+        return Spells.part(access, node.part()).map(SpellPart::behavior).filter(ArchitectDelivery.class::isInstance).isPresent();
     }
 
     @Override
@@ -149,21 +164,22 @@ public record ArchitectDelivery(double range) implements SpellBehavior, IArchite
         return false;
     }
 
-    private static List<BlockPos> blocks(Level level, BlockPos hit, Direction face, int method, ItemStack stack) {
+    private static List<BlockPos> blocks(Level level, BlockPos hit, Direction face, int method, boolean sameBlock, ItemStack stack) {
         if (stack.isEmpty()) {
             return List.of();
         }
         BlockPos origin = hit.immutable();
-        List<BlockPos> found = method == METHOD_SURFACE ? surface(level, origin, face, stack) : full(level, origin, face, stack);
+        List<BlockPos> found = method == METHOD_SURFACE ? surface(level, origin, face, sameBlock, stack) : full(level, origin, face, sameBlock, stack);
         found.sort(Comparator.comparingDouble(pos -> origin.distSqr(pos)));
         return found;
     }
 
-    private static List<BlockPos> full(Level level, BlockPos origin, Direction face, ItemStack stack) {
+    private static List<BlockPos> full(Level level, BlockPos origin, Direction face, boolean sameBlock, ItemStack stack) {
+        BlockState reference = level.getBlockState(origin);
         Iterable<BlockPos> region = BlockPos.betweenClosed(cornerOf(origin, face, stack, -1), cornerOf(origin, face, stack, 1));
         List<BlockPos> found = new ArrayList<>();
         for (BlockPos pos : region) {
-            if (!level.getBlockState(pos).isAir()) {
+            if (selects(level.getBlockState(pos), reference, sameBlock)) {
                 found.add(pos.immutable());
             }
         }
@@ -174,7 +190,7 @@ public record ArchitectDelivery(double range) implements SpellBehavior, IArchite
         return origin.offset(CasterManager.reachX(stack) * (sign - face.getStepX()), CasterManager.reachY(stack) * (sign - face.getStepY()), CasterManager.reachZ(stack) * (sign - face.getStepZ()));
     }
 
-    private static List<BlockPos> surface(Level level, BlockPos origin, Direction face, ItemStack stack) {
+    private static List<BlockPos> surface(Level level, BlockPos origin, Direction face, boolean sameBlock, ItemStack stack) {
         Plane plane = new Plane(face.getAxis());
         BlockState reference = level.getBlockState(origin);
         int firstLimit = CasterManager.reachX(stack);
@@ -187,7 +203,7 @@ public record ArchitectDelivery(double range) implements SpellBehavior, IArchite
                 Direction.Axis axis = side < 2 ? plane.first() : plane.second();
                 int limit = side < 2 ? firstLimit : secondLimit;
                 BlockPos next = current.relative(axis, side % 2 == 0 ? -1 : 1);
-                if (Math.abs(next.get(axis) - origin.get(axis)) <= limit && visited.add(next) && accepts(level, next, reference)) {
+                if (Math.abs(next.get(axis) - origin.get(axis)) <= limit && visited.add(next) && selects(level.getBlockState(next), reference, sameBlock) && exposed(level, next)) {
                     found.add(next);
                 }
             }
@@ -195,9 +211,8 @@ public record ArchitectDelivery(double range) implements SpellBehavior, IArchite
         return found;
     }
 
-    private static boolean accepts(Level level, BlockPos pos, BlockState reference) {
-        BlockState state = level.getBlockState(pos);
-        return !state.isAir() && state.equals(reference) && exposed(level, pos);
+    private static boolean selects(BlockState state, BlockState reference, boolean sameBlock) {
+        return !state.isAir() && (!sameBlock || state.is(reference.getBlock()));
     }
 
     private static boolean exposed(Level level, BlockPos pos) {

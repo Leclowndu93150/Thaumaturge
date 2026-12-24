@@ -90,12 +90,12 @@ public final class SpellTextEn {
         add.accept(PART + "style.channeled", "Channeled");
         add.accept(PART + "style.channeled.desc", "Pulses while held, draining vis with every pulse.");
         String[][] settings = {{"power", "Power"}, {"duration", "Duration"}, {"radius", "Radius"}, {"speed", "Speed"}, {"range", "Range"}, {"jumps", "Jumps"}, {"width", "Width"},
-                {"target", "Targets"}, {"method", "Method"}, {"depth", "Depth"}, {"bats", "Bats"}, {"potency", "Potency"}, {"level", "Level"}, {"forks", "Forks"}, {"cone", "Cone"}, {"count", "Count"},
+                {"target", "Targets"}, {"method", "Shape"}, {"block_type", "Block Type"}, {"depth", "Depth"}, {"bats", "Bats"}, {"potency", "Potency"}, {"level", "Level"}, {"forks", "Forks"}, {"cone", "Cone"}, {"count", "Count"},
                 {"arc", "Arc"}, {"repeats", "Repeats"}, {"direction", "Direction"}, {"ticks", "Ticks"}, {"keep", "Keep"}, {"left", "Left"}};
         for (String[] setting : settings) {
             add.accept(PART + "setting." + setting[0], setting[1]);
         }
-        String[][] values = {{"enemy", "Enemies"}, {"ally", "Allies"}, {"full", "Full"}, {"surface", "Surface"}, {"forward", "Forward"}, {"reflect", "Reflect"}, {"up", "Up"}, {"down", "Down"},
+        String[][] values = {{"enemy", "Enemies"}, {"ally", "Allies"}, {"full", "Full"}, {"surface", "Surface"}, {"all", "All"}, {"same", "Same"}, {"forward", "Forward"}, {"reflect", "Reflect"}, {"up", "Up"}, {"down", "Down"},
                 {"caster", "Caster"}, {"nearest", "Nearest"}, {"entities", "Entities"}, {"blocks", "Blocks"}, {"enemies", "Enemies"}, {"allies", "Allies"}, {"undead", "Undead"}, {"living", "Living"}};
         for (String[] value : values) {
             add.accept(PART + "value." + value[0], value[1]);

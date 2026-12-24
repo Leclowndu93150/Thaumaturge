@@ -106,7 +106,7 @@ public final class SpellPartBootstrap {
                 .register(ctx, TTSpellParts.SPELLBAT);
         PartBuilder.of(new SummonDelivery(3)).glyph("summon").color(0x9A85AE).complexity(9).power(0.4F).aspect(TTAspects.SPIRITUS).research("focus_sprite").setting("duration", 10, 30, 10, 10, 2.0F)
                 .register(ctx, TTSpellParts.SPRITE);
-        PartBuilder.of(new ArchitectDelivery(16.0)).glyph("plan").color(0x85AE98).complexity(4).aspect(TTAspects.FABRICO).research("focus_plan").max(1).options("method", 0.0F, "full", "surface")
+        PartBuilder.of(new ArchitectDelivery(16.0)).glyph("plan").color(0x85AE98).complexity(4).aspect(TTAspects.FABRICO).research("focus_plan").max(1).options("method", 0.0F, "full", "surface").options("block_type", 0.0F, "all", "same")
                 .register(ctx, TTSpellParts.PLAN);
     }
 

@@ -3,10 +3,12 @@ package com.leclowndu93150.thaumaturge.client.screen.casters.focal;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.research.pool.AspectPoolAccess;
 import com.leclowndu93150.thaumaturge.api.spell.SpellNode;
+import com.leclowndu93150.thaumaturge.api.spell.TTSpellParts;
 import com.leclowndu93150.thaumaturge.api.spell.part.SettingSpec;
 import com.leclowndu93150.thaumaturge.api.spell.part.SpellPart;
 import com.leclowndu93150.thaumaturge.client.screen.casters.SpellPartIcons;
 import com.leclowndu93150.thaumaturge.content.spell.SpellText;
+import com.leclowndu93150.thaumaturge.content.spell.delivery.ArchitectDelivery;
 import com.leclowndu93150.thaumaturge.content.spell.engine.SpellAnalyzer;
 import java.util.ArrayList;
 import java.util.List;
@@ -167,7 +169,18 @@ public final class NodeInspector {
         FocalDraw.button(pane.graphics(), x, y, SPIN, SPIN, glyph, FocalSprites.GLYPH_SIZE, hovered, false);
     }
 
+    private static boolean isPlanBlockType(SpellNode node, SettingSpec spec) {
+        return node.part().equals(TTSpellParts.PLAN) && spec.key().equals(ArchitectDelivery.BLOCK_TYPE);
+    }
+
+    private static SpellNode pinned(SpellNode node) {
+        return node.part().equals(TTSpellParts.PLAN) ? node.withSetting(ArchitectDelivery.BLOCK_TYPE, ArchitectDelivery.blockTypeOf(node)) : node;
+    }
+
     private static int currentValue(SpellNode node, SettingSpec spec) {
+        if (isPlanBlockType(node, spec)) {
+            return ArchitectDelivery.blockTypeOf(node);
+        }
         return spec.clamp(node.settings().getOrDefault(spec.key(), spec.defaultValue()));
     }
 
@@ -187,8 +200,8 @@ public final class NodeInspector {
             SettingSpec spec = stepHit.get().spec();
             int delta = stepHit.get().delta();
             editNode(selection, node -> {
-                int current = node.settings().getOrDefault(spec.key(), spec.defaultValue());
-                return node.withSetting(spec.key(), spec.offset(current, delta));
+                int current = currentValue(node, spec);
+                return pinned(node).withSetting(spec.key(), spec.offset(current, delta));
             });
             return true;
         }
