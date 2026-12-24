@@ -40,7 +40,7 @@ public final class SpellResearchTextEn {
         entry(add, "focus_burst", "Focus Effect: Elemental Burst",
                 "The elemental effects strike a single target. With a little more vis it should be possible to release the same energy outward instead.",
                 "The Elemental Burst effect detonates the chosen aspect in a sphere around the point of impact. Its strength falls off toward the edge of the blast.<BR>"
-                        + "It accepts any aspect I have learned to weave into a spell. Each one bursts in its own way.");
+                        + "It accepts any aspect I have learned to weave into a spell. Each one bursts in its own way. Elemental Strike channels the same aspects into a single target.");
         entry(add, "focus_imbue", "Focus Effect: Imbue", "Victus mends flesh directly. I suspect other aspects carry blessings of their own, if they are offered rather than thrown.",
                 "Imbue grants the boon of the chosen aspect to its target instead of its harm. Ignis wards against flame, Aer lightens my step, Terra hardens the skin, and so on.<BR>"
                         + "The effect is gentle and lasts a while. It pairs naturally with the Self and Aura deliveries.");
