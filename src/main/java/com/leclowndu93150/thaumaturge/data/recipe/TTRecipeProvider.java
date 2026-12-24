@@ -20,6 +20,7 @@ import com.leclowndu93150.thaumaturge.content.recipe.dust.DustTriggerMultiblockR
 import com.leclowndu93150.thaumaturge.content.recipe.dust.DustTriggerSimpleRecipe;
 import com.leclowndu93150.thaumaturge.content.recipe.dust.DustTriggerTagRecipe;
 import com.leclowndu93150.thaumaturge.content.recipe.label.LabelFilterRecipe;
+import com.leclowndu93150.thaumaturge.content.recipe.pearl.PrimordialPearlRepairRecipe;
 import com.leclowndu93150.thaumaturge.content.wands.WandParts;
 import com.leclowndu93150.thaumaturge.data.recipe.builders.CrucibleRecipeBuilder;
 import com.leclowndu93150.thaumaturge.data.recipe.builders.InfusionEnchantmentRecipeBuilder;
@@ -229,6 +230,7 @@ public final class TTRecipeProvider extends RecipeProvider {
         commit(shapeless(RecipeCategory.MISC, TTItems.LABEL).requires(TTItems.LABEL).unlockedBy("has", has(TTItems.LABEL)), TTIds.MODID + ":label_clear");
 
         SpecialRecipeBuilder.special(LabelFilterRecipe::new).save(output, TTIds.rl("label_filter").toString());
+        SpecialRecipeBuilder.special(PrimordialPearlRepairRecipe::new).save(output, TTIds.rl("primordial_pearl_repair").toString());
 
         commit(rows(shaped(RecipeCategory.MISC, TTItems.JAR_BRACE, 2), "SBS", "B B", "SBS").define('S', Tags.Items.RODS_WOODEN).define('B', TTItemTags.NUGGETS_BRASS).unlockedBy("has",
                 has(TTItemTags.NUGGETS_BRASS)));
@@ -564,7 +566,7 @@ public final class TTRecipeProvider extends RecipeProvider {
 
     private void elementalTool(ElementalToolSpec spec) {
         InfusionRecipeBuilder builder = infusion(spec.category(), spec.result(), single(spec.base()));
-        parts(builder, crystal(spec.firstCrystal()), crystal(spec.secondCrystal()), tagged(TTItemTags.NUGGETS_QUARTZ), tagged(TTItemTags.PLANKS_GREATWOOD));
+        parts(builder, crystal(spec.firstCrystal()), crystal(spec.secondCrystal()), single(TTItems.RARE_EARTH.get()), tagged(TTItemTags.PLANKS_GREATWOOD));
         priced(builder, spec.costs().toArray(AspectCost[]::new));
         commit(builder.instability(ELEMENTAL_TOOL_INSTABILITY).gate(gate("elemental_tools")).unlockedBy("has", has(spec.base())));
     }
@@ -796,7 +798,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .define('W', TTItemTags.PLANKS_SILVERWOOD).gate(gate("base_alchemy")).unlockedBy("has", has(TTItemTags.PLANKS_SILVERWOOD)));
 
         commit(rows(priced(arcaneShaped(new ItemStackTemplate(TTItems.MORPHIC_RESONATOR), 50), cost(TTAspects.AER, 1), cost(TTAspects.IGNIS, 1)), " G ", "BSB", " G ")
-                .define('G', Tags.Items.GLASS_PANES).define('B', TTItemTags.PLATES_BRASS).define('S', TTItemTags.NUGGETS_QUICKSILVER).gate(gate("base_alchemy"))
+                .define('G', Tags.Items.GLASS_PANES).define('B', TTItemTags.PLATES_BRASS).define('S', TTItems.RARE_EARTH).gate(gate("base_alchemy"))
                 .unlockedBy("has", has(TTItemTags.PLATES_BRASS)));
 
         commit(priced(
@@ -810,8 +812,8 @@ public final class TTRecipeProvider extends RecipeProvider {
         commit(priced(crucible(RecipeCategory.MISC, new ItemStackTemplate(TTItems.BATH_SALTS), single(TTItems.SALIS_MUNDUS)), cost(TTAspects.COGNITIO, 40), cost(TTAspects.AER, 40),
                 cost(TTAspects.ORDO, 40), cost(TTAspects.VICTUS, 40)).gate(gate("bath_salts")).unlockedBy("has", has(TTItems.SALIS_MUNDUS)));
 
-        commit(priced(crucible(RecipeCategory.MISC, new ItemStackTemplate(TTItems.SANITY_SOAP), single(Items.ROTTEN_FLESH)), cost(TTAspects.COGNITIO, 75), cost(TTAspects.ALIENIS, 50),
-                cost(TTAspects.ORDO, 75), cost(TTAspects.VICTUS, 50)).gate(gate("sane_soap")).unlockedBy("has", has(Items.ROTTEN_FLESH)));
+        commit(priced(crucible(RecipeCategory.MISC, new ItemStackTemplate(TTItems.SANITY_SOAP), single(TTItems.FLESH_BLOCK.get())), cost(TTAspects.COGNITIO, 75), cost(TTAspects.ALIENIS, 50),
+                cost(TTAspects.ORDO, 75), cost(TTAspects.VICTUS, 50)).gate(gate("sane_soap")).unlockedBy("has", has(TTItems.FLESH_BLOCK)));
 
         commit(shapeless(RecipeCategory.FOOD, TTItems.TRIPLE_MEAT_TREAT).requires(TTItemTags.MEAT_CHUNKS).requires(TTItemTags.MEAT_CHUNKS).requires(TTItemTags.MEAT_CHUNKS).requires(Items.SUGAR)
                 .unlockedBy("has", has(TTItemTags.MEAT_CHUNKS)));
@@ -933,6 +935,13 @@ public final class TTRecipeProvider extends RecipeProvider {
         clusterRecipe(TTItems.CLUSTER_LEAD, TTItemTags.ORES_LEAD);
         clusterRecipe(TTItems.CLUSTER_CINNABAR, TTItemTags.RAW_MATERIALS_CINNABAR);
         clusterRecipe(TTItems.CLUSTER_QUARTZ, Tags.Items.ORES_QUARTZ);
+        clusterRecipe(TTItems.CLUSTER_IRON, Tags.Items.ORES_IRON, "iron_from_ore");
+        clusterRecipe(TTItems.CLUSTER_GOLD, Tags.Items.ORES_GOLD, "gold_from_ore");
+        clusterRecipe(TTItems.CLUSTER_COPPER, Tags.Items.ORES_COPPER, "copper_from_ore");
+        clusterRecipe(TTItems.CLUSTER_TIN, TTItemTags.RAW_MATERIALS_TIN, "tin_from_raw");
+        clusterRecipe(TTItems.CLUSTER_SILVER, TTItemTags.RAW_MATERIALS_SILVER, "silver_from_raw");
+        clusterRecipe(TTItems.CLUSTER_LEAD, TTItemTags.RAW_MATERIALS_LEAD, "lead_from_raw");
+        clusterRecipe(TTItems.CLUSTER_CINNABAR, TTItemTags.ORES_CINNABAR, "cinnabar_from_ore");
 
         commit(priced(crucible(RecipeCategory.MISC, new ItemStackTemplate(Items.IRON_NUGGET, 3), tagged(Tags.Items.NUGGETS_IRON)), cost(TTAspects.METALLUM, 7)).gate(gate("metal_purification"))
                 .unlockedBy("has", has(Tags.Items.NUGGETS_IRON)), TTIds.MODID + ":crucible/iron_nugget_transmutation");
@@ -952,8 +961,16 @@ public final class TTRecipeProvider extends RecipeProvider {
     }
 
     private void clusterRecipe(ItemLike cluster, TagKey<Item> oreTag) {
-        commit(priced(crucible(RecipeCategory.MISC, new ItemStackTemplate(cluster.asItem()), tagged(oreTag)), cost(TTAspects.METALLUM, 5), cost(TTAspects.ORDO, 5)).gate(gate("metal_purification"))
-                .unlockedBy("has", has(oreTag)), whenTagPresent(oreTag));
+        commit(clusterBuilder(cluster, oreTag), whenTagPresent(oreTag));
+    }
+
+    private void clusterRecipe(ItemLike cluster, TagKey<Item> oreTag, String name) {
+        commit(clusterBuilder(cluster, oreTag), whenTagPresent(oreTag), TTIds.MODID + ":crucible/cluster_" + name);
+    }
+
+    private RecipeBuilder clusterBuilder(ItemLike cluster, TagKey<Item> oreTag) {
+        return priced(crucible(RecipeCategory.MISC, new ItemStackTemplate(cluster.asItem()), tagged(oreTag)), cost(TTAspects.METALLUM, 5), cost(TTAspects.ORDO, 5)).gate(gate("metal_purification"))
+                .unlockedBy("has", has(oreTag));
     }
 
     private void buildArcaneWorkbenchRecipes() {
@@ -986,8 +1003,8 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .unlockedBy("has", has(TTItems.SMELTER_BASIC)));
 
         commit(rows(priced(arcaneShaped(new ItemStackTemplate(TTItems.SMELTER_VOID), 750), cost(TTAspects.IGNIS, 3)), "PRP", "CFC", "CCC").define('C', TTItemTags.PLATES_VOID_METAL)
-                .define('F', TTItems.ADVANCED_ALCHEMICAL_CONSTRUCT).define('P', TTItemTags.PLATES_BRASS).define('R', TTItems.SMELTER_THAUMIUM).gate(gate("essentia_smelter_void"))
-                .unlockedBy("has", has(TTItems.SMELTER_THAUMIUM)));
+                .define('F', TTItems.ADVANCED_ALCHEMICAL_CONSTRUCT).define('P', TTItemTags.PLATES_BRASS).define('R', TTItems.SMELTER_BASIC).gate(gate("essentia_smelter_void"))
+                .unlockedBy("has", has(TTItems.SMELTER_BASIC)));
 
         commit(rows(arcaneShaped(new ItemStackTemplate(TTItems.JAR_NORMAL), 5), "PRP", "P P", "PPP").define('P', Tags.Items.GLASS_PANES).define('R', ItemTags.WOODEN_SLABS).gate(gate("warded_jars"))
                 .unlockedBy("has", has(Tags.Items.GLASS_PANES)));
@@ -1074,7 +1091,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .unlockedBy("has", has(TTItems.MECHANISM_SIMPLE)));
 
         commit(rows(priced(arcaneShaped(new ItemStackTemplate(TTItems.GOLEM_FETTER), 10), cost(TTAspects.TERRA, 5), cost(TTAspects.ORDO, 5)), "SSS", "IRI", "BBB").define('S', TTItems.STONE_ARCANE)
-                .define('I', Tags.Items.INGOTS_IRON).define('R', Items.BEACON).define('B', TTItems.STONE_ARCANE_BRICK).gate(gate("golem_fetter")).unlockedBy("has", has(Items.BEACON)));
+                .define('I', Tags.Items.INGOTS_IRON).define('R', Tags.Items.STORAGE_BLOCKS_REDSTONE).define('B', TTItems.STONE_ARCANE_BRICK).gate(gate("golem_fetter")).unlockedBy("has", has(Items.REDSTONE_BLOCK)));
 
         commit(priced(parts(infusion(RecipeCategory.MISC, new ItemStackTemplate(TTItems.MIND_BIOTHAUMIC), single(TTItems.MIND_CLOCKWORK.get())), single(TTItems.BRAIN.get()),
                 single(TTItems.MECHANISM_COMPLEX.get())), cost(TTAspects.COGNITIO, 50), cost(TTAspects.MACHINA, 25)).instability(4).gate(gate("mind_biothaumic"))
@@ -1224,11 +1241,11 @@ public final class TTRecipeProvider extends RecipeProvider {
     }
 
     private void buildEssentiaMachineRecipes() {
-        commit(priced(crucible(RecipeCategory.MISC, new ItemStackTemplate(TTItems.EVERFULL_URN), single(Items.DECORATED_POT)), cost(TTAspects.AQUA, 30), cost(TTAspects.FABRICO, 10),
-                cost(TTAspects.TERRA, 10)).gate(gate("everfull_urn")).unlockedBy("has", has(Items.DECORATED_POT)));
+        commit(priced(crucible(RecipeCategory.MISC, new ItemStackTemplate(TTItems.EVERFULL_URN), single(Items.FLOWER_POT)), cost(TTAspects.AQUA, 30), cost(TTAspects.FABRICO, 10),
+                cost(TTAspects.TERRA, 10)).gate(gate("everfull_urn")).unlockedBy("has", has(Items.FLOWER_POT)));
 
         commit(rows(priced(arcaneShaped(new ItemStackTemplate(TTItems.VIS_GENERATOR), 25), cost(TTAspects.IGNIS, 1), cost(TTAspects.ORDO, 1)), "WSW", "EPE", "WRW").define('R', TTItems.VIS_RESONATOR)
-                .define('E', TTItemTags.NUGGETS_BRASS).define('S', Tags.Items.DUSTS_REDSTONE).define('P', Items.PISTON).define('W', ItemTags.PLANKS).gate(gate("vis_generator"))
+                .define('E', TTItems.RARE_EARTH).define('S', Tags.Items.DUSTS_REDSTONE).define('P', Items.PISTON).define('W', ItemTags.PLANKS).gate(gate("vis_generator"))
                 .unlockedBy("has", has(TTItems.VIS_RESONATOR)));
 
         commit(rows(priced(arcaneShaped(new ItemStackTemplate(TTItems.ESSENTIA_INPUT), 100), cost(TTAspects.AER, 1), cost(TTAspects.AQUA, 1)), "BQB", "IGI").define('I', TTItemTags.PLATES_IRON)
@@ -1254,7 +1271,7 @@ public final class TTRecipeProvider extends RecipeProvider {
 
         commit(rows(priced(arcaneShaped(new ItemStackTemplate(TTItems.STABILIZER), 250), cost(TTAspects.TERRA, 1), cost(TTAspects.AQUA, 1), cost(TTAspects.PERDITIO, 1)), "SRS", "BVB", "IMI")
                 .define('R', Tags.Items.STORAGE_BLOCKS_REDSTONE).define('S', TTItems.SLAB_ARCANE_STONE).define('B', TTItems.STONE_ARCANE).define('M', TTItems.MECHANISM_COMPLEX)
-                .define('V', TTItems.VIS_RESONATOR).define('I', TTItemTags.PLATES_IRON).gate(gate("infusion_stable")).unlockedBy("has", has(TTItems.VIS_RESONATOR)));
+                .define('V', TTItems.VIS_RESONATOR).define('I', TTItems.INLAY).gate(gate("infusion_stable")).unlockedBy("has", has(TTItems.VIS_RESONATOR)));
 
         commit(rows(priced(arcaneShaped(new ItemStackTemplate(TTItems.REDSTONE_RELAY), 10), cost(TTAspects.ORDO, 1)), "TGT", "SSS").define('T', Items.REDSTONE_TORCH)
                 .define('G', TTItems.MECHANISM_SIMPLE).define('S', Items.STONE_SLAB).gate(gate("redstone_relay")).unlockedBy("has", has(TTItems.MECHANISM_SIMPLE)));
@@ -1448,7 +1465,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 parts(infusion(RecipeCategory.MISC, new ItemStackTemplate(TTItems.AMULET_VIS_CRAFTED.get()), single(TTItems.AMULET_MUNDANE.get())), single(TTItems.VIS_RESONATOR.get()),
                         crystal(TTAspects.AER), crystal(TTAspects.IGNIS), crystal(TTAspects.AQUA), crystal(TTAspects.TERRA), crystal(TTAspects.ORDO)),
                 cost(TTAspects.AURAM, 50), cost(TTAspects.POTENTIA, 100), cost(TTAspects.VACUOS, 50)).instability(6).gate(gate("vis_amulet")).unlockedBy("has", has(TTItems.AMULET_MUNDANE.get())));
-        commit(priced(parts(infusion(RecipeCategory.MISC, new ItemStackTemplate(TTItems.VERDANT_CHARM.get()), single(TTItems.AMULET_FANCY.get())), tagged(TTItemTags.NUGGETS_QUICKSILVER),
+        commit(priced(parts(infusion(RecipeCategory.MISC, new ItemStackTemplate(TTItems.VERDANT_CHARM.get()), single(TTItems.AMULET_FANCY.get())), single(TTItems.RARE_EARTH.get()),
                 crystal(TTAspects.VICTUS), tagged(Tags.Items.BUCKETS_MILK), crystal(TTAspects.HERBA)), cost(TTAspects.VICTUS, 60), cost(TTAspects.ORDO, 30), cost(TTAspects.HERBA, 60)).instability(5)
                 .gate(gate("verdant_charms")).unlockedBy("has", has(TTItems.AMULET_FANCY.get())));
         commit(priced(parts(
@@ -1520,8 +1537,8 @@ public final class TTRecipeProvider extends RecipeProvider {
     }
 
     private List<MaskVariant> maskVariants() {
-        return List.of(new MaskVariant(0, TTAspects.COGNITIO, TTAspects.VICTUS, single(Items.INK_SAC), single(TTItems.PLANT_SHIMMERLEAF.get()), single(TTItems.BRAIN.get())),
-                new MaskVariant(1, TTAspects.PERDITIO, TTAspects.MORTUUS, single(Items.BONE_MEAL), single(Items.POISONOUS_POTATO), single(Items.WITHER_SKELETON_SKULL)),
+        return List.of(new MaskVariant(0, TTAspects.COGNITIO, TTAspects.VICTUS, tagged(Tags.Items.DYES_BLACK), single(TTItems.PLANT_SHIMMERLEAF.get()), single(TTItems.BRAIN.get())),
+                new MaskVariant(1, TTAspects.PERDITIO, TTAspects.MORTUUS, tagged(Tags.Items.DYES_WHITE), single(Items.POISONOUS_POTATO), single(Items.WITHER_SKELETON_SKULL)),
                 new MaskVariant(2, TTAspects.EXANIMIS, TTAspects.VICTUS, tagged(Tags.Items.DYES_RED), single(Items.GHAST_TEAR), tagged(Tags.Items.BUCKETS_MILK)));
     }
 
