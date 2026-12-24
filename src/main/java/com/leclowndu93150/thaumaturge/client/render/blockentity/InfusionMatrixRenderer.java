@@ -45,9 +45,7 @@ public final class InfusionMatrixRenderer implements BlockEntityRenderer<BlockEn
     private static final float FULL_TURN = 360.0F;
     private static final float TILT = 45.0F;
     private static final float PRECESSION_DIVISOR = 4.0F;
-    private static final float IDLE_WAVE_PERIOD = 40.0F;
     private static final float CRAFT_WAVE_PERIOD = 25.0F;
-    private static final float IDLE_BOB_DIVISOR = 4.5F;
     private static final float CRAFT_BOB_DIVISOR = 3.5F;
     private static final float BOB_BLEND_TICKS = 15.0F;
     private static final float INSTABILITY_RAMP_TICKS = 50.0F;
@@ -163,9 +161,8 @@ public final class InfusionMatrixRenderer implements BlockEntityRenderer<BlockEn
     }
 
     private static float bob(float time, int craftTicks) {
-        float idle = cycle(time, IDLE_WAVE_PERIOD) / IDLE_BOB_DIVISOR;
-        float crafting = cycle(time, CRAFT_WAVE_PERIOD) / CRAFT_BOB_DIVISOR;
-        return Mth.lerp(Math.min(craftTicks, BOB_BLEND_TICKS) / BOB_BLEND_TICKS, idle, crafting);
+        float blend = Math.min(craftTicks, BOB_BLEND_TICKS) / BOB_BLEND_TICKS;
+        return blend * cycle(time, CRAFT_WAVE_PERIOD) / CRAFT_BOB_DIVISOR;
     }
 
     private static float cycle(float time, float period) {
