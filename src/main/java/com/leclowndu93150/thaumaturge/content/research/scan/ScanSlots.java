@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.research.scan;
 
+import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.compat.scout.ScoutBagSlots;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -15,6 +16,6 @@ public final class ScanSlots {
         if (slotId >= 0 && slotId < menu.slots.size()) {
             return menu.getSlot(slotId);
         }
-        return ModList.get().isLoaded("scout") ? ScoutBagSlots.find(player, slotId) : null;
+        return ModList.get().isLoaded(TTIds.SCOUT) ? ScoutBagSlots.find(player, slotId) : null;
     }
 }

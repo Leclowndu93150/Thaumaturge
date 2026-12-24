@@ -75,6 +75,7 @@ prism {
                 compileOnly("maven.modrinth:distanthorizons:${prop("distant_horizons_version")}")
                 compileOnly("maven.modrinth:vdjF5PL5:${prop("dynamic_trees_version")}")
                 compileOnly("maven.modrinth:iris:${prop("iris_version")}")
+                compileOnly("curse.maven:scout-reforged-1494255:9617955")
             }
 
             rawProject {
