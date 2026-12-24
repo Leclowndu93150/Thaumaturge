@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.api.spell.cast.CastContext;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellTarget;
 import com.leclowndu93150.thaumaturge.content.spell.world.Cones;
 import com.leclowndu93150.thaumaturge.content.spell.world.SpellRayTrace;
+import com.leclowndu93150.thaumaturge.content.spell.world.SpellReach;
 import com.leclowndu93150.thaumaturge.content.spell.world.SpellTargeting;
 import com.leclowndu93150.thaumaturge.registry.TTSpellBehaviors;
 import com.mojang.serialization.Codec;
@@ -69,7 +70,8 @@ public record SprayDelivery(float angle, int maxTargets, int puffs) implements S
                 out.add(SpellTarget.entity(
                         living, living.getBoundingBox().getCenter().subtract(apex)));
             }
-            HitResult ground = SpellRayTrace.clipBlocks(ctx.level(), source, apex, apex.add(axis.scale(range)));
+            HitResult ground = SpellRayTrace.clipBlocks(
+                    ctx.level(), source, apex, apex.add(axis.scale(range)), SpellReach.stoppedBy(ctx));
             if (ground.getType() == HitResult.Type.BLOCK) {
                 out.add(SpellTarget.of(ground, axis));
             }

@@ -4,6 +4,8 @@ import com.leclowndu93150.thaumaturge.client.casters.WandTipTracker.WandSource;
 import com.leclowndu93150.thaumaturge.client.effect.manager.IFXInstance;
 import com.leclowndu93150.thaumaturge.client.space.ClientSpaces;
 import com.leclowndu93150.thaumaturge.content.spell.world.SpellRayTrace;
+import com.leclowndu93150.thaumaturge.content.spell.world.SpellReach;
+import java.util.List;
 import java.util.Objects;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -11,6 +13,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -27,6 +30,7 @@ public final class BeamInstance implements IFXInstance {
     private final int sourceEntityId;
     private final boolean entityAnchored;
     private final @Nullable WandSource wandSource;
+    private final ClipContext.Block channelStoppedBy;
     private final boolean withSource;
     private final int beamType;
     private final Vec3 requestedSource;
@@ -183,6 +187,7 @@ public final class BeamInstance implements IFXInstance {
         this.entityAnchored = anchorToEntity && sourceEntityId != BeamPayloadIds.NO_ENTITY;
         this.wandSource = wandSource;
         this.channelHand = wandSource == null ? null : wandSource.hand();
+        this.channelStoppedBy = channelStoppedBy(wandSource);
         this.withSource = withSource;
         this.requestedSource = new Vec3(sx, sy, sz);
         this.sourceX = sx;
@@ -423,6 +428,13 @@ public final class BeamInstance implements IFXInstance {
                 Mth.lerp(partial, this.prevSourceZ, this.sourceZ));
     }
 
+    private static ClipContext.Block channelStoppedBy(@Nullable WandSource wand) {
+        return wand == null || wand.spell() == null
+                ? ClipContext.Block.COLLIDER
+                : SpellReach.stoppedBy(
+                        wand.player().registryAccess(), List.of(wand.spell().root()));
+    }
+
     public @Nullable Vec3 wandTip() {
         if (this.channelStopped) return this.wandSource == null ? null : this.frozenSource;
         return this.wandSource == null ? null : this.wandSource.tip();
@@ -437,7 +449,12 @@ public final class BeamInstance implements IFXInstance {
             if (anchor != null && !this.channelStopped) {
                 Vec3 direction = channelForward(partial);
                 HitResult hit = SpellRayTrace.trace(
-                        anchor.level(), anchor, anchor.getEyePosition(partial), direction, this.channelRange);
+                        anchor.level(),
+                        anchor,
+                        anchor.getEyePosition(partial),
+                        direction,
+                        this.channelRange,
+                        this.channelStoppedBy);
                 this.localChannelHit = hit.getType() != HitResult.Type.MISS;
                 Vec3 result = hit.getType() == HitResult.Type.BLOCK
                         ? ClientSpaces.renderPosition(anchor.level(), hit.getLocation())

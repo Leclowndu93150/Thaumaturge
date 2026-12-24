@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.spell.effect;
 
+import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.spell.behavior.AbstractEffectBehavior;
 import com.leclowndu93150.thaumaturge.api.spell.behavior.SpellBehaviorType;
 import com.leclowndu93150.thaumaturge.api.spell.cast.CastContext;
@@ -9,7 +10,10 @@ import com.leclowndu93150.thaumaturge.content.spell.engine.SpellBlockAccess;
 import com.leclowndu93150.thaumaturge.registry.TTSpellBehaviors;
 import com.mojang.serialization.MapCodec;
 import java.util.List;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -23,6 +27,11 @@ public final class HarvestEffect extends AbstractEffectBehavior {
 
     private static final String RADIUS = "radius";
     private static final int MAX_RADIUS = 6;
+
+    @Override
+    public boolean reachesSoftBlocks(HolderLookup.Provider registries, Optional<ResourceKey<IAspect>> aspect) {
+        return true;
+    }
 
     @Override
     public SpellBehaviorType<?> type() {

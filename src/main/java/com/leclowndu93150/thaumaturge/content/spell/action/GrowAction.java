@@ -26,6 +26,11 @@ public record GrowAction(float base, float perPower) implements SpellAction {
     }
 
     @Override
+    public boolean reachesSoftBlocks() {
+        return true;
+    }
+
+    @Override
     public void apply(ActionContext ctx) {
         if (ctx.target().block().isEmpty()) {
             return;

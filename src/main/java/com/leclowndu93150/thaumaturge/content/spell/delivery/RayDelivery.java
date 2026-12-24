@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.api.spell.cast.CastContext;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellStats;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellTarget;
 import com.leclowndu93150.thaumaturge.content.spell.world.SpellRayTrace;
+import com.leclowndu93150.thaumaturge.content.spell.world.SpellReach;
 import com.leclowndu93150.thaumaturge.registry.TTSpellBehaviors;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -16,6 +17,7 @@ import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -43,11 +45,12 @@ public record RayDelivery(double range, boolean reach, Visual visual, float widt
         double distance = distance(ctx);
         int pierce = Math.max(0, Math.round(ctx.state().get(SpellStats.PIERCE)));
         SpellLook look = SpellLook.downstream(ctx);
+        ClipContext.Block stoppedBy = SpellReach.stoppedBy(ctx);
         List<SpellTarget> out = new ArrayList<>();
         for (SpellTarget origin : incoming) {
             Entity source = origin.entity().orElse(ctx.caster());
             List<HitResult> hits = SpellRayTrace.pierce(
-                    ctx.level(), source, origin.position(), origin.direction(), distance, pierce + 1);
+                    ctx.level(), source, origin.position(), origin.direction(), distance, pierce + 1, stoppedBy);
             Vec3 end = hits.isEmpty()
                     ? origin.position().add(origin.direction().scale(distance))
                     : hits.getLast().getLocation();

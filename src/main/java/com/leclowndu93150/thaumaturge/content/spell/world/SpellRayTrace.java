@@ -21,9 +21,10 @@ public final class SpellRayTrace {
 
     private SpellRayTrace() {}
 
-    public static BlockHitResult clipBlocks(Level level, @Nullable Entity source, Vec3 from, Vec3 to) {
+    public static BlockHitResult clipBlocks(
+            Level level, @Nullable Entity source, Vec3 from, Vec3 to, ClipContext.Block stoppedBy) {
         CollisionContext context = source != null ? CollisionContext.of(source) : CollisionContext.empty();
-        return level.clip(new ClipContext(from, to, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, context));
+        return level.clip(new ClipContext(from, to, stoppedBy, ClipContext.Fluid.NONE, context));
     }
 
     public static List<EntityHitResult> entitiesAlong(Level level, @Nullable Entity source, Vec3 from, Vec3 to) {
@@ -44,9 +45,15 @@ public final class SpellRayTrace {
         return hits;
     }
 
-    public static HitResult trace(Level level, @Nullable Entity source, Vec3 from, Vec3 direction, double range) {
+    public static HitResult trace(
+            Level level,
+            @Nullable Entity source,
+            Vec3 from,
+            Vec3 direction,
+            double range,
+            ClipContext.Block stoppedBy) {
         Vec3 to = from.add(direction.normalize().scale(range));
-        BlockHitResult block = clipBlocks(level, source, from, to);
+        BlockHitResult block = clipBlocks(level, source, from, to, stoppedBy);
         Vec3 reach = block.getType() == HitResult.Type.MISS ? to : LevelSpaces.toWorld(level, block.getLocation());
         List<EntityHitResult> entities = entitiesAlongWorld(level, source, LevelSpaces.toWorld(level, from), reach);
         if (!entities.isEmpty()) {
@@ -56,9 +63,15 @@ public final class SpellRayTrace {
     }
 
     public static List<HitResult> pierce(
-            Level level, @Nullable Entity source, Vec3 from, Vec3 direction, double range, int entityCount) {
+            Level level,
+            @Nullable Entity source,
+            Vec3 from,
+            Vec3 direction,
+            double range,
+            int entityCount,
+            ClipContext.Block stoppedBy) {
         Vec3 to = from.add(direction.normalize().scale(range));
-        BlockHitResult block = clipBlocks(level, source, from, to);
+        BlockHitResult block = clipBlocks(level, source, from, to, stoppedBy);
         Vec3 reach = block.getType() == HitResult.Type.MISS ? to : LevelSpaces.toWorld(level, block.getLocation());
         List<HitResult> out = new ArrayList<>();
         for (EntityHitResult hit : entitiesAlongWorld(level, source, LevelSpaces.toWorld(level, from), reach)) {
