@@ -4,6 +4,8 @@ import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.client.effect.pipeline.TTFXPipelines;
 import com.leclowndu93150.thaumaturge.client.effect.pipeline.TTRenderPipelines;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.textures.FilterMode;
 import java.util.function.Function;
 import net.minecraft.client.renderer.blockentity.AbstractEndPortalRenderer;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
@@ -35,6 +37,8 @@ public final class TTFXRenderTypes {
             RenderSetup.builder(TTRenderPipelines.HOLE_SURFACE).withTexture(SAMPLER, AbstractEndPortalRenderer.END_PORTAL_LOCATION).createRenderSetup());
 
     private static final Function<Identifier, RenderType> ADDITIVE = lit("tc_fx_additive", TTRenderPipelines.FX_ADDITIVE);
+    private static final Function<Identifier, RenderType> ADDITIVE_BLURRED = Util.memoize(texture -> RenderType.create("tc_fx_additive_blurred", RenderSetup.builder(TTRenderPipelines.FX_ADDITIVE)
+            .withTexture(SAMPLER, texture, () -> RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR)).useLightmap().createRenderSetup()));
     private static final Function<Identifier, RenderType> ADDITIVE_NO_DEPTH = lit("tc_fx_additive_no_depth", TTRenderPipelines.FX_ADDITIVE_NO_DEPTH);
     private static final Function<Identifier, RenderType> ADDITIVE_ALPHA_TEST = lit("tc_fx_additive_alpha_test", TTRenderPipelines.FX_ADDITIVE_ALPHA_TEST);
     private static final Function<Identifier, RenderType> TRANSLUCENT = lit("tc_fx_translucent", TTRenderPipelines.FX_TRANSLUCENT);
@@ -50,6 +54,10 @@ public final class TTFXRenderTypes {
 
     public static RenderType additive(Identifier texture) {
         return ADDITIVE.apply(texture);
+    }
+
+    public static RenderType additiveBlurred(Identifier texture) {
+        return ADDITIVE_BLURRED.apply(texture);
     }
 
     public static RenderType additiveNoDepth(Identifier texture) {

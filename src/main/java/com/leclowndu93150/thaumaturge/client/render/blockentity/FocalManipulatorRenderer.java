@@ -45,7 +45,7 @@ public final class FocalManipulatorRenderer implements BlockEntityRenderer<Block
     private static final float CRYSTAL_BOB_AMPLITUDE = 0.02F;
     private static final float CRYSTAL_BOB_PERIOD = 12.0F;
     private static final float CRYSTAL_BOB_PHASE = 10.0F;
-    private static final float GLOW_HEIGHT = 1.3F;
+    private static final float GLOW_HEIGHT = 1.225F;
     private static final float GLOW_HALF = 0.175F;
     private static final float GLOW_ALPHA = 0.66F;
     private static final int GLOW_FRAMES = 16;
@@ -169,7 +169,7 @@ public final class FocalManipulatorRenderer implements BlockEntityRenderer<Block
             poseStack.scale(CRYSTAL_SCALE, CRYSTAL_SCALE, CRYSTAL_SCALE);
             state.crystals.get(index).submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
             poseStack.popPose();
-            float apexY = CRYSTAL_HEIGHT + bob + CRYSTAL_SCALE * (RAY_APEX_OFFSET + state.crystalLift);
+            float apexY = CRYSTAL_HEIGHT + bob + CRYSTAL_SCALE * RAY_APEX_OFFSET;
             submitRay(poseStack, collector, x, apexY, z, -sin, -cos, angle, index, time, color);
             submitRay(poseStack, collector, x, apexY, z, -sin, -cos, angle, (index + 1) * RAY_SECOND_STRIDE, time, color);
         }
@@ -177,15 +177,15 @@ public final class FocalManipulatorRenderer implements BlockEntityRenderer<Block
 
     private static void submitGlow(PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera, float x, float y, float z, float time, int color) {
         int frame = (int) (time % GLOW_FRAMES);
-        float left = StripUv.u0(frame, ParticleTextures.STAR_GLINT_FRAMES);
-        float right = StripUv.u1(frame, ParticleTextures.STAR_GLINT_FRAMES);
+        float left = StripUv.u0(frame, ParticleTextures.ORB_GLOW_FRAMES);
+        float right = StripUv.u1(frame, ParticleTextures.ORB_GLOW_FRAMES);
         float red = ARGB.redFloat(color);
         float green = ARGB.greenFloat(color);
         float blue = ARGB.blueFloat(color);
         poseStack.pushPose();
         poseStack.translate(x, y, z);
         poseStack.mulPose(camera.orientation);
-        collector.submitCustomGeometry(poseStack, TTFXRenderTypes.additive(ParticleTextures.STAR_GLINT), (pose, buffer) -> {
+        collector.submitCustomGeometry(poseStack, TTFXRenderTypes.additiveBlurred(ParticleTextures.ORB_GLOW), (pose, buffer) -> {
             for (int corner = 0; corner < GLOW_CORNER_X.length; corner++) {
                 float cornerX = GLOW_CORNER_X[corner];
                 float cornerY = GLOW_CORNER_Y[corner];
