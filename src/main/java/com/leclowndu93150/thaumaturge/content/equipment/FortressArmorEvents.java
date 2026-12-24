@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.function.ToIntFunction;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
@@ -48,40 +47,39 @@ public final class FortressArmorEvents {
 
     @SubscribeEvent
     public static void onEquipmentChange(LivingEquipmentChangeEvent event) {
-        if (!event.getSlot().isArmor() || !(event.getEntity() instanceof ServerPlayer wearer)) {
-            return;
+        if (event.getSlot().isArmor()) {
+            refreshSetBonus(event.getEntity());
         }
-        refreshSetBonus(wearer);
     }
 
     @SubscribeEvent
     public static void onIncomingDamage(LivingIncomingDamageEvent event) {
         DamageSource source = event.getSource();
         LivingEntity target = event.getEntity();
+        absorb(event, target, source);
         if (target instanceof Player wearer) {
-            absorb(event, wearer, source);
             retaliate(event, wearer, source);
         }
         siphon(event, target, source);
     }
 
-    private static void refreshSetBonus(ServerPlayer player) {
+    private static void refreshSetBonus(LivingEntity wearer) {
         boolean anyWorn = false;
         int maskedPieces = 0;
         for (EquipmentSlot slot : SET_SLOTS) {
-            ItemStack stack = player.getItemBySlot(slot);
+            ItemStack stack = wearer.getItemBySlot(slot);
             if (stack.getItem() instanceof FortressArmorItem) {
                 anyWorn = true;
                 maskedPieces += FortressArmorItem.mask(stack) == FortressArmorItem.NO_MASK ? 0 : 1;
             }
         }
         int toughness = anyWorn ? 1 : 0;
-        applyBonus(player, Attributes.ARMOR_TOUGHNESS, SET_TOUGHNESS_ID, toughness);
-        applyBonus(player, Attributes.ARMOR, SET_ARMOR_ID, toughness + maskedPieces);
+        applyBonus(wearer, Attributes.ARMOR_TOUGHNESS, SET_TOUGHNESS_ID, toughness);
+        applyBonus(wearer, Attributes.ARMOR, SET_ARMOR_ID, toughness + maskedPieces);
     }
 
-    private static void applyBonus(ServerPlayer player, Holder<Attribute> attribute, Identifier id, int bonus) {
-        AttributeInstance instance = player.getAttribute(attribute);
+    private static void applyBonus(LivingEntity wearer, Holder<Attribute> attribute, Identifier id, int bonus) {
+        AttributeInstance instance = wearer.getAttribute(attribute);
         if (instance != null) {
             replaceModifier(instance, id, bonus);
         }
@@ -94,14 +92,14 @@ public final class FortressArmorEvents {
         }
     }
 
-    private static void absorb(LivingIncomingDamageEvent event, Player player, DamageSource source) {
+    private static void absorb(LivingIncomingDamageEvent event, LivingEntity wearer, DamageSource source) {
         boolean magic = source.is(DamageTypeTags.WITCH_RESISTANT_TO);
         boolean fire = source.is(DamageTypeTags.IS_FIRE);
         if (!magic && !fire) {
             return;
         }
-        int fortress = wornDefense(player, FortressArmorItem.class, TTMaterials.ARMOR_FORTRESS);
-        int robes = wornDefense(player, VoidRobeArmorItem.class, TTMaterials.ARMOR_VOID_ROBE);
+        int fortress = wornDefense(wearer, FortressArmorItem.class, TTMaterials.ARMOR_FORTRESS);
+        int robes = wornDefense(wearer, VoidRobeArmorItem.class, TTMaterials.ARMOR_VOID_ROBE);
         float ratio = absorptionRatio(magic, fortress, robes);
         if (ratio > 0.0F) {
             event.setAmount(event.getAmount() * Math.max(0.0F, 1.0F - ratio));
@@ -115,8 +113,8 @@ public final class FortressArmorEvents {
         return fortress > 0 ? fortress / FIRE_ABSORPTION_DIVISOR : 0.0F;
     }
 
-    private static int wornDefense(Player player, Class<? extends Item> kind, ArmorMaterial material) {
-        ToIntFunction<ArmorType> contribution = type -> kind.isInstance(player.getItemBySlot(type.getSlot()).getItem()) ? material.defense().getOrDefault(type, 0) : 0;
+    private static int wornDefense(LivingEntity wearer, Class<? extends Item> kind, ArmorMaterial material) {
+        ToIntFunction<ArmorType> contribution = type -> kind.isInstance(wearer.getItemBySlot(type.getSlot()).getItem()) ? material.defense().getOrDefault(type, 0) : 0;
         return Arrays.stream(ArmorType.values()).mapToInt(contribution).sum();
     }
 
