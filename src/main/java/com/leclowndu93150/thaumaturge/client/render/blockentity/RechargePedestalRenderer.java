@@ -20,7 +20,7 @@ public final class RechargePedestalRenderer implements BlockEntityRenderer<Block
     private static final double TOP_CENTER_Y = 1.0;
     private static final double TOP_CENTER_Z = 0.5;
     private static final double NODE_CENTER = 0.5;
-    private static final float LINE_SPEED = -0.02F;
+    private static final float LINE_SPEED = 0.02F;
     private static final float LINE_FRACTION = 1.0F;
     private static final float LINE_HALF_WIDTH = 0.15F;
 
