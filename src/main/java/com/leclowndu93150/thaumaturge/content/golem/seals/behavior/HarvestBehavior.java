@@ -29,6 +29,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CocoaBlock;
+import net.minecraft.world.level.block.FarmlandBlock;
 import net.minecraft.world.level.block.NetherWartBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -199,14 +200,12 @@ public final class HarvestBehavior implements ISealBehavior {
 
     private void planReplant(ServerLevel level, Task reaped, BlockPos pos, BlockState crop, ItemStack seed) {
         BlockState soil = level.getBlockState(pos.below());
-        boolean cocoa = crop.getBlock() instanceof CocoaBlock;
-        boolean wart = crop.getBlock() instanceof NetherWartBlock;
-        boolean farmland = soil.is(Blocks.FARMLAND);
+        boolean farmland = soil.getBlock() instanceof FarmlandBlock;
         Direction face;
-        if (!cocoa && soil.is(BlockTags.SUBSTRATE_OVERWORLD) || farmland || wart) {
-            face = Direction.DOWN;
-        } else if (cocoa) {
+        if (crop.getBlock() instanceof CocoaBlock) {
             face = crop.getValue(CocoaBlock.FACING);
+        } else if (crop.canSurvive(level, pos) || soil.is(BlockTags.SUBSTRATE_OVERWORLD) || crop.getBlock() instanceof NetherWartBlock) {
+            face = Direction.DOWN;
         } else {
             return;
         }
@@ -225,7 +224,7 @@ public final class HarvestBehavior implements ISealBehavior {
         }
         BlockPos soilPos = pos.below();
         BlockState soil = level.getBlockState(soilPos);
-        if (site.tilled() && soil.is(BlockTags.SUBSTRATE_OVERWORLD) && !soil.is(Blocks.FARMLAND)) {
+        if (site.tilled() && soil.is(BlockTags.SUBSTRATE_OVERWORLD) && !(soil.getBlock() instanceof FarmlandBlock)) {
             till(level, golem, soilPos);
         }
         ItemStack planting = golem.hands().release(site.seed().copyWithCount(1));
