@@ -100,7 +100,7 @@ public final class TTBiomes {
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, TTPlacedFeatures.MAGIC_FOREST_FLORA);
         generation.addFeature(GenerationStep.Decoration.TOP_LAYER_MODIFICATION, TTPlacedFeatures.MANA_PODS);
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, VegetationPlacements.PATCH_WATERLILY);
-        BiomeDefaultFeatures.addDefaultExtraVegetation(generation, false);
+        BiomeDefaultFeatures.addDefaultExtraVegetation(generation, true);
 
         return new Biome.BiomeBuilder().hasPrecipitation(true).temperature(MAGICAL_FOREST_TEMPERATURE).downfall(MAGICAL_FOREST_DOWNFALL)
                 .setAttribute(EnvironmentAttributes.SKY_COLOR, OverworldBiomes.calculateSkyColor(MAGICAL_FOREST_TEMPERATURE))
@@ -171,6 +171,7 @@ public final class TTBiomes {
         BiomeDefaultFeatures.addDefaultSoftDisks(generation);
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, TTPlacedFeatures.TREES_TAINTED_LANDS);
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, VegetationPlacements.PATCH_GRASS_FOREST);
+        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, VegetationPlacements.PATCH_SUGAR_CANE);
         BiomeDefaultFeatures.addDefaultExtraVegetation(generation, false);
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, TTPlacedFeatures.TAINT_BIOME);
 
