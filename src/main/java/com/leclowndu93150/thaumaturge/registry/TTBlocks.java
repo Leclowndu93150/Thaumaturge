@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.registry;
 
+import com.leclowndu93150.thaumaturge.content.golem.press.BlockAnvilPlaceholder;
 import com.leclowndu93150.thaumaturge.content.infusion.grindstone.BlockArcaneGrindstone;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -457,7 +458,7 @@ public final class TTBlocks {
 
     public static final DeferredBlock<BlockPlaceholder> PLACEHOLDER_CAULDRON = BLOCKS.registerBlock("placeholder_cauldron", BlockPlaceholder::new, TTBlocks::pressPlaceholderProps);
 
-    public static final DeferredBlock<BlockPlaceholder> PLACEHOLDER_ANVIL = BLOCKS.registerBlock("placeholder_anvil", BlockPlaceholder::new, TTBlocks::pressPlaceholderProps);
+    public static final DeferredBlock<BlockAnvilPlaceholder> PLACEHOLDER_ANVIL = BLOCKS.registerBlock("placeholder_anvil", BlockAnvilPlaceholder::new, TTBlocks::pressPlaceholderProps);
 
     public static final DeferredBlock<BlockPlaceholder> PLACEHOLDER_TABLE = BLOCKS.registerBlock("placeholder_table", BlockPlaceholder::new, TTBlocks::pressPlaceholderProps);
 

@@ -36,7 +36,7 @@ public class BlockPlaceholder extends Block {
     private static final float FULL_SHADE = 1.0F;
     private static final int NO_DAMPENING = 0;
     private static final List<DeferredBlock<BlockPlaceholder>> SHELL_BLOCKS = List.of(TTBlocks.NETHER_BRICKS_PLACEHOLDER, TTBlocks.OBSIDIAN_PLACEHOLDER);
-    private static final List<DeferredBlock<BlockPlaceholder>> PRESS_BLOCKS = List.of(TTBlocks.PLACEHOLDER_IRON_BARS, TTBlocks.PLACEHOLDER_ANVIL, TTBlocks.PLACEHOLDER_CAULDRON,
+    private static final List<DeferredBlock<? extends BlockPlaceholder>> PRESS_BLOCKS = List.of(TTBlocks.PLACEHOLDER_IRON_BARS, TTBlocks.PLACEHOLDER_ANVIL, TTBlocks.PLACEHOLDER_CAULDRON,
             TTBlocks.PLACEHOLDER_TABLE);
 
     private final boolean visible;

@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.content.aura.node.BlockEntityNode;
 import com.leclowndu93150.thaumaturge.content.aura.node.BlockEntityNodeStabilizer;
 import com.leclowndu93150.thaumaturge.content.aura.node.BlockEntityNodeTransducer;
 import com.leclowndu93150.thaumaturge.content.aura.relay.BlockEntityVisRelay;
+import com.leclowndu93150.thaumaturge.content.golem.press.BlockEntityAnvilPlaceholder;
 import com.leclowndu93150.thaumaturge.content.spell.manipulator.BlockEntityFocalManipulator;
 import com.leclowndu93150.thaumaturge.content.crucible.BlockEntityCrucible;
 import com.leclowndu93150.thaumaturge.content.decor.BlockEntityBarrierStone;
@@ -311,6 +312,9 @@ public final class TTBlockEntities {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BlockEntityGolemBuilder>> GOLEM_BUILDER = BLOCK_ENTITIES.register("golem_builder",
             () -> new BlockEntityType<>(BlockEntityGolemBuilder::new, Set.of(TTBlocks.GOLEM_BUILDER.get())));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BlockEntityAnvilPlaceholder>> ANVIL_PLACEHOLDER = BLOCK_ENTITIES.register("placeholder_anvil",
+            () -> new BlockEntityType<>(BlockEntityAnvilPlaceholder::new, Set.of(TTBlocks.PLACEHOLDER_ANVIL.get())));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BlockEntityArcaneBore>> ARCANE_BORE = BLOCK_ENTITIES.register("arcane_bore",
             () -> new BlockEntityType<>(BlockEntityArcaneBore::new, Set.of(TTBlocks.ARCANE_BORE.get())));
