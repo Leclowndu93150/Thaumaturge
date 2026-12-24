@@ -235,7 +235,9 @@ public final class BlockEntityArcaneBore extends AbstractSyncedBlockEntity imple
     @Override
     protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
-        tool = TTNbt.read(input, "Tool", ItemStack.CODEC, registries).orElse(ItemStack.EMPTY);
+        if (input.contains("Tool")) {
+            tool = TTNbt.read(input, "Tool", ItemStack.CODEC, registries).orElse(ItemStack.EMPTY);
+        }
         core.setCharge(input.getFloat("Charge"));
         digging = input.getBoolean("Digging");
         digTarget = input.contains("DigTarget") ? BlockPos.of(input.getLong("DigTarget")) : null;
