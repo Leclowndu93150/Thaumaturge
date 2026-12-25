@@ -12,6 +12,7 @@ public class AlembicRenderState extends BlockEntityRenderState {
     public boolean hasFilter;
     public Direction facing = Direction.NORTH;
     public @Nullable Identifier filterTexture;
+    public int filterColor;
     public @Nullable Holder<IAspect> filterAspect;
 
     public Direction[] connectedDirections = new Direction[0];

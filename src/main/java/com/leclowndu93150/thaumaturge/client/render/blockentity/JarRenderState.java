@@ -16,5 +16,6 @@ public final class JarRenderState extends BlockEntityRenderState {
     public boolean hasFilter;
     public Direction facing = Direction.NORTH;
     public @Nullable Identifier filterTexture;
+    public int filterColor;
     public @Nullable Holder<IAspect> filterAspect;
 }
