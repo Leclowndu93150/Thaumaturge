@@ -2770,12 +2770,12 @@ public final class TTRecipeProvider extends RecipeProvider {
                         aspects,
                         RecipeCategory.MISC,
                         new ItemStack(TTItems.EVERFULL_URN.get()),
-                        Ingredient.of(Items.FLOWER_POT))
+                        Ingredient.of(Items.DECORATED_POT))
                 .aspect(TTAspects.AQUA, 30)
                 .aspect(TTAspects.FABRICO, 10)
                 .aspect(TTAspects.TERRA, 10)
                 .gate(gate("everfull_urn"))
-                .unlockedBy("has", has(Items.FLOWER_POT))
+                .unlockedBy("has", has(Items.DECORATED_POT))
                 .save(output);
 
         arcaneShaped(new ItemStack(TTItems.VIS_GENERATOR.get()), 25)
