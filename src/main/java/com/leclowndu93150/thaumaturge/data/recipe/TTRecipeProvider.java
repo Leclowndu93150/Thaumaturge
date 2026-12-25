@@ -1241,8 +1241,8 @@ public final class TTRecipeProvider extends RecipeProvider {
     }
 
     private void buildEssentiaMachineRecipes() {
-        commit(priced(crucible(RecipeCategory.MISC, new ItemStackTemplate(TTItems.EVERFULL_URN), single(Items.FLOWER_POT)), cost(TTAspects.AQUA, 30), cost(TTAspects.FABRICO, 10),
-                cost(TTAspects.TERRA, 10)).gate(gate("everfull_urn")).unlockedBy("has", has(Items.FLOWER_POT)));
+        commit(priced(crucible(RecipeCategory.MISC, new ItemStackTemplate(TTItems.EVERFULL_URN), single(Items.DECORATED_POT)), cost(TTAspects.AQUA, 30), cost(TTAspects.FABRICO, 10),
+                cost(TTAspects.TERRA, 10)).gate(gate("everfull_urn")).unlockedBy("has", has(Items.DECORATED_POT)));
 
         commit(rows(priced(arcaneShaped(new ItemStackTemplate(TTItems.VIS_GENERATOR), 25), cost(TTAspects.IGNIS, 1), cost(TTAspects.ORDO, 1)), "WSW", "EPE", "WRW").define('R', TTItems.VIS_RESONATOR)
                 .define('E', TTItems.RARE_EARTH).define('S', Tags.Items.DUSTS_REDSTONE).define('P', Items.PISTON).define('W', ItemTags.PLANKS).gate(gate("vis_generator"))
