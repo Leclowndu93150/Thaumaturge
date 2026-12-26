@@ -58,10 +58,11 @@ final class PlainBlockModels {
         model(output, "smelter_basic_on", Optional.of(TTIds.rl("block/smelter_basic_off")), Map.of("north", TTIds.rl("block/smelter_basic_front_on")));
         model(output, "smelter_thaumium_off", Optional.of(TTIds.rl("block/smelter_basic_off")),
                 Map.of("north", TTIds.rl("block/smelter_thaumium_front_off"), "south", TTIds.rl("block/smelter_thaumium_side"), "east", TTIds.rl("block/smelter_thaumium_side"), "west",
-                        TTIds.rl("block/smelter_thaumium_side"), "particle", TTIds.rl("block/smelter_thaumium_side")));
+                        TTIds.rl("block/smelter_thaumium_side"), "particle", TTIds.rl("block/smelter_thaumium_side"), "down", TTIds.rl("block/metal_thaumium")));
         model(output, "smelter_thaumium_on", Optional.of(TTIds.rl("block/smelter_thaumium_off")), Map.of("north", TTIds.rl("block/smelter_thaumium_front_on")));
         model(output, "smelter_void_off", Optional.of(TTIds.rl("block/smelter_basic_off")), Map.of("north", TTIds.rl("block/smelter_void_front_off"), "south", TTIds.rl("block/smelter_void_side"),
-                "east", TTIds.rl("block/smelter_void_side"), "west", TTIds.rl("block/smelter_void_side"), "particle", TTIds.rl("block/smelter_void_side")));
+                "east", TTIds.rl("block/smelter_void_side"), "west", TTIds.rl("block/smelter_void_side"), "particle", TTIds.rl("block/smelter_void_side"), "down",
+                TTIds.rl("block/metal_void")));
         model(output, "smelter_void_on", Optional.of(TTIds.rl("block/smelter_void_off")), Map.of("north", TTIds.rl("block/smelter_void_front_on")));
         model(output, "stairs_ancient", Optional.of(Identifier.withDefaultNamespace("block/stairs")),
                 Map.of("bottom", TTIds.rl("block/ancient_stone_1"), "top", TTIds.rl("block/ancient_stone_0"), "side", TTIds.rl("block/ancient_stone_3")));
