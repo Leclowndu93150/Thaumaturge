@@ -100,6 +100,7 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("gui.thaumaturge.thaumonomicon.search", "Search");
         add("treePack.thaumaturge.name", "Thaumaturge");
         add("pack.thaumaturge.dynamic_trees", "Thaumaturge Dynamic Trees");
+        add("pack.thaumaturge.christmas", "Thaumaturge Christmas");
         add("gui.thaumaturge.thaumonomicon.search_more", "...too many results found. Refine your search");
         add("gui.thaumaturge.research_table.no_ink.0", "You have run out of ink!");
         add("gui.thaumaturge.research_table.no_ink.1", "Refill your scribing tools.");

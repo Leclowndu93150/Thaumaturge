@@ -22,6 +22,7 @@ public final class TTIds {
     public static final String DYNAMIC_TREES = "dynamictrees";
     public static final String BIOMES_O_PLENTY = "biomesoplenty";
     public static final ResourceLocation DYNAMIC_TREES_RESOURCE_PACK = rl("resourcepacks/dynamictrees");
+    public static final ResourceLocation CHRISTMAS_RESOURCE_PACK = rl("resourcepacks/thaumaturge_christmas");
     public static final ResourceLocation DT_SILVERWOOD_BRANCH =
             ResourceLocation.fromNamespaceAndPath(DYNAMIC_TREES, "silverwood_branch");
     public static final ResourceLocation DT_GREATWOOD_BRANCH =
