@@ -18,6 +18,8 @@
 - Jade shows mirror links, and treats the golem press, thaumatorium, infernal furnace and advanced alchemical furnace as one machine.
 - Enchanted items carry aspects for their enchantments. (#784, #785)
 - Added `/thaumaturge jar <aspect>` and `/thaumaturge node_jar` to give filled jars and jarred nodes.
+- Complete Japanese (by twister716), Korean (by 2hh8899) and Chinese (by Black-Moss) translations.
+- The hungry chest counts as a wooden chest for other mods, and salis mundus as a dust. (by Black-Moss)
 
 ### Changed
 
@@ -32,6 +34,8 @@
 - Spells pass through grass, flowers and other plants they do nothing to. (#765)
 - Area spells fill outward from the target when they reach their block limit.
 - Break and Ward spells are free in creative mode.
+- Items made from a choice of ingredients take the aspects of the cheapest one, so aspects no longer change between launches. (by PrecociouslyDigital)
+- Brainy zombies no longer spawn on mushroom islands or in the deep dark. (by kd8lvt)
 - Thaumium fortress armor looks bulkier and gives more armor and toughness with each worn piece. (#747)
 - Fortress armor protects mobs too. (#737)
 - Tainted Lands are calmer: rifts no longer open right away, flux goo is used up, and taint only spreads from fed seeds.
