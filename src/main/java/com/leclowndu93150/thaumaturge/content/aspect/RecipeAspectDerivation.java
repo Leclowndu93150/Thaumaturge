@@ -9,11 +9,16 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Stream;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 
 final class RecipeAspectDerivation {
     private static final float INGREDIENT_SCALE = 0.75f;
+
+    private static final Comparator<ResourceLocation> VANILLA_FIRST = Comparator.comparing(
+                    (ResourceLocation id) -> !id.getNamespace().equals(ResourceLocation.DEFAULT_NAMESPACE))
+            .thenComparing(Comparator.naturalOrder());
 
     private RecipeAspectDerivation() {}
 
@@ -56,12 +61,10 @@ final class RecipeAspectDerivation {
         return out;
     }
 
-    /** The item that stands for an ingredient: its lowest id, whatever order a tag lists its members in. */
     static ItemStack representativeStack(Ingredient ingredient) {
         return alternatives(ingredient).findFirst().orElse(ItemStack.EMPTY);
     }
 
-    /** The item an ingredient is valued as: the one with the fewest aspects among those that have any, then the lowest id. */
     static ItemStack cheapest(Ingredient ingredient, IAspectIndex partial) {
         return alternatives(ingredient)
                 .filter(stack -> !partial.of(stack).isEmpty())
@@ -72,7 +75,11 @@ final class RecipeAspectDerivation {
     private static Stream<ItemStack> alternatives(Ingredient ingredient) {
         return Arrays.stream(ingredient.getItems())
                 .filter(stack -> !stack.isEmpty())
-                .sorted(Comparator.comparing(stack -> BuiltInRegistries.ITEM.getKey(stack.getItem())))
+                .sorted(Comparator.comparing(RecipeAspectDerivation::idOf, VANILLA_FIRST))
                 .map(stack -> stack.copyWithCount(1));
+    }
+
+    private static ResourceLocation idOf(ItemStack stack) {
+        return BuiltInRegistries.ITEM.getKey(stack.getItem());
     }
 }
