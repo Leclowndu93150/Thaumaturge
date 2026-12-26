@@ -625,5 +625,9 @@ public final class TTBlockTagsProvider extends BlockTagsProvider {
         tag(Tags.Blocks.STRIPPED_WOODS)
                 .add(TTBlocks.STRIPPED_WOOD_GREATWOOD.get())
                 .add(TTBlocks.STRIPPED_WOOD_SILVERWOOD.get());
+
+        tag(Tags.Blocks.CHESTS).add(TTBlocks.HUNGRY_CHEST.get());
+        tag(Tags.Blocks.CHESTS_WOODEN).add(TTBlocks.HUNGRY_CHEST.get());
+        tag(BlockTags.GUARDED_BY_PIGLINS).add(TTBlocks.HUNGRY_CHEST.get());
     }
 }

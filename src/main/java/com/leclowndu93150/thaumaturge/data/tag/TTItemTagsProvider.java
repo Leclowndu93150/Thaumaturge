@@ -495,5 +495,11 @@ public final class TTItemTagsProvider extends ItemTagsProvider {
                         TTItems.VOID_PICKAXE.get(),
                         TTItems.ELEMENTAL_PICKAXE.get(),
                         TTItems.PRIMAL_CRUSHER.get());
+
+        tag(Tags.Items.CHESTS).add(TTItems.HUNGRY_CHEST.get());
+        tag(Tags.Items.CHESTS_WOODEN).add(TTItems.HUNGRY_CHEST.get());
+
+        tag(TTItemTags.DUSTS_MUNDUS).add(TTItems.SALIS_MUNDUS.get());
+        tag(Tags.Items.DUSTS).addTag(TTItemTags.DUSTS_MUNDUS);
     }
 }

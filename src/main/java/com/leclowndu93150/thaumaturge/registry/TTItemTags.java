@@ -91,6 +91,8 @@ public final class TTItemTags {
     public static final TagKey<Item> ARMORS_LEGGINGS = common("armors/leggings");
     public static final TagKey<Item> ARMORS_BOOTS = common("armors/boots");
 
+    public static final TagKey<Item> DUSTS_MUNDUS = common("dusts/mundus");
+
     public static final TagKey<Item> SCRIBING_TOOLS = key("scribing_tools");
     public static final TagKey<Item> CURIOSITIES = key("curiosities");
     public static final TagKey<Item> TAINT_TOOLS = key("taint_tools");
