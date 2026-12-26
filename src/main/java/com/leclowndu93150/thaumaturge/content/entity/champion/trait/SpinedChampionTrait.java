@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.entity.champion.trait;
 
+import com.leclowndu93150.thaumaturge.mixin.world.entity.LivingEntityInvoker;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -16,10 +17,14 @@ public final class SpinedChampionTrait extends AbstractChampionTrait {
 
     @Override
     public float onHurt(LivingEntity mob, @Nullable LivingEntity attacker, DamageSource source, float amount) {
-        if (attacker != null && !source.is(DamageTypes.THORNS) && mob.level() instanceof ServerLevel level) {
+        if (canStrikeBack(attacker) && !source.is(DamageTypes.THORNS) && mob.level() instanceof ServerLevel level) {
             attacker.hurtServer(level, mob.damageSources().thorns(mob), THORNS_BASE + mob.getRandom().nextInt(THORNS_SPREAD));
             level.playSound(null, attacker.getX(), attacker.getY(), attacker.getZ(), SoundEvents.THORNS_HIT, SoundSource.HOSTILE, SOUND_VOLUME, SOUND_PITCH);
         }
         return amount;
+    }
+
+    private static boolean canStrikeBack(@Nullable LivingEntity attacker) {
+        return attacker != null && !((LivingEntityInvoker) attacker).thaumaturge$isDying();
     }
 }
