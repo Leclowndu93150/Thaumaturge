@@ -1,0 +1,9 @@
+{
+  "parent": "thaumaturge:block/present",
+  "textures": {
+    "side": "thaumaturge:block/present_uncommon_side",
+    "top": "thaumaturge:block/present_uncommon_top",
+    "bow": "thaumaturge:block/present_uncommon_bow",
+    "particle": "thaumaturge:block/present_uncommon_side"
+  }
+}
