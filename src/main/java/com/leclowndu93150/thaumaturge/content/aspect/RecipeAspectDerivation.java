@@ -3,7 +3,11 @@ package com.leclowndu93150.thaumaturge.content.aspect;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspectIndex;
+import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Stream;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 
@@ -13,12 +17,15 @@ final class RecipeAspectDerivation {
     private static final float ROUNDED_UP_BELOW = 1.0F;
     private static final int MIN_OUTPUT_COUNT = 1;
 
+    private static final Comparator<Identifier> VANILLA_FIRST = Comparator.comparing((Identifier id) -> !id.getNamespace().equals(Identifier.DEFAULT_NAMESPACE))
+            .thenComparing(Comparator.naturalOrder());
+
     private RecipeAspectDerivation() {}
 
     static AspectList fromIngredients(List<Ingredient> ingredients, int outputCount, IAspectIndex partial) {
         AspectList totals = AspectList.EMPTY;
         for (Ingredient ingredient : ingredients) {
-            ItemStack representative = representativeStack(ingredient);
+            ItemStack representative = cheapest(ingredient, partial);
             if (!representative.isEmpty()) {
                 totals = totals.add(partial.of(representative));
             }
@@ -52,6 +59,18 @@ final class RecipeAspectDerivation {
     }
 
     static ItemStack representativeStack(Ingredient ingredient) {
-        return ingredient.items().findFirst().map(ItemStack::new).orElse(ItemStack.EMPTY);
+        return alternatives(ingredient).findFirst().orElse(ItemStack.EMPTY);
+    }
+
+    static ItemStack cheapest(Ingredient ingredient, IAspectIndex partial) {
+        return alternatives(ingredient).filter(stack -> !partial.of(stack).isEmpty()).min(Comparator.comparingInt(stack -> partial.of(stack).totalAmount())).orElse(ItemStack.EMPTY);
+    }
+
+    private static Stream<ItemStack> alternatives(Ingredient ingredient) {
+        return ingredient.items().map(ItemStack::new).sorted(Comparator.comparing(RecipeAspectDerivation::idOf, VANILLA_FIRST));
+    }
+
+    private static Identifier idOf(ItemStack stack) {
+        return BuiltInRegistries.ITEM.getKey(stack.getItem());
     }
 }
