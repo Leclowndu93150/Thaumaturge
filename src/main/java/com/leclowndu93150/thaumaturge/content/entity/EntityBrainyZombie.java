@@ -13,7 +13,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.biome.Biomes;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.EventHooks;
 
 public class EntityBrainyZombie extends Zombie {
@@ -24,7 +24,7 @@ public class EntityBrainyZombie extends Zombie {
     }
 
     public static boolean checkBrainyZombieSpawnRules(EntityType<? extends Monster> type, ServerLevelAccessor level, EntitySpawnReason reason, BlockPos pos, RandomSource random) {
-        return !level.getBiome(pos).is(TTBiomeTags.IS_TAINTED) && !level.getBiome(pos).is(Biomes.MUSHROOM_FIELDS) && Monster.checkMonsterSpawnRules(type, level, reason, pos, random);
+        return !level.getBiome(pos).is(TTBiomeTags.IS_TAINTED) && !level.getBiome(pos).is(Tags.Biomes.NO_DEFAULT_MONSTERS) && Monster.checkMonsterSpawnRules(type, level, reason, pos, random);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
