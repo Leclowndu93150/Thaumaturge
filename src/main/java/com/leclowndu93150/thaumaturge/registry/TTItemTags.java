@@ -89,6 +89,7 @@ public final class TTItemTags {
     public static final TagKey<Item> FLOATING_DROPS = key("floating_drops");
     public static final TagKey<Item> CURIOSITIES = key("curiosities");
     public static final TagKey<Item> TAINT_TOOLS = key("taint_tools");
+    public static final TagKey<Item> PLAIN_TRIMMABLE_ARMOR = key("plain_trimmable_armor");
     public static final TagKey<Item> MODELLED_TRIMMABLE_ARMOR = key("modelled_trimmable_armor");
     public static final TagKey<Item> TRIMMABLE_ARMOR = key("trimmable_armor");
     public static final TagKey<Item> TRIM_MATERIALS = key("trim_materials");
