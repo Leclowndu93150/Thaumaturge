@@ -69,7 +69,7 @@ final class RecipeAspectDerivation {
         return alternatives(ingredient)
                 .filter(stack -> !partial.of(stack).isEmpty())
                 .min(Comparator.comparingInt(stack -> partial.of(stack).totalAmount()))
-                .orElse(ItemStack.EMPTY);
+                .orElseGet(() -> representativeStack(ingredient));
     }
 
     private static Stream<ItemStack> alternatives(Ingredient ingredient) {
