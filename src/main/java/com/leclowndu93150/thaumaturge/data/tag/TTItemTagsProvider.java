@@ -139,6 +139,9 @@ public final class TTItemTagsProvider extends ItemTagsProvider {
                 .add(TTItems.INGOT_THAUMIUM.get(), TTItems.INGOT_VOID.get(), TTItems.ESSENTIA_CRYSTAL.get());
         tag(ItemTags.TRIM_MATERIALS).add(TTItems.INGOT_BRASS.get()).addTag(TTItemTags.TRIM_MATERIALS);
         tag(ItemTags.TRIMMABLE_ARMOR)
+                .remove(TTItemTags.PLAIN_TRIMMABLE_ARMOR)
+                .remove(TTItemTags.MODELLED_TRIMMABLE_ARMOR);
+        tag(TTItemTags.PLAIN_TRIMMABLE_ARMOR)
                 .add(
                         TTItems.THAUMIUM_HELM.get(),
                         TTItems.THAUMIUM_CHEST.get(),
@@ -152,8 +155,7 @@ public final class TTItemTagsProvider extends ItemTagsProvider {
                         TTItems.CLOTH_LEGS.get(),
                         TTItems.CLOTH_BOOTS.get(),
                         TTItems.GOGGLES_REVEALING.get(),
-                        TTItems.TRAVELLER_BOOTS.get())
-                .remove(TTItemTags.MODELLED_TRIMMABLE_ARMOR);
+                        TTItems.TRAVELLER_BOOTS.get());
         tag(TTItemTags.MODELLED_TRIMMABLE_ARMOR)
                 .add(
                         TTItems.CRIMSON_PLATE_HELM.get(),
@@ -178,7 +180,10 @@ public final class TTItemTagsProvider extends ItemTagsProvider {
                         TTItems.FORTRESS_CHEST.get(),
                         TTItems.FORTRESS_LEGS.get(),
                         TTItems.THAUMOSTATIC_HARNESS.get());
-        tag(TTItemTags.TRIMMABLE_ARMOR).addTag(ItemTags.TRIMMABLE_ARMOR).addTag(TTItemTags.MODELLED_TRIMMABLE_ARMOR);
+        tag(TTItemTags.TRIMMABLE_ARMOR)
+                .addTag(ItemTags.TRIMMABLE_ARMOR)
+                .addTag(TTItemTags.PLAIN_TRIMMABLE_ARMOR)
+                .addTag(TTItemTags.MODELLED_TRIMMABLE_ARMOR);
         tag(ItemTags.BOOKSHELF_BOOKS)
                 .add(
                         TTItems.THAUMONOMICON.get(),
