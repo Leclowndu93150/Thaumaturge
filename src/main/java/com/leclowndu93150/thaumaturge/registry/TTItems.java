@@ -694,7 +694,6 @@ public final class TTItems {
                 name, properties -> new DeferredSpawnEggItem(type, SPAWN_EGG_BASE, SPAWN_EGG_HIGHLIGHT, properties));
     }
 
-    //
     public static final DeferredItem<Item> TALLOW = ITEMS.registerSimpleItem("tallow");
 
     public static final Map<DyeColor, DeferredItem<BlockItem>> CANDLES = new EnumMap<>(DyeColor.class);
@@ -800,8 +799,6 @@ public final class TTItems {
             ITEMS.registerSimpleBlockItem(TTBlocks.CRYSTAL_PERDITIO);
     public static final DeferredItem<BlockItem> CRYSTAL_VITIUM = ITEMS.registerSimpleBlockItem(TTBlocks.CRYSTAL_VITIUM);
 
-    //
-
     public static final DeferredItem<BlockItem> STONE_ARCANE = ITEMS.registerSimpleBlockItem(TTBlocks.STONE_ARCANE);
     public static final DeferredItem<BlockItem> WARDED_GLASS = ITEMS.registerSimpleBlockItem(TTBlocks.WARDED_GLASS);
     public static final DeferredItem<BlockItem> ARCANE_DOOR = ITEMS.registerSimpleBlockItem(TTBlocks.ARCANE_DOOR);
@@ -833,8 +830,6 @@ public final class TTItems {
             ITEMS.registerSimpleBlockItem(TTBlocks.STAIRS_ARCANE_BRICK);
     public static final DeferredItem<BlockItem> STAIRS_ANCIENT = ITEMS.registerSimpleBlockItem(TTBlocks.STAIRS_ANCIENT);
 
-    //
-
     public static final DeferredItem<BlockItem> SAPLING_GREATWOOD =
             ITEMS.registerSimpleBlockItem(TTBlocks.SAPLING_GREATWOOD);
     public static final DeferredItem<BlockItem> SAPLING_SILVERWOOD =
@@ -863,16 +858,12 @@ public final class TTItems {
     public static final DeferredItem<BlockItem> PLANK_SILVERWOOD_CHISELED =
             ITEMS.registerSimpleBlockItem(TTBlocks.PLANK_SILVERWOOD_CHISELED);
 
-    //
-
     public static final DeferredItem<BlockItem> PLANT_SHIMMERLEAF =
             ITEMS.registerSimpleBlockItem(TTBlocks.PLANT_SHIMMERLEAF);
     public static final DeferredItem<BlockItem> PLANT_CINDERPEARL =
             ITEMS.registerSimpleBlockItem(TTBlocks.PLANT_CINDERPEARL);
     public static final DeferredItem<BlockItem> PLANT_VISHROOM = ITEMS.registerSimpleBlockItem(TTBlocks.PLANT_VISHROOM);
     public static final DeferredItem<BlockItem> GRASS_AMBIENT = ITEMS.registerSimpleBlockItem(TTBlocks.GRASS_AMBIENT);
-
-    // RESOURCES | INGOTS
 
     public static final DeferredItem<BlockItem> ORE_AMBER = ITEMS.registerSimpleBlockItem(TTBlocks.ORE_AMBER);
     public static final DeferredItem<BlockItem> ORE_CINNABAR = ITEMS.registerSimpleBlockItem(TTBlocks.ORE_CINNABAR);
@@ -928,8 +919,6 @@ public final class TTItems {
     public static final DeferredItem<Item> CLUSTER_CINNABAR = ITEMS.registerSimpleItem("cluster_cinnabar");
     public static final DeferredItem<Item> CLUSTER_QUARTZ = ITEMS.registerSimpleItem("cluster_quartz");
 
-    //
-
     public static final int SCRIBING_TOOLS_DURABILITY = 100;
 
     public static final DeferredItem<ThaumometerItem> THAUMOMETER = ITEMS.registerItem(
@@ -945,8 +934,6 @@ public final class TTItems {
             properties -> new CelestialNotesItem(
                     properties.component(TTDataComponents.CELESTIAL_BODY.get(), CelestialBody.SUN)),
             new Item.Properties());
-
-    //
 
     public static final DeferredItem<PhialItem> PHIAL = ITEMS.registerItem("phial", PhialItem::new);
 
@@ -1062,8 +1049,6 @@ public final class TTItems {
             "primordial_pearl",
             PrimordialPearlItem::new,
             new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON).durability(PrimordialPearlItem.MAX_DAMAGE));
-
-    //
 
     public static final int GOGGLES_DURABILITY = 350;
 

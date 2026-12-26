@@ -24,7 +24,6 @@ public final class TTParticleLayers {
             if (layer == flame) break;
         }
 
-        // Draw the core first so its visible texels occlude flames behind it.
         Set<ParticleRenderType> ordered = LinkedHashSet.newLinkedHashSet(layers.size());
         for (ParticleRenderType layer : layers) {
             if (layer == flame) ordered.add(core);
@@ -45,8 +44,8 @@ public final class TTParticleLayers {
         return sheet.layer(ParticleSheet.Mode.TRANSLUCENT);
     }
 
-    public static ParticleRenderType fxTranslucent(ParticleSheet sheet) {
-        return sheet.layer(ParticleSheet.Mode.FX_TRANSLUCENT);
+    public static ParticleRenderType fxAdditive(ParticleSheet sheet) {
+        return sheet.layer(ParticleSheet.Mode.FX_ADDITIVE);
     }
 
     public static ParticleRenderType additiveNoDepth(ParticleSheet sheet) {

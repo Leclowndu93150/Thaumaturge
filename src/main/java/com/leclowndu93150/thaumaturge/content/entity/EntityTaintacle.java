@@ -72,7 +72,6 @@ public final class EntityTaintacle extends AbstractTaintacle {
                 0.0F);
         level.addFreshEntity(small);
 
-        // A Taintacle attack in Eldritch terrain can establish a tiny Tainted Lands foothold.
         if (eldritch
                 && level.getBlockState(pos).canBeReplaced()
                 && TaintHelper.hasSturdyNeighbour(level, pos)

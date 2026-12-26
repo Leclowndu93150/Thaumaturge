@@ -43,9 +43,9 @@ public final class ArchitectOverlayRenderer {
     private static final ResourceLocation FRAME_SIDE = TTIds.rl("textures/misc/frame_side.png");
     private static final ResourceLocation ARROWS = TTIds.rl("textures/misc/architect_arrows.png");
 
-    private static final RenderType SIDE_TYPE = TTRenderTypes.translucentTexturedNoDepth(FRAME_SIDE);
-    private static final RenderType CORNER_TYPE = TTRenderTypes.translucentTexturedNoDepth(FRAME_CORNER);
-    private static final RenderType ARROWS_TYPE = TTRenderTypes.fxAlphaAdditiveNoDepth(ARROWS);
+    private static final RenderType SIDE_TYPE = TTRenderTypes.additiveTexturedNoDepth(FRAME_SIDE);
+    private static final RenderType CORNER_TYPE = TTRenderTypes.additiveTexturedNoDepth(FRAME_CORNER);
+    private static final RenderType ARROWS_TYPE = TTRenderTypes.fxAdditiveNoDepth(ARROWS);
 
     private static final int[][] MOS = {
         {4, 5, 6, 7}, {0, 1, 2, 3}, {0, 1, 4, 5}, {2, 3, 6, 7}, {0, 2, 4, 6}, {1, 3, 5, 7}
@@ -185,7 +185,6 @@ public final class ArchitectOverlayRenderer {
     }
 
     static void translateToBlockCenter(PoseStack poseStack, BlockPos pos, Vec3 origin) {
-        // Sable plot coordinates are too large to add the half block in float precision.
         Vec3 center = Vec3.atCenterOf(pos).subtract(origin);
         poseStack.translate(center.x, center.y, center.z);
     }
@@ -266,7 +265,6 @@ public final class ArchitectOverlayRenderer {
     private static void drawQuad(PoseStack poseStack, VertexConsumer buffer, float r, float g, float b, float alpha) {
         int color = ARGB32.colorFromFloat(alpha, Math.min(r, 1.0F), Math.min(g, 1.0F), Math.min(b, 1.0F));
         PoseStack.Pose pose = poseStack.last();
-        // The particle format used by the arrows requires a lightmap value.
         buffer.addVertex(pose, -HALF, HALF, 0.0F)
                 .setUv(1.0F, 1.0F)
                 .setColor(color)

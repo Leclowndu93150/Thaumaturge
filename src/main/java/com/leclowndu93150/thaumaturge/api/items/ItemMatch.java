@@ -41,9 +41,7 @@ public record ItemMatch(
         if (sameMod && namespace(reference).equals(namespace(candidate))) {
             return true;
         }
-        if (sharedTag
-                && (reference.getItem() == candidate.getItem()
-                        || reference.getTags().anyMatch(candidate::is))) {
+        if (sharedTag && (reference.getItem() == candidate.getItem() || EquivalentTags.shared(reference, candidate))) {
             return true;
         }
         if (reference.getItem() != candidate.getItem()) {

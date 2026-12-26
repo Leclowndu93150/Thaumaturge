@@ -33,39 +33,22 @@ public final class IrisCompat {
         return invokeBoolean("isSolidHandPass", NO_ARGUMENTS, NO_VALUES);
     }
 
-    /**
-     * Gets Iris's translucent particle program for Thaumaturge's particle-format effects. This is the 1.21.1
-     * equivalent of assigning {@code IrisProgram.PARTICLES_TRANSLUCENT} to a modern render pipeline.
-     */
     public static ShaderInstance particleTranslucentShader() {
         return invoke("particleTranslucentShader", NO_ARGUMENTS, NO_VALUES, ShaderInstance.class);
     }
 
-    /**
-     * Returns true only while Iris is applying its translucent-particle shader to Thaumaturge's node atlas.
-     *
-     * <p>Using the currently bound texture is intentional. Iris applies the shader after the RenderType has already
-     * bound its texture, so this remains correct even when Iris buffers and reorders block-entity draws. It also avoids
-     * changing the shader-pack particle rules for vanilla particles or unrelated Thaumaturge effects.</p>
-     */
     public static boolean isNodeParticleShaderPass(Object shader) {
         return invokeBoolean("isNodeParticleShaderPass", new Class<?>[] {Object.class}, new Object[] {shader});
     }
 
-    /** True while the node atlas is bound, used by Iris fallback-shader compatibility. */
     public static boolean isNodeTextureBound() {
         return invokeBoolean("isNodeTextureBound", NO_ARGUMENTS, NO_VALUES);
     }
 
-    /** Sets the Iris particle alpha cutoff for the duration of a Thaumaturge effect render type. */
     public static void setParticleAlphaTest(float threshold) {
         invoke("setParticleAlphaTest", new Class<?>[] {float.class}, new Object[] {threshold}, Void.class);
     }
 
-    /**
-     * Adds Iris's entity render context to deferred visual effects. Effects submitted after the normal entity pass do
-     * not pass through Iris's {@code EntityRenderDispatcher} hook, so they need the same wrapper explicitly.
-     */
     public static MultiBufferSource entityEffectBuffers(MultiBufferSource buffers) {
         return shadersActive()
                 ? invoke(
@@ -76,10 +59,6 @@ public final class IrisCompat {
                 : buffers;
     }
 
-    /**
-     * Adds Iris's block-entity render context to deferred visual effects. Effects submitted after the normal block
-     * entity pass do not pass through Iris's {@code BlockEntityRenderDispatcher} hook.
-     */
     public static MultiBufferSource blockEntityEffectBuffers(MultiBufferSource buffers) {
         return shadersActive()
                 ? invoke(

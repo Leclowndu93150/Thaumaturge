@@ -135,8 +135,6 @@ public final class ArcaneWorkbenchCategory implements IRecipeCategory<RecipeHold
         int width = recipe.getWidth();
         int height = recipe.getHeight();
         List<Optional<Ingredient>> ingredients = recipe.optionalIngredients();
-        // Keep all nine crafting positions in the JEI slot list so they map to
-        // the workbench's fixed grid before any required crystal slots.
         for (int y = 0; y < 3; y++) {
             for (int x = 0; x < 3; x++) {
                 IRecipeSlotBuilder slot =

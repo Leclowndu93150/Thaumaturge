@@ -13,7 +13,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.UUIDUtil;
 import org.jspecify.annotations.Nullable;
 
-/** Persistent owner and key permissions for Arcane Doors and Arcane Pressure Plates. */
 public final class ArcaneLockChunkData {
     public static final MapCodec<ArcaneLockChunkData> CODEC = Entry.CODEC
             .listOf()

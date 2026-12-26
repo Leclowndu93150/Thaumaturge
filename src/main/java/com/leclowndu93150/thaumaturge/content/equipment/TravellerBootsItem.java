@@ -87,7 +87,6 @@ public final class TravellerBootsItem extends ArmorItem {
             }
             stack.set(TTDataComponents.ENERGY.get(), energy);
         }
-        boolean active = isActive(player, stack);
         boolean stepActive = isStepActive(player, stack);
         AttributeInstance stepHeight = player.getAttribute(Attributes.STEP_HEIGHT);
         AttributeInstance jumpHeight = player.getAttribute(Attributes.JUMP_STRENGTH);
@@ -99,23 +98,20 @@ public final class TravellerBootsItem extends ArmorItem {
             }
         }
         if (jumpHeight != null) {
-            if (active && !jumpHeight.hasModifier(JUMP_MODIFIER.id())) {
+            if (stepActive && !jumpHeight.hasModifier(JUMP_MODIFIER.id())) {
                 jumpHeight.addTransientModifier(JUMP_MODIFIER);
-            } else if (!active && jumpHeight.hasModifier(JUMP_MODIFIER.id())) {
+            } else if (!stepActive && jumpHeight.hasModifier(JUMP_MODIFIER.id())) {
                 jumpHeight.removeModifier(JUMP_MODIFIER.id());
             }
         }
     }
 
     static boolean isActive(Player player, ItemStack boots) {
-        return RechargeAccess.storedVis(boots) > 0
-                && !player.getAbilities().flying
-                && !player.isFallFlying()
-                && !player.isShiftKeyDown();
+        return RechargeAccess.storedVis(boots) > 0 && !player.getAbilities().flying && !player.isFallFlying();
     }
 
     static boolean isStepActive(Player player, ItemStack boots) {
-        return isActive(player, boots);
+        return isActive(player, boots) && !player.isShiftKeyDown();
     }
 
     public static void clientMovementTick(Player player, ItemStack stack) {

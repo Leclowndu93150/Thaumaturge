@@ -90,8 +90,6 @@ public final class TaskBoard {
                 .toList();
     }
 
-    // EntityTarget positions are already in world space. Only block targets
-    // (which can be plot-local) require a local-to-world transform.
     private static double worldDistanceSqr(Task task, Entity golem) {
         Vec3 target = task.isEntityTask() && task.entity() != null
                 ? task.entity().position()

@@ -33,6 +33,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -71,7 +72,8 @@ public record ArchitectDelivery(double range) implements SpellBehavior, AreaPrev
                     ctx.level(),
                     player,
                     origin.position(),
-                    origin.position().add(origin.direction().scale(range)));
+                    origin.position().add(origin.direction().scale(range)),
+                    ClipContext.Block.OUTLINE);
             if (hit.getType() != HitResult.Type.BLOCK) {
                 continue;
             }

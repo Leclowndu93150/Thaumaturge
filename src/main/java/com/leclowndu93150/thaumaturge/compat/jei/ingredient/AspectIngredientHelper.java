@@ -73,8 +73,6 @@ public final class AspectIngredientHelper implements IIngredientHelper<AspectIns
 
     @Override
     public ItemStack getCheatItemStack(AspectInstance ingredient) {
-        // JEI can retain a holder from the integrated server's registry; item components must use
-        // the client world's matching holder when JEI serializes the cheat stack back to the server.
         return ingredient
                 .aspect()
                 .unwrapKey()

@@ -6,7 +6,7 @@ import org.slf4j.event.Level
 
 plugins {
     id("dev.prism")
-    id("com.diffplug.spotless") version "8.9.0"
+    id("com.diffplug.spotless") version "8.12.0"
 }
 
 fun prop(name: String): String = providers.gradleProperty(name).get()
@@ -58,12 +58,13 @@ prism {
 
             dependencies {
                 compileOnly("dev.ryanhcode.sable-companion:sable-companion-common-1.21.1:1.6.0")
-                compileOnly("dev.ryanhcode.sable:sable-common-1.21.1:2.0.6@jar")
-                implementation("maven.modrinth:lithostitched:1.8.0-neoforge-21.1")
+                compileOnly("dev.ryanhcode.sable:sable-common-1.21.1:2.0.7@jar")
+                implementation("maven.modrinth:lithostitched:1.8.1-neoforge-21.1")
 
                 compileOnly("mezz.jei:jei-$minecraftVersion-common-api:${prop("jei_version")}")
                 compileOnly("mezz.jei:jei-$minecraftVersion-neoforge-api:${prop("jei_version")}")
                 compileOnly("mezz.jei:jei-$minecraftVersion-neoforge:${prop("jei_version")}")
+                compileOnly("net.mezzdev.config:mezz_config-$minecraftVersion-neoforge:${prop("mezz_config_version")}")
                 runtimeOnly("mezz.jei:jei-$minecraftVersion-neoforge:${prop("jei_version")}")
 
                 compileOnly("top.theillusivec4.curios:curios-neoforge:${prop("curios_version")}+$minecraftVersion:api")
@@ -75,6 +76,7 @@ prism {
                 compileOnly("maven.modrinth:distanthorizons:${prop("distant_horizons_version")}")
                 compileOnly("maven.modrinth:vdjF5PL5:${prop("dynamic_trees_version")}")
                 compileOnly("maven.modrinth:iris:${prop("iris_version")}")
+                compileOnly("curse.maven:scout-reforged-1494255:9617955")
             }
 
             rawProject {

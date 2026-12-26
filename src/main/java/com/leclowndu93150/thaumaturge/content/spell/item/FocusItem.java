@@ -9,6 +9,7 @@ import com.leclowndu93150.thaumaturge.api.spell.Spells;
 import com.leclowndu93150.thaumaturge.api.spell.part.SettingSpec;
 import com.leclowndu93150.thaumaturge.api.spell.part.SpellPart;
 import com.leclowndu93150.thaumaturge.content.spell.SpellText;
+import com.leclowndu93150.thaumaturge.content.spell.engine.SpellLimits;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
@@ -52,6 +53,11 @@ public class FocusItem extends Item {
                 builder.accept(problem.message().copy().withStyle(ChatFormatting.RED));
                 break;
             }
+        }
+        List<ResourceKey<SpellPart>> ignored =
+                SpellLimits.trim(spell, registries).ignored();
+        if (!ignored.isEmpty()) {
+            builder.accept(SpellText.ignored(ignored));
         }
         for (SpellNode child : spell.root().children()) {
             line(child, registries, builder, 0);

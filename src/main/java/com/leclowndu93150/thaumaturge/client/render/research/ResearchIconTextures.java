@@ -50,7 +50,6 @@ public final class ResearchIconTextures {
         int height = image.getHeight();
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
-                // Resource-pack images with authored transparency must be used unchanged.
                 if (ABGR32.alpha(image.getPixelRGBA(x, y)) != 255) return;
             }
         }

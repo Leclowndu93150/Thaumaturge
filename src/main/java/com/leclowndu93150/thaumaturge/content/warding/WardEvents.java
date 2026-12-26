@@ -5,6 +5,8 @@ import com.leclowndu93150.thaumaturge.content.particle.WardFlashParticleOptions;
 import com.leclowndu93150.thaumaturge.content.world.space.BlockForwarding;
 import com.leclowndu93150.thaumaturge.content.world.space.BlocksMovedEvent;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
+import com.leclowndu93150.thaumaturge.registry.TTBlocks;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -64,11 +66,11 @@ public final class WardEvents {
         }
         if (event instanceof BlockEvent.EntityMultiPlaceEvent multiPlace) {
             for (BlockSnapshot snapshot : multiPlace.getReplacedBlockSnapshots()) {
-                clearWard(level, snapshot.getPos());
+                clearStaleWard(level, snapshot);
             }
             return;
         }
-        clearWard(level, event.getPos());
+        clearStaleWard(level, event.getBlockSnapshot());
     }
 
     @SubscribeEvent
@@ -140,18 +142,28 @@ public final class WardEvents {
         });
     }
 
+    private static void clearStaleWard(ServerLevel level, BlockSnapshot replaced) {
+        BlockPos pos = replaced.getPos();
+        if (level.getBlockState(pos).getBlock() instanceof SelfWardingBlock) {
+            return;
+        }
+        if (!WardHandler.holdsWard(level, pos, replaced.getState())) {
+            clearWard(level, pos);
+        }
+    }
+
     private static void clearWard(ServerLevel level, BlockPos pos) {
-        java.util.UUID owner = WardHandler.owner(level, pos);
+        UUID owner = WardHandler.owner(level, pos);
         if (owner == null) {
             return;
         }
         WardHandler.unward(level, pos, owner);
-        if (!level.getBlockState(pos).is(com.leclowndu93150.thaumaturge.registry.TTBlocks.ARCANE_DOOR.get())) {
+        if (!level.getBlockState(pos).is(TTBlocks.ARCANE_DOOR.get())) {
             return;
         }
         BlockPos otherHalf =
                 level.getBlockState(pos).getValue(DoorBlock.HALF) == DoubleBlockHalf.LOWER ? pos.above() : pos.below();
-        java.util.UUID otherOwner = WardHandler.owner(level, otherHalf);
+        UUID otherOwner = WardHandler.owner(level, otherHalf);
         if (otherOwner != null) {
             WardHandler.unward(level, otherHalf, otherOwner);
         }
@@ -161,7 +173,7 @@ public final class WardEvents {
         if (!ArcaneAccess.isLock(level, pos)) {
             return;
         }
-        if (level.getBlockState(pos).is(com.leclowndu93150.thaumaturge.registry.TTBlocks.ARCANE_DOOR.get())
+        if (level.getBlockState(pos).is(TTBlocks.ARCANE_DOOR.get())
                 && level.getBlockState(pos).getValue(DoorBlock.HALF) == DoubleBlockHalf.UPPER) {
             pos = pos.below();
         }

@@ -4,6 +4,8 @@ import com.leclowndu93150.thaumaturge.client.casters.WandTipTracker.WandSource;
 import com.leclowndu93150.thaumaturge.client.effect.manager.IFXInstance;
 import com.leclowndu93150.thaumaturge.client.space.ClientSpaces;
 import com.leclowndu93150.thaumaturge.content.spell.world.SpellRayTrace;
+import com.leclowndu93150.thaumaturge.content.spell.world.SpellReach;
+import java.util.List;
 import java.util.Objects;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -11,6 +13,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -27,6 +30,7 @@ public final class BeamInstance implements IFXInstance {
     private final int sourceEntityId;
     private final boolean entityAnchored;
     private final @Nullable WandSource wandSource;
+    private final ClipContext.Block channelStoppedBy;
     private final boolean withSource;
     private final int beamType;
     private final Vec3 requestedSource;
@@ -183,6 +187,7 @@ public final class BeamInstance implements IFXInstance {
         this.entityAnchored = anchorToEntity && sourceEntityId != BeamPayloadIds.NO_ENTITY;
         this.wandSource = wandSource;
         this.channelHand = wandSource == null ? null : wandSource.hand();
+        this.channelStoppedBy = channelStoppedBy(wandSource);
         this.withSource = withSource;
         this.requestedSource = new Vec3(sx, sy, sz);
         this.sourceX = sx;
@@ -286,16 +291,12 @@ public final class BeamInstance implements IFXInstance {
         this.channelBranch = branch;
         this.channelRange = range;
         this.localChannelHit = this.hitTicks > 0;
-        // Only the initial packet determines relative branch spread. Recomputing these
-        // offsets on every server pulse mixes an old server aim with the current camera.
         if (isChannel() && this.wandSource != null) {
             LocalPlayer player = this.wandSource.player();
             Vec3 aim = new Vec3(this.targetX, this.targetY, this.targetZ).subtract(player.getEyePosition());
             if (aim.lengthSqr() > 1.0E-6) {
                 float yaw = Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(-aim.x, aim.z)) - player.getYRot());
                 float pitch = (float) -Math.toDegrees(Math.atan2(aim.y, aim.horizontalDistance())) - player.getXRot();
-                // A single channel ray should track the live camera, not delayed server aim.
-                // Preserve intentional spread on additional channel branches.
                 this.channelYawOffset = (branch - 1) % 8 == 0 ? 0.0F : Mth.clamp(yaw, -15.0F, 15.0F);
                 this.channelPitchOffset = (branch - 1) % 8 == 0 ? 0.0F : Mth.clamp(pitch, -15.0F, 15.0F);
             }
@@ -323,7 +324,6 @@ public final class BeamInstance implements IFXInstance {
         this.channelStopped = true;
         this.hitTicks = 0;
         this.localChannelHit = false;
-        // Stop tracking instantly; retain only a very short, stationary afterglow.
         this.maxAge = Math.min(this.maxAge, this.age + 2);
     }
 
@@ -350,7 +350,6 @@ public final class BeamInstance implements IFXInstance {
             this.maxAge = Math.max(this.maxAge, this.age + newer.maxAge);
             this.hitTicks = isChannel() ? newer.hitTicks : Math.max(this.hitTicks, newer.hitTicks);
             this.channelRange = newer.channelRange;
-            // Keep the initial channel aim offset stable across asynchronous server pulses.
             this.expired = false;
         }
         refreshGeometry();
@@ -429,6 +428,13 @@ public final class BeamInstance implements IFXInstance {
                 Mth.lerp(partial, this.prevSourceZ, this.sourceZ));
     }
 
+    private static ClipContext.Block channelStoppedBy(@Nullable WandSource wand) {
+        return wand == null || wand.spell() == null
+                ? ClipContext.Block.COLLIDER
+                : SpellReach.stoppedBy(
+                        wand.player().registryAccess(), List.of(wand.spell().root()));
+    }
+
     public @Nullable Vec3 wandTip() {
         if (this.channelStopped) return this.wandSource == null ? null : this.frozenSource;
         return this.wandSource == null ? null : this.wandSource.tip();
@@ -443,10 +449,13 @@ public final class BeamInstance implements IFXInstance {
             if (anchor != null && !this.channelStopped) {
                 Vec3 direction = channelForward(partial);
                 HitResult hit = SpellRayTrace.trace(
-                        anchor.level(), anchor, anchor.getEyePosition(partial), direction, this.channelRange);
+                        anchor.level(),
+                        anchor,
+                        anchor.getEyePosition(partial),
+                        direction,
+                        this.channelRange,
+                        this.channelStoppedBy);
                 this.localChannelHit = hit.getType() != HitResult.Type.MISS;
-                // Sable block clips return plot coordinates; entities and misses are world-space.
-                // Use the interpolated render pose so moving decks do not wobble each tick.
                 Vec3 result = hit.getType() == HitResult.Type.BLOCK
                         ? ClientSpaces.renderPosition(anchor.level(), hit.getLocation())
                         : hit.getLocation();
@@ -476,7 +485,6 @@ public final class BeamInstance implements IFXInstance {
                 : anchor.getViewVector(partial);
     }
 
-    /** Parallel-transport a ribbon axis between render frames instead of flipping at vertical aim. */
     public Vec3 ribbonSide(Vec3 axis) {
         Vec3 candidate = this.ribbonSide == null
                 ? (Math.abs(axis.y) < 0.9 ? axis.cross(new Vec3(0.0, 1.0, 0.0)) : axis.cross(new Vec3(1.0, 0.0, 0.0)))

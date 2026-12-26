@@ -120,7 +120,6 @@ public final class ThaumometerLensRenderer {
             readout = Readout.plain(Component.literal(FALLBACK_NAME), AspectList.EMPTY);
         }
 
-        // RenderHand runs every frame; readout data only needs refreshing once per client tick.
         cachedLevel = level;
         cachedPlayer = player;
         cachedGameTime = gameTime;

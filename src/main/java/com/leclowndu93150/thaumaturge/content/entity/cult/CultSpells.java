@@ -76,8 +76,6 @@ public final class CultSpells {
             super(level, caster, direction);
         }
 
-        // This subclass uses vanilla SMALL_FIREBALL as its entity type. If it is saved,
-        // reloading the chunk recreates a vanilla fireball and loses our ignition check.
         @Override
         public boolean shouldBeSaved() {
             return false;

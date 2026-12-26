@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.api.spell.cast.SpellState;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellStats;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellTarget;
 import com.leclowndu93150.thaumaturge.content.spell.world.SpellRayTrace;
+import com.leclowndu93150.thaumaturge.content.spell.world.SpellReach;
 import com.leclowndu93150.thaumaturge.content.spell.world.SpellTargeting;
 import com.leclowndu93150.thaumaturge.registry.TTSpellBehaviors;
 import com.mojang.serialization.Codec;
@@ -47,7 +48,8 @@ public record ChainDelivery(double range, double jumpRange, float falloff, float
         int jumps = Math.max(0, ctx.setting(JUMPS));
         for (SpellTarget origin : incoming) {
             Entity source = origin.entity().orElse(ctx.caster());
-            HitResult first = SpellRayTrace.trace(ctx.level(), source, origin.position(), origin.direction(), range);
+            HitResult first = SpellRayTrace.trace(
+                    ctx.level(), source, origin.position(), origin.direction(), range, SpellReach.stoppedBy(ctx));
             Vec3 end = SpellRayTrace.endOf(first, origin.position(), origin.direction(), range);
             ctx.fx().arc(origin.position(), end, look.color(), width * ctx.power());
             if (first.getType() == HitResult.Type.MISS) {

@@ -36,6 +36,11 @@ public final class SummonDelivery extends AbstractCarrierDelivery {
     }
 
     @Override
+    public boolean aimed() {
+        return false;
+    }
+
+    @Override
     protected void launch(CastContext ctx, LivingEntity caster, CarrierPayload payload, SpellTarget origin) {
         AABB area = caster.getBoundingBox().inflate(COUNT_RANGE);
         if (ctx.level()

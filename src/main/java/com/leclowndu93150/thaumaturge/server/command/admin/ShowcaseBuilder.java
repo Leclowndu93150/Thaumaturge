@@ -134,7 +134,6 @@ final class ShowcaseBuilder {
                 .map(Entity::getUUID)
                 .collect(Collectors.toSet());
         clearArea();
-        // Taint removal can spawn crawlers that would obstruct the new block placements.
         for (LivingEntity entity :
                 level.getEntitiesOfClass(LivingEntity.class, area, entity -> !existing.contains(entity.getUUID()))) {
             entity.discard();
@@ -158,7 +157,6 @@ final class ShowcaseBuilder {
     private void clearArea() {
         BlockState floor = Blocks.SMOOTH_STONE.defaultBlockState();
         BlockState air = Blocks.AIR.defaultBlockState();
-        // Removing formed controllers can restore source blocks into cells already visited.
         for (int pass = 0; pass < 2; pass++) {
             for (int column = 0; column < width; column++) {
                 for (int row = 0; row <= wallRow; row++) {
@@ -191,7 +189,6 @@ final class ShowcaseBuilder {
                     FRONT_MARGIN + i / BLOCK_COLUMNS * BLOCK_SPACING,
                     0);
             BlockState state = blocks.get(i).defaultBlockState();
-            // The symmetric altar's explicit pillar states use the authored south-facing layout.
             if (state.is(TTBlocks.INFUSION_MATRIX) && placeBlueprint("infusion_altar", pos, Direction.SOUTH)) {
                 continue;
             }

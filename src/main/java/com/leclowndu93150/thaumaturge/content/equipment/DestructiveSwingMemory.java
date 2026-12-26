@@ -6,7 +6,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
 
-/** Holds the face selected by the immediately preceding destructive-tool swing. */
 public final class DestructiveSwingMemory {
     private @Nullable Swing last;
 

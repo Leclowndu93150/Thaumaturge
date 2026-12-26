@@ -6,10 +6,10 @@ import com.leclowndu93150.thaumaturge.api.spell.SpellSummary;
 import com.leclowndu93150.thaumaturge.client.render.GuiBlend;
 import com.leclowndu93150.thaumaturge.content.spell.SpellText;
 import com.leclowndu93150.thaumaturge.content.spell.item.FocusItems;
+import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.FormattedCharSequence;
 
 public final class SpellSummaryPanel {
     private static final int STYLE_LABEL_W = 28;
@@ -32,11 +32,10 @@ public final class SpellSummaryPanel {
     private static final int XP_ORB_X = 64;
     private static final int XP_TEXT_GAP = 3;
     private static final int COST_STEP = 15;
-    private static final int PROBLEM_TEXT_X = 12;
-    private static final int PROBLEM_STEP = 11;
     private static final int PERCENT = 100;
 
     private final DraftHost host;
+    private final SpellNotes notes;
     private boolean styleOpen;
     private int styleX;
     private int styleY;
@@ -44,9 +43,11 @@ public final class SpellSummaryPanel {
 
     public SpellSummaryPanel(DraftHost host) {
         this.host = host;
+        this.notes = new SpellNotes(host);
     }
 
-    public void render(GuiGraphics graphics, FocalLayout layout, int top, float inscription, int mouseX, int mouseY) {
+    public void render(
+            GuiGraphics graphics, FocalLayout layout, int top, InscriptionProgress progress, int mouseX, int mouseY) {
         int x = layout.rightX0();
         int right = layout.rightX1();
         int y = top;
@@ -77,29 +78,35 @@ public final class SpellSummaryPanel {
         y += BAR_STEP;
         costs(graphics, x, y, summary, mouseX, mouseY);
         y += COST_STEP;
-        if (inscription > 0.0F) {
-            FocalDraw.text(
+        if (progress.busy()) {
+            Component status = progress.stalled()
+                    ? SpellText.waitingForVis()
+                    : SpellText.inscribing(Math.round(progress.done() * PERCENT));
+            int color = progress.stalled() ? FocalColors.ERROR : FocalColors.AQUA;
+            notes.render(
                     graphics,
-                    host.font(),
-                    SpellText.inscribing(Math.round(inscription * PERCENT)),
-                    x,
-                    y + COST_TEXT_Y,
-                    FocalColors.AQUA);
-            y += PROBLEM_STEP;
+                    layout,
+                    y,
+                    List.of(new SpellNotes.Note(status, color, progress.stalled())),
+                    mouseX,
+                    mouseY);
+            return;
         }
+        notes.render(graphics, layout, y, notes(summary), mouseX, mouseY);
+    }
+
+    private List<SpellNotes.Note> notes(SpellSummary summary) {
+        List<SpellNotes.Note> found = new ArrayList<>();
         for (SpellProblem problem : summary.problems()) {
-            List<FormattedCharSequence> lines =
-                    host.font().split(problem.message(), FocalLayout.RIGHT_W - PROBLEM_TEXT_X);
-            if (y + PROBLEM_STEP * lines.size() > layout.bodyY1()) {
-                break;
-            }
-            FocalDraw.sprite(graphics, FocalSprites.WARN, x, y, FocalSprites.WARN_SIZE, FocalSprites.WARN_SIZE);
-            int colour = problem.fatal() ? FocalColors.ERROR : FocalColors.LABEL;
-            for (FormattedCharSequence line : lines) {
-                graphics.drawString(host.font(), line, x + PROBLEM_TEXT_X, y + COST_TEXT_Y, colour, true);
-                y += PROBLEM_STEP;
+            found.add(new SpellNotes.Note(
+                    problem.message(), problem.fatal() ? FocalColors.ERROR : FocalColors.LABEL, true));
+        }
+        if (summary.valid()) {
+            for (Component missing : SpellText.missing(summary, host.inscribeCheck())) {
+                found.add(new SpellNotes.Note(missing, FocalColors.ERROR, true));
             }
         }
+        return found;
     }
 
     public void renderOverlay(GuiGraphics graphics, int mouseX, int mouseY) {

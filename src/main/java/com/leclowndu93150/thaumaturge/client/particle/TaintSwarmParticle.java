@@ -9,10 +9,6 @@ import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.world.entity.Entity;
 
-/**
- * A short-lived member of a taint swarm. The visible body is a persistent cloud of particles
- * which steer back toward the entity.
- */
 public final class TaintSwarmParticle extends TTParticle {
     private static final float SPEED = 0.22F;
     private static final float TURN_STRENGTH = 0.08F;

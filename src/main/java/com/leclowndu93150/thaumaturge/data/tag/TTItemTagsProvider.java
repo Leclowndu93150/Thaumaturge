@@ -139,6 +139,9 @@ public final class TTItemTagsProvider extends ItemTagsProvider {
                 .add(TTItems.INGOT_THAUMIUM.get(), TTItems.INGOT_VOID.get(), TTItems.ESSENTIA_CRYSTAL.get());
         tag(ItemTags.TRIM_MATERIALS).add(TTItems.INGOT_BRASS.get()).addTag(TTItemTags.TRIM_MATERIALS);
         tag(ItemTags.TRIMMABLE_ARMOR)
+                .remove(TTItemTags.PLAIN_TRIMMABLE_ARMOR)
+                .remove(TTItemTags.MODELLED_TRIMMABLE_ARMOR);
+        tag(TTItemTags.PLAIN_TRIMMABLE_ARMOR)
                 .add(
                         TTItems.THAUMIUM_HELM.get(),
                         TTItems.THAUMIUM_CHEST.get(),
@@ -177,7 +180,10 @@ public final class TTItemTagsProvider extends ItemTagsProvider {
                         TTItems.FORTRESS_CHEST.get(),
                         TTItems.FORTRESS_LEGS.get(),
                         TTItems.THAUMOSTATIC_HARNESS.get());
-        tag(TTItemTags.TRIMMABLE_ARMOR).addTag(ItemTags.TRIMMABLE_ARMOR).addTag(TTItemTags.MODELLED_TRIMMABLE_ARMOR);
+        tag(TTItemTags.TRIMMABLE_ARMOR)
+                .addTag(ItemTags.TRIMMABLE_ARMOR)
+                .addTag(TTItemTags.PLAIN_TRIMMABLE_ARMOR)
+                .addTag(TTItemTags.MODELLED_TRIMMABLE_ARMOR);
         tag(ItemTags.BOOKSHELF_BOOKS)
                 .add(
                         TTItems.THAUMONOMICON.get(),
@@ -219,6 +225,8 @@ public final class TTItemTagsProvider extends ItemTagsProvider {
                 .addOptionalTag(TagKey.create(
                         Registries.ITEM, ResourceLocation.fromNamespaceAndPath(TTIds.DYNAMIC_TREES, "branches")))
                 .addOptionalTag(TTItemTags.DT_BRANCHES_THAT_BURN);
+        tag(TTItemTags.SCANNABLE_GREATWOOD_BRANCHES).add(TagEntry.optionalElement(TTIds.DT_GREATWOOD_BRANCH));
+        tag(TTItemTags.SCANNABLE_SILVERWOOD_BRANCHES).add(TagEntry.optionalElement(TTIds.DT_SILVERWOOD_BRANCH));
         tag(TTItemTags.DT_SEEDS)
                 .add(TagEntry.optionalElement(TTIds.DT_SILVERWOOD_SEED))
                 .add(TagEntry.optionalElement(TTIds.DT_GREATWOOD_SEED));
@@ -353,6 +361,12 @@ public final class TTItemTagsProvider extends ItemTagsProvider {
                         TTItems.VOID_PICKAXE.get(),
                         TTItems.ELEMENTAL_PICKAXE.get(),
                         TTItems.PRIMAL_CRUSHER.get());
+        tag(ItemTags.CLUSTER_MAX_HARVESTABLES)
+                .add(
+                        TTItems.THAUMIUM_PICKAXE.get(),
+                        TTItems.VOID_PICKAXE.get(),
+                        TTItems.ELEMENTAL_PICKAXE.get(),
+                        TTItems.PRIMAL_CRUSHER.get());
         tag(ItemTags.AXES).add(TTItems.THAUMIUM_AXE.get(), TTItems.VOID_AXE.get(), TTItems.ELEMENTAL_AXE.get());
         tag(ItemTags.SHOVELS)
                 .add(TTItems.THAUMIUM_SHOVEL.get(), TTItems.VOID_SHOVEL.get(), TTItems.ELEMENTAL_SHOVEL.get());
@@ -481,5 +495,11 @@ public final class TTItemTagsProvider extends ItemTagsProvider {
                         TTItems.VOID_PICKAXE.get(),
                         TTItems.ELEMENTAL_PICKAXE.get(),
                         TTItems.PRIMAL_CRUSHER.get());
+
+        tag(Tags.Items.CHESTS).add(TTItems.HUNGRY_CHEST.get());
+        tag(Tags.Items.CHESTS_WOODEN).add(TTItems.HUNGRY_CHEST.get());
+
+        tag(TTItemTags.DUSTS_MUNDUS).add(TTItems.SALIS_MUNDUS.get());
+        tag(Tags.Items.DUSTS).addTag(TTItemTags.DUSTS_MUNDUS);
     }
 }

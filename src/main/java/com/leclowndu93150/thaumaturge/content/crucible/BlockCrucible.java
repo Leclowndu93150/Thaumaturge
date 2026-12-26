@@ -96,24 +96,39 @@ public class BlockCrucible extends BaseEntityBlock {
             Player player,
             InteractionHand hand,
             BlockHitResult hitResult) {
-        if (level.isClientSide()) return ItemInteractionResult.SUCCESS;
         if (!(level.getBlockEntity(pos) instanceof BlockEntityCrucible crucible))
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        FluidStack fs = FluidUtil.getFluidContained(itemStack).orElse(FluidStack.EMPTY);
-        if (fs.is(Fluids.WATER) && fs.getAmount() >= BlockEntityCrucible.TANK_CAPACITY) {
-            if (crucible.getTank().getFluidAmount() < BlockEntityCrucible.TANK_CAPACITY) {
-                if (FluidUtil.interactWithFluidHandler(player, hand, level, pos, hitResult.getDirection())) {
-                    return ItemInteractionResult.SUCCESS;
-                }
+        boolean waterFill = isWaterFill(itemStack);
+        if (level.isClientSide()) {
+            boolean expected = waterFill ? hasRoom(crucible) : dropAllowed(crucible, player, hitResult);
+            return expected ? ItemInteractionResult.SUCCESS : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (waterFill) {
+            if (hasRoom(crucible)
+                    && FluidUtil.interactWithFluidHandler(player, hand, level, pos, hitResult.getDirection())) {
+                return ItemInteractionResult.SUCCESS;
             }
-        } else if (!player.isCrouching() && hitResult.getDirection() == Direction.UP) {
+        } else if (dropAllowed(crucible, player, hitResult)) {
             ItemStack input = itemStack.copyWithCount(1);
-            if (crucible.isBoiling() && crucible.attemptSmelt(input, player) == null) {
+            if (crucible.attemptSmelt(input, player) == null) {
                 itemStack.shrink(1);
                 return ItemInteractionResult.CONSUME;
             }
         }
         return super.useItemOn(itemStack, state, level, pos, player, hand, hitResult);
+    }
+
+    private static boolean isWaterFill(ItemStack stack) {
+        FluidStack contained = FluidUtil.getFluidContained(stack).orElse(FluidStack.EMPTY);
+        return contained.is(Fluids.WATER) && contained.getAmount() >= BlockEntityCrucible.TANK_CAPACITY;
+    }
+
+    private static boolean hasRoom(BlockEntityCrucible crucible) {
+        return crucible.getTank().getFluidAmount() < BlockEntityCrucible.TANK_CAPACITY;
+    }
+
+    private static boolean dropAllowed(BlockEntityCrucible crucible, Player player, BlockHitResult hitResult) {
+        return !player.isCrouching() && hitResult.getDirection() == Direction.UP && crucible.isBoiling();
     }
 
     @Override

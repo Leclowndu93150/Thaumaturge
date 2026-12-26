@@ -84,6 +84,7 @@ import com.leclowndu93150.thaumaturge.content.essentia.tube.BlockTubeOneway;
 import com.leclowndu93150.thaumaturge.content.essentia.tube.BlockTubeRestrict;
 import com.leclowndu93150.thaumaturge.content.essentia.tube.BlockTubeValve;
 import com.leclowndu93150.thaumaturge.content.golem.BlockGolemFetter;
+import com.leclowndu93150.thaumaturge.content.golem.press.BlockAnvilPlaceholder;
 import com.leclowndu93150.thaumaturge.content.golem.press.BlockGolemBuilder;
 import com.leclowndu93150.thaumaturge.content.infernalfurnace.BlockInfernalFurnace;
 import com.leclowndu93150.thaumaturge.content.infernalfurnace.BlockPlaceholder;
@@ -574,8 +575,6 @@ public final class TTBlocks {
                 .noOcclusion();
     }
 
-    //
-
     public static final DeferredBlock<Block> ORE_AMBER = BLOCKS.registerBlock(
             "ore_amber",
             Block::new,
@@ -727,8 +726,6 @@ public final class TTBlocks {
                 .pushReaction(PushReaction.DESTROY);
     }
 
-    //
-
     public static final DeferredBlock<BlockCrystal> CRYSTAL_AER = registerCrystal("crystal_aer", TTAspects.AER, false);
     public static final DeferredBlock<BlockCrystal> CRYSTAL_IGNIS =
             registerCrystal("crystal_ignis", TTAspects.IGNIS, false);
@@ -756,8 +753,6 @@ public final class TTBlocks {
                         .randomTicks()
                         .pushReaction(PushReaction.DESTROY));
     }
-
-    //
 
     public static final DeferredBlock<BlockArcaneGrindstone> ARCANE_GRINDSTONE = BLOCKS.registerBlock(
             "arcane_grindstone",
@@ -846,8 +841,8 @@ public final class TTBlocks {
     public static final DeferredBlock<BlockPlaceholder> PLACEHOLDER_CAULDRON =
             BLOCKS.registerBlock("placeholder_cauldron", BlockPlaceholder::new, pressPlaceholderProps());
 
-    public static final DeferredBlock<BlockPlaceholder> PLACEHOLDER_ANVIL =
-            BLOCKS.registerBlock("placeholder_anvil", BlockPlaceholder::new, pressPlaceholderProps());
+    public static final DeferredBlock<BlockAnvilPlaceholder> PLACEHOLDER_ANVIL =
+            BLOCKS.registerBlock("placeholder_anvil", BlockAnvilPlaceholder::new, pressPlaceholderProps());
 
     public static final DeferredBlock<BlockPlaceholder> PLACEHOLDER_TABLE =
             BLOCKS.registerBlock("placeholder_table", BlockPlaceholder::new, pressPlaceholderProps());
@@ -1160,8 +1155,6 @@ public final class TTBlocks {
                 .requiresCorrectToolForDrops();
     }
 
-    //
-
     public static final DeferredBlock<BlockSaplingTT> SAPLING_GREATWOOD = BLOCKS.registerBlock(
             "sapling_greatwood",
             props -> new BlockSaplingTT(TTTreeGrowers.GREATWOOD, props),
@@ -1324,8 +1317,6 @@ public final class TTBlocks {
                 .pushReaction(PushReaction.DESTROY);
     }
 
-    //
-
     public static final DeferredBlock<MagicPlantBlock> PLANT_SHIMMERLEAF = BLOCKS.registerBlock(
             "shimmerleaf",
             props -> new MagicPlantBlock(
@@ -1420,7 +1411,6 @@ public final class TTBlocks {
         flowerPot.addPlant(PLANT_VISHROOM.getId(), POTTED_VISHROOM);
     }
 
-    //
     public static final DeferredBlock<BlockMetalTT> ALCHEMICAL_CONSTRUCT = BLOCKS.registerBlock(
             "alchemical_construct",
             BlockMetalTT::new,

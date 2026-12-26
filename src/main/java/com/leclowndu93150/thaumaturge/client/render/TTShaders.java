@@ -36,10 +36,6 @@ public final class TTShaders {
         return IrisCompat.overridesShaders() ? GameRenderer.getRendertypeEntityTranslucentEmissiveShader() : entityFlat;
     }
 
-    /**
-     * Core effect shaders that must keep their Thaumaturge fragment program under Iris. Iris normally blocks unknown
-     * core shaders while a shader pack is active; the Iris compatibility mixin selectively opts these back in.
-     */
     public static boolean isIrisAllowedCustomEffectShader(ShaderInstance shader) {
         return shader != null && (shader == ender || shader == occludingEffect || shader == portal);
     }

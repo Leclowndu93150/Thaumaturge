@@ -14,6 +14,7 @@ public final class TTIds {
     public static final ResourceLocation LABYRINTH_SCALING = rl("labyrinth_scaling");
     public static final String MODID = "thaumaturge";
     public static final String CURIOS = "curios";
+    public static final String SCOUT = "scout";
     public static final String DISTANT_HORIZONS = "distanthorizons";
     public static final String FTB_LIBRARY = "ftblibrary";
     public static final String SABLE = "sable";
@@ -21,6 +22,7 @@ public final class TTIds {
     public static final String DYNAMIC_TREES = "dynamictrees";
     public static final String BIOMES_O_PLENTY = "biomesoplenty";
     public static final ResourceLocation DYNAMIC_TREES_RESOURCE_PACK = rl("resourcepacks/dynamictrees");
+    public static final ResourceLocation CHRISTMAS_RESOURCE_PACK = rl("resourcepacks/thaumaturge_christmas");
     public static final ResourceLocation DT_SILVERWOOD_BRANCH =
             ResourceLocation.fromNamespaceAndPath(DYNAMIC_TREES, "silverwood_branch");
     public static final ResourceLocation DT_GREATWOOD_BRANCH =

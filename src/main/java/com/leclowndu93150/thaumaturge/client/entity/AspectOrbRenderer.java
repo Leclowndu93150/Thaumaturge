@@ -21,7 +21,7 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 
 public final class AspectOrbRenderer extends EntityRenderer<EntityAspectOrb> {
-    private static final RenderType ORB_TYPE = TTRenderTypes.fxAlphaAdditiveBlurred(ParticleTextures.ORB_GLOW);
+    private static final RenderType ORB_TYPE = TTRenderTypes.fxAdditiveBlurred(ParticleTextures.ORB_GLOW);
     private static final RenderType ORB_TRANSLUCENT_TYPE = TTRenderTypes.fxTranslucent(ParticleTextures.ORB_GLOW);
 
     private static final int TRANSLUCENT_ASPECT_BLEND = 771;

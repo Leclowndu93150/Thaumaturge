@@ -38,7 +38,6 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import org.jetbrains.annotations.Nullable;
 
 public class BlockEntityCrucible extends AbstractSyncedBlockEntity implements ReadOnlyAspectContainer {
-
     public static final int TANK_CAPACITY = 1000;
     public static final int MAX_ASPECT = 100;
     private static final int BOIL_HEAT = 150;
@@ -68,7 +67,6 @@ public class BlockEntityCrucible extends AbstractSyncedBlockEntity implements Re
     private short heat = 0;
     private int leakCounter = -LEAK_THRESHOLD;
 
-    // FX Infos
     int prevcolor = 0;
     int prevx = 0;
     int prevy = 0;
@@ -211,8 +209,6 @@ public class BlockEntityCrucible extends AbstractSyncedBlockEntity implements Re
         int total = aspects.totalAmount();
         if (tank.getFluidAmount() > 0 || total > 0) {
             tank.setFluid(FluidStack.EMPTY);
-            // Each discarded essentia has one consequence: a physical spill or one unit
-            // of Aura Flux. Physical Flux therefore does not double-count as Aura Flux.
             int successfulPhysicalSpills = 0;
             for (int i = 0; i < total; i++) {
                 if (serverLevel.getRandom().nextInt(4) == 0
@@ -240,7 +236,6 @@ public class BlockEntityCrucible extends AbstractSyncedBlockEntity implements Re
                 .aspect();
         aspects = aspects.reduce(randAspect, 1);
 
-        // Overflow is a one-unit budget: either a physical spill or Aura Flux.
         boolean physical = serverLevel.getRandom().nextInt(4) == 0
                 && PhysicalFlux.spill(serverLevel, getBlockPos(), serverLevel.getRandom());
         if (!physical) {
@@ -257,7 +252,6 @@ public class BlockEntityCrucible extends AbstractSyncedBlockEntity implements Re
                     .get(level.getRandom().nextInt(aspects.size()))
                     .aspect();
             aspects = aspects.reduce(randAspect, 1);
-            // Boiling leaks vent physical Flux; cold neglect only pollutes the local aura.
             if (ventsPhysicalFlux(heat)) {
                 PhysicalFlux.spill((ServerLevel) level, getBlockPos(), level.getRandom());
             } else {
@@ -350,7 +344,6 @@ public class BlockEntityCrucible extends AbstractSyncedBlockEntity implements Re
         return attemptSmelt(stack, owner, null, false);
     }
 
-    /** Native Crucible crafting for automation, with output capture and optional effect deferral. */
     public ItemStack attemptSmeltForAutomation(
             ItemStack stack, Player owner, Consumer<ItemStack> outputSink, boolean deferCompletionEffect) {
         return attemptSmelt(stack, owner, outputSink, deferCompletionEffect);

@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.client.extensions;
 
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.DyedItemColor;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 
 final class RobeArmorClientExtension implements IClientItemExtensions {
@@ -8,6 +9,6 @@ final class RobeArmorClientExtension implements IClientItemExtensions {
 
     @Override
     public int getDefaultDyeColor(ItemStack stack) {
-        return DEFAULT_DYE_COLOR;
+        return DyedItemColor.getOrDefault(stack, DEFAULT_DYE_COLOR);
     }
 }

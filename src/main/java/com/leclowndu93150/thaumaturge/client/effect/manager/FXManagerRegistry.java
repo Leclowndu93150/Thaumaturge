@@ -54,7 +54,6 @@ public final class FXManagerRegistry {
                 EssentiaStreamManager.INSTANCE.renderAll(event.getPoseStack(), camera, partialTick);
             }
         } else if (stage == RenderLevelStageEvent.Stage.AFTER_LEVEL) {
-            // The main target now contains the clouds' color and depth.
             EssentiaStreamManager.INSTANCE.renderAll(LateWorldRenderQueue.renderPose(event), camera, partialTick);
         }
     }

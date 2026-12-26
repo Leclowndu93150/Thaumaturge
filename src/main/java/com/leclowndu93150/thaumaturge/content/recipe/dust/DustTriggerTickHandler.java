@@ -84,7 +84,6 @@ public final class DustTriggerTickHandler {
                 if (complete(level, entry)) changed.add(entry.pos());
                 continue;
             }
-            // Due entries can wait at zero until the next tick without losing their order.
             next.add(entry.withTicks(remaining));
         }
         entries.clear();
@@ -101,7 +100,8 @@ public final class DustTriggerTickHandler {
 
     private static boolean complete(ServerLevel level, PendingSwap entry) {
         BlockPos pos = entry.pos();
-        if (!level.getBlockState(pos).is(entry.originalState().getBlock())) {
+        BlockState replaced = level.getBlockState(pos);
+        if (!replaced.is(entry.originalState().getBlock())) {
             DustTriggerSwapQueue.clearBlocked(level, pos);
             return false;
         }
@@ -109,6 +109,9 @@ public final class DustTriggerTickHandler {
         ItemStack resultStack = entry.stackResult();
         if (resultState != null) {
             level.setBlock(pos, resultState, 3);
+            if (level.getBlockEntity(pos) instanceof ReplacedBlockHolder holder) {
+                holder.rememberReplaced(replaced);
+            }
         } else {
             level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
             if (resultStack != null && !resultStack.isEmpty()) {

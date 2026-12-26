@@ -44,7 +44,6 @@ public final class GogglesItem extends ArmorItem implements IVisDiscountGear {
         return 5;
     }
 
-    // Not a TieredItem/ArmorItem, so the enchantment value has to come from here or the table offers nothing.
     @Override
     public int getEnchantmentValue(ItemStack stack) {
         return TTItems.GOGGLES_ENCHANTMENT_VALUE;

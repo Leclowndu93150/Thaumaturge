@@ -5,19 +5,27 @@ import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspectIndex;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Stream;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 
 final class RecipeAspectDerivation {
     private static final float INGREDIENT_SCALE = 0.75f;
 
+    private static final Comparator<ResourceLocation> VANILLA_FIRST = Comparator.comparing(
+                    (ResourceLocation id) -> !id.getNamespace().equals(ResourceLocation.DEFAULT_NAMESPACE))
+            .thenComparing(Comparator.naturalOrder());
+
     private RecipeAspectDerivation() {}
 
     static AspectList fromIngredients(List<Ingredient> ingredients, int outputCount, IAspectIndex partial) {
         AspectList accumulator = AspectList.EMPTY;
         for (Ingredient ingredient : ingredients) {
-            ItemStack representative = representativeStack(ingredient);
+            ItemStack representative = cheapest(ingredient, partial);
             if (representative.isEmpty()) {
                 continue;
             }
@@ -54,9 +62,24 @@ final class RecipeAspectDerivation {
     }
 
     static ItemStack representativeStack(Ingredient ingredient) {
+        return alternatives(ingredient).findFirst().orElse(ItemStack.EMPTY);
+    }
+
+    static ItemStack cheapest(Ingredient ingredient, IAspectIndex partial) {
+        return alternatives(ingredient)
+                .filter(stack -> !partial.of(stack).isEmpty())
+                .min(Comparator.comparingInt(stack -> partial.of(stack).totalAmount()))
+                .orElseGet(() -> representativeStack(ingredient));
+    }
+
+    private static Stream<ItemStack> alternatives(Ingredient ingredient) {
         return Arrays.stream(ingredient.getItems())
-                .findFirst()
-                .map(found -> found.copyWithCount(1))
-                .orElse(ItemStack.EMPTY);
+                .filter(stack -> !stack.isEmpty())
+                .sorted(Comparator.comparing(RecipeAspectDerivation::idOf, VANILLA_FIRST))
+                .map(stack -> stack.copyWithCount(1));
+    }
+
+    private static ResourceLocation idOf(ItemStack stack) {
+        return BuiltInRegistries.ITEM.getKey(stack.getItem());
     }
 }

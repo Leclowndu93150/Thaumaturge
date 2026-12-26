@@ -98,7 +98,9 @@ public final class BlockEldritchAltar extends BlockEldritchStructure implements 
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         if (!level.isClientSide()) {
-            altar.setEyes(altar.getEyes() + 1);
+            altar.eyes()
+                    .freeSide(hit.getDirection(), player.getDirection().getOpposite())
+                    .ifPresent(side -> altar.setEyes(altar.eyes().with(side)));
             stack.consume(1, player);
             level.playSound(null, pos, TTSounds.CRYSTAL.get(), SoundSource.BLOCKS, EYE_VOLUME, 1.0F);
         }
@@ -116,7 +118,9 @@ public final class BlockEldritchAltar extends BlockEldritchStructure implements 
             return InteractionResult.PASS;
         }
         if (!level.isClientSide()) {
-            altar.setEyes(altar.getEyes() - 1);
+            altar.eyes()
+                    .takenSide(hit.getDirection(), player.getDirection().getOpposite())
+                    .ifPresent(side -> altar.setEyes(altar.eyes().without(side)));
             player.getInventory().placeItemBackInInventory(new ItemStack(TTItems.ELDRITCH_EYE.get()));
             level.playSound(null, pos, TTSounds.CRYSTAL.get(), SoundSource.BLOCKS, EYE_VOLUME, 0.6F);
         }

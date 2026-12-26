@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.client.taint;
 
 import com.leclowndu93150.thaumaturge.TTIds;
+import com.leclowndu93150.thaumaturge.client.render.FogPlanes;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeClientConfig;
 import com.leclowndu93150.thaumaturge.content.particle.TaintFumeParticleOptions;
 import com.leclowndu93150.thaumaturge.data.worldgen.biome.TTBiomes;
@@ -18,9 +19,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 @EventBusSubscriber(value = Dist.CLIENT, modid = TTIds.MODID)
 public final class TaintEnvironmentClientEvents {
     private static final int FUME_COLOR = ARGB32.color(0xD0, 0x75, 0x18, 0x91);
-    private static final float MAX_SANE_FOG_PLANE = 4096.0F;
-    private static final float FALLBACK_FAR_PLANE = 512.0F;
-    private static final float FALLBACK_NEAR_PLANE = 256.0F;
+    private static final float FOG_NEAR_PLANE = 2.0F;
+    private static final float FOG_FAR_PLANE = 28.0F;
     private static final int DEFAULT_WATER_FOG_COLOR = 0x050533;
 
     private TaintEnvironmentClientEvents() {}
@@ -52,11 +52,7 @@ public final class TaintEnvironmentClientEvents {
             return;
         }
         float intensity = Mth.clamp(pressure / 0.4F, 0.0F, 0.95F);
-        event.setFarPlaneDistance(
-                Mth.lerp(intensity, usablePlane(event.getFarPlaneDistance(), FALLBACK_FAR_PLANE), 28.0F));
-        event.setNearPlaneDistance(
-                Mth.lerp(intensity, usablePlane(event.getNearPlaneDistance(), FALLBACK_NEAR_PLANE), 2.0F));
-        event.setCanceled(true);
+        FogPlanes.pullToward(event, intensity, FOG_NEAR_PLANE, FOG_FAR_PLANE);
     }
 
     @SubscribeEvent
@@ -76,10 +72,6 @@ public final class TaintEnvironmentClientEvents {
         event.setRed(((DEFAULT_WATER_FOG_COLOR >> 16) & 0xFF) / 255.0F);
         event.setGreen(((DEFAULT_WATER_FOG_COLOR >> 8) & 0xFF) / 255.0F);
         event.setBlue((DEFAULT_WATER_FOG_COLOR & 0xFF) / 255.0F);
-    }
-
-    private static float usablePlane(float plane, float fallback) {
-        return !Float.isFinite(plane) || plane > MAX_SANE_FOG_PLANE ? fallback : plane;
     }
 
     @SubscribeEvent

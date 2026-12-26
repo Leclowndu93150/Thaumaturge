@@ -12,7 +12,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.Vec3;
 
 public final class RechargePedestalRenderer implements BlockEntityRenderer<BlockEntityRechargePedestal> {
-    private static final float LINE_SPEED = -0.02F;
+    private static final float LINE_SPEED = 0.02F;
     private static final float LINE_WIDTH = 0.15F;
     private static final float PEDESTAL_TOP = 1.0F;
 

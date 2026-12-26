@@ -79,7 +79,7 @@ public final class WardFlashParticle extends TTParticle {
 
     @Override
     public ParticleRenderType getRenderType() {
-        return TTParticleLayers.fxTranslucent(SHEET);
+        return TTParticleLayers.fxAdditive(SHEET);
     }
 
     @Override

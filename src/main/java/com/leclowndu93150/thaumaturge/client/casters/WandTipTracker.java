@@ -47,7 +47,6 @@ public final class WandTipTracker {
 
     public static void capture(
             LocalPlayer player, InteractionHand hand, ItemStack stack, PoseStack poseStack, float tipModelY) {
-        // The hand model-view cancels the inverse view at the base of the hand pose stack.
         Vector3f tip = new Matrix4f(RenderSystem.getProjectionMatrix())
                 .mul(RenderSystem.getModelViewMatrix())
                 .mul(poseStack.last().pose())
@@ -110,7 +109,6 @@ public final class WandTipTracker {
                     || Util.getMillis() - sample.capturedAt() > STALE_MS) {
                 return null;
             }
-            // World effects draw before the hand. Reproject its latest screen point with this frame's camera.
             Vector3f offset = unproject(inverseWorldProjection, camera.rotation(), sample.projectedTip());
             return offset.isFinite() ? camera.getPosition().add(offset.x, offset.y, offset.z) : null;
         }

@@ -41,6 +41,11 @@ public final class FanModifier extends AbstractModifierBehavior {
     }
 
     @Override
+    public boolean spreads() {
+        return true;
+    }
+
+    @Override
     protected SpellState modify(CastContext ctx, SpellState state) {
         return state.multiply(SpellStats.POWER, Math.min(1.0F, shareDivisor / Math.max(1, ctx.setting(COUNT))));
     }

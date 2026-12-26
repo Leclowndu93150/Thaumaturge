@@ -41,7 +41,5 @@ enum JadeMachineIconProvider implements IComponentProvider<BlockAccessor> {
     }
 
     @Override
-    public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
-        // This provider only replaces the icon.
-    }
+    public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {}
 }

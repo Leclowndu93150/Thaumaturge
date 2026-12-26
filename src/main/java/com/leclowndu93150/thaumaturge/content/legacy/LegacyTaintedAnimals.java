@@ -61,8 +61,6 @@ public final class LegacyTaintedAnimals {
         Entity vehicle = legacy.getVehicle();
         float health = legacy.getHealth();
         replacement.restoreFrom(legacy);
-        // Keep the legacy entity alive until NeoForge accepts the replacement.
-        // A fresh identity lets both entities coexist during that attempt.
         replacement.setUUID(UUID.randomUUID());
         if (mapping.spiderling()) {
             replacement.setData(TTAttachments.LEGACY_TAINT_SPIDERLING, true);

@@ -18,7 +18,6 @@ public class ItemPickupParticleMixin {
         try {
             render.call(buffer, camera, partialTick);
         } finally {
-            // Item batches clear the lightmap and can switch away from the Fabulous particles target.
             RenderSystem.setShaderTexture(2, lightmap);
             RenderStateShard.PARTICLES_TARGET.setupRenderState();
         }

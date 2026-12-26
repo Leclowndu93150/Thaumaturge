@@ -224,20 +224,11 @@ public final class TTBiomes {
                 .generationSettings(generation.build())
                 .build();
     }
-    /**
-     * Tainted Lands. It may occur naturally through the small worldgen region
-     * and can also overwrite already-generated terrain when an active infestation expands.
-     */
+
     private static Biome taintedLands(
             HolderGetter<PlacedFeature> placed, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         MobSpawnSettings.Builder mobs = new MobSpawnSettings.Builder();
-        // Use the vanilla farm-animal pool as spawn *attempts*, then
-        // TaintNaturalSpawnEvents immediately replaces cows/pigs/chickens/sheep with their
-        // dedicated tainted variants. Retaining
-        // tainted native fauna makes naturally generated Tainted Lands feel inhabited rather than
-        // requiring ordinary animals to wander across the biome border first.
         BiomeDefaultFeatures.farmAnimals(mobs);
-        // Bats remain in the cave-creature list.
         mobs.addSpawn(MobCategory.AMBIENT, new MobSpawnSettings.SpawnerData(EntityType.BAT, 10, 8, 8));
         mobs.addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(TTEntities.TAINTACLE.get(), 1, 1, 1));
 
@@ -247,13 +238,8 @@ public final class TTBiomes {
         BiomeDefaultFeatures.addDefaultSoftDisks(generation);
         generation.addFeature(
                 GenerationStep.Decoration.VEGETAL_DECORATION, placed.getOrThrow(TTPlacedFeatures.TREES_TAINTED_LANDS));
-        // Suppress flowers and mushrooms but still make exactly two grass decoration
-        // attempts per chunk. Reuse vanilla's grass patch configuration with our own explicit
-        // two-attempt placement instead of inheriting the modern Plains placement density.
         generation.addFeature(
                 GenerationStep.Decoration.VEGETAL_DECORATION, placed.getOrThrow(TTPlacedFeatures.GRASS_TAINTED_LANDS));
-        // The biome disables flowers and mushrooms, but the normal decorator still supplies
-        // sparse reeds and pumpkins. This helper restores those vanilla extra-vegetation pieces.
         BiomeDefaultFeatures.addDefaultExtraVegetation(generation);
         generation.addFeature(
                 GenerationStep.Decoration.VEGETAL_DECORATION, placed.getOrThrow(TTPlacedFeatures.TAINT_BIOME));

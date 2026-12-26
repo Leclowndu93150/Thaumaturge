@@ -3,21 +3,23 @@ package com.leclowndu93150.thaumaturge.client.render.blockentity;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.client.render.ItemRenderHelper;
 import com.leclowndu93150.thaumaturge.content.eldritch.OuterLands;
+import com.leclowndu93150.thaumaturge.content.eldritch.altar.AltarEyes;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import java.util.function.ToIntFunction;
+import java.util.List;
+import java.util.function.Function;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 public final class EldritchCapRenderer<T extends BlockEntity> implements BlockEntityRenderer<T> {
-    private static final int MAX_EYES = 4;
     public static final ResourceLocation CAP_TEXTURE = TTIds.rl("textures/entity/obelisk_cap.png");
     public static final ResourceLocation CAP_TEXTURE_OUTER = TTIds.rl("textures/entity/obelisk_cap_2.png");
     public static final ResourceLocation ALTAR_TEXTURE = TTIds.rl("textures/entity/obelisk_cap_altar.png");
@@ -25,6 +27,7 @@ public final class EldritchCapRenderer<T extends BlockEntity> implements BlockEn
     private static final float EYE_OFFSET = 0.46F;
     private static final float EYE_HEIGHT = 0.2F;
     private static final float EYE_TILT = 18.0F;
+    private static final float SIDE_YAW_OFFSET = 90.0F;
     private static final float FLAT_ITEM_LIFT = 0.125F;
     private static final float IN_FRAME_SCALE = 0.5128205F;
     private static final float IN_FRAME_DROP = -0.05F;
@@ -33,7 +36,7 @@ public final class EldritchCapRenderer<T extends BlockEntity> implements BlockEn
     private final ResourceLocation model;
     private final ResourceLocation texture;
     private final ResourceLocation textureOuter;
-    private final ToIntFunction<T> eyeCount;
+    private final Function<T, AltarEyes> eyes;
     private ItemStack eyeStack = ItemStack.EMPTY;
 
     public EldritchCapRenderer(
@@ -41,11 +44,11 @@ public final class EldritchCapRenderer<T extends BlockEntity> implements BlockEn
             ResourceLocation model,
             ResourceLocation texture,
             ResourceLocation textureOuter,
-            ToIntFunction<T> eyeCount) {
+            Function<T, AltarEyes> eyes) {
         this.model = model;
         this.texture = texture;
         this.textureOuter = textureOuter;
-        this.eyeCount = eyeCount;
+        this.eyes = eyes;
     }
 
     @Override
@@ -59,17 +62,17 @@ public final class EldritchCapRenderer<T extends BlockEntity> implements BlockEn
         EldritchObeliskRenderer.renderCap(model, poseStack, buffers, type, light);
         poseStack.popPose();
 
-        int eyes = clampEyeCount(eyeCount.applyAsInt(cap));
-        if (eyes <= 0) {
+        List<Direction> sides = eyes.apply(cap).sides();
+        if (sides.isEmpty()) {
             return;
         }
         if (eyeStack.isEmpty()) {
             eyeStack = new ItemStack(TTItems.ELDRITCH_EYE.get());
         }
-        for (int a = 0; a < eyes; a++) {
+        for (Direction side : sides) {
             poseStack.pushPose();
             poseStack.translate(0.5F, 0.0F, 0.5F);
-            poseStack.mulPose(Axis.YP.rotationDegrees(a * 90.0F));
+            poseStack.mulPose(Axis.YN.rotationDegrees(side.toYRot() + SIDE_YAW_OFFSET));
             poseStack.translate(EYE_OFFSET, EYE_HEIGHT, 0.0F);
             poseStack.mulPose(Axis.YP.rotationDegrees(90.0F));
             poseStack.mulPose(Axis.XN.rotationDegrees(EYE_TILT));
@@ -79,9 +82,5 @@ public final class EldritchCapRenderer<T extends BlockEntity> implements BlockEn
             ItemRenderHelper.render(eyeStack, ItemDisplayContext.FIXED, poseStack, buffers, light, overlay, 0);
             poseStack.popPose();
         }
-    }
-
-    static int clampEyeCount(int eyes) {
-        return Math.min(MAX_EYES, eyes);
     }
 }

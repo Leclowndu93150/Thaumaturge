@@ -81,7 +81,6 @@ public final class SealWorldRenderer {
 
     @SubscribeEvent
     public static void onRender(RenderLevelStageEvent event) {
-        // Water writes depth during the translucent terrain pass, so draw seals before it.
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_BLOCK_ENTITIES || IrisCompat.isShadowPass()) {
             return;
         }
@@ -97,7 +96,6 @@ public final class SealWorldRenderer {
         if (ClientSealHolder.all().isEmpty()) {
             return;
         }
-        // Iris defers chest batches past this stage; establish their depth before drawing seals.
         mc.renderBuffers().bufferSource().endBatch();
         PoseStack poseStack = event.getPoseStack();
         Vec3 cam = mc.gameRenderer.getMainCamera().getPosition();

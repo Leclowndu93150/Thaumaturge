@@ -100,7 +100,6 @@ public final class BoltInstance implements IFXInstance {
         path.add(target);
         path.add(extrapolateEnd(path.get(path.size() - 2), target));
         if (wandTip != null) {
-            // TubeMesh uses the first and last samples as tangents and draws between the interior samples.
             path.addFirst(extrapolateEnd(path.get(1), path.getFirst()));
         }
         return path;

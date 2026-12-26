@@ -182,6 +182,10 @@ public final class EntityAspectsProvider extends DataMapProvider {
         add(b, TTEntities.TAINTACLE.get(), list(TTAspects.VITIUM, 15, TTAspects.BESTIA, 10));
         add(b, TTEntities.TAINT_SPORE.get(), list(TTAspects.VITIUM, 2, TTAspects.AER, 2));
         add(b, TTEntities.TAINT_SPORE_SWARMER.get(), list(TTAspects.VITIUM, 2, TTAspects.AER, 2));
+        add(
+                b,
+                TTEntities.ELDRITCH_HIEROPHANT.get(),
+                list(TTAspects.ALIENIS, 40, TTAspects.PRAECANTATIO, 30, TTAspects.MORTUUS, 20));
         add(b, TTEntities.TAINT_SEED.get(), list(TTAspects.VITIUM, 20, TTAspects.AURAM, 10, TTAspects.HERBA, 5));
         add(b, TTEntities.TAINT_SEED_PRIME.get(), list(TTAspects.VITIUM, 25, TTAspects.AURAM, 15, TTAspects.HERBA, 5));
         add(b, TTEntities.TAINTACLE_SMALL.get(), list(TTAspects.VITIUM, 5, TTAspects.BESTIA, 5));

@@ -2,7 +2,6 @@ package com.leclowndu93150.thaumaturge.client.entity;
 
 import net.minecraft.util.Mth;
 
-/** Computes the opening, pulse, and damage response for cultist portal visuals. */
 final class PortalAppearance {
     private static final float OPENING_TICKS = 50.0F;
     private static final float VANILLA_HURT_TICKS = 10.0F;

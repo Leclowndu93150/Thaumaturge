@@ -5,8 +5,10 @@ import static org.mockito.Mockito.*;
 
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeServerConfig;
 import com.leclowndu93150.thaumaturge.content.eldritch.OuterLands;
+import com.leclowndu93150.thaumaturge.content.eldritch.altar.BlockEntityEldritchAltar;
 import com.leclowndu93150.thaumaturge.content.misc.TTActionBar;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
+import java.lang.reflect.Method;
 import java.util.Optional;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -25,6 +27,24 @@ class LabyrinthDisabledTest {
             assertFalse(LabyrinthTransit.touch(level, player, Optional.empty(), false));
             messages.verify(() -> TTActionBar.sendPurple(player, "gui.thaumaturge.labyrinth.disabled"));
         }
+    }
+
+    @Test
+    void disabledAltarRefusesTheRitualBeforeConsumingAnything() throws Exception {
+        ServerLevel level = mock(ServerLevel.class);
+        ServerPlayer player = mock(ServerPlayer.class);
+        BlockEntityEldritchAltar altar = mock(BlockEntityEldritchAltar.class);
+        Method start = Class.forName("com.leclowndu93150.thaumaturge.content.eldritch.altar.AltarRituals")
+                .getDeclaredMethod(
+                        "start", ServerLevel.class, BlockEntityEldritchAltar.class, ServerPlayer.class, boolean.class);
+        start.setAccessible(true);
+        try (var messages = mockStatic(TTActionBar.class)) {
+            start.invoke(null, level, altar, player, false);
+            messages.verify(() -> TTActionBar.sendPurple(player, "gui.thaumaturge.labyrinth.disabled"));
+        }
+        verify(altar, never()).getEyes();
+        verify(altar, never()).link();
+        verifyNoInteractions(level, player);
     }
 
     @Test

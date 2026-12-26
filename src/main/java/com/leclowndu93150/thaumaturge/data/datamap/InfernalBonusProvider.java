@@ -110,6 +110,25 @@ public final class InfernalBonusProvider extends DataMapProvider {
 
         add(
                 b,
+                TTItemTags.RAW_MATERIALS_LEAD,
+                InfernalBonus.builder(items, TTItemTags.NUGGETS_LEAD)
+                        .chance(0.33F)
+                        .build());
+        add(
+                b,
+                TTItemTags.RAW_MATERIALS_SILVER,
+                InfernalBonus.builder(items, TTItemTags.NUGGETS_SILVER)
+                        .chance(0.33F)
+                        .build());
+        add(
+                b,
+                TTItemTags.RAW_MATERIALS_TIN,
+                InfernalBonus.builder(items, TTItemTags.NUGGETS_TIN)
+                        .chance(0.33F)
+                        .build());
+
+        add(
+                b,
                 Items.BEEF,
                 InfernalBonus.builder(TTItems.CHUNK_BEEF).chance(0.33F).build());
         add(

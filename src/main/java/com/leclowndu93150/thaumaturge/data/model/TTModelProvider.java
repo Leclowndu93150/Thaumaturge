@@ -87,6 +87,8 @@ import net.minecraft.world.level.block.state.properties.StairsShape;
 import net.minecraft.world.level.block.state.properties.WallSide;
 
 public final class TTModelProvider implements DataProvider {
+    private static final ResourceLocation NITOR_HAND = TTIds.rl("item/nitor_hand");
+    private static final float NITOR_HAND_LIFT = 4.0F;
     private static final ResourceLocation DEEPSLATE_TEXTURE = ResourceLocation.withDefaultNamespace("block/deepslate");
     private static final ResourceLocation BLOCK_PARENT = ResourceLocation.withDefaultNamespace("block/block");
     private static final int FULL_CUBE = 16;
@@ -396,6 +398,7 @@ public final class TTModelProvider implements DataProvider {
                 TTIds.rl("item/nitor"),
                 TextureMapping.layered(TTIds.rl("block/nitor"), TTIds.rl("block/nitor_core")),
                 modelOutput);
+        modelOutput.accept(NITOR_HAND, TTModelProvider::nitorHandModel);
         for (DyeColor dye : DyeColor.values()) {
             registerNitor(dye);
         }
@@ -409,7 +412,7 @@ public final class TTModelProvider implements DataProvider {
 
         blockModels.createTrivialCube(TTBlocks.ALCHEMICAL_CONSTRUCT.get());
         blockModels.createTrivialCube(TTBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get());
-        registerInvisibleBlock(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE.get());
+        registerUnseenBlock(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE.get(), blockTexture("al_furnace_side"));
 
         blockModels.createTrivialCube(TTBlocks.METAL_BRASS_BLOCK.get());
         blockModels.createTrivialCube(TTBlocks.METAL_THAUMIUM_BLOCK.get());
@@ -452,7 +455,7 @@ public final class TTModelProvider implements DataProvider {
         handheldItem(TTItems.ELEMENTAL_AXE.get());
         handheldItem(TTItems.ELEMENTAL_SHOVEL.get());
         handheldItem(TTItems.ELEMENTAL_HOE.get());
-        // Primal Crusher is a manually authored, solid extruded model in main/resources.
+        groundedHandheldItem(TTItems.PRIMAL_CRUSHER.get());
         flatItem(TTItems.THAUMOSTATIC_HARNESS.get());
         flatItem(TTItems.TRAVELLER_BOOTS.get());
         registerTrimmableArmor(TTItems.THAUMIUM_HELM.get(), ArmorItem.Type.HELMET);
@@ -527,7 +530,7 @@ public final class TTModelProvider implements DataProvider {
         modelOutput.accept(TTIds.rl("item/flux_scrubber"), () -> fluxScrubberModel(false));
     }
 
-    private static JsonObject fluxScrubberModel(boolean hideTip) {
+    private static JsonObject fluxScrubberModel(boolean onWall) {
         JsonObject model = new JsonObject();
         model.addProperty("parent", "minecraft:block/block");
         model.addProperty("loader", "thaumaturge:mesh");
@@ -535,18 +538,24 @@ public final class TTModelProvider implements DataProvider {
         model.addProperty("model", "thaumaturge:models/mesh/flux_scrubber.ttmesh");
 
         JsonObject textures = new JsonObject();
-        textures.addProperty("texture0", "thaumaturge:block/flux_scrubber");
+        textures.addProperty("legacy", "thaumaturge:block/flux_scrubber");
         textures.addProperty("particle", "thaumaturge:block/al_furnace_side");
         model.add("textures", textures);
         model.addProperty("render_type", "minecraft:cutout");
         model.addProperty("flip_v", true);
 
         JsonObject transform = new JsonObject();
-        transform.add("translation", floatTriple(0, 0, -0.5F));
-        transform.addProperty("origin", "corner");
+        if (onWall) {
+            transform.add("translation", floatTriple(0, 0, -0.5F));
+            transform.addProperty("origin", "corner");
+        } else {
+            transform.add("translation", floatTriple(0, -0.5F, 0));
+            transform.add("rotation", floatTriple(-90, 0, 0));
+            transform.addProperty("origin", "center");
+        }
         model.add("transform", transform);
 
-        if (hideTip) {
+        if (onWall) {
             JsonObject visibility = new JsonObject();
             visibility.addProperty("Tip", false);
             model.add("visibility", visibility);
@@ -828,6 +837,30 @@ public final class TTModelProvider implements DataProvider {
     private void handheldItem(Item item) {
         ModelTemplates.FLAT_HANDHELD_ITEM.create(
                 ModelLocationUtils.getModelLocation(item), TextureMapping.layer0(item), modelOutput);
+    }
+
+    private void groundedHandheldItem(Item item) {
+        JsonObject model = new JsonObject();
+        model.addProperty("parent", "minecraft:item/handheld");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("layer0", ModelLocationUtils.getModelLocation(item).toString());
+        model.add("textures", textures);
+        JsonObject ground = new JsonObject();
+        ground.add("rotation", jsonArray(90, 0, 0));
+        ground.add("translation", jsonArray(0, 2, 0));
+        ground.add("scale", jsonArray(0.5, 0.5, 0.5));
+        JsonObject display = new JsonObject();
+        display.add("ground", ground);
+        model.add("display", display);
+        modelOutput.accept(ModelLocationUtils.getModelLocation(item), () -> model);
+    }
+
+    private static JsonArray jsonArray(double... values) {
+        JsonArray array = new JsonArray();
+        for (double value : values) {
+            array.add(value);
+        }
+        return array;
     }
 
     private record ItemOverride(ResourceLocation predicate, float threshold, ResourceLocation model) {}
@@ -1234,7 +1267,7 @@ public final class TTModelProvider implements DataProvider {
     }
 
     private void registerDeconstructionTable() {
-        registerInvisibleBlock(TTBlocks.DECONSTRUCTION_TABLE.get());
+        registerUnseenBlock(TTBlocks.DECONSTRUCTION_TABLE.get(), blockTexture("table_wood_side"));
         delegateItem(TTBlocks.DECONSTRUCTION_TABLE.get().asItem(), TTIds.rl("item/deconstruction_table_base"));
     }
 
@@ -1287,8 +1320,24 @@ public final class TTModelProvider implements DataProvider {
         return model;
     }
 
+    private void registerUnseenBlock(Block block, ResourceLocation particles) {
+        simpleBlock(block, ModelTemplates.PARTICLE_ONLY.create(block, TextureMapping.particle(particles), modelOutput));
+    }
+
     private void registerInvisibleBlock(Block block) {
         simpleBlock(block, TTIds.rl("block/empty"));
+    }
+
+    private static JsonObject nitorHandModel() {
+        JsonObject hand = new JsonObject();
+        hand.add("translation", floatTriple(0.0F, NITOR_HAND_LIFT, 0.0F));
+        JsonObject display = new JsonObject();
+        display.add("firstperson_righthand", hand);
+        display.add("firstperson_lefthand", hand);
+        JsonObject model = new JsonObject();
+        model.addProperty("parent", "minecraft:builtin/entity");
+        model.add("display", display);
+        return model;
     }
 
     private void registerNitor(DyeColor dye) {
@@ -1302,7 +1351,7 @@ public final class TTModelProvider implements DataProvider {
                     flat.addProperty("parent", TTIds.rl("item/nitor").toString());
                     model.add("base", flat);
                     JsonObject inHand = new JsonObject();
-                    inHand.addProperty("parent", "minecraft:builtin/entity");
+                    inHand.addProperty("parent", NITOR_HAND.toString());
                     JsonObject perspectives = new JsonObject();
                     perspectives.add("firstperson_lefthand", inHand);
                     perspectives.add("firstperson_righthand", inHand);
@@ -1388,7 +1437,6 @@ public final class TTModelProvider implements DataProvider {
 
         ResourceLocation inlayDot = TTIds.rl("block/inlay_dot");
         ResourceLocation inlaySide = TTIds.rl("block/inlay_side");
-        // Separate perpendicular arms slightly in height so their translucent quads do not z-fight.
         ResourceLocation inlaySideOffset = TTIds.rl("block/inlay_side_offset");
         MultiPartGenerator inlayGenerator = MultiPartGenerator.multiPart(TTBlocks.INLAY.get())
                 .with(v(inlayDot))
@@ -1433,23 +1481,29 @@ public final class TTModelProvider implements DataProvider {
                                 Variant.merge(v(enabled ? levitatorOn : levitatorOff), facingRotation(facing)))));
         delegateItem(TTItems.LEVITATOR.get(), levitatorOff);
 
-        registerInvisibleBlock(TTBlocks.GOLEM_BUILDER.get());
+        registerUnseenBlock(TTBlocks.GOLEM_BUILDER.get(), ResourceLocation.withDefaultNamespace("block/piston_side"));
         delegateItem(TTItems.GOLEM_BUILDER.get(), TTIds.rl("item/golem_builder_base"));
-        registerInvisibleBlock(TTBlocks.PLACEHOLDER_IRON_BARS.get());
-        registerInvisibleBlock(TTBlocks.PLACEHOLDER_CAULDRON.get());
-        registerInvisibleBlock(TTBlocks.PLACEHOLDER_ANVIL.get());
-        registerInvisibleBlock(TTBlocks.PLACEHOLDER_TABLE.get());
-        registerInvisibleBlock(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_ALEMBIC_PLACEHOLDER.get());
-        registerInvisibleBlock(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_CONSTRUCT_PLACEHOLDER.get());
-        registerInvisibleBlock(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_ADVANCED_CONSTRUCT_PLACEHOLDER.get());
-        registerInvisibleBlock(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_NOZZLE.get());
+        registerUnseenBlock(
+                TTBlocks.PLACEHOLDER_IRON_BARS.get(), ResourceLocation.withDefaultNamespace("block/iron_bars"));
+        registerUnseenBlock(
+                TTBlocks.PLACEHOLDER_CAULDRON.get(), ResourceLocation.withDefaultNamespace("block/cauldron_side"));
+        registerUnseenBlock(TTBlocks.PLACEHOLDER_ANVIL.get(), ResourceLocation.withDefaultNamespace("block/anvil"));
+        registerUnseenBlock(TTBlocks.PLACEHOLDER_TABLE.get(), blockTexture("table_stone_side"));
+        registerUnseenBlock(
+                TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_ALEMBIC_PLACEHOLDER.get(), blockTexture("metal_alchemical"));
+        registerUnseenBlock(
+                TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_CONSTRUCT_PLACEHOLDER.get(), blockTexture("alchemical_construct"));
+        registerUnseenBlock(
+                TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_ADVANCED_CONSTRUCT_PLACEHOLDER.get(),
+                blockTexture("advanced_alchemical_construct"));
+        registerUnseenBlock(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_NOZZLE.get(), blockTexture("al_furnace_side"));
     }
 
     private void registerConstructs() {
         flatItem(TTItems.TURRET_BASIC.get());
         flatItem(TTItems.TURRET_ADVANCED.get());
         flatItem(TTItems.ARCANE_BORE.get());
-        registerInvisibleBlock(TTBlocks.ARCANE_BORE.get());
+        registerUnseenBlock(TTBlocks.ARCANE_BORE.get(), blockTexture("plank_greatwood"));
         flatItem(TTItems.GRAPPLE_GUN_TIP.get());
         flatItem(TTItems.GRAPPLE_GUN_SPOOL.get());
         flatItem(TTItems.ELDRITCH_EYE.get());
@@ -1576,7 +1630,7 @@ public final class TTModelProvider implements DataProvider {
         blockStateOutput.accept(MultiVariantGenerator.multiVariant(TTBlocks.THAUMATORIUM.get(), v(thaumatoriumModel))
                 .with(thaumatoriumFacing));
         delegateItem(TTItems.THAUMATORIUM.get(), thaumatoriumModel);
-        registerInvisibleBlock(TTBlocks.THAUMATORIUM_TOP.get());
+        registerUnseenBlock(TTBlocks.THAUMATORIUM_TOP.get(), blockTexture("alchemical_construct"));
         blockStateOutput.accept(MultiVariantGenerator.multiVariant(TTBlocks.BRAIN_BOX.get(), vName("brain_box"))
                 .with(PropertyDispatch.property(BlockStateProperties.FACING)
                         .select(Direction.DOWN, Variant.variant())
@@ -1619,7 +1673,7 @@ public final class TTModelProvider implements DataProvider {
                                         "spinner",
                                         Map.of("parent", "thaumaturge:block/centrifuge_spinner")))));
 
-        registerInvisibleBlock(TTBlocks.HUNGRY_CHEST.get());
+        registerUnseenBlock(TTBlocks.HUNGRY_CHEST.get(), blockTexture("plank_greatwood"));
         delegateItem(TTItems.HUNGRY_CHEST.get(), TTIds.rl("item/special_block_item_base"));
     }
 

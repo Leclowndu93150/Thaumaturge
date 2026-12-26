@@ -22,7 +22,6 @@ public abstract class AbstractTTArmorModel extends HumanoidModel<LivingEntity> {
             float ageInTicks,
             float netHeadYaw,
             float headPitch) {
-        // Preserve the wearer's pose while resetting the armor's animated parts.
         root.getAllParts()
                 .filter(part -> part != root
                         && part != head

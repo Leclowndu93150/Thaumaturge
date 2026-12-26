@@ -13,6 +13,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobSpawnType;
 
 final class RiftEvents {
     private static final double WISP_SPREAD = 5.0;
@@ -82,7 +83,9 @@ final class RiftEvents {
         if (random.nextInt(WISP_VITIUM_ODDS) == 0) {
             wisp.setAspect(TTAspects.VITIUM.location());
         }
-        if (!level.noCollision(wisp)) {
+        if (!level.noCollision(wisp)
+                || !WispEntity.checkWispSpawnRules(
+                        TTEntities.WISP.get(), level, MobSpawnType.EVENT, wisp.blockPosition(), level.getRandom())) {
             wisp.discard();
             return false;
         }

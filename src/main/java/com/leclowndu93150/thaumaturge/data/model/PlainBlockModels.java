@@ -236,7 +236,9 @@ final class PlainBlockModels {
                         "west",
                         TTIds.rl("block/smelter_thaumium_side"),
                         "particle",
-                        TTIds.rl("block/smelter_thaumium_side")));
+                        TTIds.rl("block/smelter_thaumium_side"),
+                        "down",
+                        TTIds.rl("block/metal_thaumium")));
         model(
                 output,
                 "smelter_thaumium_on",
@@ -256,7 +258,9 @@ final class PlainBlockModels {
                         "west",
                         TTIds.rl("block/smelter_void_side"),
                         "particle",
-                        TTIds.rl("block/smelter_void_side")));
+                        TTIds.rl("block/smelter_void_side"),
+                        "down",
+                        TTIds.rl("block/metal_void")));
         model(
                 output,
                 "smelter_void_on",

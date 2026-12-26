@@ -239,7 +239,6 @@ public final class ScanningManager {
                 .clipWithInteractionOverride(
                         eye, end, pos, state.getShape(player.level(), pos, CollisionContext.of(player)), state);
         if (hit == null) {
-            // Position-only API targets can be outside the player's current view or have no outline.
             Vec3 center = Vec3.atCenterOf(pos);
             Direction face = Direction.getNearest(eye.x - center.x, eye.y - center.y, eye.z - center.z);
             hit = new BlockHitResult(center, face, pos, false);

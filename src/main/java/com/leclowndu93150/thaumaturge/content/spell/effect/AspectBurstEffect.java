@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.spell.effect;
 
+import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.spell.affinity.AspectAffinity;
 import com.leclowndu93150.thaumaturge.api.spell.behavior.AbstractEffectBehavior;
 import com.leclowndu93150.thaumaturge.api.spell.behavior.SpellBehaviorType;
@@ -14,6 +15,8 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.BlockHitResult;
@@ -46,6 +49,11 @@ public final class AspectBurstEffect extends AbstractEffectBehavior {
 
     public float falloff() {
         return falloff;
+    }
+
+    @Override
+    public boolean reachesSoftBlocks(HolderLookup.Provider registries, Optional<ResourceKey<IAspect>> aspect) {
+        return AffinityRunner.reachesSoftBlocks(registries, aspect);
     }
 
     @Override

@@ -36,12 +36,14 @@ import net.minecraft.world.level.storage.loot.predicates.InvertedLootItemConditi
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemKilledByPlayerCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceWithEnchantedBonusCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
 public final class TTEntityLootSubProvider extends EntityLootSubProvider {
     private static final double GIANT_TAINTACLE_KIN_RADIUS = 48.0;
+    private static final float PRIME_SEED_EXTRA_CRYSTAL_CHANCE = 0.5F;
     private static final float CONSTRUCT_RARE_CHANCE = 0.2F;
     private static final float CONSTRUCT_COMMON_CHANCE = 0.5F;
     private static final float CONSTRUCT_LOOTING_BONUS = 0.15F;
@@ -102,7 +104,7 @@ public final class TTEntityLootSubProvider extends EntityLootSubProvider {
                                 OCCULT_TEMPLATE_CHANCE,
                                 OCCULT_TEMPLATE_LOOTING_BONUS)));
         add(TTEntities.MIND_SPIDER.get(), LootTable.lootTable());
-        add(TTEntities.FIRE_BAT.get(), LootTable.lootTable());
+        add(TTEntities.FIRE_BAT.get(), LootTable.lootTable().withPool(commonDropPool(Items.GUNPOWDER)));
         add(
                 TTEntities.GIANT_BRAINY_ZOMBIE.get(),
                 LootTable.lootTable()
@@ -184,6 +186,15 @@ public final class TTEntityLootSubProvider extends EntityLootSubProvider {
                         .withPool(constructPool(TTItems.MECHANISM_SIMPLE.get(), CONSTRUCT_COMMON_CHANCE))
                         .withPool(constructPool(TTItems.PLATE_BRASS.get(), CONSTRUCT_COMMON_CHANCE))
                         .withPool(constructPool(TTBlocks.PLANK_GREATWOOD.get(), CONSTRUCT_COMMON_CHANCE)));
+        add(TTEntities.TAINT_SEED.get(), LootTable.lootTable().withPool(vitiumCrystalPool()));
+        add(
+                TTEntities.TAINT_SEED_PRIME.get(),
+                LootTable.lootTable()
+                        .withPool(vitiumCrystalPool())
+                        .withPool(vitiumCrystalPool()
+                                .when(LootItemRandomChanceCondition.randomChance(PRIME_SEED_EXTRA_CRYSTAL_CHANCE)))
+                        .withPool(vitiumCrystalPool()
+                                .when(LootItemRandomChanceCondition.randomChance(PRIME_SEED_EXTRA_CRYSTAL_CHANCE))));
         add(
                 TTEntities.THAUMIC_SLIME.get(),
                 LootTable.lootTable()
@@ -215,6 +226,10 @@ public final class TTEntityLootSubProvider extends EntityLootSubProvider {
         return singlePool(item)
                 .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(
                         this.registries, chance, CONSTRUCT_LOOTING_BONUS));
+    }
+
+    private LootPool.Builder vitiumCrystalPool() {
+        return LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(vitiumCrystal());
     }
 
     private LootItem.Builder<?> vitiumCrystal() {
@@ -252,18 +267,17 @@ public final class TTEntityLootSubProvider extends EntityLootSubProvider {
     }
 
     private LootPool.Builder goldNuggetPool() {
-        return LootPool.lootPool()
-                .setRolls(ConstantValue.exactly(1))
-                .add(LootItem.lootTableItem(Items.GOLD_NUGGET)
-                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
-                        .apply(EnchantedCountIncreaseFunction.lootingMultiplier(
-                                this.registries, UniformGenerator.between(0.0F, 1.0F))));
+        return commonDropPool(Items.GOLD_NUGGET);
     }
 
     private LootPool.Builder fleshPool() {
+        return commonDropPool(Items.ROTTEN_FLESH);
+    }
+
+    private LootPool.Builder commonDropPool(ItemLike item) {
         return LootPool.lootPool()
                 .setRolls(ConstantValue.exactly(1))
-                .add(LootItem.lootTableItem(Items.ROTTEN_FLESH)
+                .add(LootItem.lootTableItem(item)
                         .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
                         .apply(EnchantedCountIncreaseFunction.lootingMultiplier(
                                 this.registries, UniformGenerator.between(0.0F, 1.0F))));

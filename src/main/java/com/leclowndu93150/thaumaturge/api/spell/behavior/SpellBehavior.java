@@ -1,10 +1,14 @@
 package com.leclowndu93150.thaumaturge.api.spell.behavior;
 
+import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.spell.cast.CastContext;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellTarget;
 import com.leclowndu93150.thaumaturge.api.spell.part.SpellPartKind;
 import java.util.List;
+import java.util.Optional;
 import java.util.function.ToIntFunction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.resources.ResourceKey;
 
 /**
  * What a node does. Behaviours are configured once from JSON and shared by every spell using the
@@ -68,5 +72,41 @@ public interface SpellBehavior {
      */
     default int repeats(ToIntFunction<String> settings) {
         return 0;
+    }
+
+    /**
+     * Whether the node multiplies the targets it passes on by turning their directions, like a fan
+     * or a scatter. A spell holds at most one kind of spreading part, and the part has to lead to a
+     * delivery that is {@link #aimed()}.
+     *
+     * @return true for spreading parts, false by default
+     * @since 1.2.0
+     */
+    default boolean spreads() {
+        return false;
+    }
+
+    /**
+     * Whether a delivery follows the direction of the targets handed to it. Only read for parts of
+     * kind {@link SpellPartKind#DELIVERY}.
+     *
+     * @return false for deliveries that ignore direction, true by default
+     * @since 1.2.0
+     */
+    default boolean aimed() {
+        return true;
+    }
+
+    /**
+     * Whether the part acts on blocks without collision, such as plants and torches. A ray that
+     * leads to such a part stops at those blocks, every other ray passes through them.
+     *
+     * @param registries the registry lookup
+     * @param aspect     the aspect the node works with, empty when it has none
+     * @return true for parts that need to reach such blocks, false by default
+     * @since 1.2.0
+     */
+    default boolean reachesSoftBlocks(HolderLookup.Provider registries, Optional<ResourceKey<IAspect>> aspect) {
+        return false;
     }
 }

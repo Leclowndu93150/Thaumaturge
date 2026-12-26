@@ -262,7 +262,6 @@ public final class CasterHudOverlay implements LayeredDraw.Layer {
                             mc.font, AMOUNT_FORMAT.format(primalCost), COST_TEXT_X, AMOUNT_TEXT_Y, WHITE, true);
                     graphics.pose().popPose();
                 }
-                // Font render types disable blending when their batch ends. Restore it for the next glass spoke.
                 graphics.flush();
                 RenderSystem.enableBlend();
                 RenderSystem.defaultBlendFunc();

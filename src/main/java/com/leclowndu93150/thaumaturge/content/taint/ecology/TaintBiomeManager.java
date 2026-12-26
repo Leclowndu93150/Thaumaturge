@@ -128,7 +128,6 @@ public final class TaintBiomeManager {
         }
         Holder<Biome> replacement =
                 level.registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(biomeKey);
-        // Biome changes apply to an entire x/z column, so Bloom protection spans that column's full height.
         boolean canReplace = false;
         for (int y = 0; y < snapshot.quartHeight(); y++) {
             int quartY = snapshot.minQuartY() + y;

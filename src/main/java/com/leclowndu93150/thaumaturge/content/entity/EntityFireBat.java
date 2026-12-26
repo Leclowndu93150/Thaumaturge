@@ -76,6 +76,11 @@ public final class EntityFireBat extends Monster implements IBatAnimated, ISided
         return summonLife > 0;
     }
 
+    @Override
+    protected boolean shouldDropLoot() {
+        return !isSummoned() && super.shouldDropLoot();
+    }
+
     public static boolean checkFireBatSpawnRules(
             EntityType<EntityFireBat> type,
             ServerLevelAccessor level,

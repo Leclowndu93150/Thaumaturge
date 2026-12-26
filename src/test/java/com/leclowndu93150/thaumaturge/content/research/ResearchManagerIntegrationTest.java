@@ -140,6 +140,23 @@ final class ResearchManagerIntegrationTest {
     }
 
     @Test
+    void primalAspectsStillNeedTheirScan() {
+        ResourceLocation id = TTIds.rl("ignis");
+        ResourceLocation requirement = TTIds.rl("scanned/aspect/thaumaturge/ignis");
+        MappedRegistry<IAspect> aspects = new MappedRegistry<>(IAspect.REGISTRY_KEY, Lifecycle.stable());
+        IAspect primal = mock(IAspect.class);
+        when(primal.isPrimal()).thenReturn(true);
+        Holder.Reference<IAspect> aspect = Registry.registerForHolder(aspects, id, primal);
+        ServerPlayer player = mock(ServerPlayer.class);
+        when(player.registryAccess()).thenReturn(new RegistryAccess.ImmutableRegistryAccess(List.of(aspects)));
+        PlayerKnowledge knowledge = new PlayerKnowledge();
+        try (var pools = mockStatic(AspectPoolAccess.class)) {
+            pools.when(() -> AspectPoolAccess.isDiscovered(player, aspect)).thenReturn(true);
+            assertFalse(ResearchManager.requirementSatisfied(player, knowledge, requirement));
+        }
+    }
+
+    @Test
     void invalidStageIndicesAreRejectedWithoutReadingRequirements() {
         IResearchEntry entry = mock(IResearchEntry.class);
         IResearchStage stage = mock(IResearchStage.class);
@@ -187,9 +204,10 @@ final class ResearchManagerIntegrationTest {
         MappedRegistry<IResearchEntry> entries = new MappedRegistry<>(IResearchEntry.REGISTRY_KEY, Lifecycle.stable());
         Registry.register(entries, PARENT, parent);
         Registry.register(entries, CHILD, child);
+        MappedRegistry<IAspect> aspects = new MappedRegistry<>(IAspect.REGISTRY_KEY, Lifecycle.stable());
         ServerPlayer player = mock(ServerPlayer.class);
         when(player.getUUID()).thenReturn(new UUID(1L, 2L));
-        when(player.registryAccess()).thenReturn(new RegistryAccess.ImmutableRegistryAccess(List.of(entries)));
+        when(player.registryAccess()).thenReturn(new RegistryAccess.ImmutableRegistryAccess(List.of(entries, aspects)));
         when(player.getData(TTAttachments.KNOWLEDGE)).thenReturn(knowledge);
         return player;
     }

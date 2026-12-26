@@ -42,7 +42,6 @@ public final class ThaumometerItem extends Item {
         super(properties);
     }
 
-    // Runs before the block's own use handler so scanning a container doesn't open its screen instead.
     @Override
     public InteractionResult useOn(UseOnContext context) {
         Player player = context.getPlayer();

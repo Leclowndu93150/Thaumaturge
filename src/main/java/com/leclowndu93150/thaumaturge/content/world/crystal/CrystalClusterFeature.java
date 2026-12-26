@@ -26,6 +26,7 @@ public final class CrystalClusterFeature extends Feature<CrystalClusterConfig> {
     private static final int MIN_SIZE = 1;
     private static final int MAX_EXTRA_SIZE = 3;
     private static final int PLACE_FLAGS = 19;
+    private static final int FULL_COLUMN = 256;
     private static final Direction[] DIRECTIONS = Direction.values();
 
     public CrystalClusterFeature(Codec<CrystalClusterConfig> codec) {
@@ -42,7 +43,8 @@ public final class CrystalClusterFeature extends Feature<CrystalClusterConfig> {
         boolean any = false;
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         BlockPos.MutableBlockPos neighborPos = new BlockPos.MutableBlockPos();
-        for (int attempt = 0; attempt < config.attempts(); attempt++) {
+        int columns = config.atOrigin() ? 1 : columnsAt(level, origin);
+        for (int attempt = 0; attempt < config.attempts() * columns; attempt++) {
             BlockPos center = origin;
             if (!config.atOrigin()) {
                 int x = origin.getX() + 8 + Mth.nextInt(random, -6, 6);
@@ -84,19 +86,21 @@ public final class CrystalClusterFeature extends Feature<CrystalClusterConfig> {
                     }
                 }
             }
-            if (placedTotal > config.maxTotal()) {
+            if (placedTotal > config.maxTotal() * columns) {
                 break;
             }
         }
         return any;
     }
 
+    private static int columnsAt(WorldGenLevel level, BlockPos origin) {
+        int surface = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, origin.getX() + 8, origin.getZ() + 8);
+        return Math.max(1, (surface - level.getMinBuildHeight()) / FULL_COLUMN);
+    }
+
     private static CrystalClusterConfig.@Nullable Entry biomeEntry(
             WorldGenLevel level, BlockPos pos, RandomSource random, List<CrystalClusterConfig.Entry> entries) {
         Holder<Biome> biome = level.getBiome(pos);
-        // Tainted Lands count as MAGICAL + WASTELAND. One of those biome types had
-        // no fixed aspect and the other supplied Perditio, so biome influence only selected
-        // Perditio about half the time rather than making every influenced cluster Perditio.
         if (biome.is(TTBiomes.TAINTED_LANDS) && random.nextBoolean()) {
             return null;
         }

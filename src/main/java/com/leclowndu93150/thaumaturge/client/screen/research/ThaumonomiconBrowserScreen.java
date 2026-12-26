@@ -44,6 +44,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -639,10 +640,6 @@ public final class ThaumonomiconBrowserScreen extends AbstractTTScreen {
                         NEBULA_OVERLAY_SIZE));
     }
 
-    /**
-     * The renderer uses a fixed 256-unit texture space even though the nebula image itself is 1024px,
-     * so the full nebula is never enlarged past its native detail level.
-     */
     private static void blitLegacyBackground(
             GuiGraphics graphics,
             ResourceLocation texture,
@@ -1241,7 +1238,6 @@ public final class ThaumonomiconBrowserScreen extends AbstractTTScreen {
         return null;
     }
 
-    private static final float BUTTON_CLACK_VOLUME = 0.4F;
     private static final float PAGE_OPEN_VOLUME = 0.66F;
 
     private boolean categoryScrollVisible() {
@@ -1253,16 +1249,14 @@ public final class ThaumonomiconBrowserScreen extends AbstractTTScreen {
         if (target < 0 || target > catScrollMax) {
             return;
         }
-        playButtonClack();
+        playButtonClick();
         catScrollPos = target;
         updateResearch();
     }
 
-    private void playButtonClack() {
+    private void playButtonClick() {
         if (minecraft != null && minecraft.player != null) {
-            minecraft
-                    .getSoundManager()
-                    .play(SimpleSoundInstance.forUI(TTSounds.CLACK.get(), 1.0F, BUTTON_CLACK_VOLUME));
+            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
         }
     }
 
@@ -1280,7 +1274,7 @@ public final class ThaumonomiconBrowserScreen extends AbstractTTScreen {
         if (minecraft == null || minecraft.player == null) return super.mouseClicked(mouseX, mouseY, button);
         PlayerResearch knowledge = PlayerResearchAccess.of(minecraft.player);
         if (hitSearchButton(mx, my)) {
-            playButtonClack();
+            playButtonClick();
             toggleSearch();
             return true;
         }
@@ -1294,7 +1288,7 @@ public final class ThaumonomiconBrowserScreen extends AbstractTTScreen {
         }
         Holder.Reference<IResearchCategory> tabHit = hitCategoryButton(mx, my);
         if (tabHit != null && !tabHit.equals(activeCategory)) {
-            playButtonClack();
+            playButtonClick();
             searching = false;
             if (searchField != null) {
                 searchField.setVisible(false);

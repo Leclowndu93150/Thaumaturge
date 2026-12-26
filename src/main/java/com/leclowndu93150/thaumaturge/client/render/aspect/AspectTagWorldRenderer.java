@@ -149,7 +149,6 @@ public final class AspectTagWorldRenderer {
         double offsetX = tagScale * 2.0F * stepX;
         double offsetZ = tagScale * 2.0F * stepZ;
         if (centerHorizontally && (stepX != 0 || stepZ != 0)) {
-            // Anchor the readout to the adjacent block instead of following the camera around the reservoir.
             offsetX = SIDE_READOUT_DISTANCE * stepX;
             offsetZ = SIDE_READOUT_DISTANCE * stepZ;
         }

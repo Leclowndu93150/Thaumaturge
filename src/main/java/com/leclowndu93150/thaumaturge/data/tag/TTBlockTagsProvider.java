@@ -225,6 +225,11 @@ public final class TTBlockTagsProvider extends BlockTagsProvider {
                 .add(TTBlocks.CRUCIBLE.get())
                 .add(TTBlocks.THAUMATORIUM.get())
                 .add(TTBlocks.THAUMATORIUM_TOP.get())
+                .add(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE.get())
+                .add(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_ALEMBIC_PLACEHOLDER.get())
+                .add(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_CONSTRUCT_PLACEHOLDER.get())
+                .add(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_ADVANCED_CONSTRUCT_PLACEHOLDER.get())
+                .add(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_NOZZLE.get())
                 .add(TTBlocks.GOLEM_BUILDER.get())
                 .add(TTBlocks.PLACEHOLDER_IRON_BARS.get())
                 .add(TTBlocks.PLACEHOLDER_CAULDRON.get())
@@ -275,6 +280,15 @@ public final class TTBlockTagsProvider extends BlockTagsProvider {
 
         tag(BlockTags.WOODEN_STAIRS).add(TTBlocks.STAIRS_GREATWOOD.get()).add(TTBlocks.STAIRS_SILVERWOOD.get());
 
+        tag(BlockTags.FLOWER_POTS)
+                .add(TTBlocks.POTTED_SAPLING_GREATWOOD.get())
+                .add(TTBlocks.POTTED_SAPLING_SILVERWOOD.get())
+                .add(TTBlocks.POTTED_SHIMMERLEAF.get())
+                .add(TTBlocks.POTTED_CINDERPEARL.get())
+                .add(TTBlocks.POTTED_VISHROOM.get())
+                .add(TTBlocks.POTTED_ETHEREAL_BLOOM.get());
+        tag(BlockTags.DOORS).add(TTBlocks.ARCANE_DOOR.get());
+        tag(BlockTags.PRESSURE_PLATES).add(TTBlocks.ARCANE_PRESSURE_PLATE.get());
         tag(BlockTags.WOODEN_DOORS).add(TTBlocks.DOOR_GREATWOOD.get()).add(TTBlocks.DOOR_SILVERWOOD.get());
         tag(BlockTags.WOODEN_TRAPDOORS).add(TTBlocks.TRAPDOOR_GREATWOOD.get()).add(TTBlocks.TRAPDOOR_SILVERWOOD.get());
         tag(BlockTags.WOODEN_FENCES).add(TTBlocks.FENCE_GREATWOOD.get()).add(TTBlocks.FENCE_SILVERWOOD.get());
@@ -611,5 +625,9 @@ public final class TTBlockTagsProvider extends BlockTagsProvider {
         tag(Tags.Blocks.STRIPPED_WOODS)
                 .add(TTBlocks.STRIPPED_WOOD_GREATWOOD.get())
                 .add(TTBlocks.STRIPPED_WOOD_SILVERWOOD.get());
+
+        tag(Tags.Blocks.CHESTS).add(TTBlocks.HUNGRY_CHEST.get());
+        tag(Tags.Blocks.CHESTS_WOODEN).add(TTBlocks.HUNGRY_CHEST.get());
+        tag(BlockTags.GUARDED_BY_PIGLINS).add(TTBlocks.HUNGRY_CHEST.get());
     }
 }

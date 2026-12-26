@@ -100,6 +100,7 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("gui.thaumaturge.thaumonomicon.search", "Search");
         add("treePack.thaumaturge.name", "Thaumaturge");
         add("pack.thaumaturge.dynamic_trees", "Thaumaturge Dynamic Trees");
+        add("pack.thaumaturge.christmas", "Thaumaturge Christmas");
         add("gui.thaumaturge.thaumonomicon.search_more", "...too many results found. Refine your search");
         add("gui.thaumaturge.research_table.no_ink.0", "You have run out of ink!");
         add("gui.thaumaturge.research_table.no_ink.1", "Refill your scribing tools.");
@@ -1842,8 +1843,8 @@ public final class TTEnglishProvider extends LanguageProvider {
         addJadeMode("focal_manipulators", "Focal Manipulators");
         addJadeMode("mirrors", "Magic Mirrors");
         addJadeMode("essentia_mirrors", "Essentia Mirrors");
-        add("config.jade.thaumaturge", "Thaumcraft");
-        add("config.jade.plugin_thaumaturge.display", "Thaumcraft Overlay Information");
+        add("config.jade.thaumaturge", "Thaumaturge");
+        add("config.jade.plugin_thaumaturge.display", "Thaumaturge Overlay Information");
         add("jade.thaumaturge.essentia.none", "Essentia: None");
         add("jade.thaumaturge.essentia.empty_capacity", "Essentia: Empty (0 / %s)");
         add("jade.thaumaturge.essentia.amount", "Essentia stored: %s / %s");

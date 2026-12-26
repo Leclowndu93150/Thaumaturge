@@ -908,7 +908,6 @@ public final class EntryDetailScreen extends AbstractTTScreen {
         int hx = x + FORBIDDEN_HOVER_OFFSET_X;
         int hy = y + FORBIDDEN_HOVER_OFFSET_Y;
         if (mouseInside(hx, hy, FORBIDDEN_HOVER_W, FORBIDDEN_HOVER_H, mouseX, mouseY)) {
-
             DeferredTooltip.set(
                     Component.translatable("gui.thaumaturge.thaumonomicon.warp_warning", label), mouseX, mouseY);
         }
@@ -2139,10 +2138,8 @@ public final class EntryDetailScreen extends AbstractTTScreen {
         return new ItemStack(req.items().get(index), Math.max(1, req.amount()), req.components());
     }
 
-    /** Returns the topmost item target for recipe-viewer integrations. */
     public @Nullable ItemHit itemUnderMouse(double mouseX, double mouseY) {
         if (minecraft == null || minecraft.player == null || minecraft.level == null) return null;
-        // Bookmarks are drawn last; use the same positions and rotating stacks as the rendered frame.
         for (int i = renderedItemHits.size() - 1; i >= 0; i--) {
             ItemHit hit = renderedItemHits.get(i);
             if (hit.contains(mouseX, mouseY)) return hit;
@@ -2161,7 +2158,6 @@ public final class EntryDetailScreen extends AbstractTTScreen {
                 mouseY);
     }
 
-    /** Returns a visible, discovered aspect requirement for recipe-viewer integrations. */
     public @Nullable AspectHit aspectUnderMouse(double mouseX, double mouseY) {
         if (minecraft == null || minecraft.player == null || minecraft.level == null || insertOpen()) return null;
         for (int i = renderedAspectHits.size() - 1; i >= 0; i--) {

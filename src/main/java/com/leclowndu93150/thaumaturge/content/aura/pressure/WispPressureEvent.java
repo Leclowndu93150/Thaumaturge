@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 public final class WispPressureEvent extends AbstractFluxPressureEvent {
@@ -35,7 +36,9 @@ public final class WispPressureEvent extends AbstractFluxPressureEvent {
         if (level.getRandom().nextInt(VITIUM_CHANCE) == 0) {
             wisp.setAspect(TTAspects.VITIUM.location());
         }
-        if (!level.noCollision(wisp)) {
+        if (!level.noCollision(wisp)
+                || !WispEntity.checkWispSpawnRules(
+                        TTEntities.WISP.get(), level, MobSpawnType.EVENT, wisp.blockPosition(), level.getRandom())) {
             wisp.discard();
             return false;
         }

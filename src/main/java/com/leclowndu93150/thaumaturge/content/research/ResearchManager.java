@@ -19,6 +19,7 @@ import com.leclowndu93150.thaumaturge.api.research.ResearchEvent;
 import com.leclowndu93150.thaumaturge.api.research.ResearchRequirement;
 import com.leclowndu93150.thaumaturge.api.research.ResearchUnlockConditions;
 import com.leclowndu93150.thaumaturge.api.research.pool.AspectPoolAccess;
+import com.leclowndu93150.thaumaturge.api.research.scan.ScanKeys;
 import com.leclowndu93150.thaumaturge.api.warp.WarpHelper;
 import com.leclowndu93150.thaumaturge.api.warp.WarpType;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeCommonConfig;
@@ -266,18 +267,16 @@ public final class ResearchManager {
     }
 
     public static boolean requirementSatisfied(Player player, PlayerResearch knowledge, ResourceLocation required) {
-        if (knowledge.hasCompleted(required)) return true;
-        String prefix = "scanned/aspect/";
-        if (!required.getNamespace().equals(TTIds.MODID) || !required.getPath().startsWith(prefix)) return false;
-        String[] parts = required.getPath().substring(prefix.length()).split("/", 2);
-        if (parts.length != 2) return false;
-        ResourceLocation aspect = ResourceLocation.tryBuild(parts[0], parts[1]);
-        if (aspect == null) return false;
+        return knowledge.hasCompleted(required) || isDiscoveredCompoundScan(player, required);
+    }
+
+    private static boolean isDiscoveredCompoundScan(Player player, ResourceLocation scanKey) {
         return player.registryAccess()
                 .lookupOrThrow(IAspect.REGISTRY_KEY)
-                .get(ResourceKey.create(IAspect.REGISTRY_KEY, aspect))
-                .map(holder -> AspectPoolAccess.isDiscovered(player, holder))
-                .orElse(false);
+                .listElements()
+                .filter(aspect -> !aspect.value().isPrimal()
+                        && ScanKeys.aspect(aspect.key()).equals(scanKey))
+                .anyMatch(aspect -> AspectPoolAccess.isDiscovered(player, aspect));
     }
 
     public static boolean stageRequirementsMet(
@@ -431,9 +430,10 @@ public final class ResearchManager {
                             || !references(examined, completed)) {
                         return;
                     }
-                    player.sendSystemMessage(
-                            Component.translatable(ADDENDUM_KEY, Component.translatable(examined.nameKey()))
-                                    .withStyle(ChatFormatting.DARK_PURPLE));
+                    player.sendSystemMessage(Component.translatable(
+                                    ADDENDUM_KEY,
+                                    Component.translatable(examined.nameKey()).withStyle(ChatFormatting.DARK_PURPLE))
+                            .withStyle(ChatFormatting.GREEN));
                     knowledge.addFlag(examinedId, ResearchFlag.PAGE);
                 }));
     }

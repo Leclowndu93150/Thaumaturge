@@ -11,6 +11,8 @@ import com.leclowndu93150.thaumaturge.api.spell.cast.SpellTarget;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.resources.ResourceKey;
 
 final class AffinityRunner {
     static final String POWER = "power";
@@ -24,6 +26,12 @@ final class AffinityRunner {
             return Optional.empty();
         }
         return Spells.affinity(ctx.registries(), aspect.get().unwrapKey().get());
+    }
+
+    static boolean reachesSoftBlocks(HolderLookup.Provider registries, Optional<ResourceKey<IAspect>> aspect) {
+        return aspect.flatMap(key -> Spells.affinity(registries, key))
+                .filter(affinity -> affinity.block().stream().anyMatch(SpellAction::reachesSoftBlocks))
+                .isPresent();
     }
 
     static float magnitude(CastContext ctx, float power) {

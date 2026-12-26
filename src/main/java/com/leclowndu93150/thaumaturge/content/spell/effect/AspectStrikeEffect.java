@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.spell.effect;
 
+import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.spell.affinity.AspectAffinity;
 import com.leclowndu93150.thaumaturge.api.spell.behavior.AbstractEffectBehavior;
 import com.leclowndu93150.thaumaturge.api.spell.behavior.SpellBehaviorType;
@@ -11,6 +12,8 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Optional;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.resources.ResourceKey;
 
 public final class AspectStrikeEffect extends AbstractEffectBehavior {
     public static final MapCodec<AspectStrikeEffect> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(Codec.FLOAT
@@ -26,6 +29,11 @@ public final class AspectStrikeEffect extends AbstractEffectBehavior {
 
     public float defaultDuration() {
         return defaultDuration;
+    }
+
+    @Override
+    public boolean reachesSoftBlocks(HolderLookup.Provider registries, Optional<ResourceKey<IAspect>> aspect) {
+        return AffinityRunner.reachesSoftBlocks(registries, aspect);
     }
 
     @Override

@@ -28,6 +28,8 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 @EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
 public final class AspectContainerTooltipHandler {
+    private static final int HEADER_COLOR = 0xB59ED9;
+
     private AspectContainerTooltipHandler() {}
 
     @SubscribeEvent
@@ -37,49 +39,53 @@ public final class AspectContainerTooltipHandler {
             return;
         }
         IItemEssentia essentia = stack.getCapability(EssentiaCapabilities.CONTAINER);
-        int filterLine = 1;
         if (essentia != null) {
-            filterLine = renderAspectList(essentia.getAspects(), event.getToolTip());
+            int aspectLines = renderAspectList(essentia.getAspects(), event.getToolTip());
+            renderFilter(stack, event, aspectLines);
         }
 
-        ResourceKey<IAspect> filter = stack.get(TTDataComponents.ASPECT_FILTER.get());
-        if (filter == null && stack.getItem() instanceof ILabel label) {
-            filter = label.getFilteredAspect(stack);
+        if (stack.getItem() instanceof ILabel label) {
+            ResourceKey<IAspect> filter = label.getFilteredAspect(stack);
+            HolderLookup.Provider registries = event.getContext().registries();
+            if (filter == null || registries == null) return;
+            Holder<IAspect> aspect = EssentiaTransportHelper.resolve(registries, filter);
+            if (aspect == null) return;
+            renderAspectList(AspectList.of(new AspectInstance(aspect, 1)), event.getToolTip());
         }
-        HolderLookup.Provider registries = event.getContext().registries();
-        if (filter == null || registries == null) return;
-        Holder<IAspect> aspect = EssentiaTransportHelper.resolve(registries, filter);
-        if (aspect != null) renderFilter(aspect, event.getToolTip(), filterLine);
     }
 
-    private static void renderFilter(Holder<IAspect> aspect, List<Component> tooltip, int index) {
-        if (!shouldShow()) {
+    private static void renderFilter(ItemStack stack, ItemTooltipEvent event, int aspectLines) {
+        ResourceKey<IAspect> filter = stack.get(TTDataComponents.ASPECT_FILTER.get());
+        HolderLookup.Provider registries = event.getContext().registries();
+        if (filter == null || registries == null || stack.getItem() instanceof ILabel || !shouldShow()) {
             return;
         }
+        Holder<IAspect> aspect = EssentiaTransportHelper.resolve(registries, filter);
+        if (aspect == null) {
+            return;
+        }
+        List<Component> tooltip = event.getToolTip();
+        int line = Math.min(tooltip.size(), 1 + aspectLines);
         tooltip.add(
-                index++,
+                line,
                 Component.translatable("tooltip.thaumaturge.filter.header")
-                        .withStyle(style -> style.withColor(TextColor.fromRgb(0xB59ED9))));
+                        .withStyle(style -> style.withColor(TextColor.fromRgb(HEADER_COLOR))));
         tooltip.add(
-                index,
+                line + 1,
                 Component.literal("  ")
-                        .append(AspectComponents.trueName(aspect)
-                                .withStyle(style -> style.withColor(
-                                        TextColor.fromRgb(aspect.value().color())))));
+                        .append(AspectComponents.name(aspect))
+                        .setStyle(Style.EMPTY.withColor(
+                                TextColor.fromRgb(aspect.value().color()))));
     }
 
     private static int renderAspectList(AspectList aspects, List<Component> tooltip) {
-        if (!shouldShow()) {
-            return 1;
-        }
-        if (aspects.isEmpty()) {
-            return 1;
+        if (!shouldShow() || aspects.isEmpty()) {
+            return 0;
         }
         tooltip.add(
                 1,
                 Component.translatable("tooltip.thaumaturge.aspects.header")
-                        .withStyle(style -> style.withColor(TextColor.fromRgb(0xB59ED9))));
-        int index = 2;
+                        .withStyle(style -> style.withColor(TextColor.fromRgb(HEADER_COLOR))));
         for (AspectInstance entry : aspects.sortedByAmount().reversed()) {
             Holder<IAspect> aspect = entry.aspect();
             Component named = AspectKnowledgeAccess.isKnown(aspect)
@@ -87,11 +93,10 @@ public final class AspectContainerTooltipHandler {
                             "tooltip.thaumaturge.amount", AspectComponents.name(aspect), entry.amount())
                     : AspectComponents.name(aspect);
             MutableComponent line = Component.literal("  ").append(named);
-
             line.setStyle(Style.EMPTY.withColor(TextColor.fromRgb(aspect.value().color())));
-            tooltip.add(index++, line);
+            tooltip.add(2, line);
         }
-        return index;
+        return 1 + aspects.size();
     }
 
     private static boolean shouldShow() {

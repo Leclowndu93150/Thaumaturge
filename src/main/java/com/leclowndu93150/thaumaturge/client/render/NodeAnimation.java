@@ -4,7 +4,6 @@ import com.leclowndu93150.thaumaturge.api.nodes.NodeModifier;
 import net.minecraft.util.Mth;
 import org.jspecify.annotations.Nullable;
 
-/** Animation envelopes for the node's independently moving shells. */
 public final class NodeAnimation {
     private static final int MAX_NORMAL_NODE_VISUAL_AMOUNT = 800;
 

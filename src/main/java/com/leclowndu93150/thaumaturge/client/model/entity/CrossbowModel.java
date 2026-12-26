@@ -14,6 +14,7 @@ import net.minecraft.world.entity.vehicle.AbstractMinecart;
 public final class CrossbowModel extends HierarchicalModel<EntityTurretCrossbow> {
     private static final int TEXTURE_SIZE = 256;
     private static final float MODEL_SCALE = 0.5F;
+    private static final float GROUND_OFFSET = 12.0F;
 
     private static final String STAND = "stand";
     private static final String AIM = "aim";
@@ -145,6 +146,7 @@ public final class CrossbowModel extends HierarchicalModel<EntityTurretCrossbow>
     }
 
     private void applyModelScale() {
+        root.y = GROUND_OFFSET;
         root.xScale = MODEL_SCALE;
         root.yScale = MODEL_SCALE;
         root.zScale = MODEL_SCALE;

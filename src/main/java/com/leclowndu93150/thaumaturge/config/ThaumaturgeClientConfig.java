@@ -16,7 +16,6 @@ public final class ThaumaturgeClientConfig {
     private static final ModConfigSpec.BooleanValue TAINTED_LANDS_WATER_FOG;
     private static final ModConfigSpec.BooleanValue FLUX_GOO_FOG;
     private static final ModConfigSpec.BooleanValue OUTER_LANDS_FOG;
-    // private static final ModConfigSpec.BooleanValue HIDE_RECIPES_IF_MISSING_RESEARCH;
 
     private static final ModConfigSpec.BooleanValue DONATOR_CAPE;
 
@@ -50,10 +49,6 @@ public final class ThaumaturgeClientConfig {
         DONATOR_CAPE = builder.comment(
                         "Donators only: shows your Thaumaturge cape. While it is on, every player on the server sees it.")
                 .define(DONATOR_CAPE_KEY, true);
-
-        /*HIDE_RECIPES_IF_MISSING_RESEARCH = builder
-        .comment("Hide recipes from JEI if you don't have the research for it")
-        .define("jei.hide_recipes_without_research", false);*/
 
         SPEC = builder.build();
     }
@@ -96,9 +91,6 @@ public final class ThaumaturgeClientConfig {
         return OUTER_LANDS_FOG.get();
     }
 
-    /*public static boolean hideRecipesIfMissingResearch(){
-        return HIDE_RECIPES_IF_MISSING_RESEARCH.get();
-    }*/
     public static boolean donatorCape() {
         return DONATOR_CAPE.get();
     }

@@ -24,6 +24,10 @@ class SpellSpreadValidationTest {
         SpellPart spread = part(SpellPartKind.MODIFIER);
         SpellPart delivery = part(SpellPartKind.DELIVERY);
         SpellPart effect = part(SpellPartKind.EFFECT);
+        SpellBehavior spreadBehavior = spread.behavior();
+        SpellBehavior deliveryBehavior = delivery.behavior();
+        when(spreadBehavior.spreads()).thenReturn(true);
+        when(deliveryBehavior.aimed()).thenReturn(true);
         try (var spells = mockStatic(Spells.class)) {
             spells.when(() -> Spells.part(any(), any())).thenAnswer(call -> {
                 var key = call.getArgument(1);

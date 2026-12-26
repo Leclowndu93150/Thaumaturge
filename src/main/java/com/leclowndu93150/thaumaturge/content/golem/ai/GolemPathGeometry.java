@@ -77,7 +77,6 @@ public final class GolemPathGeometry {
 
     static @Nullable Surface startingSurface(
             Level level, Mob mob, double worldX, double worldZ, double minY, double maxY) {
-        // Allow tiny contact overlaps at the start; all subsequent movement uses full clearance.
         return surface(level, mob, worldX, worldZ, minY, maxY, 0.002);
     }
 
@@ -90,7 +89,6 @@ public final class GolemPathGeometry {
         double halfWidth = mob.getBbWidth() / 2.0;
         AABB column = new AABB(top, bottom).inflate(halfWidth, EPSILON, halfWidth);
         for (SpaceFrame frame : LevelSpaces.framesTouching(level, column)) {
-            // The uphill corner determines an upright body's footing on a tilted deck.
             for (int sample = 0; sample < 5; sample++) {
                 double dx = sample == 0 ? 0 : ((sample & 1) == 0 ? -halfWidth : halfWidth);
                 double dz = sample == 0 ? 0 : ((sample & 2) == 0 ? -halfWidth : halfWidth);
@@ -122,7 +120,6 @@ public final class GolemPathGeometry {
         candidates.sort(Comparator.comparingDouble((Surface point) -> point.worldFeet().y)
                 .reversed());
         for (Surface candidate : candidates) {
-            // Ignore tiny transform-rounding overlaps with the supporting surface.
             if (clear(level, mob, body(mob, candidate.worldFeet().add(0, 0.001, 0)), inset)) {
                 return candidate;
             }
@@ -141,13 +138,6 @@ public final class GolemPathGeometry {
         return null;
     }
 
-    /**
-     * A ray through a single point can hit the very corner of a stair even when
-     * there is not enough footing for the golem's body. Test the actual standing
-     * width before accepting the landing of a planned jump. This is deliberately
-     * restricted to jump landings so existing Sable-native stair routes remain
-     * unchanged.
-     */
     static boolean safeJumpLanding(Level level, Mob mob, Surface landing) {
         Vec3 feet = landing.worldFeet();
         if (!clear(level, mob, body(mob, feet.add(0, 0.002, 0)))) return false;
@@ -195,7 +185,6 @@ public final class GolemPathGeometry {
     }
 
     private static Iterable<BlockPos> cells(AABB box) {
-        // Fences and walls can extend above their own block cell.
         return BlockPos.betweenClosed(
                 BlockPos.containing(box.minX, box.minY - 1, box.minZ),
                 BlockPos.containing(box.maxX, box.maxY, box.maxZ));

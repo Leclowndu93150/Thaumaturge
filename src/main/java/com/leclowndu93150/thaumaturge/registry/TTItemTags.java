@@ -24,6 +24,8 @@ public final class TTItemTags {
     public static final TagKey<Item> NITORS = key("nitors");
     public static final TagKey<Item> MEAT_CHUNKS = key("meat_chunks");
     public static final TagKey<Item> SCANNABLE_DYNAMIC_TREE_BRANCHES = key("scan/dynamic_tree_branches");
+    public static final TagKey<Item> SCANNABLE_GREATWOOD_BRANCHES = key("scan/greatwood_branches");
+    public static final TagKey<Item> SCANNABLE_SILVERWOOD_BRANCHES = key("scan/silverwood_branches");
 
     public static final TagKey<Item> GREATWOOD_LOGS = key("greatwood_logs");
     public static final TagKey<Item> SILVERWOOD_LOGS = key("silverwood_logs");
@@ -69,6 +71,9 @@ public final class TTItemTags {
     public static final TagKey<Item> ORES_CINNABAR = common("ores/cinnabar");
     public static final TagKey<Item> ORES_QUARTZ = common("ores/quartz");
     public static final TagKey<Item> RAW_MATERIALS_CINNABAR = common("raw_materials/cinnabar");
+    public static final TagKey<Item> RAW_MATERIALS_TIN = common("raw_materials/tin");
+    public static final TagKey<Item> RAW_MATERIALS_LEAD = common("raw_materials/lead");
+    public static final TagKey<Item> RAW_MATERIALS_SILVER = common("raw_materials/silver");
 
     public static final TagKey<Item> STORAGE_BLOCKS_BRASS = common("storage_blocks/brass");
     public static final TagKey<Item> STORAGE_BLOCKS_THAUMIUM = common("storage_blocks/thaumium");
@@ -86,9 +91,12 @@ public final class TTItemTags {
     public static final TagKey<Item> ARMORS_LEGGINGS = common("armors/leggings");
     public static final TagKey<Item> ARMORS_BOOTS = common("armors/boots");
 
+    public static final TagKey<Item> DUSTS_MUNDUS = common("dusts/mundus");
+
     public static final TagKey<Item> SCRIBING_TOOLS = key("scribing_tools");
     public static final TagKey<Item> CURIOSITIES = key("curiosities");
     public static final TagKey<Item> TAINT_TOOLS = key("taint_tools");
+    public static final TagKey<Item> PLAIN_TRIMMABLE_ARMOR = key("plain_trimmable_armor");
     public static final TagKey<Item> MODELLED_TRIMMABLE_ARMOR = key("modelled_trimmable_armor");
     public static final TagKey<Item> TRIMMABLE_ARMOR = key("trimmable_armor");
     public static final TagKey<Item> TRIM_MATERIALS = key("trim_materials");

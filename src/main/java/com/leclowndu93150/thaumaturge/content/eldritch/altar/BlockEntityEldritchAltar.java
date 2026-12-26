@@ -18,16 +18,17 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class BlockEntityEldritchAltar extends AbstractSyncedBlockEntity {
-    static final int MAX_EYES = 4;
+    static final int MAX_EYES = AltarEyes.MAX;
     private static final int SITE_INTERVAL = 20;
     private static final String EYES = "eyes";
+    private static final String EYE_SIDES = "eye_sides";
     private static final String SITE = "site";
     private static final String GARRISON = "garrison";
     private static final String RITUAL = "ritual";
     private static final String LINK = "link";
     private static final String AWAKENED_AT = "awakened_at";
 
-    private int eyes;
+    private AltarEyes eyes = AltarEyes.NONE;
     private Optional<ResourceKey<ObeliskSite>> site = Optional.empty();
     private GarrisonState garrison = GarrisonState.FRESH;
     private Optional<AltarRitual> ritual = Optional.empty();
@@ -48,7 +49,6 @@ public final class BlockEntityEldritchAltar extends AbstractSyncedBlockEntity {
         }
         AltarRituals.updateSeal(serverLevel, this);
         if (portalOpen()) {
-            // Also registers portals from older saves when their altar first ticks.
             link.ifPresent(id -> LabyrinthService.byId(serverLevel.getServer(), id)
                     .ifPresent(record ->
                             LevelSpaces.rememberBlock(serverLevel, LabyrinthService.originTrackingId(id), pos)));
@@ -62,10 +62,14 @@ public final class BlockEntityEldritchAltar extends AbstractSyncedBlockEntity {
     }
 
     public int getEyes() {
+        return eyes.count();
+    }
+
+    public AltarEyes eyes() {
         return eyes;
     }
 
-    void setEyes(int eyes) {
+    void setEyes(AltarEyes eyes) {
         this.eyes = eyes;
         setChangedAndSync();
     }
@@ -136,7 +140,7 @@ public final class BlockEntityEldritchAltar extends AbstractSyncedBlockEntity {
     @Override
     protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
-        eyes = (input.contains(EYES) ? input.getInt(EYES) : 0);
+        eyes = TTNbt.read(input, EYE_SIDES, AltarEyes.CODEC).orElseGet(() -> AltarEyes.unsided(input.getInt(EYES)));
         site = TTNbt.read(input, SITE, ResourceKey.codec(ObeliskSite.REGISTRY_KEY), registries);
         garrison = TTNbt.read(input, GARRISON, GarrisonState.CODEC, registries).orElse(GarrisonState.FRESH);
         ritual = TTNbt.read(input, RITUAL, AltarRitual.CODEC, registries);
@@ -147,7 +151,7 @@ public final class BlockEntityEldritchAltar extends AbstractSyncedBlockEntity {
     @Override
     protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
-        output.putInt(EYES, eyes);
+        TTNbt.store(output, EYE_SIDES, AltarEyes.CODEC, eyes);
         site.ifPresent(
                 value -> TTNbt.store(output, SITE, ResourceKey.codec(ObeliskSite.REGISTRY_KEY), registries, value));
         TTNbt.store(output, GARRISON, GarrisonState.CODEC, registries, garrison);

@@ -60,6 +60,7 @@ import com.leclowndu93150.thaumaturge.content.essentia.tube.BlockEntityTubeFilte
 import com.leclowndu93150.thaumaturge.content.essentia.tube.BlockEntityTubeOneway;
 import com.leclowndu93150.thaumaturge.content.essentia.tube.BlockEntityTubeRestrict;
 import com.leclowndu93150.thaumaturge.content.essentia.tube.BlockEntityTubeValve;
+import com.leclowndu93150.thaumaturge.content.golem.press.BlockEntityAnvilPlaceholder;
 import com.leclowndu93150.thaumaturge.content.golem.press.BlockEntityGolemBuilder;
 import com.leclowndu93150.thaumaturge.content.infernalfurnace.BlockEntityInfernalFurnace;
 import com.leclowndu93150.thaumaturge.content.infusion.BlockEntityInfusionMatrix;
@@ -511,6 +512,12 @@ public final class TTBlockEntities {
                     "golem_builder",
                     () -> new BlockEntityType<>(
                             BlockEntityGolemBuilder::new, Set.of(TTBlocks.GOLEM_BUILDER.get()), null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BlockEntityAnvilPlaceholder>>
+            ANVIL_PLACEHOLDER = BLOCK_ENTITIES.register(
+                    "placeholder_anvil",
+                    () -> new BlockEntityType<>(
+                            BlockEntityAnvilPlaceholder::new, Set.of(TTBlocks.PLACEHOLDER_ANVIL.get()), null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BlockEntityArcaneBore>> ARCANE_BORE =
             BLOCK_ENTITIES.register(

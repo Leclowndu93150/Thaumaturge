@@ -13,7 +13,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 
-/** Cache of every item a research entry asks the player to craft, rebuilt on datapack sync. */
 @EventBusSubscriber(modid = TTIds.MODID)
 public final class CraftReferenceHolder {
     private static volatile Set<Item> items = Set.of();

@@ -20,7 +20,6 @@ public final class SpawnParticleClientHandler {
             Vec3 at = new Vec3(payload.x(), payload.y(), payload.z());
             var options = payload.options();
             var type = options.getType();
-            // Sable needs the plot coordinates to attach these particles at spawn.
             boolean staysOnDeck = type == TTParticles.PUFF.get()
                     || type == TTParticles.FLASH.get()
                     || type == TTParticles.CURLY_WISP.get()

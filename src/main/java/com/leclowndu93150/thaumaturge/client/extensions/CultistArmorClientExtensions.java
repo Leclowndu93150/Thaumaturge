@@ -165,7 +165,7 @@ public final class CultistArmorClientExtensions {
         @Override
         public int getDefaultDyeColor(ItemStack stack) {
             return robeDyeable
-                    ? RobeArmorClientExtension.DEFAULT_DYE_COLOR
+                    ? DyedItemColor.getOrDefault(stack, RobeArmorClientExtension.DEFAULT_DYE_COLOR)
                     : IClientItemExtensions.super.getDefaultDyeColor(stack);
         }
 

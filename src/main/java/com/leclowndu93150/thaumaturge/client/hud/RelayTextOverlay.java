@@ -53,32 +53,33 @@ public final class RelayTextOverlay {
                 event.getPoseStack(),
                 mc,
                 buffers,
-                pos.getX() + 0.5 - facing.getStepX() * KNOB_OFFSET,
-                pos.getY() + TEXT_HEIGHT,
-                pos.getZ() + 0.5 - facing.getStepZ() * KNOB_OFFSET,
+                outputKnob(pos, facing),
                 Component.literal(String.valueOf(relay.getOut())));
         drawTextInAir(
                 event.getPoseStack(),
                 mc,
                 buffers,
-                pos.getX() + 0.5 + facing.getStepX() * KNOB_OFFSET,
-                pos.getY() + TEXT_HEIGHT,
-                pos.getZ() + 0.5 + facing.getStepZ() * KNOB_OFFSET,
+                inputKnob(pos, facing),
                 Component.literal(String.valueOf(relay.getIn())));
         buffers.endBatch();
     }
 
+    private static Vec3 inputKnob(BlockPos pos, Direction facing) {
+        return Vec3.atBottomCenterOf(pos).add(0.0, TEXT_HEIGHT, 0.0).relative(facing, KNOB_OFFSET);
+    }
+
+    private static Vec3 outputKnob(BlockPos pos, Direction facing) {
+        return Vec3.atBottomCenterOf(pos)
+                .add(0.0, TEXT_HEIGHT, 0.0)
+                .relative(facing, -KNOB_OFFSET)
+                .relative(facing.getClockWise(), KNOB_OFFSET);
+    }
+
     private static void drawTextInAir(
-            PoseStack poseStack,
-            Minecraft mc,
-            MultiBufferSource buffers,
-            double x,
-            double y,
-            double z,
-            Component text) {
+            PoseStack poseStack, Minecraft mc, MultiBufferSource buffers, Vec3 anchor, Component text) {
         Camera camera = mc.gameRenderer.getMainCamera();
         Vec3 cam = camera.getPosition();
-        Vec3 at = ClientSpaces.renderPosition(mc.level, new Vec3(x, y, z));
+        Vec3 at = ClientSpaces.renderPosition(mc.level, anchor);
         float yaw = (float) Math.toDegrees(Math.atan2(cam.x - at.x, cam.z - at.z));
         poseStack.pushPose();
         poseStack.translate(at.x - cam.x, at.y - cam.y, at.z - cam.z);

@@ -7,7 +7,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
 
-/** Entity-event protocol and client-side presentation for golem emotes. */
 public enum GolemEvent {
     TASK_CLAIMED(GolemEvent.HANDOFF_TASK_ID, Look.TASK),
     TASK_FAILED(GolemEvent.FAILED_ID, Look.FAILED),

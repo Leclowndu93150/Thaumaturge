@@ -30,11 +30,20 @@ import org.jspecify.annotations.Nullable;
 final class AltarRituals {
     private static final int CHANT_INTERVAL = 40;
     private static final float MIN_DRAIN_FRACTION = 0.5F;
+    private static final String DISABLED = "gui.thaumaturge.labyrinth.disabled";
 
     private AltarRituals() {}
 
     static void start(ServerLevel level, BlockEntityEldritchAltar altar, ServerPlayer player) {
+        start(level, altar, player, ThaumaturgeServerConfig.LABYRINTH.enabled.get());
+    }
+
+    static void start(ServerLevel level, BlockEntityEldritchAltar altar, ServerPlayer player, boolean enabled) {
         if (altar.ritual().isPresent()) {
+            return;
+        }
+        if (!enabled) {
+            TTActionBar.sendPurple(player, DISABLED);
             return;
         }
         BlockPos pos = altar.getBlockPos();
@@ -50,7 +59,7 @@ final class AltarRituals {
             TTActionBar.sendPurple(player, "gui.thaumaturge.altar.already_open");
             return;
         }
-        if (ThaumaturgeServerConfig.LABYRINTH.enabled.get() && LabyrinthService.atCapacity(level.getServer())) {
+        if (LabyrinthService.atCapacity(level.getServer())) {
             TTActionBar.sendPurple(player, "gui.thaumaturge.altar.labyrinth_full");
             return;
         }
@@ -95,19 +104,7 @@ final class AltarRituals {
     private static void complete(ServerLevel level, BlockEntityEldritchAltar altar, ServerPlayer caster) {
         BlockPos pos = altar.getBlockPos();
         if (!ThaumaturgeServerConfig.LABYRINTH.enabled.get()) {
-            altar.setRitual(Optional.empty());
-            altar.setEyes(0);
-            altar.link().ifPresent(previous -> LabyrinthService.unlink(level.getServer(), previous));
-            altar.setLink(Optional.empty());
-            EldritchPlacement.place(
-                            level,
-                            pos.above(),
-                            TTBlocks.ELDRITCH_PORTAL.get().defaultBlockState(),
-                            TTBlockEntities.ELDRITCH_PORTAL.get())
-                    .ifPresent(portal -> portal.clearLink());
-            altar.setGarrison(altar.garrison().quell());
-            level.playSound(null, pos, TTSounds.WAND.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
-            TTActionBar.sendPurple(caster, "gui.thaumaturge.altar.ritual_complete");
+            fizzle(level, altar, caster, DISABLED);
             return;
         }
         Optional<ResourceKey<LabyrinthDefinition>> definition = AltarSite.definition(level, altar)
@@ -119,7 +116,7 @@ final class AltarRituals {
             return;
         }
         altar.setRitual(Optional.empty());
-        altar.setEyes(0);
+        altar.setEyes(AltarEyes.NONE);
         altar.link().ifPresent(previous -> LabyrinthService.unlink(level.getServer(), previous));
         altar.setLink(Optional.of(record.get().plan().id()));
         EldritchPlacement.place(

@@ -54,8 +54,8 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
 
 public final class SpellPartBootstrap {
-    private static final int MODIFIER = 0x5A7894;
-    private static final int HIDDEN = 0xCDB8EE;
+    private static final int MODIFIER = 0x8590AE;
+    private static final int HIDDEN = 0xAC80D0;
     private static final String LEVEL = "level";
 
     private SpellPartBootstrap() {}
@@ -104,14 +104,14 @@ public final class SpellPartBootstrap {
     private static void deliveries(BootstrapContext<SpellPart> ctx) {
         PartBuilder.of(new RayDelivery(3.0, true, RayDelivery.Visual.FLASH, 0.0F, 1))
                 .glyph("touch")
-                .color(0xE8B4A0)
+                .color(0xAD8585)
                 .complexity(2)
                 .aspect(TTAspects.AVERSIO)
                 .research("base_auromancy")
                 .register(ctx, TTSpellParts.TOUCH);
         PartBuilder.of(new RayDelivery(16.0, false, RayDelivery.Visual.ARC, 0.66F, 1))
                 .glyph("bolt")
-                .color(0xE8D29A)
+                .color(0xAD9885)
                 .complexity(5)
                 .aspect(TTAspects.POTENTIA)
                 .research("focus_bolt")
@@ -119,7 +119,7 @@ public final class SpellPartBootstrap {
                 .register(ctx, TTSpellParts.BOLT);
         PartBuilder.of(new RayDelivery(16.0, false, RayDelivery.Visual.BEAM, 0.0F, 6))
                 .glyph("beam")
-                .color(0xEDE3B8)
+                .color(0xC8B26E)
                 .complexity(6)
                 .power(0.8F)
                 .aspect(TTAspects.LUX)
@@ -128,7 +128,7 @@ public final class SpellPartBootstrap {
                 .register(ctx, TTSpellParts.BEAM);
         PartBuilder.of(new ProjectileDelivery(0.33F, 0.33F, 0.01, 0.0F))
                 .glyph("projectile")
-                .color(0xD9B8C9)
+                .color(0xADAE85)
                 .complexity(4)
                 .aspect(TTAspects.MOTUS)
                 .research("focus_projectile", 1)
@@ -136,7 +136,7 @@ public final class SpellPartBootstrap {
                 .register(ctx, TTSpellParts.PROJECTILE);
         PartBuilder.of(new ProjectileDelivery(0.75F, 0.0F, 0.05, 2.0F))
                 .glyph("lob")
-                .color(0xC4A98A)
+                .color(0x9A9A70)
                 .complexity(5)
                 .power(0.9F)
                 .aspect(TTAspects.TERRA)
@@ -144,7 +144,7 @@ public final class SpellPartBootstrap {
                 .register(ctx, TTSpellParts.LOB);
         PartBuilder.of(new SprayDelivery(60.0F, 8, 6))
                 .glyph("spray")
-                .color(0xA9CFD9)
+                .color(0xA9AE90)
                 .complexity(5)
                 .power(0.6F)
                 .aspect(TTAspects.AER)
@@ -153,7 +153,7 @@ public final class SpellPartBootstrap {
                 .register(ctx, TTSpellParts.SPRAY);
         PartBuilder.of(new ChainDelivery(16.0, 6.0, 0.8F, 0.5F))
                 .glyph("chain")
-                .color(0xC9C2E8)
+                .color(0xAAAE85)
                 .complexity(6)
                 .power(0.8F)
                 .aspect(TTAspects.POTENTIA)
@@ -163,7 +163,7 @@ public final class SpellPartBootstrap {
                 .register(ctx, TTSpellParts.CHAIN);
         PartBuilder.of(new AuraDelivery(16))
                 .glyph("sprite")
-                .color(0xE3C4E0)
+                .color(0xAE9AAE)
                 .complexity(5)
                 .power(0.7F)
                 .aspect(TTAspects.AURAM)
@@ -172,14 +172,14 @@ public final class SpellPartBootstrap {
                 .register(ctx, TTSpellParts.AURA);
         PartBuilder.of(new SelfDelivery())
                 .glyph("self")
-                .color(0xE0CDB8)
+                .color(0xAE9A85)
                 .complexity(1)
                 .aspect(TTAspects.HUMANUS)
                 .research("focus_aura")
                 .register(ctx, TTSpellParts.SELF);
         PartBuilder.of(new CloudDelivery())
                 .glyph("cloud")
-                .color(0xB5D1B0)
+                .color(0x99AE85)
                 .complexity(4)
                 .power(0.5F)
                 .aspect(TTAspects.ALKIMIA)
@@ -189,7 +189,7 @@ public final class SpellPartBootstrap {
                 .register(ctx, TTSpellParts.CLOUD);
         PartBuilder.of(new MineDelivery())
                 .glyph("mine")
-                .color(0xA8C49A)
+                .color(0x85AE85)
                 .complexity(4)
                 .aspect(TTAspects.VINCULUM)
                 .research("focus_mine")
@@ -197,7 +197,7 @@ public final class SpellPartBootstrap {
                 .register(ctx, TTSpellParts.MINE);
         PartBuilder.of(new WallDelivery(8.0))
                 .glyph("build")
-                .color(0xB8A58C)
+                .color(0x85A0AE)
                 .complexity(6)
                 .power(0.5F)
                 .aspect(TTAspects.PRAEMUNIO)
@@ -207,7 +207,7 @@ public final class SpellPartBootstrap {
                 .register(ctx, TTSpellParts.WALL);
         PartBuilder.of(new BatDelivery())
                 .glyph("spellbat")
-                .color(0xA9B8DA)
+                .color(0x85AEAC)
                 .complexity(8)
                 .power(0.33F)
                 .aspect(TTAspects.BESTIA)
@@ -216,7 +216,7 @@ public final class SpellPartBootstrap {
                 .register(ctx, TTSpellParts.SPELLBAT);
         PartBuilder.of(new SummonDelivery(3))
                 .glyph("summon")
-                .color(0x9FC7CF)
+                .color(0x9A85AE)
                 .complexity(9)
                 .power(0.4F)
                 .aspect(TTAspects.SPIRITUS)
@@ -225,7 +225,7 @@ public final class SpellPartBootstrap {
                 .register(ctx, TTSpellParts.SPRITE);
         PartBuilder.of(new ArchitectDelivery(16.0))
                 .glyph("plan")
-                .color(0xC2D6A0)
+                .color(0x85AE98)
                 .complexity(4)
                 .aspect(TTAspects.FABRICO)
                 .research("focus_plan")
@@ -280,12 +280,12 @@ public final class SpellPartBootstrap {
                 .register(ctx, TTSpellParts.FLUX);
         PartBuilder.of(new AspectStrikeEffect(2.0F))
                 .glyph("curse")
-                .complexity(4)
+                .complexity(3)
                 .aspect(TTAspects.MORTUUS)
                 .research("focus_curse")
                 .fx("curse")
                 .setting("power", 1, 5, 1, 1, 3.0F)
-                .setting("duration", 1, 10, 1, 3, 2.0F)
+                .setting("duration", 1, 10, 1, 3, 1.0F)
                 .register(ctx, TTSpellParts.CURSE);
         PartBuilder.of(new AspectStrikeEffect(2.0F))
                 .glyph("heal")
@@ -299,7 +299,7 @@ public final class SpellPartBootstrap {
 
     private static void effects(BootstrapContext<SpellPart> ctx) {
         PartBuilder.of(new AspectStrikeEffect(2.0F))
-                .glyph("burst")
+                .glyph("strike")
                 .complexity(4)
                 .chooses(AffinityReaction.STRIKE, TTAspects.IGNIS)
                 .research("focus_burst")
@@ -467,30 +467,30 @@ public final class SpellPartBootstrap {
         PartBuilder.of(new ScatterModifier(2.0F))
                 .glyph("scatter")
                 .color(MODIFIER)
-                .complexity(10)
+                .complexity(2)
                 .aspect(TTAspects.PERMUTATIO)
                 .research("focus_scatter")
                 .max(1)
                 .setting("forks", 2, 8, 1, 3, 1.0F)
-                .setting("cone", 10, 90, 10, 30, -1.0F)
+                .setting("cone", 10, 90, 10, 30, 0.0F)
                 .register(ctx, TTSpellParts.SCATTER);
         PartBuilder.of(new FanModifier(2.0F))
                 .glyph("fan")
                 .color(MODIFIER)
-                .complexity(8)
+                .complexity(2)
                 .aspect(TTAspects.AER)
                 .research("focus_trajectory")
                 .max(1)
                 .setting("count", 2, 7, 1, 3, 1.0F)
-                .setting("arc", 30, 120, 15, 60, -1.0F)
+                .setting("arc", 30, 120, 15, 60, 0.0F)
                 .register(ctx, TTSpellParts.FAN);
-        PartBuilder.of(new EchoModifier(10, 0.5F))
+        PartBuilder.of(new EchoModifier(10, 0.6F))
                 .glyph("echo")
                 .color(MODIFIER)
                 .complexity(4)
                 .aspect(TTAspects.PERMUTATIO)
                 .research("focus_echo")
-                .setting("repeats", 1, 2, 1, 1, 4.0F)
+                .setting("repeats", 1, 3, 1, 1, 4.0F)
                 .register(ctx, TTSpellParts.ECHO);
     }
 

@@ -35,8 +35,6 @@ public final class InfusionMatrixRenderer implements BlockEntityRenderer<BlockEn
     private static final float CUBE_SCALE = 0.5F;
     private static final float CORE_SCALE = 12.0F / 16.0F;
     private static final float ACTIVE_LIFT = 0.3F;
-    private static final int IDLE_BOB_PERIOD = 40;
-    private static final float IDLE_BOB_DIVISOR = 9.0F;
     private static final int CRAFT_BOB_PERIOD = 25;
     private static final float CRAFT_BOB_DIVISOR = 3.5F;
     private static final float BOB_BLEND_TICKS = 15.0F;
@@ -89,10 +87,7 @@ public final class InfusionMatrixRenderer implements BlockEntityRenderer<BlockEn
         float instability = InfusionMatrixRenderMath.instability(stability, craftTicks);
         poseStack.pushPose();
         float craftBlend = Math.min(craftTicks, BOB_BLEND_TICKS) / BOB_BLEND_TICKS;
-        float bob = Mth.lerp(
-                craftBlend,
-                oscillate(animationTime, IDLE_BOB_PERIOD) / IDLE_BOB_DIVISOR,
-                oscillate(animationTime, CRAFT_BOB_PERIOD) / CRAFT_BOB_DIVISOR);
+        float bob = craftBlend * oscillate(animationTime, CRAFT_BOB_PERIOD) / CRAFT_BOB_DIVISOR;
         poseStack.translate(0.5F, 0.5F + (ACTIVE_LIFT + bob) * startUp, 0.5F);
         poseStack.mulPose(Axis.YP.rotationDegrees(animationTime % 360.0F * startUp));
         poseStack.mulPose(Axis.ZP.rotationDegrees(animationTime / SPIN_Z_DIVISOR % 360.0F * startUp));
@@ -122,14 +117,15 @@ public final class InfusionMatrixRenderer implements BlockEntityRenderer<BlockEn
                     poseStack.mulPose(Axis.YP.rotationDegrees(quarterTurn(index, InfusionMatrixRenderMath.SALT_Y)));
                     poseStack.mulPose(Axis.ZP.rotationDegrees(quarterTurn(index, InfusionMatrixRenderMath.SALT_Z)));
                     poseStack.scale(CUBE_SCALE, CUBE_SCALE, CUBE_SCALE);
-                    renderCube(poseStack, buffers, type, glowType, light, animationTime, startUp, index + 1);
+                    renderCube(
+                            poseStack, buffers, type, glowType, light, animationTime, startUp, craftBlend, index + 1);
                     poseStack.popPose();
                 }
             }
         }
         poseStack.pushPose();
         poseStack.scale(CORE_SCALE, CORE_SCALE, CORE_SCALE);
-        renderCube(poseStack, buffers, type, glowType, light, animationTime, startUp, 0);
+        renderCube(poseStack, buffers, type, glowType, light, animationTime, startUp, craftBlend, 0);
         poseStack.popPose();
         poseStack.popPose();
         if (crafting) {
@@ -145,9 +141,10 @@ public final class InfusionMatrixRenderer implements BlockEntityRenderer<BlockEn
             int light,
             float animationTime,
             float startUp,
+            float craftBlend,
             int phase) {
         model.cube.render(poseStack, buffers.getBuffer(type), light, OverlayTexture.NO_OVERLAY, -1);
-        float glowAlpha = InfusionMatrixRenderMath.glow(animationTime, startUp, phase);
+        float glowAlpha = InfusionMatrixRenderMath.glow(animationTime, startUp, craftBlend, phase);
         if (glowAlpha > 0.0F) {
             model.glow.render(
                     poseStack,

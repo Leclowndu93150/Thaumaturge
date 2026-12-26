@@ -10,8 +10,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
-/** A warded transparent block. TransparentBlock supplies seam-free same-block face culling. */
-public final class BlockWardedGlass extends TransparentBlock {
+public final class BlockWardedGlass extends TransparentBlock implements SelfWardingBlock {
     public static final MapCodec<BlockWardedGlass> CODEC = simpleCodec(BlockWardedGlass::new);
 
     public BlockWardedGlass(BlockBehaviour.Properties properties) {
@@ -32,7 +31,7 @@ public final class BlockWardedGlass extends TransparentBlock {
             ItemStack stack) {
         super.setPlacedBy(level, pos, state, placer, stack);
         if (level instanceof ServerLevel server && placer instanceof Player player) {
-            WardHandler.ward(server, pos, player.getUUID());
+            WardHandler.claim(server, pos, player.getUUID());
         }
     }
 }

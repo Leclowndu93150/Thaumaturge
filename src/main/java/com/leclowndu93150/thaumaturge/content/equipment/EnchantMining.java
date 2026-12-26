@@ -52,7 +52,14 @@ public final class EnchantMining {
         boolean canHarvest = !player.hasInfiniteMaterials() && player.hasCorrectToolForDrops(state, level, pos);
         boolean removed = level.removeBlock(pos, false);
         if (removed && canHarvest) {
-            Block.dropResources(state, level, pos, blockEntity, player, player.getMainHandItem());
+            state.getBlock()
+                    .playerDestroy(
+                            level,
+                            player,
+                            pos,
+                            state,
+                            blockEntity,
+                            player.getMainHandItem().copy());
         }
         return removed;
     }

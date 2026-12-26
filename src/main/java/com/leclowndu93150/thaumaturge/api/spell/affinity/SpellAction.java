@@ -21,4 +21,14 @@ public interface SpellAction {
      * @param ctx the magnitudes and target
      */
     void apply(ActionContext ctx);
+
+    /**
+     * Whether the action works on blocks without collision, such as saplings and crops.
+     *
+     * @return true for actions that need to reach such blocks, false by default
+     * @since 1.2.0
+     */
+    default boolean reachesSoftBlocks() {
+        return false;
+    }
 }

@@ -24,7 +24,6 @@ public final class TubeBufferRenderer implements BlockEntityRenderer<BlockEntity
     private static final float BAND_END = 3.0F / 16.0F;
     private static final float COLLAR_LOW = 5.875F / 16.0F;
     private static final float COLLAR_HIGH = 10.125F / 16.0F;
-    // Reuse a narrow, opaque crop from the pipe-shaft UVs in tube_side.json.
     private static final float TEXTURE_U_START = 11.0F / 16.0F;
     private static final float TEXTURE_U_END = 12.0F / 16.0F;
     private static final float TEXTURE_V_START = 5.0F / 16.0F;

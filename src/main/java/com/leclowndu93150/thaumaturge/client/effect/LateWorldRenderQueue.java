@@ -179,7 +179,6 @@ public final class LateWorldRenderQueue {
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL) {
             return event.getPoseStack();
         }
-        // AFTER_LEVEL has an empty pose stack and no longer has the world's model-view state.
         PoseStack poseStack = new PoseStack();
         poseStack.mulPose(event.getModelViewMatrix());
         return poseStack;

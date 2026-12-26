@@ -62,6 +62,8 @@ public final class GolemBuilderScreen extends AbstractTTContainerScreen<MenuGole
     private static final int SOCKET_U = 228;
     private static final int SOCKET_V = 124;
     private static final int SOCKET_SIZE = 24;
+    private static final int[] SOCKET_X = {12, 12, 108, 108, 108};
+    private static final int[] SOCKET_Y = {12, 60, 12, 36, 60};
     private static final int STAT_Y = 108;
     private static final int STAT_HEARTS_X = 48;
     private static final int STAT_ARMOR_X = 72;
@@ -645,11 +647,20 @@ public final class GolemBuilderScreen extends AbstractTTContainerScreen<MenuGole
             String costText = String.valueOf(cost);
             graphics.drawString(font, costText, COST_RIGHT_X - font.width(costText), COST_Y, WHITE, true);
         }
-        graphics.blit(TEXTURE, 12, 12, SOCKET_U, SOCKET_V, SOCKET_SIZE, SOCKET_SIZE, 256, 256);
-        graphics.blit(TEXTURE, 12, 60, SOCKET_U, SOCKET_V, SOCKET_SIZE, SOCKET_SIZE, 256, 256);
-        graphics.blit(TEXTURE, 108, 12, SOCKET_U, SOCKET_V, SOCKET_SIZE, SOCKET_SIZE, 256, 256);
-        graphics.blit(TEXTURE, 108, 36, SOCKET_U, SOCKET_V, SOCKET_SIZE, SOCKET_SIZE, 256, 256);
-        graphics.blit(TEXTURE, 108, 60, SOCKET_U, SOCKET_V, SOCKET_SIZE, SOCKET_SIZE, 256, 256);
+        for (int i = 0; i < SOCKET_X.length; i++) {
+            GuiBlend.blitTinted(
+                    graphics,
+                    TEXTURE,
+                    SOCKET_X[i],
+                    SOCKET_Y[i],
+                    SOCKET_U,
+                    SOCKET_V,
+                    SOCKET_SIZE,
+                    SOCKET_SIZE,
+                    256,
+                    256,
+                    ARGB32.opaque(WHITE));
+        }
     }
 
     static final class CraftButton extends TTButton {

@@ -13,7 +13,6 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.saveddata.SavedData;
 
-/** Tracks biome columns that were converted by a runtime taint outbreak rather than worldgen. */
 public final class TaintBiomeState extends SavedData {
     private static final String DATA_NAME = "thaumaturge_taint_biomes";
     private static final String DYNAMIC_COLUMNS_TAG = "dynamic_columns";
