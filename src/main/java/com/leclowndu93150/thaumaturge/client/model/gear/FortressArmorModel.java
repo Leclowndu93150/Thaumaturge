@@ -26,18 +26,12 @@ public final class FortressArmorModel extends AbstractTTArmorModel {
 
     private static final int PAIR = 2;
     private static final int FULL_SET = 3;
-    private static final List<SetPart> SET_PARTS = List.of(
-            new SetPart(PAIR, "head", PlateHelmet.HELMET, BROW, "left_flap"),
-            new SetPart(PAIR, "head", PlateHelmet.HELMET, BROW, "right_flap"),
-            new SetPart(FULL_SET, "head", PlateHelmet.HELMET, BROW, CREST),
-            new SetPart(PAIR, "body", CHESTPLATE, "satchel"),
+    private static final List<SetPart> SET_PARTS = List.of(new SetPart(PAIR, "head", PlateHelmet.HELMET, BROW, "left_flap"), new SetPart(PAIR, "head", PlateHelmet.HELMET, BROW, "right_flap"),
+            new SetPart(FULL_SET, "head", PlateHelmet.HELMET, BROW, CREST), new SetPart(PAIR, "body", CHESTPLATE, "satchel"),
             new SetPart(PAIR, "right_arm", "right_shoulder", "right_sleeve", "right_pauldron"),
             new SetPart(FULL_SET, "right_arm", "right_shoulder", "right_sleeve", "right_pauldron", "right_pauldron_edge"),
-            new SetPart(PAIR, "left_arm", "left_shoulder", "left_sleeve", "left_pauldron"),
-            new SetPart(FULL_SET, "left_arm", "left_shoulder", "left_sleeve", "left_pauldron", "left_pauldron_edge"),
-            new SetPart(FULL_SET, "body", HIP, SKIRT, "scroll"),
-            new SetPart(PAIR, "right_leg", "right_tasset", "right_greave"),
-            new SetPart(PAIR, "left_leg", "left_tasset", "left_greave"));
+            new SetPart(PAIR, "left_arm", "left_shoulder", "left_sleeve", "left_pauldron"), new SetPart(FULL_SET, "left_arm", "left_shoulder", "left_sleeve", "left_pauldron", "left_pauldron_edge"),
+            new SetPart(FULL_SET, "body", HIP, SKIRT, "scroll"), new SetPart(PAIR, "right_leg", "right_tasset", "right_greave"), new SetPart(PAIR, "left_leg", "left_tasset", "left_greave"));
 
     private final ModelPart root;
     private final ModelPart[] masks = new ModelPart[MASK_V.length];
@@ -109,16 +103,22 @@ public final class FortressArmorModel extends AbstractTTArmorModel {
                 CubeListBuilder.create().texOffs(43, 61).addBox(-4.0F, -4.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(-1.7F)), PartPose.offset(-1.0F, 0.0F, 0.0F));
         PartDefinition rightSleeve = rightShoulder.addOrReplaceChild("right_sleeve", CubeListBuilder.create().texOffs(77, 61).addBox(-4.0F, 2.25F, -4.0F, 6.0F, 9.0F, 8.0F, new CubeDeformation(-1.5F))
                 .texOffs(88, 46).addBox(0.0F, 5.75F, -2.5F, 2.0F, 3.0F, 5.0F, new CubeDeformation(-0.2F)), PartPose.offset(0.0F, -0.25F, 0.0F));
-        PartDefinition rightPauldron = rightSleeve.addOrReplaceChild("right_pauldron", CubeListBuilder.create().texOffs(55, 32).addBox(-4.0F, -4.0F, -3.0F, 2.0F, 4.0F, 6.0F, new CubeDeformation(-0.25F)), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, -0.0013F, 0.0227F, 0.4343F));
-        rightPauldron.addOrReplaceChild("right_pauldron_edge", CubeListBuilder.create().texOffs(39, 32).addBox(-3.5F, -1.0F, -3.0F, 2.0F, 4.0F, 6.0F, new CubeDeformation(-0.26F)).texOffs(39, 32).addBox(-3.0F, 1.0F, -3.0F, 2.0F, 4.0F, 6.0F, new CubeDeformation(-0.27F)), PartPose.ZERO);
+        PartDefinition rightPauldron = rightSleeve.addOrReplaceChild("right_pauldron",
+                CubeListBuilder.create().texOffs(55, 32).addBox(-4.0F, -4.0F, -3.0F, 2.0F, 4.0F, 6.0F, new CubeDeformation(-0.25F)),
+                PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, -0.0013F, 0.0227F, 0.4343F));
+        rightPauldron.addOrReplaceChild("right_pauldron_edge", CubeListBuilder.create().texOffs(39, 32).addBox(-3.5F, -1.0F, -3.0F, 2.0F, 4.0F, 6.0F, new CubeDeformation(-0.26F)).texOffs(39, 32)
+                .addBox(-3.0F, 1.0F, -3.0F, 2.0F, 4.0F, 6.0F, new CubeDeformation(-0.27F)), PartPose.ZERO);
         PartDefinition leftShoulder = root.getChild("left_arm").addOrReplaceChild("left_shoulder",
                 CubeListBuilder.create().texOffs(43, 61).mirror().addBox(-4.0F, -4.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(-1.7F)).mirror(false), PartPose.offset(1.0F, 0.0F, 0.0F));
         PartDefinition leftSleeve = leftShoulder.addOrReplaceChild("left_sleeve",
                 CubeListBuilder.create().texOffs(77, 61).mirror().addBox(-2.0F, 2.0F, -4.0F, 6.0F, 9.0F, 8.0F, new CubeDeformation(-1.5F)).mirror(false).texOffs(88, 46).mirror()
                         .addBox(-2.0F, 5.5F, -2.5F, 2.0F, 3.0F, 5.0F, new CubeDeformation(-0.2F)).mirror(false),
                 PartPose.ZERO);
-        PartDefinition leftPauldron = leftSleeve.addOrReplaceChild("left_pauldron", CubeListBuilder.create().texOffs(55, 32).mirror().addBox(2.0F, -4.0F, -3.0F, 2.0F, 4.0F, 6.0F, new CubeDeformation(-0.25F)).mirror(false), PartPose.offsetAndRotation(0.0F, -0.25F, 0.0F, -0.0013F, -0.0227F, -0.4343F));
-        leftPauldron.addOrReplaceChild("left_pauldron_edge", CubeListBuilder.create().texOffs(39, 32).mirror().addBox(1.5F, -1.0F, -3.0F, 2.0F, 4.0F, 6.0F, new CubeDeformation(-0.26F)).mirror(false).texOffs(39, 32).mirror().addBox(1.0F, 1.0F, -3.0F, 2.0F, 4.0F, 6.0F, new CubeDeformation(-0.27F)).mirror(false), PartPose.ZERO);
+        PartDefinition leftPauldron = leftSleeve.addOrReplaceChild("left_pauldron",
+                CubeListBuilder.create().texOffs(55, 32).mirror().addBox(2.0F, -4.0F, -3.0F, 2.0F, 4.0F, 6.0F, new CubeDeformation(-0.25F)).mirror(false),
+                PartPose.offsetAndRotation(0.0F, -0.25F, 0.0F, -0.0013F, -0.0227F, -0.4343F));
+        leftPauldron.addOrReplaceChild("left_pauldron_edge", CubeListBuilder.create().texOffs(39, 32).mirror().addBox(1.5F, -1.0F, -3.0F, 2.0F, 4.0F, 6.0F, new CubeDeformation(-0.26F)).mirror(false)
+                .texOffs(39, 32).mirror().addBox(1.0F, 1.0F, -3.0F, 2.0F, 4.0F, 6.0F, new CubeDeformation(-0.27F)).mirror(false), PartPose.ZERO);
         return finish(mesh);
     }
 

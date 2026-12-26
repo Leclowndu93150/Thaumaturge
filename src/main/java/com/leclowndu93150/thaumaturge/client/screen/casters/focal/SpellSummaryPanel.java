@@ -66,9 +66,7 @@ public final class SpellSummaryPanel {
         costs(graphics, x, y, summary, mouseX, mouseY);
         y += COST_STEP;
         if (progress.busy()) {
-            Component status = progress.stalled()
-                    ? SpellText.waitingForVis()
-                    : SpellText.inscribing(Math.round(progress.done() * PERCENT));
+            Component status = progress.stalled() ? SpellText.waitingForVis() : SpellText.inscribing(Math.round(progress.done() * PERCENT));
             int color = progress.stalled() ? FocalColors.ERROR : FocalColors.AQUA;
             notes.render(graphics, layout, y, List.of(new SpellNotes.Note(status, color, progress.stalled())), mouseX, mouseY);
             return;

@@ -164,7 +164,8 @@ public final class TTCommands {
     private static final DynamicCommandExceptionType ERROR_INVALID_TRAIT = new DynamicCommandExceptionType(value -> Component.translatable(KEY + "unknown_trait", String.valueOf(value)));
     private static final DynamicCommandExceptionType ERROR_NOT_LIVING = new DynamicCommandExceptionType(value -> Component.translatable(KEY + "not_living", String.valueOf(value)));
     private static final DynamicCommandExceptionType ERROR_INVALID_GATE = new DynamicCommandExceptionType(value -> Component.translatable(KEY + "unknown_research", String.valueOf(value)));
-    private static final DynamicCommandExceptionType ERROR_INVALID_NODE_MODIFIER = new DynamicCommandExceptionType(value -> Component.translatable(KEY + "node.unknown_modifier", String.valueOf(value)));
+    private static final DynamicCommandExceptionType ERROR_INVALID_NODE_MODIFIER = new DynamicCommandExceptionType(
+            value -> Component.translatable(KEY + "node.unknown_modifier", String.valueOf(value)));
     private static final DynamicCommandExceptionType ERROR_INVALID_ASPECT = new DynamicCommandExceptionType(value -> Component.translatable(KEY + "unknown_aspect", String.valueOf(value)));
 
     private TTCommands() {}
@@ -301,8 +302,9 @@ public final class TTCommands {
                                 .executes(bySource("taint", source -> spawnEntity(source, "taint_seed", TTEntities.TAINT_SEED.get()))))
                         .then(Commands.literal("spread").executes(bySource("taint", TTCommands::taintSpread))))
                 .then(admin("tree").then(Commands.literal("greatwood").executes(bySource("tree", source -> placeFeature(source, TTConfiguredFeatures.GREATWOOD_TREE))))
-                        .then(Commands.literal("silverwood")
-                                .executes(bySource("tree", source -> placeFeature(source, TTConfiguredFeatures.SILVERWOOD_TREE))))
+                        .then(Commands.literal(
+                                "silverwood").executes(
+                                        bySource("tree", source -> placeFeature(source, TTConfiguredFeatures.SILVERWOOD_TREE))))
                         .then(Commands.literal("magic").executes(bySource("tree", source -> placeFeature(source, TTConfiguredFeatures.BIG_MAGIC_TREE)))))
                 .then(admin("research")
                         .then(Commands.literal("grant").then(Commands.argument("entry", ResourceKeyArgument.key(IResearchEntry.REGISTRY_KEY)).executes(guarded("research", TTCommands::grantGate))))

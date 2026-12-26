@@ -154,13 +154,8 @@ public final class SpellText {
         if (check.busy()) {
             return Optional.of(gui("busy"));
         }
-        Optional<Component> blocker = summary.problems().stream()
-                .filter(SpellProblem::fatal)
-                .map(SpellProblem::message)
-                .findFirst();
-        return blocker.isPresent()
-                ? blocker
-                : missing(summary, check).stream().findFirst();
+        Optional<Component> blocker = summary.problems().stream().filter(SpellProblem::fatal).map(SpellProblem::message).findFirst();
+        return blocker.isPresent() ? blocker : missing(summary, check).stream().findFirst();
     }
 
     public static Component noRoom(ResourceKey<SpellPart> part, int slots) {

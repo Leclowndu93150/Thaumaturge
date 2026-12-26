@@ -45,8 +45,7 @@ public final class InfernalBonusProvider extends DataMapProvider {
                 InfernalBonus.builder(items, TTItemTags.NUGGETS_LEAD).chance(0.33F).build());
         addConditional(b, TTItemTags.RAW_MATERIALS_SILVER, new NotCondition(new TagEmptyCondition<>(TTItemTags.NUGGETS_SILVER)),
                 InfernalBonus.builder(items, TTItemTags.NUGGETS_SILVER).chance(0.33F).build());
-        addConditional(b, TTItemTags.RAW_MATERIALS_TIN, new NotCondition(new TagEmptyCondition<>(TTItemTags.NUGGETS_TIN)),
-                InfernalBonus.builder(items, TTItemTags.NUGGETS_TIN).chance(0.33F).build());
+        addConditional(b, TTItemTags.RAW_MATERIALS_TIN, new NotCondition(new TagEmptyCondition<>(TTItemTags.NUGGETS_TIN)), InfernalBonus.builder(items, TTItemTags.NUGGETS_TIN).chance(0.33F).build());
         add(b, Tags.Items.RAW_MATERIALS_IRON, InfernalBonus.builder(items, Tags.Items.NUGGETS_IRON).chance(0.33F).build());
         add(b, Tags.Items.RAW_MATERIALS_COPPER, InfernalBonus.builder(items, Tags.Items.NUGGETS_COPPER).chance(0.33F).build());
         add(b, Tags.Items.RAW_MATERIALS_GOLD, InfernalBonus.builder(items, Tags.Items.NUGGETS_GOLD).chance(0.33F).build());

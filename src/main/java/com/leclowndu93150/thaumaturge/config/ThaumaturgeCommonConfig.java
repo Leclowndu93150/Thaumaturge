@@ -89,8 +89,7 @@ public final class ThaumaturgeCommonConfig {
         spec.push("world");
         WUSS_MODE = flag(spec, "wussMode", false, "Setting this to true disables Warp, Taint spread and similar mechanics. You wuss.");
         GENERATE_MAGICAL_FOREST = flag(spec, "generateMagicalForest", true, "Generate Magical Forest biomes. Takes effect when world data is loaded; existing chunks are unchanged.");
-        GENERATE_MAGICAL_FOREST_CAVES = flag(spec, "generateMagicalForestCaves", true,
-                "Generate Magical Forest Caves biomes. Takes effect when world data is loaded; existing chunks are unchanged.");
+        GENERATE_MAGICAL_FOREST_CAVES = flag(spec, "generateMagicalForestCaves", true, "Generate Magical Forest Caves biomes. Takes effect when world data is loaded; existing chunks are unchanged.");
         GENERATE_TAINTED_LANDS = flag(spec, "generateTaintedLands", true,
                 "Generate natural Tainted Lands biomes. Does not disable taint spread. Takes effect when world data is loaded; existing chunks are unchanged.");
         TAINT_SPREAD_RATE = percent(spec, "taintSpreadRate", PERCENT_MAX, "The % chance of taint fibres spreading on a block tick. Setting this to 0 will effectively stop taint fibre spread.");

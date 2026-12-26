@@ -51,7 +51,8 @@ public final class TTRecipeSerializers {
             () -> new RecipeSerializer<>(SalisMundusRecipe.MAP_CODEC, SalisMundusRecipe.STREAM_CODEC));
 
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<LabelFilterRecipe>> LABEL_FILTER = RECIPE_SERIALIZERS.register("label_filter", () -> LabelFilterRecipe.SERIALIZER);
-    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<PrimordialPearlRepairRecipe>> PRIMORDIAL_PEARL_REPAIR = RECIPE_SERIALIZERS.register("primordial_pearl_repair", () -> PrimordialPearlRepairRecipe.SERIALIZER);
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<PrimordialPearlRepairRecipe>> PRIMORDIAL_PEARL_REPAIR = RECIPE_SERIALIZERS.register("primordial_pearl_repair",
+            () -> PrimordialPearlRepairRecipe.SERIALIZER);
 
     private TTRecipeSerializers() {}
 

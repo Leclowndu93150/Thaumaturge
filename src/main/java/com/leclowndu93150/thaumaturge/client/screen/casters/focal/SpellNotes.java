@@ -24,8 +24,7 @@ public final class SpellNotes {
         int x = layout.rightX0();
         int start = Math.min(top, layout.bodyY1() - LINE_STEP);
         int room = layout.bodyY1() - start;
-        List<List<FormattedCharSequence>> wrapped =
-                notes.stream().map(note -> host.font().split(note.text(), FocalLayout.RIGHT_W - TEXT_X)).toList();
+        List<List<FormattedCharSequence>> wrapped = notes.stream().map(note -> host.font().split(note.text(), FocalLayout.RIGHT_W - TEXT_X)).toList();
         int shown = fitting(wrapped, room);
         int y = start;
         for (int index = 0; index < shown; index++) {
@@ -64,5 +63,6 @@ public final class SpellNotes {
         return y;
     }
 
-    public record Note(Component text, int color, boolean warning) {}
+    public record Note(Component text, int color, boolean warning) {
+    }
 }

@@ -48,7 +48,8 @@ public final class TaintEnvironmentClientEvents {
     @SubscribeEvent
     public static void onComputeFogColor(ViewportEvent.ComputeFogColor event) {
         ClientLevel level = Minecraft.getInstance().level;
-        if (level == null || ThaumaturgeClientConfig.taintedLandsWaterFog() || event.getCamera().getFluidInCamera() != FogType.WATER || !level.getBiome(event.getCamera().blockPosition()).is(TTBiomes.TAINTED_LANDS)) {
+        if (level == null || ThaumaturgeClientConfig.taintedLandsWaterFog() || event.getCamera().getFluidInCamera() != FogType.WATER
+                || !level.getBiome(event.getCamera().blockPosition()).is(TTBiomes.TAINTED_LANDS)) {
             return;
         }
         event.setRed(ARGB.redFloat(PLAIN_WATER_FOG));

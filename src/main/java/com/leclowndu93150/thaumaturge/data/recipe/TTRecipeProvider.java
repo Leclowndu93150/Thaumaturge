@@ -798,8 +798,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .define('W', TTItemTags.PLANKS_SILVERWOOD).gate(gate("base_alchemy")).unlockedBy("has", has(TTItemTags.PLANKS_SILVERWOOD)));
 
         commit(rows(priced(arcaneShaped(new ItemStackTemplate(TTItems.MORPHIC_RESONATOR), 50), cost(TTAspects.AER, 1), cost(TTAspects.IGNIS, 1)), " G ", "BSB", " G ")
-                .define('G', Tags.Items.GLASS_PANES).define('B', TTItemTags.PLATES_BRASS).define('S', TTItems.RARE_EARTH).gate(gate("base_alchemy"))
-                .unlockedBy("has", has(TTItemTags.PLATES_BRASS)));
+                .define('G', Tags.Items.GLASS_PANES).define('B', TTItemTags.PLATES_BRASS).define('S', TTItems.RARE_EARTH).gate(gate("base_alchemy")).unlockedBy("has", has(TTItemTags.PLATES_BRASS)));
 
         commit(priced(
                 crucible(RecipeCategory.MISC, new ItemStackTemplate(TTItems.BOTTLE_TAINT),
@@ -1091,7 +1090,8 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .unlockedBy("has", has(TTItems.MECHANISM_SIMPLE)));
 
         commit(rows(priced(arcaneShaped(new ItemStackTemplate(TTItems.GOLEM_FETTER), 10), cost(TTAspects.TERRA, 5), cost(TTAspects.ORDO, 5)), "SSS", "IRI", "BBB").define('S', TTItems.STONE_ARCANE)
-                .define('I', Tags.Items.INGOTS_IRON).define('R', Tags.Items.STORAGE_BLOCKS_REDSTONE).define('B', TTItems.STONE_ARCANE_BRICK).gate(gate("golem_fetter")).unlockedBy("has", has(Items.REDSTONE_BLOCK)));
+                .define('I', Tags.Items.INGOTS_IRON).define('R', Tags.Items.STORAGE_BLOCKS_REDSTONE).define('B', TTItems.STONE_ARCANE_BRICK).gate(gate("golem_fetter"))
+                .unlockedBy("has", has(Items.REDSTONE_BLOCK)));
 
         commit(priced(parts(infusion(RecipeCategory.MISC, new ItemStackTemplate(TTItems.MIND_BIOTHAUMIC), single(TTItems.MIND_CLOCKWORK.get())), single(TTItems.BRAIN.get()),
                 single(TTItems.MECHANISM_COMPLEX.get())), cost(TTAspects.COGNITIO, 50), cost(TTAspects.MACHINA, 25)).instability(4).gate(gate("mind_biothaumic"))

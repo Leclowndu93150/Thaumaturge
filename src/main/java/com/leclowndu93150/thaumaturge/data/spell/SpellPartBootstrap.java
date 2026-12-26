@@ -106,8 +106,8 @@ public final class SpellPartBootstrap {
                 .register(ctx, TTSpellParts.SPELLBAT);
         PartBuilder.of(new SummonDelivery(3)).glyph("summon").color(0x9A85AE).complexity(9).power(0.4F).aspect(TTAspects.SPIRITUS).research("focus_sprite").setting("duration", 10, 30, 10, 10, 2.0F)
                 .register(ctx, TTSpellParts.SPRITE);
-        PartBuilder.of(new ArchitectDelivery(16.0)).glyph("plan").color(0x85AE98).complexity(4).aspect(TTAspects.FABRICO).research("focus_plan").max(1).options("method", 0.0F, "full", "surface").options("block_type", 0.0F, "all", "same")
-                .register(ctx, TTSpellParts.PLAN);
+        PartBuilder.of(new ArchitectDelivery(16.0)).glyph("plan").color(0x85AE98).complexity(4).aspect(TTAspects.FABRICO).research("focus_plan").max(1).options("method", 0.0F, "full", "surface")
+                .options("block_type", 0.0F, "all", "same").register(ctx, TTSpellParts.PLAN);
     }
 
     private static void strikes(BootstrapContext<SpellPart> ctx) {
@@ -151,10 +151,10 @@ public final class SpellPartBootstrap {
     }
 
     private static void modifiers(BootstrapContext<SpellPart> ctx) {
-        levelled(change(SpellStats.POWER, StatChange.Operation.MULTIPLY, 1.0F, 0.25F, true), 3.0F).glyph("potency").complexity(3).aspect(TTAspects.POTENTIA).research("focus_amplify").max(1).register(ctx,
-                TTSpellParts.AMPLIFY);
-        levelled(change(SpellStats.DURATION, StatChange.Operation.MULTIPLY, 1.0F, 0.5F, true), 2.0F).glyph("lingering").complexity(2).aspect(TTAspects.VINCULUM).research("focus_amplify").max(1).register(ctx,
-                TTSpellParts.EXTEND);
+        levelled(change(SpellStats.POWER, StatChange.Operation.MULTIPLY, 1.0F, 0.25F, true), 3.0F).glyph("potency").complexity(3).aspect(TTAspects.POTENTIA).research("focus_amplify").max(1)
+                .register(ctx, TTSpellParts.AMPLIFY);
+        levelled(change(SpellStats.DURATION, StatChange.Operation.MULTIPLY, 1.0F, 0.5F, true), 2.0F).glyph("lingering").complexity(2).aspect(TTAspects.VINCULUM).research("focus_amplify").max(1)
+                .register(ctx, TTSpellParts.EXTEND);
         levelled(change(SpellStats.RADIUS, StatChange.Operation.ADD, 0.0F, 1.0F, true), 3.0F).glyph("spread").complexity(3).aspect(TTAspects.AER).research("focus_amplify").register(ctx,
                 TTSpellParts.WIDEN);
         levelled(change(SpellStats.PIERCE, StatChange.Operation.ADD, 0.0F, 1.0F, true), 2.0F).glyph("pierce").complexity(2).aspect(TTAspects.AVERSIO).research("focus_trajectory").register(ctx,

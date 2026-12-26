@@ -88,13 +88,7 @@ public final class SpellCanvas {
                 SpellPartIcons.draw(graphics, host.registries(), node.node(), cx, cy, FocalLayout.NODE_BACK, FocalLayout.NODE_GLYPH, FocalLayout.FLOW_GLYPH, 1.0F);
             }
             if (!node.ghost() && blocked(node)) {
-                FocalDraw.sprite(
-                        graphics,
-                        FocalSprites.WARN,
-                        cx + WARN_OFFSET,
-                        cy - WARN_OFFSET - FocalSprites.WARN_SIZE,
-                        FocalSprites.WARN_SIZE,
-                        FocalSprites.WARN_SIZE);
+                FocalDraw.sprite(graphics, FocalSprites.WARN, cx + WARN_OFFSET, cy - WARN_OFFSET - FocalSprites.WARN_SIZE, FocalSprites.WARN_SIZE, FocalSprites.WARN_SIZE);
             }
             if (selected(node)) {
                 int half = FocalSprites.SELECTION_SIZE / 2;

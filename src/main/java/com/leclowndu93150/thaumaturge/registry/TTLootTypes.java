@@ -24,7 +24,8 @@ public final class TTLootTypes {
 
     public static final DeferredRegister<MapCodec<? extends LootItemFunction>> FUNCTIONS = DeferredRegister.create(Registries.LOOT_FUNCTION_TYPE, TTIds.MODID);
 
-    public static final DeferredHolder<MapCodec<? extends LootItemFunction>, MapCodec<ReplacedBlockFunction>> REPLACED_BLOCK = FUNCTIONS.register("replaced_block", () -> ReplacedBlockFunction.MAP_CODEC);
+    public static final DeferredHolder<MapCodec<? extends LootItemFunction>, MapCodec<ReplacedBlockFunction>> REPLACED_BLOCK = FUNCTIONS.register("replaced_block",
+            () -> ReplacedBlockFunction.MAP_CODEC);
 
     public static final DeferredRegister<MapCodec<? extends NumberProvider>> NUMBER_PROVIDERS = DeferredRegister.create(Registries.LOOT_NUMBER_PROVIDER_TYPE, TTIds.MODID);
 

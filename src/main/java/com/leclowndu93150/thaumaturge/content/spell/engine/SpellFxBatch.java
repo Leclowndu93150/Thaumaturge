@@ -84,7 +84,8 @@ final class SpellFxBatch implements SpellFx {
             anchor = spot;
         }
         Vec3 offset = spot.subtract(anchor);
-        events.add(new ClientboundSpellFxPayload.Event(resolve(style), (float) offset.x, (float) offset.y, (float) offset.z, (float) motion.x, (float) motion.y, (float) motion.z, color, directed, origin != null));
+        events.add(new ClientboundSpellFxPayload.Event(resolve(style), (float) offset.x, (float) offset.y, (float) offset.z, (float) motion.x, (float) motion.y, (float) motion.z, color, directed,
+                origin != null));
     }
 
     private @Nullable WandOrigin wandAt(Vec3 position) {

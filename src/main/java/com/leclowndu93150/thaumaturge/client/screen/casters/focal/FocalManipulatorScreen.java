@@ -144,12 +144,7 @@ public final class FocalManipulatorScreen extends AbstractContainerScreen<MenuFo
         FocalDraw.button(graphics, layout.confirmX(), layout.confirmY(), FocalLayout.CONFIRM_W, FocalLayout.CONFIRM_H, FocalSprites.GLYPH_CHECK, FocalSprites.GLYPH_CHECK_SIZE, hovered, check.busy(),
                 check.ready() || check.busy());
         if (!check.busy() && !check.valid()) {
-            FocalDraw.sprite(
-                    graphics,
-                    FocalSprites.WARN,
-                    layout.confirmX() - FocalSprites.WARN_SIZE / 2,
-                    layout.confirmY() - FocalSprites.WARN_SIZE / 2,
-                    FocalSprites.WARN_SIZE,
+            FocalDraw.sprite(graphics, FocalSprites.WARN, layout.confirmX() - FocalSprites.WARN_SIZE / 2, layout.confirmY() - FocalSprites.WARN_SIZE / 2, FocalSprites.WARN_SIZE,
                     FocalSprites.WARN_SIZE);
         }
         if (hovered) {
