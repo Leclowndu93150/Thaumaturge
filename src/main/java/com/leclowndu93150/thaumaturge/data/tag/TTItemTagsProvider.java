@@ -1,6 +1,5 @@
 package com.leclowndu93150.thaumaturge.data.tag;
 
-import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import net.minecraft.tags.TagEntry;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.registry.TTBlockTags;
@@ -201,6 +200,7 @@ public final class TTItemTagsProvider extends BlockTagCopyingItemTagProvider {
         tag(Tags.Items.CHESTS).add(TTItems.HUNGRY_CHEST.get());
         tag(Tags.Items.CHESTS_WOODEN).add(TTItems.HUNGRY_CHEST.get());
 
-        tag(TTItemTags.DUST_MUNDUS).add(TTItems.SALIS_MUNDUS.get());
+        tag(TTItemTags.DUSTS_MUNDUS).add(TTItems.SALIS_MUNDUS.get());
+        tag(Tags.Items.DUSTS).addTag(TTItemTags.DUSTS_MUNDUS);
     }
 }
