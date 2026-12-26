@@ -63,7 +63,8 @@ final class RecipeAspectDerivation {
     }
 
     static ItemStack cheapest(Ingredient ingredient, IAspectIndex partial) {
-        return alternatives(ingredient).filter(stack -> !partial.of(stack).isEmpty()).min(Comparator.comparingInt(stack -> partial.of(stack).totalAmount())).orElse(ItemStack.EMPTY);
+        return alternatives(ingredient).filter(stack -> !partial.of(stack).isEmpty()).min(Comparator.comparingInt(stack -> partial.of(stack).totalAmount()))
+                .orElseGet(() -> representativeStack(ingredient));
     }
 
     private static Stream<ItemStack> alternatives(Ingredient ingredient) {
