@@ -123,4 +123,5 @@
 - Fixed runic shields not flashing when hit. (#686)
 - Fixed labelled jar items not showing their label. (#666)
 - Fixed placed golem seals being flat, mirrored and hidden behind water and glass. (#670)
+- Fixed tainted areas and warp mist thinning out the fog of flux goo, Blindness and Darkness.
 - The infusion matrix spins slowly while idle. (#754)
