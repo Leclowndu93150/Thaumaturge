@@ -96,6 +96,7 @@
 - Fixed the flux scrubber item lying on its side. (#757, #758)
 - Fixed the recharge pedestal beam flowing the wrong way. (#771, #772)
 - Vis crystals light up the blocks around them again when Sodium, Embeddium or the NeoForge light pipeline is used. (#594)
+- Fixed tainted areas and warp mist thinning out the fog of flux goo, Blindness and Darkness.
 - The infusion matrix spins slowly while idle. (#754)
 - Fixed the wand focus drawing behind water and clouds with shaders. (#753)
 - Fixed the arcane grappler model and texture. (#642)
