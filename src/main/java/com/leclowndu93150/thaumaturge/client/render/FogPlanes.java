@@ -11,8 +11,12 @@ public final class FogPlanes {
     private FogPlanes() {}
 
     public static void pullToward(FogData fog, float intensity, float near, float far) {
-        fog.environmentalEnd = Mth.lerp(intensity, usable(fog.environmentalEnd, FALLBACK_FAR_PLANE), far);
-        fog.environmentalStart = Mth.lerp(intensity, usable(fog.environmentalStart, FALLBACK_NEAR_PLANE), near);
+        fog.environmentalEnd = closer(fog.environmentalEnd, FALLBACK_FAR_PLANE, intensity, far);
+        fog.environmentalStart = closer(fog.environmentalStart, FALLBACK_NEAR_PLANE, intensity, near);
+    }
+
+    private static float closer(float plane, float fallback, float intensity, float target) {
+        return Math.min(plane, Mth.lerp(intensity, usable(plane, fallback), target));
     }
 
     private static float usable(float plane, float fallback) {
