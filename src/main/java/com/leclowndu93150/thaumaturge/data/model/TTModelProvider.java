@@ -211,7 +211,10 @@ public final class TTModelProvider extends ModelProvider {
         JsonObject display = new JsonObject();
         display.add("firstperson_righthand", hand);
         display.add("firstperson_lefthand", hand);
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", TTIds.rl("block/nitor").toString());
         JsonObject model = new JsonObject();
+        model.add("textures", textures);
         model.add("display", display);
         return model;
     }
