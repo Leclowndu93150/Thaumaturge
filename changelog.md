@@ -76,6 +76,7 @@
 
 #### Aura, nodes and world
 
+- Fixed a world crash when a creeper explodes next to a Spined champion. (#811)
 - Fixed water destroying aura nodes. (#801)
 - Fixed nodes fading after being bullied by another node.
 - Fixed empty node aspects never refilling. (#734)
