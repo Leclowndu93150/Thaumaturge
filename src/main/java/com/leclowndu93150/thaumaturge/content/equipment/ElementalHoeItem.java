@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.equipment;
 
 import com.leclowndu93150.thaumaturge.content.effect.Effects;
+import com.leclowndu93150.thaumaturge.content.world.plant.PlantGrowth;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -62,13 +63,18 @@ public final class ElementalHoeItem extends HoeItem {
         if (did) {
             return InteractionResult.sidedSuccess(level.isClientSide());
         }
-        if (!BoneMealItem.applyBonemeal(new ItemStack(Items.BONE_MEAL), level, pos, player)) {
+        boolean fertilized = BoneMealItem.applyBonemeal(new ItemStack(Items.BONE_MEAL), level, pos, player);
+        if (!fertilized && !PlantGrowth.canAdvance(level, pos)) {
             return InteractionResult.PASS;
         }
-        if (!level.isClientSide()) {
+        if (level instanceof ServerLevel server) {
             context.getItemInHand()
                     .hurtAndBreak(BONEMEAL_DAMAGE, player, LivingEntity.getSlotForHand(context.getHand()));
-            level.levelEvent(LEVEL_EVENT_BONEMEAL, pos, BONEMEAL_EVENT_DATA);
+            if (fertilized) {
+                server.levelEvent(LEVEL_EVENT_BONEMEAL, pos, BONEMEAL_EVENT_DATA);
+            } else {
+                PlantGrowth.advance(server, pos);
+            }
         }
         return InteractionResult.sidedSuccess(level.isClientSide());
     }
