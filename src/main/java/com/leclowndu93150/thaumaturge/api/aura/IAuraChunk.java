@@ -13,9 +13,10 @@ import net.minecraft.world.level.ChunkPos;
  */
 public interface IAuraChunk {
     /**
-     * Returns the chunk's maximum aura, sampled at generation time from biome modifiers.
+     * Returns the chunk's maximum aura, sampled at generation time from biome modifiers and clamped
+     * to {@code [0, 500]}, plus any bonuses from {@link AuraHelper#setBaseBonus}.
      *
-     * @return base aura, clamped to {@code [0, 500]}
+     * @return base aura
      */
     short getBase();
 
