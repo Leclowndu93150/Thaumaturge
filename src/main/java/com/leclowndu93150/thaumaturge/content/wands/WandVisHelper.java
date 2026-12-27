@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.api.wands.IWandVisStorage;
+import com.leclowndu93150.thaumaturge.api.wands.WandAspectDiscountEvent;
 import com.leclowndu93150.thaumaturge.api.wands.WandVis;
 import com.leclowndu93150.thaumaturge.content.casters.CasterManager;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
@@ -17,6 +18,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.common.NeoForge;
 import org.jspecify.annotations.Nullable;
 
 public final class WandVisHelper {
@@ -79,7 +81,8 @@ public final class WandVisHelper {
     public static float costFactor(ItemStack wand, @Nullable Player player, ResourceKey<IAspect> aspect, boolean crafting) {
         WandParts parts = partsOf(wand);
         float capBase = parts.cap().costModifier(aspect);
-        return modifier(parts, player, capBase);
+        float discount = NeoForge.EVENT_BUS.post(new WandAspectDiscountEvent(wand, player, aspect, crafting)).getDiscount();
+        return modifier(parts, player, capBase - discount);
     }
 
     static float modifier(WandParts parts, @Nullable Player player, float base) {
