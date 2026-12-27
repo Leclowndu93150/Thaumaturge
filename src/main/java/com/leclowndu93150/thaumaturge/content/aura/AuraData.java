@@ -6,15 +6,18 @@ import com.leclowndu93150.thaumaturge.api.transaction.TransactionContext;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.HashMap;
+import java.util.Map;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.ChunkPos;
 
 public final class AuraData implements IAuraChunk {
     public static final MapCodec<AuraData> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-                    Codec.SHORT.optionalFieldOf("base", (short) 0).forGetter(AuraData::getBase),
+                    Codec.SHORT.optionalFieldOf("base", (short) 0).forGetter(data -> data.base),
                     Codec.FLOAT.optionalFieldOf("vis", 0.0F).forGetter(AuraData::getVis),
                     Codec.FLOAT.optionalFieldOf("flux", 0.0F).forGetter(AuraData::getFlux),
                     Codec.BOOL.optionalFieldOf("initialized", false).forGetter(AuraData::isInitialized),
@@ -49,7 +52,9 @@ public final class AuraData implements IAuraChunk {
         }
     };
     private final float[] pools = new float[2];
+    private final Map<ResourceLocation, Integer> baseBonuses = new HashMap<>();
     private short base;
+    private long baseBonus;
     private boolean initialized;
     private int riftPressureSeconds;
     private ChunkPos chunkPos = new ChunkPos(0, 0);
@@ -88,7 +93,16 @@ public final class AuraData implements IAuraChunk {
 
     @Override
     public short getBase() {
-        return base;
+        return base == 0 || baseBonus == 0L ? base : (short) Mth.clamp(base + baseBonus, 1L, Short.MAX_VALUE);
+    }
+
+    void setBaseBonus(ResourceLocation source, int bonus) {
+        if (bonus == 0) {
+            baseBonuses.remove(source);
+        } else {
+            baseBonuses.put(source, bonus);
+        }
+        baseBonus = baseBonuses.values().stream().mapToLong(Integer::longValue).sum();
     }
 
     public void setBase(short newBase) {

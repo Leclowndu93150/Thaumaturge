@@ -1,7 +1,9 @@
 package com.leclowndu93150.thaumaturge.api.aura;
 
 import com.leclowndu93150.thaumaturge.api.transaction.TransactionContext;
+import java.util.Objects;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ChunkPos;
@@ -80,7 +82,8 @@ public final class AuraHelper {
      *
      * @param level the level
      * @param pos   block position resolving to the chunk
-     * @return base aura, clamped to {@code [0, 500]}; zero when no aura record exists yet
+     * @return the base aura with all bonuses from {@link #setBaseBonus}, zero when the chunk has no
+     *         record
      */
     public static int getAuraBase(Level level, BlockPos pos) {
         return bindingOrThrow().getAuraBase(level, pos);
@@ -222,6 +225,26 @@ public final class AuraHelper {
     }
 
     /**
+     * Sets the bonus one source adds to the base aura of the chunk containing a position. The bonuses
+     * of all sources add up, and everything that reads the base sees the result. The base from world
+     * generation is not changed.
+     *
+     * <p>Bonuses are not saved. They are gone once the chunk unloads, so set them again when it loads.
+     * A chunk with a base of 0 stays at 0, and bonuses never take any other chunk below 1.
+     *
+     * @param level  the server level
+     * @param pos    the block position
+     * @param source the id of the source, replacing the bonus it set before
+     * @param bonus  the amount to add, negative to lower the base, 0 to remove the bonus
+     * @return true when the bonus was set, false when the chunk is not loaded
+     * @throws IllegalStateException when the facade is not yet bound
+     * @since 1.2.0
+     */
+    public static boolean setBaseBonus(ServerLevel level, BlockPos pos, ResourceLocation source, int bonus) {
+        return bindingOrThrow().setBaseBonus(level, pos, Objects.requireNonNull(source, "source"), bonus);
+    }
+
+    /**
      * Binds the helper's implementation. Called once at mod init by the implementation; addons
      * must not call this.
      *
@@ -281,5 +304,7 @@ public final class AuraHelper {
         float capacityRemaining(Level level, BlockPos pos);
 
         boolean canAcceptVis(Level level, BlockPos pos, float amount);
+
+        boolean setBaseBonus(ServerLevel level, BlockPos pos, ResourceLocation source, int bonus);
     }
 }
