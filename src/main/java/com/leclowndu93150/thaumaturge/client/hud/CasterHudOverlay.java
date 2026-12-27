@@ -13,6 +13,7 @@ import com.leclowndu93150.thaumaturge.api.spell.part.SpellPart;
 import com.leclowndu93150.thaumaturge.client.render.GuiBlend;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeClientConfig;
 import com.leclowndu93150.thaumaturge.content.spell.item.FocusItems;
+import com.leclowndu93150.thaumaturge.content.wands.ItemWand;
 import com.leclowndu93150.thaumaturge.content.wands.WandEconomy;
 import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -146,7 +147,6 @@ public final class CasterHudOverlay implements LayeredDraw.Layer {
         if (summary.isPresent() && summary.get().vis() > 0.0F) {
             costSplit = FocusItems.visSplit(summary.get(), 1.0F, player.registryAccess());
         }
-        float costModifier = wand.visCostFactor(casterStack, player, false);
         boolean sneak = player.isShiftKeyDown();
         long now = Util.getMillis();
         int slot = player.getMainHandItem().getItem() instanceof FocusCaster ? player.getInventory().selected : -1;
@@ -168,9 +168,13 @@ public final class CasterHudOverlay implements LayeredDraw.Layer {
         int count = 0;
         for (ResourceKey<IAspect> primal : TTAspects.PRIMALS) {
             int amt = WandVisHelper.getVis(casterStack, primal);
-            float primalCost = costSplit == null
-                    ? 0.0F
-                    : costSplit.getOrDefault(primal, 0) * costModifier / WandEconomy.CENTIVIS_PER_VIS;
+            float primalCost = 0.0F;
+            if (costSplit != null) {
+                float costModifier = wand instanceof ItemWand
+                        ? WandVisHelper.getConsumptionModifier(casterStack, player, primal, false)
+                        : wand.visCostFactor(casterStack, player, false);
+                primalCost = costSplit.getOrDefault(primal, 0) * costModifier / WandEconomy.CENTIVIS_PER_VIS;
+            }
             graphics.pose().pushPose();
             if (!ThaumaturgeClientConfig.dialBottom()) {
                 graphics.pose().mulPose(Axis.ZP.rotationDegrees(90.0F));
