@@ -63,7 +63,11 @@ public final class SpellEngine {
         if (!(caster.level() instanceof ServerLevel level)) {
             return;
         }
-        CastRun run = new CastRun(level, UUID.randomUUID(), Optional.of(caster.getUUID()), caster);
+        UUID castId = UUID.randomUUID();
+        SpellState state = SpellState.DEFAULT.with(SpellStats.POWER, power);
+        SpellCastEvent.Start start =
+                NeoForge.EVENT_BUS.post(new SpellCastEvent.Start(caster, focus, spell, castId, state));
+        CastRun run = new CastRun(level, castId, Optional.of(caster.getUUID()), caster);
         if (wandHand != null && spell.style() == CastStyle.CHANNELED && caster instanceof Player player) {
             var tier = Spells.tierOf(focus).orElse(null);
             var summary = player.getData(com.leclowndu93150.thaumaturge.registry.TTAttachments.CHANNEL_SUMMARY)
@@ -78,7 +82,7 @@ public final class SpellEngine {
                             LevelSpaces.toWorld(level, origin.getFirst().position()));
         }
         playCastSounds(level, caster, spell);
-        runNode(run, spell.root(), origin, SpellState.DEFAULT.with(SpellStats.POWER, power));
+        runNode(run, spell.root(), origin, start.state());
         run.finish();
         NeoForge.EVENT_BUS.post(new SpellCastEvent.Post(caster, focus, spell));
     }

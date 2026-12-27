@@ -2,6 +2,9 @@ package com.leclowndu93150.thaumaturge.api.spell.event;
 
 import com.leclowndu93150.thaumaturge.api.spell.CastStyle;
 import com.leclowndu93150.thaumaturge.api.spell.Spell;
+import com.leclowndu93150.thaumaturge.api.spell.cast.SpellState;
+import java.util.Objects;
+import java.util.UUID;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.Event;
@@ -12,7 +15,8 @@ import net.neoforged.bus.api.ICancellableEvent;
  *
  * @since 1.0.0
  */
-public abstract sealed class SpellCastEvent extends Event permits SpellCastEvent.Pre, SpellCastEvent.Post {
+public abstract sealed class SpellCastEvent extends Event
+        permits SpellCastEvent.Pre, SpellCastEvent.Start, SpellCastEvent.Post {
     private final LivingEntity caster;
     private final ItemStack focus;
     private final Spell spell;
@@ -124,6 +128,62 @@ public abstract sealed class SpellCastEvent extends Event permits SpellCastEvent
          */
         public void setVisCost(float visCost) {
             this.visCost = Math.max(0.0F, visCost);
+        }
+    }
+
+    /**
+     * Fired once a cast goes ahead, before the root node runs. The vis for a wand cast has been paid
+     * by then. Players in creative mode, mobs and casts made through the API pay no vis, so this event
+     * does not mean that vis was spent. Carries the id the cast shares with all its delayed parts, and
+     * the state the root node starts with.
+     *
+     * @since 1.2.0
+     */
+    public static final class Start extends SpellCastEvent {
+        private final UUID castId;
+        private SpellState state;
+
+        /**
+         * Creates the event.
+         *
+         * @param caster the casting entity
+         * @param focus  the focus, empty for mob casts
+         * @param spell  the spell
+         * @param castId the id of this cast
+         * @param state  the state the root node starts with
+         */
+        public Start(LivingEntity caster, ItemStack focus, Spell spell, UUID castId, SpellState state) {
+            super(caster, focus, spell);
+            this.castId = castId;
+            this.state = state;
+        }
+
+        /**
+         * The id of this cast, the same one {@link com.leclowndu93150.thaumaturge.api.spell.cast.CastContext#castId()}
+         * returns for every node it runs, including delayed ones.
+         *
+         * @return the cast id
+         */
+        public UUID castId() {
+            return castId;
+        }
+
+        /**
+         * The state the root node starts with.
+         *
+         * @return the state
+         */
+        public SpellState state() {
+            return state;
+        }
+
+        /**
+         * Replaces the state the root node starts with.
+         *
+         * @param state the new state
+         */
+        public void setState(SpellState state) {
+            this.state = Objects.requireNonNull(state, "state");
         }
     }
 
