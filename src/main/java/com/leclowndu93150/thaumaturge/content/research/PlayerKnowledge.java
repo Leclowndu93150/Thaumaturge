@@ -43,7 +43,7 @@ public final class PlayerKnowledge implements IPlayerKnowledge {
                     KnowledgeRecord.CODEC.listOf().optionalFieldOf(KNOWLEDGE_FIELD).forGetter(knowledge -> Optional.of(knowledge.knowledgeRecords())))
             .apply(instance, (research, points) -> fromRecords(research.orElse(List.of()), points.orElse(List.of()))));
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, PlayerKnowledge> STREAM_CODEC = ByteBufCodecs.fromCodecWithRegistries(CODEC.codec());
+    public static final StreamCodec<RegistryFriendlyByteBuf, PlayerKnowledge> STREAM_CODEC = ByteBufCodecs.fromCodecWithRegistriesTrusted(CODEC.codec());
 
     private boolean pendingSync;
     private final Object2IntMap<KnowledgeKey> points = new Object2IntOpenHashMap<>();
