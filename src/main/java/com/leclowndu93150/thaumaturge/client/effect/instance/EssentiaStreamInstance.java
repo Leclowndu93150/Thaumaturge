@@ -25,6 +25,7 @@ public final class EssentiaStreamInstance extends StreamInstance {
     private static final int REROUTE_INTERVAL = 40;
 
     private final int fixedTail;
+    private final int travelTicks;
     private List<Vec3> route;
     private int leg;
 
@@ -42,7 +43,8 @@ public final class EssentiaStreamInstance extends StreamInstance {
         this.route = List.copyOf(route);
         this.fixedTail = Math.min(fixedTail, route.size());
         this.length = Math.max(MIN_LENGTH, extend);
-        this.maxAge = routeTicks(start, this.route);
+        this.travelTicks = routeTicks(start, this.route);
+        this.maxAge = this.travelTicks;
         if (launchDirection != null) {
             launchToward(launchDirection, LAUNCH_SPEED, LAUNCH_WOBBLE);
         } else {
@@ -62,8 +64,8 @@ public final class EssentiaStreamInstance extends StreamInstance {
 
     public void extend(int amount) {
         int add = Math.max(amount, MIN_EXTEND);
-        this.length += add;
-        this.maxAge += add;
+        this.length = Math.min(this.length + add, trailSize() + MIN_LENGTH);
+        this.maxAge = Math.min(this.maxAge + add, this.age + this.travelTicks);
     }
 
     private Vec3 destination() {
