@@ -35,8 +35,8 @@ public final class BlockEssentiaPort extends BaseEntityBlock implements IEssenti
     private static final VoxelShape MOUNT = box(5.0, 0.0, 5.0, 11.0, 1.0, 11.0);
     private static final Map<Direction, VoxelShape> FILLING_SHAPES = DeviceShapes
             .facingShapesFromUp(Shapes.or(MOUNT, box(6.0, 1.0, 6.0, 10.0, 4.0, 10.0), box(5.0, 4.0, 5.0, 11.0, 5.0, 11.0), box(6.0, 5.0, 6.0, 10.0, 7.0, 10.0), box(7.0, 7.0, 7.0, 9.0, 9.0, 9.0)));
-    private static final Map<Direction, VoxelShape> EMPTYING_SHAPES = DeviceShapes
-            .facingShapesFromUp(Shapes.or(MOUNT, box(7.0, 1.0, 7.0, 9.0, 5.0, 9.0), Shapes.join(Shapes.or(box(6.0, 5.0, 6.0, 10.0, 6.0, 10.0), box(5.0, 6.0, 5.0, 11.0, 7.0, 11.0), box(4.0, 7.0, 4.0, 12.0, 8.0, 12.0)),
+    private static final Map<Direction, VoxelShape> EMPTYING_SHAPES = DeviceShapes.facingShapesFromUp(
+            Shapes.or(MOUNT, box(7.0, 1.0, 7.0, 9.0, 5.0, 9.0), Shapes.join(Shapes.or(box(6.0, 5.0, 6.0, 10.0, 6.0, 10.0), box(5.0, 6.0, 5.0, 11.0, 7.0, 11.0), box(4.0, 7.0, 4.0, 12.0, 8.0, 12.0)),
                     Shapes.or(box(7.0, 5.0, 7.0, 9.0, 6.0, 9.0), box(6.0, 6.0, 6.0, 10.0, 7.0, 10.0), box(5.0, 7.0, 5.0, 11.0, 8.0, 11.0)), BooleanOp.ONLY_FIRST)));
 
     private static final double NOZZLE_TIP = 0.05;
