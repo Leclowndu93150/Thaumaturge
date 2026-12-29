@@ -75,9 +75,9 @@ class ReservoirCompatibilityTest {
         var reservoir = reservoir();
         assertEquals(0, reservoir.insert(order, 1, Direction.WEST, false));
         assertEquals(0, reservoir.insert(order, -1, Direction.EAST, false));
-        assertEquals(250, reservoir.insert(order, 250, Direction.EAST, false));
+        assertEquals(994, reservoir.insert(order, 994, Direction.EAST, false));
         assertEquals(6, reservoir.insert(fire, 10, Direction.EAST, false));
-        assertEquals(256, reservoir.getStoredAmount());
+        assertEquals(1000, reservoir.getStoredAmount());
         assertEquals(0, reservoir.pull(Direction.EAST).strength());
         assertEquals(0, reservoir.extract(order, 1, Direction.WEST, false));
         assertEquals(1, reservoir.extract(order, 1, Direction.EAST, false));
@@ -108,9 +108,9 @@ class ReservoirCompatibilityTest {
         assertEquals(7, loaded.contents().amountOf(order));
         assertEquals(9, loaded.contents().amountOf(fire));
         assertEquals(tag, loaded.getUpdateTag(registries));
-        TTNbt.store(tag, "Essentia", AspectList.CODEC, registries, AspectList.EMPTY.add(order, 257));
+        TTNbt.store(tag, "Essentia", AspectList.CODEC, registries, AspectList.EMPTY.add(order, 1001));
         loaded.loadAdditional(tag, registries);
-        assertEquals(256, loaded.contents().amountOf(order));
+        assertEquals(1000, loaded.contents().amountOf(order));
     }
 
     @Test
@@ -175,7 +175,7 @@ class ReservoirCompatibilityTest {
     @Test
     void fullRuptureKeepsMainsFluxAndPocketBudget() {
         var reservoir = reservoir();
-        reservoir.insert(order, 256, Direction.EAST, false);
+        reservoir.insert(order, 1000, Direction.EAST, false);
         try (var aura = mockStatic(AuraHelper.class);
                 var flux = mockStatic(PhysicalFlux.class)) {
             flux.when(() -> PhysicalFlux.placeGas(any(), any(), anyInt())).thenReturn(true);
@@ -221,7 +221,7 @@ class ReservoirCompatibilityTest {
     void conduitSimulationNeverMutatesContentsOrPublishesUpdates() {
         var reservoir = reservoir();
         clearInvocations(level);
-        assertEquals(256, reservoir.insert(order, 300, Direction.EAST, true));
+        assertEquals(1000, reservoir.insert(order, 1200, Direction.EAST, true));
         assertEquals(0, reservoir.getStoredAmount());
         verify(level, never()).sendBlockUpdated(any(), any(), any(), anyInt());
         reservoir.insert(order, 7, Direction.EAST, false);
