@@ -63,7 +63,7 @@ public class EntityTurretCrossbow extends EntityOwnedConstruct implements Ranged
     private static final int HEAD_TURN_SPEED = 20;
     private static final byte EVENT_SHOT = 16;
     private static final byte EVENT_LOAD = 17;
-    private static final int SWING_TICKS = 6;
+    private static final int SHOT_TICKS = 14;
     private static final int LOAD_TICKS = 10;
     private static final double BASE_DAMAGE = 2.25;
     private static final double DISTANCE_DAMAGE = 2.0;
@@ -79,11 +79,11 @@ public class EntityTurretCrossbow extends EntityOwnedConstruct implements Ranged
     private static final float LOAD_VOLUME = 1.0F;
     private static final float LOAD_PITCH = 1.0F;
 
-    public float swingAnim;
-
     private final BlockPos.MutableBlockPos probe = new BlockPos.MutableBlockPos();
-    private boolean swinging;
-    private int swingTick;
+    private boolean shooting;
+    private int shotTick;
+    private float shotPrevious;
+    private float shotCurrent;
     private boolean loading;
     private int loadTick;
     private float loadPrevious;
@@ -164,18 +164,18 @@ public class EntityTurretCrossbow extends EntityOwnedConstruct implements Ranged
     @Override
     public void handleEntityEvent(byte id) {
         switch (id) {
-            case EVENT_SHOT -> beginSwing();
+            case EVENT_SHOT -> beginShot();
             case EVENT_LOAD -> beginLoad();
             default -> super.handleEntityEvent(id);
         }
     }
 
-    private void beginSwing() {
-        if (swinging) {
+    private void beginShot() {
+        if (shooting) {
             return;
         }
-        swinging = true;
-        swingTick = 0;
+        shooting = true;
+        shotTick = 0;
     }
 
     private void beginLoad() {
@@ -219,11 +219,12 @@ public class EntityTurretCrossbow extends EntityOwnedConstruct implements Ranged
     }
 
     private void tickAnimations() {
-        if (swinging && ++swingTick >= SWING_TICKS) {
-            swinging = false;
-            swingTick = 0;
+        shotPrevious = shotCurrent;
+        if (shooting && ++shotTick >= SHOT_TICKS) {
+            shooting = false;
+            shotTick = 0;
         }
-        swingAnim = swinging ? (float) swingTick / SWING_TICKS : 0.0F;
+        shotCurrent = shooting ? (float) shotTick / SHOT_TICKS : 0.0F;
         loadPrevious = loadCurrent;
         if (loading && ++loadTick >= LOAD_TICKS) {
             loading = false;
@@ -232,11 +233,16 @@ public class EntityTurretCrossbow extends EntityOwnedConstruct implements Ranged
         loadCurrent = loading ? (float) loadTick / LOAD_TICKS : 0.0F;
     }
 
+    public float getShotProgress(float partialTick) {
+        return progress(partialTick, shotPrevious, shotCurrent);
+    }
+
     public float getLoadProgress(float partialTick) {
-        if (loadCurrent >= loadPrevious) {
-            return Mth.lerp(partialTick, loadPrevious, loadCurrent);
-        }
-        return Mth.lerp(partialTick, loadPrevious, 1.0F);
+        return progress(partialTick, loadPrevious, loadCurrent);
+    }
+
+    private static float progress(float partialTick, float previous, float current) {
+        return Mth.lerp(partialTick, previous, current >= previous ? current : 1.0F);
     }
 
     private void refillFromDispenser(ServerLevel server) {

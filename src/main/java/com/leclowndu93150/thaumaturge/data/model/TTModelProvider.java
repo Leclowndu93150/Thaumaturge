@@ -1,8 +1,12 @@
 package com.leclowndu93150.thaumaturge.data.model;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.client.color.AspectColorTint;
 import com.leclowndu93150.thaumaturge.client.color.AspectFilterTint;
 import com.leclowndu93150.thaumaturge.client.color.CrystalAspectTint;
+import com.leclowndu93150.thaumaturge.client.color.EssentiaPortBlockColors;
 import com.leclowndu93150.thaumaturge.client.color.FocusColorTint;
 import com.leclowndu93150.thaumaturge.client.color.NoteColorTint;
 import com.leclowndu93150.thaumaturge.client.model.AdvancedAlchemicalFurnaceItemSpecialRenderer;
@@ -11,37 +15,19 @@ import com.leclowndu93150.thaumaturge.client.model.GolemBuilderItemSpecialRender
 import com.leclowndu93150.thaumaturge.client.model.GolemItemSpecialRenderer;
 import com.leclowndu93150.thaumaturge.client.model.JarBrainItemSpecialRenderer;
 import com.leclowndu93150.thaumaturge.client.model.JarItemSpecialRenderer;
-import com.leclowndu93150.thaumaturge.client.model.ResearchTableItemSpecialRenderer;
 import com.leclowndu93150.thaumaturge.client.model.JarNodeItemSpecialRenderer;
 import com.leclowndu93150.thaumaturge.client.model.NitorItemSpecialRenderer;
 import com.leclowndu93150.thaumaturge.client.model.NodeStabilizerItemSpecialRenderer;
+import com.leclowndu93150.thaumaturge.client.model.ResearchTableItemSpecialRenderer;
 import com.leclowndu93150.thaumaturge.client.model.WandIsStaffProperty;
 import com.leclowndu93150.thaumaturge.client.model.WandItemSpecialRenderer;
 import com.leclowndu93150.thaumaturge.client.model.connected.ConnectedSheetModel;
 import com.leclowndu93150.thaumaturge.client.model.connected.ConnectedStairsModel;
-import com.leclowndu93150.thaumaturge.client.model.connected.FrameKit;
 import com.leclowndu93150.thaumaturge.client.model.connected.ConnectedTexture;
-import net.minecraft.client.data.models.model.ItemModelUtils;
-import net.minecraft.client.data.models.model.ModelInstance;
-import net.minecraft.client.data.models.model.ModelLocationUtils;
-import net.minecraft.client.data.models.model.ModelTemplate;
-import net.minecraft.client.data.models.model.ModelTemplates;
-import net.minecraft.client.data.models.model.TextureSlot;
-import net.minecraft.client.renderer.item.ClientItem;
-import net.minecraft.client.renderer.item.CompositeModel;
-import net.minecraft.client.renderer.item.CuboidItemModelWrapper;
-import net.minecraft.client.renderer.item.ItemModel;
-import net.minecraft.client.renderer.item.SelectItemModel;
-import net.minecraft.client.renderer.item.SpecialModelWrapper;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.AttachFace;
-import net.minecraft.client.data.models.model.TextureMapping;
-import com.google.gson.JsonArray;
-import com.google.gson.JsonObject;
-import com.leclowndu93150.thaumaturge.TTIds;
+import com.leclowndu93150.thaumaturge.client.model.connected.FrameKit;
 import com.leclowndu93150.thaumaturge.content.decor.BlockCandleHolder;
-import com.leclowndu93150.thaumaturge.content.decor.CandleHolderMaterial;
 import com.leclowndu93150.thaumaturge.content.decor.BlockObsidianTotem;
+import com.leclowndu93150.thaumaturge.content.decor.CandleHolderMaterial;
 import com.leclowndu93150.thaumaturge.content.device.BlockInlay;
 import com.leclowndu93150.thaumaturge.content.device.BlockVisBattery;
 import com.leclowndu93150.thaumaturge.content.device.grate.BlockItemGrate;
@@ -85,8 +71,21 @@ import net.minecraft.client.data.models.blockstates.ConditionBuilder;
 import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
+import net.minecraft.client.data.models.model.ItemModelUtils;
+import net.minecraft.client.data.models.model.ModelInstance;
+import net.minecraft.client.data.models.model.ModelLocationUtils;
+import net.minecraft.client.data.models.model.ModelTemplate;
+import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.renderer.block.dispatch.Variant;
 import net.minecraft.client.renderer.block.dispatch.VariantMutator;
+import net.minecraft.client.renderer.item.ClientItem;
+import net.minecraft.client.renderer.item.CompositeModel;
+import net.minecraft.client.renderer.item.CuboidItemModelWrapper;
+import net.minecraft.client.renderer.item.ItemModel;
+import net.minecraft.client.renderer.item.SelectItemModel;
+import net.minecraft.client.renderer.item.SpecialModelWrapper;
 import net.minecraft.client.renderer.item.properties.conditional.HasComponent;
 import net.minecraft.client.renderer.item.properties.numeric.Damage;
 import net.minecraft.client.renderer.item.properties.select.ComponentContents;
@@ -105,6 +104,8 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DirectionalBlock;
+import net.minecraft.world.level.block.state.properties.AttachFace;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.block.state.properties.SlabType;
@@ -1331,8 +1332,8 @@ public final class TTModelProvider extends ModelProvider {
                 .select(Direction.SOUTH, BlockModelGenerators.X_ROT_90.then(BlockModelGenerators.Y_ROT_180)).select(Direction.WEST, BlockModelGenerators.X_ROT_90.then(BlockModelGenerators.Y_ROT_270))
                 .select(Direction.EAST, BlockModelGenerators.X_ROT_90.then(BlockModelGenerators.Y_ROT_90));
         registerEnabledFacingDevice(blockModels, itemModels, TTBlocks.VIS_GENERATOR.get(), "vis_generator", "vis_generator", deviceMount);
-        registerFacingDevice(blockModels, itemModels, TTBlocks.ESSENTIA_INPUT.get(), "essentia_input", deviceMount);
-        registerFacingDevice(blockModels, itemModels, TTBlocks.ESSENTIA_OUTPUT.get(), "essentia_output", deviceMount);
+        registerTransfuser(blockModels, itemModels, TTBlocks.ESSENTIA_INPUT.get(), "essentia_input", deviceMount);
+        registerTransfuser(blockModels, itemModels, TTBlocks.ESSENTIA_OUTPUT.get(), "essentia_output", deviceMount);
 
         registerCondenser(blockModels, itemModels);
         blockModels.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(TTBlocks.STABILIZER.get(), BlockModelGenerators.plainVariant(TTIds.rl("block/stabilizer"))));
@@ -1406,6 +1407,12 @@ public final class TTModelProvider extends ModelProvider {
         Identifier model = TTIds.rl("block/" + modelName);
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block, new MultiVariant(WeightedList.of(new Variant(model)))).with(facing));
         itemModels.itemModelOutput.accept(block.asItem(), ItemModelUtils.plainModel(model));
+    }
+
+    private void registerTransfuser(BlockModelGenerators blockModels, ItemModelGenerators itemModels, Block block, String modelName, PropertyDispatch<VariantMutator> facing) {
+        Identifier model = TTIds.rl("block/" + modelName);
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block, new MultiVariant(WeightedList.of(new Variant(model)))).with(facing));
+        itemModels.itemModelOutput.accept(block.asItem(), ItemModelUtils.tintedModel(model, new Constant(EssentiaPortBlockColors.IDLE_GLASS)));
     }
 
     private void registerEnabledFacingDevice(BlockModelGenerators blockModels, ItemModelGenerators itemModels, Block block, String onModel, String offModel, PropertyDispatch<VariantMutator> facing) {

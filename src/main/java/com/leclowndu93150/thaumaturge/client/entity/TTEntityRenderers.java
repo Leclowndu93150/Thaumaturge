@@ -9,6 +9,7 @@ import com.leclowndu93150.thaumaturge.client.entity.taint.TaintSporeRenderer;
 import com.leclowndu93150.thaumaturge.client.entity.taint.TaintSporeSwarmerRenderer;
 import com.leclowndu93150.thaumaturge.client.golem.GolemDartRenderer;
 import com.leclowndu93150.thaumaturge.client.golem.GolemRenderer;
+import com.leclowndu93150.thaumaturge.client.model.entity.AdvancedCrossbowModel;
 import com.leclowndu93150.thaumaturge.client.model.entity.ArcaneBoreModel;
 import com.leclowndu93150.thaumaturge.client.model.entity.BrainModel;
 import com.leclowndu93150.thaumaturge.client.model.entity.CrossbowModel;
@@ -103,6 +104,7 @@ public final class TTEntityRenderers {
         event.registerLayerDefinition(TTModelLayers.CRIMSON_BOOTS, CrimsonBootsModel::createFeet);
         event.registerLayerDefinition(TTModelLayers.THAUMOSTATIC_HARNESS, ThaumostaticHarnessModel::createChest);
         event.registerLayerDefinition(TTModelLayers.TURRET_CROSSBOW, CrossbowModel::createLayer);
+        event.registerLayerDefinition(TTModelLayers.TURRET_CROSSBOW_ADVANCED, AdvancedCrossbowModel::createLayer);
         event.registerLayerDefinition(TTModelLayers.ARCANE_BORE, ArcaneBoreModel::createLayer);
         event.registerLayerDefinition(TTModelLayers.GRAPPLER, GrapplerModel::createLayer);
         event.registerLayerDefinition(TTModelLayers.FOCUS_MINE, FocusMineModel::createLayer);
@@ -167,8 +169,8 @@ public final class TTEntityRenderers {
         event.registerEntityRenderer(TTEntities.ELDRITCH_ORB.get(), EldritchOrbRenderer::new);
         event.registerEntityRenderer(TTEntities.GOLEM_ORB.get(), GolemOrbRenderer::new);
         event.registerEntityRenderer(TTEntities.ASPECT_ORB.get(), AspectOrbRenderer::new);
-        event.registerEntityRenderer(TTEntities.TURRET_CROSSBOW.get(), TurretCrossbowRenderer::new);
-        event.registerEntityRenderer(TTEntities.TURRET_CROSSBOW_ADVANCED.get(), TurretCrossbowAdvancedRenderer::new);
+        event.registerEntityRenderer(TTEntities.TURRET_CROSSBOW.get(), TurretCrossbowRenderer::basic);
+        event.registerEntityRenderer(TTEntities.TURRET_CROSSBOW_ADVANCED.get(), TurretCrossbowRenderer::advanced);
         event.registerEntityRenderer(TTEntities.ARCANE_BORE.get(), ArcaneBoreRenderer::new);
         event.registerEntityRenderer(TTEntities.GRAPPLE.get(), GrappleRenderer::new);
     }
