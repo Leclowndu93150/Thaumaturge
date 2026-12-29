@@ -58,6 +58,10 @@ public final class TTColorHandlers {
         }
         event.register(constant(GREATWOOD_FOLIAGE_ARGB), TTItems.LEAVES_GREATWOOD.get());
         event.register(
+                constant(EssentiaPortBlockColors.IDLE_GLASS),
+                TTItems.ESSENTIA_INPUT.get(),
+                TTItems.ESSENTIA_OUTPUT.get());
+        event.register(
                 (stack, tintIndex) -> tintIndex == 0 ? 0xFF000000 | GrassColor.get(0.5D, 1.0D) : -1,
                 TTItems.GRASS_AMBIENT.get());
         event.register(dyed(CRYSTAL_AER_COLOR), TTItems.CRYSTAL_AER.get());

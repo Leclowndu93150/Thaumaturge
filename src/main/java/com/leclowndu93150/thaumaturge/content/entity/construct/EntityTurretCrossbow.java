@@ -41,7 +41,7 @@ import net.minecraft.world.phys.Vec3;
 public class EntityTurretCrossbow extends EntityOwnedConstruct implements RangedAttackMob {
     private static final String RAIL_SWITCHED_KEY = "rail_switched";
     private static final int HEAL_INTERVAL = 80;
-    private static final int SWING_TICKS = 6;
+    private static final int SHOT_TICKS = 14;
     private static final int LOAD_TICKS = 10;
     private static final byte EVENT_SHOOT = 16;
     private static final byte EVENT_LOAD = 17;
@@ -52,14 +52,15 @@ public class EntityTurretCrossbow extends EntityOwnedConstruct implements Ranged
     private static final double KNOCKBACK_SHARE = 0.2;
     private static final double MAX_KNOCKBACK_RISE = 0.1;
 
-    private int swingProgressInt;
-    private boolean swingInProgress;
+    private int shotProgressInt;
+    private boolean shotInProgress;
+    private float shotProgress;
+    private float prevShotProgress;
     private int loadProgressInt;
     private boolean loadInProgress;
     private boolean railSwitched;
     private float loadProgress;
     private float prevLoadProgress;
-    public float swingAnim;
 
     public EntityTurretCrossbow(EntityType<? extends EntityTurretCrossbow> type, Level level) {
         super(type, level);
@@ -136,9 +137,9 @@ public class EntityTurretCrossbow extends EntityOwnedConstruct implements Ranged
     @Override
     public void handleEntityEvent(byte event) {
         if (event == EVENT_SHOOT) {
-            if (!swingInProgress) {
-                swingProgressInt = -1;
-                swingInProgress = true;
+            if (!shotInProgress) {
+                shotProgressInt = -1;
+                shotInProgress = true;
             }
         } else if (event == EVENT_LOAD) {
             if (!loadInProgress) {
@@ -150,25 +151,29 @@ public class EntityTurretCrossbow extends EntityOwnedConstruct implements Ranged
         }
     }
 
-    public float getLoadProgress(float partialTicks) {
-        float delta = loadProgress - prevLoadProgress;
-        if (delta < 0.0F) {
-            delta++;
-        }
-        return prevLoadProgress + delta * partialTicks;
+    public float getShotProgress(float partialTicks) {
+        return progress(partialTicks, prevShotProgress, shotProgress);
     }
 
-    private void updateArmSwingProgress() {
-        if (swingInProgress) {
-            swingProgressInt++;
-            if (swingProgressInt >= SWING_TICKS) {
-                swingProgressInt = 0;
-                swingInProgress = false;
+    public float getLoadProgress(float partialTicks) {
+        return progress(partialTicks, prevLoadProgress, loadProgress);
+    }
+
+    private static float progress(float partialTicks, float previous, float current) {
+        return Mth.lerp(partialTicks, previous, current >= previous ? current : 1.0F);
+    }
+
+    private void updateAnimations() {
+        if (shotInProgress) {
+            shotProgressInt++;
+            if (shotProgressInt >= SHOT_TICKS) {
+                shotProgressInt = 0;
+                shotInProgress = false;
             }
         } else {
-            swingProgressInt = 0;
+            shotProgressInt = 0;
         }
-        swingAnim = swingProgressInt / (float) SWING_TICKS;
+        shotProgress = shotProgressInt / (float) SHOT_TICKS;
         if (loadInProgress) {
             loadProgressInt++;
             if (loadProgressInt >= LOAD_TICKS) {
@@ -183,6 +188,7 @@ public class EntityTurretCrossbow extends EntityOwnedConstruct implements Ranged
 
     @Override
     public void tick() {
+        prevShotProgress = shotProgress;
         prevLoadProgress = loadProgress;
         if (!level().isClientSide() && getMainHandItem().isEmpty()) {
             refillFromDispenser();
@@ -196,7 +202,7 @@ public class EntityTurretCrossbow extends EntityOwnedConstruct implements Ranged
             regenerate(HEAL_INTERVAL, 1.0F);
             followActivatorRail();
         } else {
-            updateArmSwingProgress();
+            updateAnimations();
         }
     }
 

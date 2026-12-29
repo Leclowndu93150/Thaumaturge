@@ -42,6 +42,8 @@ public final class TTModelLayers {
     public static final ModelLayerLocation ELDRITCH_GOLEM = new ModelLayerLocation(TTIds.rl("eldritch_golem"), "main");
     public static final ModelLayerLocation TURRET_CROSSBOW =
             new ModelLayerLocation(TTIds.rl("turret_crossbow"), "main");
+    public static final ModelLayerLocation TURRET_CROSSBOW_ADVANCED =
+            new ModelLayerLocation(TTIds.rl("turret_crossbow_advanced"), "main");
     public static final ModelLayerLocation ARCANE_BORE = new ModelLayerLocation(TTIds.rl("arcane_bore"), "main");
     public static final ModelLayerLocation GRAPPLER = new ModelLayerLocation(TTIds.rl("grappler"), "main");
     public static final ModelLayerLocation FOCUS_MINE = new ModelLayerLocation(TTIds.rl("focus_mine"), "main");

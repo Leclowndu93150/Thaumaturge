@@ -1,33 +1,42 @@
 package com.leclowndu93150.thaumaturge.content.essentia;
 
+import com.leclowndu93150.thaumaturge.api.aspect.Aspects;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaPull;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaConduit;
+import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEntity;
 import com.leclowndu93150.thaumaturge.content.essentia.flow.EssentiaFlowHandler;
 import com.leclowndu93150.thaumaturge.content.infusion.EssentiaSources;
+import com.leclowndu93150.thaumaturge.content.legacy.LegacyIds;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
+import com.leclowndu93150.thaumaturge.serialization.TTNbt;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
-public final class BlockEntityEssentiaPort extends BlockEntity implements IEssentiaConduit {
+public final class BlockEntityEssentiaPort extends AbstractSyncedBlockEntity implements IEssentiaConduit {
     private static final int SOURCE_RANGE = 16;
     private static final int WORK_INTERVAL = 5;
     private static final int INTAKE_SUCTION = 128;
     private static final EssentiaPull INTAKE_PULL = EssentiaPull.any(INTAKE_SUCTION);
     private static final int SINGLE_POINT = 1;
+    private static final String PASSING_KEY = "Passing";
     private static final int VISUAL_EXTENSION = 10;
     private static final long SEARCH_BACKOFF_TICKS = 200L;
 
     private final boolean input;
     private final EssentiaSources sources;
+    private final PassingEssentia passing = new PassingEssentia();
     private int ticks;
     private long resumeAt;
     private boolean searchFailed;
@@ -45,9 +54,13 @@ public final class BlockEntityEssentiaPort extends BlockEntity implements IEssen
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, BlockEntityEssentiaPort port) {
-        if (++port.ticks % WORK_INTERVAL != 0
-                || !(level instanceof ServerLevel server)
-                || server.getGameTime() < port.resumeAt) {
+        if (!(level instanceof ServerLevel server)) {
+            return;
+        }
+        if (port.passing.tick()) {
+            port.syncToClient();
+        }
+        if (++port.ticks % WORK_INTERVAL != 0 || server.getGameTime() < port.resumeAt) {
             return;
         }
         Direction toTube = port.tubeSide();
@@ -83,6 +96,7 @@ public final class BlockEntityEssentiaPort extends BlockEntity implements IEssen
             return false;
         }
         tube.extract(aspect, SINGLE_POINT, tubeFace, false);
+        passed(aspect);
         return true;
     }
 
@@ -100,10 +114,39 @@ public final class BlockEntityEssentiaPort extends BlockEntity implements IEssen
             return false;
         }
         if (tube.insert(wanted, SINGLE_POINT, tubeFace, false) == SINGLE_POINT) {
+            passed(wanted);
             return true;
         }
         sources.insert(server, wanted, VISUAL_EXTENSION);
         return false;
+    }
+
+    private void passed(Holder<IAspect> aspect) {
+        if (passing.pass(aspect.unwrapKey().orElse(null))) {
+            syncToClient();
+        }
+    }
+
+    public @Nullable Holder<IAspect> passingEssentia() {
+        ResourceKey<IAspect> shown = passing.shown();
+        return shown == null ? null : Aspects.resolve(level, shown);
+    }
+
+    @Override
+    protected void writeClientData(CompoundTag output, HolderLookup.Provider registries) {
+        if (passing.shown() != null) {
+            TTNbt.store(output, PASSING_KEY, LegacyIds.ASPECT_KEY_CODEC, registries, passing.shown());
+        }
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+        super.loadAdditional(input, registries);
+        boolean changed = passing.show(TTNbt.read(input, PASSING_KEY, LegacyIds.ASPECT_KEY_CODEC, registries)
+                .orElse(null));
+        if (changed && level != null && level.isClientSide()) {
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_IMMEDIATE);
+        }
     }
 
     private Direction tubeSide() {
@@ -144,6 +187,7 @@ public final class BlockEntityEssentiaPort extends BlockEntity implements IEssen
             return SINGLE_POINT;
         }
         if (level instanceof ServerLevel server && sources.insert(server, aspect, VISUAL_EXTENSION)) {
+            passed(aspect);
             return SINGLE_POINT;
         }
         return 0;
