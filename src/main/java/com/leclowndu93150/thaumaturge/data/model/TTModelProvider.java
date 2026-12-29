@@ -175,14 +175,6 @@ public final class TTModelProvider extends ModelProvider {
         itemModels.itemModelOutput.accept(item, dispatch, new ClientItem.Properties(true, false, SPEAR_SWAP_ANIMATION_SCALE));
     }
 
-    private static void registerVoidRobePiece(ItemModelGenerators itemModels, Item item, String name) {
-        Identifier itemModelId = TTIds.rl("item/" + name);
-        Material clothTex = new Material(TTIds.rl("item/" + name + "_over"));
-        Material metalTex = new Material(TTIds.rl("item/" + name));
-        ModelTemplates.TWO_LAYERED_ITEM.create(itemModelId, TextureMapping.layered(clothTex, metalTex), itemModels.modelOutput);
-        itemModels.itemModelOutput.accept(item, ItemModelUtils.tintedModel(itemModelId, new Dye(ROBES_UNDYED_ARGB)));
-    }
-
     private static Variant applyRotation(Variant base, Direction direction) {
         VariantMutator mutator = switch (direction) {
             case DOWN -> BlockModelGenerators.NOP;
@@ -420,11 +412,11 @@ public final class TTModelProvider extends ModelProvider {
         itemModels.itemModelOutput.accept(item, ItemModelUtils.tintedModel(model, new FocusColorTint()));
     }
 
-    private static void registerRobeItem(ItemModelGenerators itemModels, Item item, String name, Identifier slotTrimPrefix) {
-        Identifier itemModelId = TTIds.rl("item/" + name);
-        Material baseTex = new Material(TTIds.rl("item/" + name));
-        Material overTex = new Material(TTIds.rl("item/" + name + "_over"));
-        ModelTemplates.TWO_LAYERED_ITEM.create(itemModelId, TextureMapping.layered(baseTex, overTex), itemModels.modelOutput);
+    private static void registerRobeItem(ItemModelGenerators itemModels, Item item, String clothTexture, String detailTexture, Identifier slotTrimPrefix) {
+        Identifier itemModelId = ModelLocationUtils.getModelLocation(item);
+        Material cloth = new Material(TTIds.rl("item/" + clothTexture));
+        Material detail = new Material(TTIds.rl("item/" + detailTexture));
+        ModelTemplates.TWO_LAYERED_ITEM.create(itemModelId, TextureMapping.layered(cloth, detail), itemModels.modelOutput);
         itemModels.generateDynamicTrimmableItem(item, itemModelId, slotTrimPrefix, ROBES_UNDYED_ARGB);
     }
 
@@ -931,9 +923,9 @@ public final class TTModelProvider extends ModelProvider {
         registerTrimmableArmor(itemModels, TTItems.VOID_CHEST.get(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE);
         registerTrimmableArmor(itemModels, TTItems.VOID_LEGS.get(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS);
         registerTrimmableArmor(itemModels, TTItems.VOID_BOOTS.get(), ItemModelGenerators.TRIM_PREFIX_BOOTS);
-        registerRobeItem(itemModels, TTItems.CLOTH_CHEST.get(), "cloth_chest", ItemModelGenerators.TRIM_PREFIX_CHESTPLATE);
-        registerRobeItem(itemModels, TTItems.CLOTH_LEGS.get(), "cloth_legs", ItemModelGenerators.TRIM_PREFIX_LEGGINGS);
-        registerRobeItem(itemModels, TTItems.CLOTH_BOOTS.get(), "cloth_boots", ItemModelGenerators.TRIM_PREFIX_BOOTS);
+        registerRobeItem(itemModels, TTItems.CLOTH_CHEST.get(), "cloth_chest", "cloth_chest_over", ItemModelGenerators.TRIM_PREFIX_CHESTPLATE);
+        registerRobeItem(itemModels, TTItems.CLOTH_LEGS.get(), "cloth_legs", "cloth_legs_over", ItemModelGenerators.TRIM_PREFIX_LEGGINGS);
+        registerRobeItem(itemModels, TTItems.CLOTH_BOOTS.get(), "cloth_boots", "cloth_boots_over", ItemModelGenerators.TRIM_PREFIX_BOOTS);
         itemModels.generateFlatItem(TTItems.ARCANE_ARMOR_TRIM_SMITHING_TEMPLATE.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TTItems.OCCULT_ARMOR_TRIM_SMITHING_TEMPLATE.get(), ModelTemplates.FLAT_ITEM);
         registerSpa(blockModels, itemModels);
@@ -1115,9 +1107,9 @@ public final class TTModelProvider extends ModelProvider {
     private void registerVoidRobeItems(ItemModelGenerators itemModels) {
         Identifier helmModel = ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(TTItems.VOID_ROBE_HELM.get()), TextureMapping.layer0(TTItems.VOID_ROBE_HELM.get()),
                 itemModels.modelOutput);
-        itemModels.itemModelOutput.accept(TTItems.VOID_ROBE_HELM.get(), ItemModelUtils.tintedModel(helmModel, new Dye(ROBES_UNDYED_ARGB)));
-        registerVoidRobePiece(itemModels, TTItems.VOID_ROBE_CHEST.get(), "void_robe_chest");
-        registerVoidRobePiece(itemModels, TTItems.VOID_ROBE_LEGS.get(), "void_robe_legs");
+        itemModels.generateDynamicTrimmableItem(TTItems.VOID_ROBE_HELM.get(), helmModel, ItemModelGenerators.TRIM_PREFIX_HELMET, ROBES_UNDYED_ARGB);
+        registerRobeItem(itemModels, TTItems.VOID_ROBE_CHEST.get(), "void_robe_chest_over", "void_robe_chest", ItemModelGenerators.TRIM_PREFIX_CHESTPLATE);
+        registerRobeItem(itemModels, TTItems.VOID_ROBE_LEGS.get(), "void_robe_legs_over", "void_robe_legs", ItemModelGenerators.TRIM_PREFIX_LEGGINGS);
     }
 
     private void registerCelestialNotes(ItemModelGenerators itemModels) {

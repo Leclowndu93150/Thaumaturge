@@ -4,10 +4,12 @@ import com.leclowndu93150.thaumaturge.client.equipment.ArmorTrimSpriteKey;
 import com.leclowndu93150.thaumaturge.client.equipment.ArmorTrimSpriteSource;
 import com.leclowndu93150.thaumaturge.client.equipment.ArmorTrimSprites;
 import com.leclowndu93150.thaumaturge.client.equipment.ArmorTrimColors;
+import com.leclowndu93150.thaumaturge.client.model.gear.AbstractTTArmorModel;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import java.util.Optional;
 import java.util.function.Function;
+import net.minecraft.client.model.Model;
 import net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -37,8 +39,8 @@ public class EquipmentLayerRendererMixin implements ArmorTrimSpriteSource {
     }
 
     @ModifyExpressionValue(method = RENDER_LAYERS, at = @At(value = "INVOKE", target = "Ljava/util/function/Function;apply(Ljava/lang/Object;)Ljava/lang/Object;", ordinal = 1))
-    private Object thaumaturge$armorTrimSprite(Object sprite, @Local ArmorTrim trim, @Local(argsOnly = true) ResourceKey<EquipmentAsset> equipmentAssetId) {
-        return thaumaturge$armorTrimSprite(new ArmorTrimSpriteKey(trim, equipmentAssetId), (TextureAtlasSprite) sprite);
+    private Object thaumaturge$armorTrimSprite(Object sprite, @Local ArmorTrim trim, @Local(argsOnly = true) ResourceKey<EquipmentAsset> equipmentAssetId, @Local(argsOnly = true) Model<?> model) {
+        return thaumaturge$armorTrimSprite(new ArmorTrimSpriteKey(trim, equipmentAssetId, model instanceof AbstractTTArmorModel), (TextureAtlasSprite) sprite);
     }
 
     @ModifyArg(method = RENDER_LAYERS, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/OrderedSubmitNodeCollector;submitModel(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IIILnet/minecraft/client/renderer/texture/TextureAtlasSprite;ILnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V", ordinal = 2), index = 6)

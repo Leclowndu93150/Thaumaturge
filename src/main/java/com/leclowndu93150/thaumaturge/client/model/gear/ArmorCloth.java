@@ -21,6 +21,9 @@ final class ArmorCloth {
     private static final float BACK_CROUCH = 0.5F;
     private static final float BACK_HEM_FLUTTER = 1.5F;
     private static final float TRAILING_LIFT = 0.65F;
+    private static final float CROUCH_SHIFT = 1.5F;
+    private static final float FRONT_CROUCH = 0.25F;
+    private static final float SEATED_RAISE = 2.0F;
 
     private ArmorCloth() {}
 
@@ -52,6 +55,22 @@ final class ArmorCloth {
     static void swayBack(ModelPart cloth, ModelPart hem, float legSwing, float facing, Motion motion) {
         cloth.xRot += facing * (legSwing * BACK_LEG_PUSH + motion.stride() * BACK_STRIDE + motion.flutter() + motion.crouch() * BACK_CROUCH + motion.trailing());
         hem.xRot += facing * (motion.stride() * HEM_STRIDE + motion.flutter() * BACK_HEM_FLUTTER);
+    }
+
+    static void hangFront(ModelPart cloth, ModelPart hem, float legSwing, ModelPart body, Motion motion) {
+        float flutter = Math.abs(motion.flutter());
+        cloth.xRot += Math.min(0.0F, legSwing) - body.xRot - flutter - motion.crouch() * FRONT_CROUCH;
+        cloth.y -= motion.seated() ? SEATED_RAISE : 0.0F;
+        cloth.z -= motion.crouch() * CROUCH_SHIFT;
+        hem.xRot += motion.stride() * HEM_STRIDE - flutter;
+    }
+
+    static void hangBack(ModelPart cloth, ModelPart leg, ModelPart body, float flutter, Motion motion) {
+        cloth.xRot += Math.max(0.0F, leg.xRot) - body.xRot + motion.stride() * BACK_STRIDE + flutter + motion.trailing();
+    }
+
+    static void trailHem(ModelPart hem, float flutter, Motion motion) {
+        hem.xRot += motion.stride() * HEM_STRIDE + flutter * BACK_HEM_FLUTTER;
     }
 
     record Motion(float speed, float stride, float crouch, float flutter, float trailing, boolean seated) {
