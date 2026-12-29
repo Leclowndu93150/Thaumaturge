@@ -113,12 +113,17 @@ public final class ArcaneBoreCore {
             return;
         }
         Direction facing = host.boreFacing();
-        int distance = host.boreActive() ? ACTIVE_AIM_DISTANCE : INACTIVE_AIM_DISTANCE;
-        Vec3 point = host.boreEye()
-                .add(
-                        facing.getStepX() * (double) distance,
-                        facing.getStepY() * (double) distance,
-                        facing.getStepZ() * (double) distance);
+        Vec3 point = host.boreActive()
+                ? host.boreEye()
+                        .add(
+                                facing.getStepX() * (double) ACTIVE_AIM_DISTANCE,
+                                facing.getStepY() * (double) ACTIVE_AIM_DISTANCE,
+                                facing.getStepZ() * (double) ACTIVE_AIM_DISTANCE)
+                : host.borePosition()
+                        .add(
+                                facing.getStepX() * (double) INACTIVE_AIM_DISTANCE,
+                                0.0,
+                                facing.getStepZ() * (double) INACTIVE_AIM_DISTANCE);
         host.aimBore(point.x, point.y, point.z, IDLE_YAW_STEP, IDLE_PITCH_STEP);
     }
 
