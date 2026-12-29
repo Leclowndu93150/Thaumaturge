@@ -40,7 +40,7 @@ public final class PlayerKnowledge implements PlayerResearch {
             .apply(instance, PlayerKnowledge::fromRecords));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, PlayerKnowledge> STREAM_CODEC =
-            ByteBufCodecs.fromCodecWithRegistries(CODEC.codec());
+            ByteBufCodecs.fromCodecWithRegistriesTrusted(CODEC.codec());
 
     private final Set<ResourceLocation> research = new HashSet<>();
     private final Set<ResourceLocation> completed = new HashSet<>();
