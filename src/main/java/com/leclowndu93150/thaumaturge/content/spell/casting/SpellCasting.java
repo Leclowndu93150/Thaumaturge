@@ -48,7 +48,7 @@ public final class SpellCasting {
             return InteractionResult.CONSUME;
         }
         SpellSummary summary = Spells.analyze(spell, Spells.tierOf(focus).orElse(null), level.registryAccess(), player);
-        if (!summary.valid() || !affordable(player, wand, summary, 1.0F)) {
+        if (!summary.valid() || level.isClientSide() && !affordable(player, wand, summary, 1.0F)) {
             if (player instanceof ServerPlayer serverPlayer) {
                 refuse(serverPlayer, summary);
             }
@@ -132,7 +132,7 @@ public final class SpellCasting {
         Map<ResourceKey<IAspect>, Integer> split = WandVisHelper.primalSplit(
                 Math.round(pre.visCost() * WandEconomy.CENTIVIS_PER_VIS),
                 FocusItems.aspects(summary, player.registryAccess()));
-        if (!player.getAbilities().instabuild && !WandVisHelper.payCosts(wand, player, split, true, false)) {
+        if (!pay(player, wand, split, true)) {
             if (player instanceof ServerPlayer serverPlayer) {
                 TTActionBar.send(
                         serverPlayer,
@@ -145,11 +145,12 @@ public final class SpellCasting {
     }
 
     private static boolean affordable(Player player, ItemStack wand, SpellSummary summary, float visShare) {
-        if (player.getAbilities().instabuild) {
-            return true;
-        }
-        Map<ResourceKey<IAspect>, Integer> split = FocusItems.visSplit(summary, visShare, player.registryAccess());
-        return WandVisHelper.payCosts(wand, player, split, false, false);
+        return pay(player, wand, FocusItems.visSplit(summary, visShare, player.registryAccess()), false);
+    }
+
+    private static boolean pay(Player player, ItemStack wand, Map<ResourceKey<IAspect>, Integer> split, boolean apply) {
+        boolean free = split.isEmpty() || player.getAbilities().instabuild;
+        return free || WandVisHelper.payCosts(wand, player, split, apply, false);
     }
 
     private static void startCooldown(Player player, ItemStack wand, int ticks) {
