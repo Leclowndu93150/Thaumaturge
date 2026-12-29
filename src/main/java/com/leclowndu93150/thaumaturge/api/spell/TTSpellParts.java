@@ -81,6 +81,8 @@ public final class TTSpellParts {
     public static final ResourceKey<SpellPart> BLINK = key("blink");
     /** Effect: reaps and replants ripe crops. */
     public static final ResourceKey<SpellPart> HARVEST = key("harvest");
+    /** Effect: leaves a light on a surface, or makes a creature glow. */
+    public static final ResourceKey<SpellPart> LIGHT = key("light");
 
     /** Modifier: more power. */
     public static final ResourceKey<SpellPart> AMPLIFY = key("amplify");

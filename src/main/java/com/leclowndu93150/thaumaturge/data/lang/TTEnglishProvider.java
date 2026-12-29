@@ -1177,6 +1177,7 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("enchantment.thaumaturge.essence", "Essence Harvester");
         add("enchantment.thaumaturge.lamplight", "Lamplighter");
         add("block.thaumaturge.effect_glimmer", "Glimmer");
+        add("block.thaumaturge.mage_light", "Mage Light");
     }
 
     private void langGolemancy() {

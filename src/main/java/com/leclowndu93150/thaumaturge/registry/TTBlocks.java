@@ -958,6 +958,9 @@ public final class TTBlocks {
     public static final DeferredBlock<BlockEffectGlimmer> EFFECT_GLIMMER = BLOCKS.registerBlock("effect_glimmer", BlockEffectGlimmer::new,
             props -> props.mapColor(MapColor.NONE).strength(0.0F, 999.0F).replaceable().noCollision().noOcclusion().lightLevel(state -> 15).noLootTable().pushReaction(PushReaction.DESTROY));
 
+    public static final DeferredBlock<BlockNitor> MAGE_LIGHT = BLOCKS.registerBlock("mage_light", props -> new BlockNitor(DyeColor.YELLOW, props), props -> props.mapColor(MapColor.NONE).instabreak()
+            .replaceable().noCollision().noOcclusion().sound(SoundType.WOOL).lightLevel(state -> 15).noLootTable().pushReaction(PushReaction.DESTROY));
+
     public static final DeferredBlock<BlockLoot> LOOT_URN_COMMON = lootBlock("loot_urn_common", BlockLoot.LootType.COMMON, false);
     public static final DeferredBlock<BlockLoot> LOOT_URN_UNCOMMON = lootBlock("loot_urn_uncommon", BlockLoot.LootType.UNCOMMON, false);
     public static final DeferredBlock<BlockLoot> LOOT_URN_RARE = lootBlock("loot_urn_rare", BlockLoot.LootType.RARE, false);

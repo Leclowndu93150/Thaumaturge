@@ -893,6 +893,7 @@ public final class TTModelProvider extends ModelProvider {
         registerInvisibleBlock(blockModels, TTBlocks.HOLE.get());
         registerInvisibleBlock(blockModels, TTBlocks.EFFECT_SAP.get());
         registerInvisibleBlock(blockModels, TTBlocks.EFFECT_GLIMMER.get());
+        registerInvisibleBlock(blockModels, TTBlocks.MAGE_LIGHT.get());
 
         registerCandles(blockModels, itemModels);
         registerBanners(blockModels, itemModels);

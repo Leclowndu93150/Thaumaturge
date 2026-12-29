@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.client.effect.ClientEffects;
 import com.leclowndu93150.thaumaturge.content.misc.nitor.BlockNitor;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
+import java.util.stream.Stream;
 import net.minecraft.client.particle.ParticleEngine;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
@@ -27,7 +28,7 @@ public final class NitorClientExtensions implements IClientBlockExtensions {
 
     @SubscribeEvent
     public static void onRegisterClientExtensions(RegisterClientExtensionsEvent event) {
-        Block[] nitors = TTBlocks.NITORS.values().stream().map(b -> (Block) b.get()).toArray(Block[]::new);
+        Block[] nitors = Stream.concat(TTBlocks.NITORS.values().stream(), Stream.of(TTBlocks.MAGE_LIGHT)).map(b -> (Block) b.get()).toArray(Block[]::new);
         event.registerBlock(INSTANCE, nitors);
     }
 

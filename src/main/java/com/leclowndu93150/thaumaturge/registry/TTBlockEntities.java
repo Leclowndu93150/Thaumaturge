@@ -7,8 +7,6 @@ import com.leclowndu93150.thaumaturge.content.aura.node.BlockEntityNode;
 import com.leclowndu93150.thaumaturge.content.aura.node.BlockEntityNodeStabilizer;
 import com.leclowndu93150.thaumaturge.content.aura.node.BlockEntityNodeTransducer;
 import com.leclowndu93150.thaumaturge.content.aura.relay.BlockEntityVisRelay;
-import com.leclowndu93150.thaumaturge.content.golem.press.BlockEntityAnvilPlaceholder;
-import com.leclowndu93150.thaumaturge.content.spell.manipulator.BlockEntityFocalManipulator;
 import com.leclowndu93150.thaumaturge.content.crucible.BlockEntityCrucible;
 import com.leclowndu93150.thaumaturge.content.decor.BlockEntityBarrierStone;
 import com.leclowndu93150.thaumaturge.content.decor.banner.BlockEntityBanner;
@@ -20,7 +18,6 @@ import com.leclowndu93150.thaumaturge.content.device.BlockEntityHungryChest;
 import com.leclowndu93150.thaumaturge.content.device.BlockEntityLampArcane;
 import com.leclowndu93150.thaumaturge.content.device.BlockEntityLampFertility;
 import com.leclowndu93150.thaumaturge.content.device.BlockEntityLampGrowth;
-import com.leclowndu93150.thaumaturge.content.device.levitator.BlockEntityLevitator;
 import com.leclowndu93150.thaumaturge.content.device.BlockEntityRedstoneRelay;
 import com.leclowndu93150.thaumaturge.content.device.BlockEntityStabilizer;
 import com.leclowndu93150.thaumaturge.content.device.BlockEntityVisGenerator;
@@ -28,6 +25,7 @@ import com.leclowndu93150.thaumaturge.content.device.BlockEntityVoidSiphon;
 import com.leclowndu93150.thaumaturge.content.device.bore.BlockEntityArcaneBore;
 import com.leclowndu93150.thaumaturge.content.device.fluxscrubber.BlockEntityFluxScrubber;
 import com.leclowndu93150.thaumaturge.content.device.grate.BlockEntityItemGrate;
+import com.leclowndu93150.thaumaturge.content.device.levitator.BlockEntityLevitator;
 import com.leclowndu93150.thaumaturge.content.device.mirror.BlockEntityMirror;
 import com.leclowndu93150.thaumaturge.content.device.mirror.BlockEntityMirrorEssentia;
 import com.leclowndu93150.thaumaturge.content.device.patterncrafter.BlockEntityPatternCrafter;
@@ -63,7 +61,7 @@ import com.leclowndu93150.thaumaturge.content.essentia.tube.BlockEntityTubeFilte
 import com.leclowndu93150.thaumaturge.content.essentia.tube.BlockEntityTubeOneway;
 import com.leclowndu93150.thaumaturge.content.essentia.tube.BlockEntityTubeRestrict;
 import com.leclowndu93150.thaumaturge.content.essentia.tube.BlockEntityTubeValve;
-import com.leclowndu93150.thaumaturge.content.spell.block.BlockEntityHole;
+import com.leclowndu93150.thaumaturge.content.golem.press.BlockEntityAnvilPlaceholder;
 import com.leclowndu93150.thaumaturge.content.golem.press.BlockEntityGolemBuilder;
 import com.leclowndu93150.thaumaturge.content.infernalfurnace.BlockEntityInfernalFurnace;
 import com.leclowndu93150.thaumaturge.content.infusion.BlockEntityInfusionMatrix;
@@ -73,12 +71,15 @@ import com.leclowndu93150.thaumaturge.content.misc.nitor.BlockEntityNitor;
 import com.leclowndu93150.thaumaturge.content.research.decon.BlockEntityDeconstructionTable;
 import com.leclowndu93150.thaumaturge.content.research.table.BlockEntityResearchTable;
 import com.leclowndu93150.thaumaturge.content.spa.BlockEntitySpa;
+import com.leclowndu93150.thaumaturge.content.spell.block.BlockEntityHole;
+import com.leclowndu93150.thaumaturge.content.spell.manipulator.BlockEntityFocalManipulator;
 import com.leclowndu93150.thaumaturge.content.taint.ecology.BlockEntityEtherealBloom;
 import com.leclowndu93150.thaumaturge.content.workbench.BlockEntityArcaneWorkbench;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.DyeColor;
@@ -284,7 +285,7 @@ public final class TTBlockEntities {
             () -> new BlockEntityType<>(BlockEntityTubeBuffer::new, Set.of(TTBlocks.TUBE_BUFFER.get())));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BlockEntityNitor>> NITOR = BLOCK_ENTITIES.register("nitor",
-            () -> new BlockEntityType<>(BlockEntityNitor::new, TTBlocks.NITORS.values().stream().map(b -> (Block) b.get()).collect(Collectors.toSet())));
+            () -> new BlockEntityType<>(BlockEntityNitor::new, Stream.concat(TTBlocks.NITORS.values().stream(), Stream.of(TTBlocks.MAGE_LIGHT)).map(b -> (Block) b.get()).collect(Collectors.toSet())));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BlockEntityInfernalFurnace>> INFERNAL_FURNACE = BLOCK_ENTITIES.register("infernal_furnace",
             () -> new BlockEntityType<>(BlockEntityInfernalFurnace::new, Set.of(TTBlocks.INFERNAL_FURNACE.get())));
