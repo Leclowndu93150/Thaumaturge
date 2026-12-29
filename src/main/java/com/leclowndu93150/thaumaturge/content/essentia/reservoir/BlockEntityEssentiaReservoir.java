@@ -30,7 +30,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockEntityEssentiaReservoir extends BlockEntity implements IEssentiaTransport {
-    public static final int CAPACITY = 256;
+    public static final int CAPACITY = 1000;
 
     private static final String ESSENTIA_KEY = "Essentia";
     private static final int SUCTION = 24;
@@ -41,7 +41,7 @@ public final class BlockEntityEssentiaReservoir extends BlockEntity implements I
     private static final float CREAK_PITCH_SPREAD = 0.2F;
     private static final float FLUX_PER_ESSENTIA = 0.25F;
     private static final float MAX_RUPTURE_FLUX = 64.0F;
-    private static final int ESSENTIA_PER_POCKET = 16;
+    private static final int ESSENTIA_PER_POCKET = 60;
     private static final float RUPTURE_EXPLOSION_RADIUS = 1.0F;
 
     private AspectList contents = AspectList.EMPTY;
