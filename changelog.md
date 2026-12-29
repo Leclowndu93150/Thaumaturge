@@ -24,7 +24,7 @@
 ### Changed
 
 - Vanilla armor trims no longer fit Thaumaturge armor, where they looked broken. Arcane and occult trims fit all of it. Trims you already applied stay. (#644)
-- Corrected recipes that did not match the original mod: the golem fetter needs a block of redstone instead of a beacon, elemental tools, the morphic resonator, the vis generator and the verdant charm need rare earth, the stabilizer needs redstone inlay, the void smelter is built from a basic smelter, and sanity soap is made from a flesh block.
+- Corrected several recipes: the golem fetter needs a block of redstone instead of a beacon, elemental tools, the morphic resonator, the vis generator and the verdant charm need rare earth, the stabilizer needs redstone inlay, the void smelter is built from a basic smelter, and sanity soap is made from a flesh block.
 - Metal clusters can be made from both raw metal and ore.
 - Transmuting iron and gold nuggets costs more metallum, because it could be used to duplicate ingots. (#795)
 - Amplify, Extend, Quicken, Fan and Scatter no longer stack in one spell. Foci made before this update keep working and skip the extra parts. (#714, #715)
