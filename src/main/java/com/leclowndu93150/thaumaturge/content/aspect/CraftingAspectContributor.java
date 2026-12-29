@@ -70,6 +70,11 @@ public final class CraftingAspectContributor implements IAspectRecipeContributor
         if (pool == null) {
             return Optional.empty();
         }
+        List<Candidate> original = pool.stream().filter(candidate -> !RecipeAspectDerivation.consumesItself(item, candidate.ingredients())).toList();
+        return lightest(original, partial).or(() -> lightest(pool, partial));
+    }
+
+    private Optional<AspectList> lightest(List<Candidate> pool, IAspectIndex partial) {
         return pool.stream().map(candidate -> aspectsOf(candidate, partial)).filter(aspects -> aspects.totalAmount() > 0).min(Comparator.comparingInt(AspectList::totalAmount));
     }
 

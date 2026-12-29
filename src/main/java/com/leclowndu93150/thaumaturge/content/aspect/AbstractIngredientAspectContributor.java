@@ -36,7 +36,7 @@ abstract class AbstractIngredientAspectContributor implements IAspectRecipeContr
         int skipped = 0;
         for (RecipeHolder<?> holder : recipes.getRecipes()) {
             try {
-                candidateOf(holder.value()).filter(candidate -> !candidate.output().isEmpty())
+                candidateOf(holder.value()).filter(AbstractIngredientAspectContributor::makesSomethingNew)
                         .ifPresent(candidate -> map.computeIfAbsent(candidate.output().getItem(), item -> new ArrayList<>()).add(candidate));
             } catch (RuntimeException e) {
                 skipped++;
@@ -46,6 +46,11 @@ abstract class AbstractIngredientAspectContributor implements IAspectRecipeContr
             Thaumaturge.LOGGER.warn("Skipped {} {} recipes with unreadable results while indexing aspects", skipped, recipeKind);
         }
         candidates = map;
+    }
+
+    private static boolean makesSomethingNew(Candidate candidate) {
+        ItemStack output = candidate.output();
+        return !output.isEmpty() && !RecipeAspectDerivation.consumesItself(output.getItem(), candidate.ingredients());
     }
 
     @Override

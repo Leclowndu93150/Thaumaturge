@@ -31,7 +31,7 @@ public final class CrucibleAspectContributor implements IAspectRecipeContributor
                 continue;
             }
             ItemStack output = crucible.rawResult().create();
-            if (output.isEmpty()) {
+            if (output.isEmpty() || RecipeAspectDerivation.consumesItself(output.getItem(), List.of(crucible.catalyst()))) {
                 continue;
             }
             map.computeIfAbsent(output.getItem(), item -> new ArrayList<>()).add(new Candidate(crucible.catalyst(), crucible.aspects(), output.getCount()));

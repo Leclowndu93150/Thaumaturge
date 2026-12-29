@@ -26,7 +26,7 @@ public final class InfusionAspectContributor implements IAspectRecipeContributor
     public void beginBuild(RecipeManager recipes, HolderLookup.Provider registries) {
         Map<Item, List<Candidate>> map = new HashMap<>();
         for (RecipeHolder<?> holder : recipes.getRecipes()) {
-            if (!(holder.value() instanceof InfusionRecipe infusion)) {
+            if (!(holder.value() instanceof InfusionRecipe infusion) || infusion.patchesCatalyst()) {
                 continue;
             }
             ItemStack output = infusion.resultItem();
@@ -36,6 +36,9 @@ public final class InfusionAspectContributor implements IAspectRecipeContributor
             List<Ingredient> ingredients = new ArrayList<>(infusion.components().size() + 1);
             ingredients.add(infusion.catalyst());
             ingredients.addAll(infusion.components());
+            if (RecipeAspectDerivation.consumesItself(output.getItem(), ingredients)) {
+                continue;
+            }
             map.computeIfAbsent(output.getItem(), item -> new ArrayList<>()).add(new Candidate(ingredients, infusion.aspects(), output.getCount()));
         }
         candidates = map;
