@@ -81,6 +81,13 @@ public final class SpellResearchTextEn {
                         + "Fortune can be strengthened at the cost of complexity. Both draw a little extra vis for every block they touch.");
         entry(
                 add,
+                "focus_light",
+                "Focus Effect: Light",
+                "I am tired of carrying torches into every hole I dig. A mote of Lux should burn just as well without a stick under it.",
+                "Light leaves a small golden flame on whatever surface it strikes. It burns as brightly as nitor and never goes out, but it falls apart at a touch and leaves nothing behind.<BR>"
+                        + "Cast upon a creature, or upon myself, it makes the target glow so that it can be seen through walls.");
+        entry(
+                add,
                 "focus_harvest",
                 "Focus Effect: Harvest",
                 "Breaking crops one at a time is tedious. Herba should let me tell what is ripe and what is not.",

@@ -79,6 +79,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.DyeColor;
@@ -456,7 +457,7 @@ public final class TTBlockEntities {
                     "nitor",
                     () -> new BlockEntityType<>(
                             BlockEntityNitor::new,
-                            TTBlocks.NITORS.values().stream()
+                            Stream.concat(TTBlocks.NITORS.values().stream(), Stream.of(TTBlocks.MAGE_LIGHT))
                                     .map(b -> (Block) b.get())
                                     .collect(Collectors.toSet()),
                             null));

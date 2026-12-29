@@ -129,6 +129,7 @@ Every aspect icon and the focus icons come from [game-icons.net](https://game-ic
 | `textures/foci/harvest.png` | Delapouite | https://game-icons.net/1x1/delapouite/sickle.html |
 | `textures/foci/heal.png` | Lorc | https://game-icons.net/1x1/lorc/heart-bottle.html |
 | `textures/foci/imbue.png` | Lorc | https://game-icons.net/1x1/lorc/magic-palm.html |
+| `textures/foci/light.png` | Lorc | https://game-icons.net/1x1/lorc/candle-light.html |
 | `textures/foci/lingering.png` | Lorc | https://game-icons.net/1x1/lorc/clockwork.html |
 | `textures/foci/lob.png` | Lorc | https://game-icons.net/1x1/lorc/meteor-impact.html |
 | `textures/foci/mine.png` | Lorc | https://game-icons.net/1x1/lorc/mace-head.html |

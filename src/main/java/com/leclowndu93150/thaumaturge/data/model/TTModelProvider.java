@@ -436,6 +436,7 @@ public final class TTModelProvider implements DataProvider {
         registerInvisibleBlock(TTBlocks.HOLE.get());
         registerInvisibleBlock(TTBlocks.EFFECT_SAP.get());
         registerInvisibleBlock(TTBlocks.EFFECT_GLIMMER.get());
+        registerInvisibleBlock(TTBlocks.MAGE_LIGHT.get());
 
         registerCandles();
         registerBanners();

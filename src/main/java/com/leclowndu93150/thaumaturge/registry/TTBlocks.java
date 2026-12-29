@@ -2144,6 +2144,20 @@ public final class TTBlocks {
                     .noLootTable()
                     .pushReaction(PushReaction.DESTROY));
 
+    public static final DeferredBlock<BlockNitor> MAGE_LIGHT = BLOCKS.registerBlock(
+            "mage_light",
+            props -> new BlockNitor(DyeColor.YELLOW, props),
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.NONE)
+                    .instabreak()
+                    .replaceable()
+                    .noCollission()
+                    .noOcclusion()
+                    .sound(SoundType.WOOL)
+                    .lightLevel(state -> 15)
+                    .noLootTable()
+                    .pushReaction(PushReaction.DESTROY));
+
     public static final DeferredBlock<BlockLoot> LOOT_URN_COMMON =
             lootBlock("loot_urn_common", BlockLoot.LootType.COMMON, false);
     public static final DeferredBlock<BlockLoot> LOOT_URN_UNCOMMON =

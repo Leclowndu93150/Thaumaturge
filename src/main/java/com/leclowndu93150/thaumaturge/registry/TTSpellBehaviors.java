@@ -26,6 +26,7 @@ import com.leclowndu93150.thaumaturge.content.spell.effect.ExchangeEffect;
 import com.leclowndu93150.thaumaturge.content.spell.effect.HarvestEffect;
 import com.leclowndu93150.thaumaturge.content.spell.effect.HellbatEffect;
 import com.leclowndu93150.thaumaturge.content.spell.effect.ImbueEffect;
+import com.leclowndu93150.thaumaturge.content.spell.effect.LightEffect;
 import com.leclowndu93150.thaumaturge.content.spell.effect.PrimalEffect;
 import com.leclowndu93150.thaumaturge.content.spell.effect.RiftEffect;
 import com.leclowndu93150.thaumaturge.content.spell.effect.WardEffect;
@@ -114,6 +115,8 @@ public final class TTSpellBehaviors {
             effect("blink", BlinkEffect.CODEC);
     public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<HarvestEffect>> HARVEST =
             effect("harvest", HarvestEffect.CODEC);
+    public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<LightEffect>> LIGHT =
+            effect("light", LightEffect.CODEC);
     public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<EldritchRendEffect>> ELDRITCH_REND =
             effect("eldritch_rend", EldritchRendEffect.CODEC);
 

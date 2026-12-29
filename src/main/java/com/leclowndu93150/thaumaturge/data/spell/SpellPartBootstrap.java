@@ -29,6 +29,7 @@ import com.leclowndu93150.thaumaturge.content.spell.effect.ExchangeEffect;
 import com.leclowndu93150.thaumaturge.content.spell.effect.HarvestEffect;
 import com.leclowndu93150.thaumaturge.content.spell.effect.HellbatEffect;
 import com.leclowndu93150.thaumaturge.content.spell.effect.ImbueEffect;
+import com.leclowndu93150.thaumaturge.content.spell.effect.LightEffect;
 import com.leclowndu93150.thaumaturge.content.spell.effect.PrimalEffect;
 import com.leclowndu93150.thaumaturge.content.spell.effect.RiftEffect;
 import com.leclowndu93150.thaumaturge.content.spell.effect.WardEffect;
@@ -387,6 +388,14 @@ public final class SpellPartBootstrap {
                 .fx("leaf")
                 .setting("radius", 0, 3, 1, 1, 2.0F)
                 .register(ctx, TTSpellParts.HARVEST);
+        PartBuilder.of(new LightEffect())
+                .glyph("light")
+                .complexity(2)
+                .aspect(TTAspects.LUX)
+                .research("focus_light")
+                .sound(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.AMETHYST_BLOCK_CHIME))
+                .setting("duration", 5, 30, 5, 10, 0.5F)
+                .register(ctx, TTSpellParts.LIGHT);
     }
 
     private static void modifiers(BootstrapContext<SpellPart> ctx) {

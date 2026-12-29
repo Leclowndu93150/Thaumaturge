@@ -58,6 +58,7 @@ public final class SpellTextEn {
         part(add, "hellbat", "Nine Hells", "Summons hellbats that harry the target with fire.");
         part(add, "blink", "Blink", "Steps you through the aether to wherever the spell lands.");
         part(add, "harvest", "Harvest", "Reaps ripe crops around the target and replants them.");
+        part(add, "light", "Light", "Leaves a flame that lights the area, or makes a creature glow.");
         part(add, "amplify", "Amplify", "Strengthens everything that follows.");
         part(add, "extend", "Extend", "Lengthens every duration that follows.");
         part(add, "widen", "Widen", "Grows every area that follows. Single-target effects also hit nearby creatures.");
