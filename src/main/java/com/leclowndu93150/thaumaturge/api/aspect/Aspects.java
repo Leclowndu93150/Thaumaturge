@@ -1,9 +1,14 @@
 package com.leclowndu93150.thaumaturge.api.aspect;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+import com.mojang.serialization.DynamicOps;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
+import net.minecraft.resources.RegistryFixedCodec;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
 
@@ -21,7 +26,26 @@ import org.jspecify.annotations.Nullable;
  * @since 1.0.0
  */
 public final class Aspects {
+    private static final Codec<Holder<IAspect>> REGISTERED_CODEC = RegistryFixedCodec.create(IAspect.REGISTRY_KEY);
+
+    /**
+     * Codec for an aspect reference, stored as the aspect's registry id.
+     *
+     * <p>Encoding never checks which registry the holder came from, so a stack received by a client can be
+     * written with the registries of the server it runs alongside. Decoding requires a registry-aware ops and
+     * fails for an unregistered id.
+     *
+     * @since 1.2.0
+     */
+    public static final Codec<Holder<IAspect>> HOLDER_CODEC = Codec.of(Aspects::encodeId, REGISTERED_CODEC);
+
     private Aspects() {}
+
+    private static <T> DataResult<T> encodeId(Holder<IAspect> aspect, DynamicOps<T> ops, T prefix) {
+        return aspect.unwrapKey()
+                .map(key -> ResourceLocation.CODEC.encode(key.location(), ops, prefix))
+                .orElseGet(() -> REGISTERED_CODEC.encode(aspect, ops, prefix));
+    }
 
     /**
      * Resolves an aspect key against a holder-lookup provider.
