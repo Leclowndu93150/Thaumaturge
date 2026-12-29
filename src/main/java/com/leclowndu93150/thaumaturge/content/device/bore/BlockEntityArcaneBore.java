@@ -61,8 +61,7 @@ public final class BlockEntityArcaneBore extends AbstractSyncedBlockEntity imple
             bore.aimBore(target.getX() + 0.5, target.getY(), target.getZ() + 0.5, ArcaneBoreCore.IDLE_YAW_STEP, ArcaneBoreCore.DIG_PITCH_STEP);
             return;
         }
-        Direction facing = bore.boreFacing();
-        bore.aimBore(pos.getX() + 0.5 + facing.getStepX(), pos.getY() + facing.getStepY(), pos.getZ() + 0.5 + facing.getStepZ(), ArcaneBoreCore.IDLE_YAW_STEP, ArcaneBoreCore.IDLE_PITCH_STEP);
+        ArcaneBoreCore.aimIdle(bore);
     }
 
     public float renderYaw(float partialTicks) {

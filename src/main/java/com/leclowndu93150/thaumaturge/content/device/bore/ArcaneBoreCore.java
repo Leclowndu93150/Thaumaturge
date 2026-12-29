@@ -130,7 +130,7 @@ public final class ArcaneBoreCore {
         }
     }
 
-    private void aimIdle(ArcaneBoreHost host) {
+    static void aimIdle(ArcaneBoreHost host) {
         Direction facing = host.boreFacing();
         Vec3 position = host.borePosition();
         if (host.boreActive()) {
