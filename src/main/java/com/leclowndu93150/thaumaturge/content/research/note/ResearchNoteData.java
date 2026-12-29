@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.research.note;
 
+import com.leclowndu93150.thaumaturge.api.aspect.Aspects;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.content.legacy.LegacyIds;
 import com.mojang.serialization.Codec;
@@ -14,7 +15,6 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.RegistryFixedCodec;
 import org.jspecify.annotations.Nullable;
 
 public record ResearchNoteData(Identifier entry, int index, int color, boolean complete, int copies, List<Cell> cells) {
@@ -23,8 +23,9 @@ public record ResearchNoteData(Identifier entry, int index, int color, boolean c
     public static final int TYPE_PLACED = 2;
 
     public record Cell(HexGrid.Hex hex, int type, Optional<Holder<IAspect>> aspect) {
-        public static final Codec<Cell> CODEC = RecordCodecBuilder.create(instance -> instance.group(HexGrid.Hex.CODEC.fieldOf("hex").forGetter(Cell::hex),
-                Codec.INT.fieldOf("type").forGetter(Cell::type), RegistryFixedCodec.create(IAspect.REGISTRY_KEY).optionalFieldOf("aspect").forGetter(Cell::aspect)).apply(instance, Cell::new));
+        public static final Codec<Cell> CODEC = RecordCodecBuilder.create(instance -> instance
+                .group(HexGrid.Hex.CODEC.fieldOf("hex").forGetter(Cell::hex), Codec.INT.fieldOf("type").forGetter(Cell::type), Aspects.HOLDER_CODEC.optionalFieldOf("aspect").forGetter(Cell::aspect))
+                .apply(instance, Cell::new));
 
         public @Nullable Holder<IAspect> aspectOrNull() {
             return aspect.orElse(null);
