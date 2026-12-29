@@ -188,7 +188,8 @@ public final class BlockEntityInfusionMatrix extends AbstractSyncedBlockEntity i
             return false;
         }
         AspectList quote = projectedCost(level, recipe.jobEssentia(input));
-        job = new InfusionCraftJob(ingredients, quote, quote, recipe.jobResult(input, level.getRandom()), input.catalyst(), recipe.jobInstability(input), Optional.of(player.getUUID()));
+        job = new InfusionCraftJob(ingredients, quote, quote, recipe.keepWear(recipe.jobResult(input, level.getRandom()), input.catalyst()), input.catalyst(), recipe.jobInstability(input),
+                Optional.of(player.getUUID()));
         pipeline.reset();
         playSound(level, TTSounds.CRAFTSTART.get(), SOUND_VOLUME, SOUND_PITCH);
         setChangedAndSync();
@@ -669,7 +670,7 @@ public final class BlockEntityInfusionMatrix extends AbstractSyncedBlockEntity i
             BlockEntityPedestal center = context.center();
             ItemStack catalyst = center.getItem().copy();
             ServerPlayer crafter = current.player().map(id -> level.getServer().getPlayerList().getPlayer(id)).orElse(null);
-            InfusionCraftedEvent event = new InfusionCraftedEvent(level, context.matrixPos(), crafter, catalyst, withCatalystWear(current.result(), catalyst));
+            InfusionCraftedEvent event = new InfusionCraftedEvent(level, context.matrixPos(), crafter, catalyst, current.result().copy());
             NeoForge.EVENT_BUS.post(event);
             ItemStack result = event.getResult();
             center.setItem(result);

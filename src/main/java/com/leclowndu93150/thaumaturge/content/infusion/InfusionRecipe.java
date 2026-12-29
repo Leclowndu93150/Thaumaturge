@@ -11,6 +11,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Supplier;
 import net.minecraft.core.component.DataComponentPatch;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -110,6 +112,15 @@ public final class InfusionRecipe implements InfusionJobRecipe {
         return List.of(new InfusionRecipeDisplay(catalyst.display(), components.stream().map(Ingredient::display).map(d -> (SlotDisplay) d).toList(), aspects, instability, resultDisplay));
     }
 
+    public boolean patchesCatalyst() {
+        return output.patch().isPresent();
+    }
+
+    @Override
+    public boolean setsDamage() {
+        return output.sets(DataComponents.DAMAGE);
+    }
+
     @Override
     public ItemStack assemble(InfusionInput input) {
         return output.produce(() -> input.catalyst().copyWithCount(1));
@@ -157,6 +168,10 @@ public final class InfusionRecipe implements InfusionJobRecipe {
                 patch.ifPresent(stack::applyComponents);
                 return stack;
             });
+        }
+
+        private boolean sets(DataComponentType<?> type) {
+            return patch.or(() -> fixed.map(ItemStackTemplate::components)).stream().flatMap(components -> components.entrySet().stream()).anyMatch(entry -> entry.getKey() == type);
         }
     }
 }

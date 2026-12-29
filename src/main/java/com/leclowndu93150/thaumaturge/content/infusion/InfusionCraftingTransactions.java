@@ -62,7 +62,7 @@ public final class InfusionCraftingTransactions implements InfusionCraftingTrans
             return Inspection.failure(Failure.NO_RECIPE);
         }
         InfusionJobRecipe recipe = match.recipe();
-        ItemStack output = BlockEntityInfusionMatrix.withCatalystWear(recipe.assemble(input), input.catalyst());
+        ItemStack output = recipe.keepWear(recipe.assemble(input), input.catalyst());
         return new Inspection(match.locked() ? Failure.RESEARCH_LOCKED : Failure.NONE, match.holder().id(), matrix.projectedCost(level, recipe.jobEssentia(input)), recipe.jobInstability(input),
                 recipe.gateStatus(player), output, remainders(recipe.jobComponents(input)), recipe.exactResult());
     }
