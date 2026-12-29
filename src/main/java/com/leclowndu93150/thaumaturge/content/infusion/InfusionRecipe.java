@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentPatch;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -150,6 +151,17 @@ public final class InfusionRecipe implements InfusionJobRecipe {
     @Override
     public Optional<ResearchGate> researchGate() {
         return research;
+    }
+
+    public boolean patchesCatalyst() {
+        return catalystPatch.isPresent();
+    }
+
+    @Override
+    public boolean setsDamage() {
+        return catalystPatch.stream()
+                .flatMap(patch -> patch.entrySet().stream())
+                .anyMatch(entry -> entry.getKey() == DataComponents.DAMAGE);
     }
 
     @Override

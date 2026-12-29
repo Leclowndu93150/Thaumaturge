@@ -27,6 +27,14 @@ public interface InfusionJobRecipe extends IInfusionRecipe, Recipe<InfusionInput
         return assemble(input, registries);
     }
 
+    default boolean setsDamage() {
+        return false;
+    }
+
+    default ItemStack keepWear(ItemStack result, ItemStack catalyst) {
+        return setsDamage() ? result.copy() : BlockEntityInfusionMatrix.preserveCatalystDamage(result, catalyst);
+    }
+
     default boolean exactResult() {
         return true;
     }

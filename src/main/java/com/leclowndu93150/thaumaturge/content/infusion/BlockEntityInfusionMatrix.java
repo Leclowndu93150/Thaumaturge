@@ -304,7 +304,7 @@ public final class BlockEntityInfusionMatrix extends AbstractSyncedBlockEntity
         return new InfusionCraftJob(
                 ingredients,
                 cost,
-                recipe.jobResult(input, level.getRandom(), level.registryAccess()),
+                recipe.keepWear(recipe.jobResult(input, level.getRandom(), level.registryAccess()), input.catalyst()),
                 input.catalyst().copyWithCount(1),
                 recipe.jobInstability(input),
                 Optional.of(player.getUUID()),
@@ -511,7 +511,7 @@ public final class BlockEntityInfusionMatrix extends AbstractSyncedBlockEntity
                 .map(uuid -> level.getServer().getPlayerList().getPlayer(uuid))
                 .orElse(null);
         InfusionCraftedEvent event = NeoForge.EVENT_BUS.post(new InfusionCraftedEvent(
-                level, worldPosition, crafter, catalyst.copy(), preserveCatalystDamage(job.result(), catalyst)));
+                level, worldPosition, crafter, catalyst.copy(), job.result().copy()));
         ItemStack result = event.getResult();
         pedestal.setItem(result);
         job = null;

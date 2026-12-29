@@ -78,8 +78,7 @@ public final class InfusionCraftingTransactions implements InfusionCraftingTrans
         if (components == null) {
             return Inspection.failure(Failure.INVALID_RECIPE);
         }
-        ItemStack output = BlockEntityInfusionMatrix.preserveCatalystDamage(
-                recipe.assemble(input, level.registryAccess()), input.catalyst());
+        ItemStack output = recipe.keepWear(recipe.assemble(input, level.registryAccess()), input.catalyst());
         return new Inspection(
                 match.locked() ? Failure.RESEARCH_LOCKED : Failure.NONE,
                 ResourceKey.create(Registries.RECIPE, match.holder().id()),
