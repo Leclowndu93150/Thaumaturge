@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.stream.Stream;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 
@@ -70,6 +71,12 @@ final class RecipeAspectDerivation {
                 .filter(stack -> !partial.of(stack).isEmpty())
                 .min(Comparator.comparingInt(stack -> partial.of(stack).totalAmount()))
                 .orElseGet(() -> representativeStack(ingredient));
+    }
+
+    static boolean consumesItself(Item item, List<Ingredient> ingredients) {
+        return ingredients.stream()
+                .anyMatch(ingredient -> !ingredient.isEmpty()
+                        && Arrays.stream(ingredient.getItems()).allMatch(stack -> stack.is(item)));
     }
 
     private static Stream<ItemStack> alternatives(Ingredient ingredient) {
