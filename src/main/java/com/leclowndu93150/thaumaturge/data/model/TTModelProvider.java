@@ -467,9 +467,9 @@ public final class TTModelProvider implements DataProvider {
         registerTrimmableArmor(TTItems.VOID_CHEST.get(), ArmorItem.Type.CHESTPLATE);
         registerTrimmableArmor(TTItems.VOID_LEGS.get(), ArmorItem.Type.LEGGINGS);
         registerTrimmableArmor(TTItems.VOID_BOOTS.get(), ArmorItem.Type.BOOTS);
-        registerRobeItem(TTItems.CLOTH_CHEST.get(), "cloth_chest", ArmorItem.Type.CHESTPLATE);
-        registerRobeItem(TTItems.CLOTH_LEGS.get(), "cloth_legs", ArmorItem.Type.LEGGINGS);
-        registerRobeItem(TTItems.CLOTH_BOOTS.get(), "cloth_boots", ArmorItem.Type.BOOTS);
+        registerRobeItem(TTItems.CLOTH_CHEST.get(), "cloth_chest", "cloth_chest_over", ArmorItem.Type.CHESTPLATE);
+        registerRobeItem(TTItems.CLOTH_LEGS.get(), "cloth_legs", "cloth_legs_over", ArmorItem.Type.LEGGINGS);
+        registerRobeItem(TTItems.CLOTH_BOOTS.get(), "cloth_boots", "cloth_boots_over", ArmorItem.Type.BOOTS);
         flatItem(TTItems.ARCANE_ARMOR_TRIM_SMITHING_TEMPLATE.get());
         flatItem(TTItems.OCCULT_ARMOR_TRIM_SMITHING_TEMPLATE.get());
         registerSpa();
@@ -1131,16 +1131,11 @@ public final class TTModelProvider implements DataProvider {
     }
 
     private void registerVoidRobeItems() {
-        flatItem(TTItems.VOID_ROBE_HELM.get());
-        registerVoidRobePiece(TTItems.VOID_ROBE_CHEST.get(), "void_robe_chest");
-        registerVoidRobePiece(TTItems.VOID_ROBE_LEGS.get(), "void_robe_legs");
-    }
-
-    private void registerVoidRobePiece(Item item, String name) {
-        ModelTemplates.TWO_LAYERED_ITEM.create(
-                TTIds.rl("item/" + name),
-                TextureMapping.layered(TTIds.rl("item/" + name + "_over"), TTIds.rl("item/" + name)),
-                modelOutput);
+        registerTrimmableArmor(TTItems.VOID_ROBE_HELM.get(), ArmorItem.Type.HELMET);
+        registerRobeItem(
+                TTItems.VOID_ROBE_CHEST.get(), "void_robe_chest_over", "void_robe_chest", ArmorItem.Type.CHESTPLATE);
+        registerRobeItem(
+                TTItems.VOID_ROBE_LEGS.get(), "void_robe_legs_over", "void_robe_legs", ArmorItem.Type.LEGGINGS);
     }
 
     private void registerCelestialNotes() {
@@ -1561,8 +1556,8 @@ public final class TTModelProvider implements DataProvider {
         flatItem(TTItems.FOCUS_3.get());
     }
 
-    private void registerRobeItem(Item item, String name, ArmorItem.Type type) {
-        trimmableItem(item, List.of(TTIds.rl("item/" + name), TTIds.rl("item/" + name + "_over")), type);
+    private void registerRobeItem(Item item, String clothTexture, String detailTexture, ArmorItem.Type type) {
+        trimmableItem(item, List.of(TTIds.rl("item/" + clothTexture), TTIds.rl("item/" + detailTexture)), type);
     }
 
     private void registerDyeableCrimsonArmor(Item item) {

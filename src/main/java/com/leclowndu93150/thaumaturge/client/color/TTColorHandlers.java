@@ -75,7 +75,10 @@ public final class TTColorHandlers {
                 trimmed(dyed(ROBES_UNDYED_ARGB), DYED_TRIM_LAYER),
                 TTItems.CLOTH_CHEST.get(),
                 TTItems.CLOTH_LEGS.get(),
-                TTItems.CLOTH_BOOTS.get());
+                TTItems.CLOTH_BOOTS.get(),
+                TTItems.VOID_ROBE_CHEST.get(),
+                TTItems.VOID_ROBE_LEGS.get());
+        event.register(trimmed(dyed(ROBES_UNDYED_ARGB), PLAIN_TRIM_LAYER), TTItems.VOID_ROBE_HELM.get());
         event.register(
                 trimmed((stack, tintIndex) -> UNTINTED, PLAIN_TRIM_LAYER),
                 TTItems.THAUMIUM_HELM.get(),
@@ -86,11 +89,6 @@ public final class TTColorHandlers {
                 TTItems.VOID_CHEST.get(),
                 TTItems.VOID_LEGS.get(),
                 TTItems.VOID_BOOTS.get());
-        event.register(
-                dyed(ROBES_UNDYED_ARGB),
-                TTItems.VOID_ROBE_HELM.get(),
-                TTItems.VOID_ROBE_CHEST.get(),
-                TTItems.VOID_ROBE_LEGS.get());
         ItemColor dyedCloth = dyedOverlay();
         for (Item item : CultistArmorDyeing.dyeableArmor()) {
             event.register(dyedCloth, item);

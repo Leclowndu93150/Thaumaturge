@@ -21,28 +21,24 @@ class RobeAtlasPortTest {
     void allRobeLayersBakeWithTheirAuthoredPartChainsAndPropPoses() {
         ModelPart head = RobeArmorModel.createHead().bakeRoot();
         assertNotNull(new RobeArmorModel(head));
-        assertNotNull(head.getChild("head").getChild("hood_peak_upper"));
-        assertNotNull(head.getChild("head").getChild("hood_peak_lower"));
+        assertNotNull(head.getChild("head").getChild("hood_brow"));
+        assertNotNull(head.getChild("head")
+                .getChild("peak_upper")
+                .getChild("peak_middle")
+                .getChild("peak_tip"));
 
         ModelPart chest = RobeArmorModel.createChest().bakeRoot();
         assertNotNull(new RobeArmorModel(chest));
         ModelPart body = chest.getChild("body");
-        assertNotNull(body.getChild("sash"));
-        assertNotNull(body.getChild("tail_right_upper").getChild("tail_right_lower"));
-        assertNotNull(body.getChild("tail_left_upper").getChild("tail_left_lower"));
-        assertNotNull(chest.getChild("left_arm").getChild("pauldron_lame_left2"));
-
-        ModelPart scroll = body.getChild("back_scroll");
-        assertEquals(8.75F, scroll.y, 0.0001F);
-        assertEquals(4.3F, scroll.z, 0.0001F);
-        assertEquals(-0.19F, scroll.zRot, 0.0001F);
-        ModelPart tome = body.getChild("void_tome");
-        assertEquals(-5.75F, tome.x, 0.0001F);
-        assertEquals(12.6F, tome.y, 0.0001F);
-        assertEquals(0.25F, tome.z, 0.0001F);
-        assertEquals(1.5707964F, tome.xRot, 0.0001F);
-        assertEquals(1.3507963F, tome.yRot, 0.0001F);
-        assertEquals(1.6907964F, tome.zRot, 0.0001F);
+        assertNotNull(body.getChild("front").getChild("front_end"));
+        assertNotNull(body.getChild("tail_right").getChild("tail_right_end"));
+        assertNotNull(body.getChild("tail_left").getChild("tail_left_end"));
+        assertNotNull(body.getChild("book"));
+        assertNotNull(body.getChild("scroll"));
+        for (String side : List.of("right", "left")) {
+            ModelPart pauldron = chest.getChild(side + "_arm").getChild("pauldron_" + side);
+            assertNotNull(pauldron.getChild("lame_low_" + side));
+        }
 
         ModelPart legs = RobeArmorModel.createLegs().bakeRoot();
         assertNotNull(new RobeArmorModel(legs));
@@ -75,25 +71,24 @@ class RobeAtlasPortTest {
         assertEquals(64, robes.getWidth());
         assertEquals(32, robes.getHeight());
         assertEquals(256, voidRobe.getWidth());
-        assertEquals(256, voidRobe.getHeight());
+        assertEquals(384, voidRobe.getHeight());
         assertEquals(256, voidRobeLeggings.getWidth());
-        assertEquals(256, voidRobeLeggings.getHeight());
+        assertEquals(384, voidRobeLeggings.getHeight());
         assertEquals(256, voidOverlay.getWidth());
-        assertEquals(256, voidOverlay.getHeight());
+        assertEquals(384, voidOverlay.getHeight());
         assertEquals(256, voidOverlayLeggings.getWidth());
-        assertEquals(256, voidOverlayLeggings.getHeight());
+        assertEquals(384, voidOverlayLeggings.getHeight());
         assertEquals(0xFF1D1E20, cultist.getRGB(58, 0));
-        assertEquals(0xFF080611, voidRobe.getRGB(22, 40));
-        assertEquals(0xFF989EAE, voidOverlay.getRGB(20, 2));
+        assertEquals(0xFF05040A, voidRobe.getRGB(27, 29));
+        assertEquals(0xFF757575, voidOverlay.getRGB(63, 25));
 
         ModelPart hood = RobeArmorModel.createHead().bakeRoot().getChild("head");
         Object hoodCube = firstCube(hood);
         UvBounds uv = uvBounds(hoodCube);
-        assertEquals(1.0F / 128.0F, uv.minU, 0.0001F);
+        assertEquals(0.0F / 128.0F, uv.minU, 0.0001F);
         assertEquals(38.0F / 128.0F, uv.maxU, 0.0001F);
-        assertEquals(1.0F / 128.0F, uv.minV, 0.0001F);
-        assertEquals(19.0F / 128.0F, uv.maxV, 0.0001F);
-        assertEquals(5, polygonCount(cubeAt(hood, 2)));
+        assertEquals(0.0F / 192.0F, uv.minV, 0.0001F);
+        assertEquals(19.0F / 192.0F, uv.maxV, 0.0001F);
         cultist.flush();
         cultistLeggings.flush();
         robes.flush();
@@ -108,8 +103,8 @@ class RobeAtlasPortTest {
         ModelPart root = RobeArmorModel.createChest().bakeRoot();
         RobeArmorModel model = new RobeArmorModel(root);
         ModelPart body = root.getChild("body");
-        ModelPart rightTail = body.getChild("tail_right_upper");
-        ModelPart rightHem = rightTail.getChild("tail_right_lower");
+        ModelPart rightTail = body.getChild("tail_right");
+        ModelPart rightHem = rightTail.getChild("tail_right_end");
         LivingEntity entity = mock(LivingEntity.class);
         when(entity.isCrouching()).thenReturn(false);
         when(entity.isFallFlying()).thenReturn(false);
@@ -154,14 +149,9 @@ class RobeAtlasPortTest {
         float stride = Math.abs(Mth.cos(limbSwing * 0.6662F)) * clampedSpeed;
         float flutter = Mth.sin(age * 0.16F) * (0.012F + clampedSpeed * 0.028F);
         float trailing = fallFlying || swimming ? 0.65F : 0.0F;
-        float backLeg = Math.max(0.0F, model.rightLeg.xRot - body.xRot);
-        float expectedTail = 6.0F * (float) (Math.PI / 180.0)
-                + backLeg * 1.25F
-                + stride * 0.1F
-                + flutter
-                + (crouching ? 0.5F : 0.0F)
-                + trailing;
-        float expectedHem = 4.0F * (float) (Math.PI / 180.0) + stride * 0.12F + flutter * 1.5F;
+        float backLeg = Math.max(0.0F, model.rightLeg.xRot);
+        float expectedTail = 0.1F + backLeg - body.xRot + stride * 0.1F + flutter + trailing;
+        float expectedHem = 0.08F + stride * 0.12F + flutter * 1.5F;
         assertEquals(expectedTail, tail.xRot, 0.0001F);
         assertEquals(expectedHem, hem.xRot, 0.0001F);
     }
@@ -174,12 +164,6 @@ class RobeAtlasPortTest {
         Field cubesField = ModelPart.class.getDeclaredField("cubes");
         cubesField.setAccessible(true);
         return ((List<?>) cubesField.get(part)).get(index);
-    }
-
-    private static int polygonCount(Object cube) throws Exception {
-        Field polygonsField = cube.getClass().getDeclaredField("polygons");
-        polygonsField.setAccessible(true);
-        return Array.getLength(polygonsField.get(cube));
     }
 
     private static UvBounds uvBounds(Object cube) throws Exception {

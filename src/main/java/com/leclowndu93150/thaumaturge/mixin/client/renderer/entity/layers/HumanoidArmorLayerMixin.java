@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.client.equipment.ArmorTrimColors;
 import com.leclowndu93150.thaumaturge.client.equipment.ArmorTrimSpriteKey;
 import com.leclowndu93150.thaumaturge.client.equipment.ArmorTrimSpriteSource;
 import com.leclowndu93150.thaumaturge.client.equipment.ArmorTrimSprites;
+import com.leclowndu93150.thaumaturge.client.model.gear.AbstractTTArmorModel;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -57,8 +58,10 @@ public abstract class HumanoidArmorLayerMixin implements ArmorTrimSpriteSource {
     private TextureAtlasSprite thaumaturge$armorTrimSprite(
             TextureAtlasSprite sprite,
             @Local(argsOnly = true) Holder<ArmorMaterial> armorMaterial,
-            @Local(argsOnly = true) ArmorTrim trim) {
-        return thaumaturge$armorTrimSprite(new ArmorTrimSpriteKey(trim, armorMaterial), sprite);
+            @Local(argsOnly = true) ArmorTrim trim,
+            @Local(argsOnly = true) Model model) {
+        return thaumaturge$armorTrimSprite(
+                new ArmorTrimSpriteKey(trim, armorMaterial, model instanceof AbstractTTArmorModel), sprite);
     }
 
     @WrapOperation(
