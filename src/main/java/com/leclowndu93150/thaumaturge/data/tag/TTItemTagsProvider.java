@@ -184,6 +184,7 @@ public final class TTItemTagsProvider extends ItemTagsProvider {
                 .addTag(ItemTags.TRIMMABLE_ARMOR)
                 .addTag(TTItemTags.PLAIN_TRIMMABLE_ARMOR)
                 .addTag(TTItemTags.MODELLED_TRIMMABLE_ARMOR);
+        tag(ItemTags.LECTERN_BOOKS).add(TTItems.THAUMONOMICON.get());
         tag(ItemTags.BOOKSHELF_BOOKS)
                 .add(
                         TTItems.THAUMONOMICON.get(),
