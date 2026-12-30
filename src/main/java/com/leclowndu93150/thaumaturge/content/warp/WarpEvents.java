@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.warp;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.capability.PlayerResearch;
 import com.leclowndu93150.thaumaturge.api.capability.PlayerResearchAccess;
+import com.leclowndu93150.thaumaturge.api.warp.WarpOutcomeEvent;
 import com.leclowndu93150.thaumaturge.api.warp.WarpType;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeCommonConfig;
 import com.leclowndu93150.thaumaturge.content.entity.EntityMindSpider;
@@ -30,6 +31,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jspecify.annotations.Nullable;
 
@@ -169,7 +171,11 @@ public final class WarpEvents {
                 PacketDistributor.sendToPlayer(player, ClientboundWarpFXPayload.heartbeat());
                 wc.setCounter(counterAfterEvent);
                 if (eff > 0) {
-                    dispatchEvent(player, eff, new Roll(effectiveWarp, nw, rand));
+                    WarpOutcomeEvent outcome =
+                            NeoForge.EVENT_BUS.post(new WarpOutcomeEvent(player, effectiveWarp, nw, eff));
+                    if (!outcome.isCanceled() && outcome.getStrength() > 0) {
+                        dispatchEvent(player, outcome.getStrength(), new Roll(effectiveWarp, nw, rand));
+                    }
                 }
                 checkWarpMilestones(player, nw + pw);
             }
