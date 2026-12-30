@@ -107,6 +107,8 @@ public final class CommandTextEn {
         add.accept("commands.thaumaturge.tools.focus.socketed", "Socketed a focus (complexity %s/%s) into the held caster");
         add.accept("commands.thaumaturge.tools.focus.given", "Gave a focus (complexity %s/%s)");
         add.accept("commands.thaumaturge.tools.crystal", "Gave a crystal of %s");
+        add.accept("commands.thaumaturge.tools.wand.charged", "Recharged the wands of %s players");
+        add.accept("commands.thaumaturge.tools.wand.none", "Nobody is holding a wand");
         add.accept("commands.thaumaturge.tools.jar.given", "Gave a jar containing %s essentia of %s");
         add.accept("commands.thaumaturge.tools.node_jar.given", "Gave a node in a jar with %s aspect types");
         add.accept("commands.thaumaturge.tools.node.unknown_modifier", "Unknown node modifier: %s");

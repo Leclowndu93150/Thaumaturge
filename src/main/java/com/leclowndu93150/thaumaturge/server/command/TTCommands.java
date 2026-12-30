@@ -43,6 +43,8 @@ import com.leclowndu93150.thaumaturge.content.research.pool.AspectPools;
 import com.leclowndu93150.thaumaturge.content.taint.flux.BlockFluxGas;
 import com.leclowndu93150.thaumaturge.content.taint.flux.FluxGooFluid;
 import com.leclowndu93150.thaumaturge.content.taint.item.EssentiaCrystalFactory;
+import com.leclowndu93150.thaumaturge.content.wands.ItemWand;
+import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
 import com.leclowndu93150.thaumaturge.content.warp.roll.WarpCheck;
 import com.leclowndu93150.thaumaturge.data.worldgen.feature.TTConfiguredFeatures;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
@@ -62,11 +64,13 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -250,12 +254,22 @@ public final class TTCommands {
                                 .then(Commands.argument("targets", EntityArgument.entities())
                                         .then(Commands.argument("trait", ResourceKeyArgument.key(MobTrait.REGISTRY_KEY)).executes(guarded("trait", ctx -> changeTrait(ctx, false))))))
                         .then(Commands.literal("list").then(Commands.argument("target", EntityArgument.entity()).executes(guarded("trait", TTCommands::listTraits)))))
-                .then(admin("streampath")
-                        .then(Commands.argument("from", Vec3Argument.vec3()).then(Commands.argument("to", Vec3Argument.vec3()).executes(guarded("streampath", TTCommands::traceStreamPath)))))
+                .then(admin(
+                        "streampath").then(
+                                Commands.argument("from", Vec3Argument.vec3()).then(Commands.argument("to", Vec3Argument.vec3()).executes(guarded("streampath", TTCommands::traceStreamPath)))))
                 .then(admin("rift").executes(bySource("rift", source -> spawnRift(source, DEFAULT_RIFT_SIZE)))
                         .then(Commands.argument("size", IntegerArgumentType.integer(1, COMMAND_MAX_RIFT_SIZE))
                                 .executes(guarded("rift", ctx -> spawnRift(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "size"))))))
                 .then(admin("crystal").then(Commands.argument("aspect", StringArgumentType.word()).executes(guarded("crystal", TTCommands::giveCrystal))))
+                .then(admin("wand")
+                        .then(Commands.literal("fill").executes(guarded("wand", ctx -> chargeWands(ctx, List.of(ctx.getSource().getPlayerOrException()), WandVisHelper::fill)))
+                                .then(Commands.argument("targets", EntityArgument.players())
+                                        .executes(guarded("wand", ctx -> chargeWands(ctx, EntityArgument.getPlayers(ctx, "targets"), WandVisHelper::fill)))))
+                        .then(Commands.literal("add")
+                                .then(Commands.argument("vis", IntegerArgumentType.integer(1))
+                                        .executes(guarded("wand", ctx -> chargeWands(ctx, List.of(ctx.getSource().getPlayerOrException()), addingVis(ctx))))
+                                        .then(Commands.argument("targets", EntityArgument.players())
+                                                .executes(guarded("wand", ctx -> chargeWands(ctx, EntityArgument.getPlayers(ctx, "targets"), addingVis(ctx))))))))
                 .then(admin("jar").then(Commands.argument("aspect", ResourceKeyArgument.key(IAspect.REGISTRY_KEY)).executes(guarded("jar", ctx -> giveJar(ctx, IEssentiaJar.DEFAULT_CAPACITY)))
                         .then(Commands.argument("amount", IntegerArgumentType.integer(1, IEssentiaJar.DEFAULT_CAPACITY))
                                 .executes(guarded("jar", ctx -> giveJar(ctx, IntegerArgumentType.getInteger(ctx, "amount")))))))
@@ -302,9 +316,8 @@ public final class TTCommands {
                                 .executes(bySource("taint", source -> spawnEntity(source, "taint_seed", TTEntities.TAINT_SEED.get()))))
                         .then(Commands.literal("spread").executes(bySource("taint", TTCommands::taintSpread))))
                 .then(admin("tree").then(Commands.literal("greatwood").executes(bySource("tree", source -> placeFeature(source, TTConfiguredFeatures.GREATWOOD_TREE))))
-                        .then(Commands.literal(
-                                "silverwood").executes(
-                                        bySource("tree", source -> placeFeature(source, TTConfiguredFeatures.SILVERWOOD_TREE))))
+                        .then(Commands.literal("silverwood")
+                                .executes(bySource("tree", source -> placeFeature(source, TTConfiguredFeatures.SILVERWOOD_TREE))))
                         .then(Commands.literal("magic").executes(bySource("tree", source -> placeFeature(source, TTConfiguredFeatures.BIG_MAGIC_TREE)))))
                 .then(admin("research")
                         .then(Commands.literal("grant").then(Commands.argument("entry", ResourceKeyArgument.key(IResearchEntry.REGISTRY_KEY)).executes(guarded("research", TTCommands::grantGate))))
@@ -742,6 +755,27 @@ public final class TTCommands {
         HolderLookup.RegistryLookup<IAspect> aspects = source.registryAccess().lookupOrThrow(IAspect.REGISTRY_KEY);
         AspectList list = aspectSpec.isBlank() ? defaultNodeAspects(aspects) : parseAspectPairs(source, aspects, aspectSpec, NODE_COMMAND, Integer.MAX_VALUE);
         return list == null ? null : new NodeData(type, modifier, list, list);
+    }
+
+    private static Consumer<ItemStack> addingVis(CommandContext<CommandSourceStack> ctx) {
+        int vis = IntegerArgumentType.getInteger(ctx, "vis");
+        return wand -> TTAspects.PRIMALS.forEach(aspect -> WandVisHelper.topUp(wand, aspect, vis, true));
+    }
+
+    private static int chargeWands(CommandContext<CommandSourceStack> ctx, Collection<ServerPlayer> targets, Consumer<ItemStack> charge) {
+        int charged = 0;
+        for (ServerPlayer target : targets) {
+            ItemStack wand = Stream.of(target.getMainHandItem(), target.getOffhandItem()).filter(stack -> stack.getItem() instanceof ItemWand).findFirst().orElse(ItemStack.EMPTY);
+            if (!wand.isEmpty()) {
+                charge.accept(wand);
+                charged++;
+            }
+        }
+        if (charged == 0) {
+            return failure(ctx.getSource(), "wand.none");
+        }
+        success(ctx.getSource(), "wand.charged", charged);
+        return charged;
     }
 
     private static int giveJar(CommandContext<CommandSourceStack> ctx, int amount) throws CommandSyntaxException {
