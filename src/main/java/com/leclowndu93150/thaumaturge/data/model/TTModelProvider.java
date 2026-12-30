@@ -1112,6 +1112,9 @@ public final class TTModelProvider implements DataProvider {
         flatItem(TTItems.FORTRESS_HELM.get());
         flatItem(TTItems.FORTRESS_CHEST.get());
         flatItem(TTItems.FORTRESS_LEGS.get());
+        flatItem(TTItems.NETHERITE_FORTRESS_HELM.get());
+        flatItem(TTItems.NETHERITE_FORTRESS_CHEST.get());
+        flatItem(TTItems.NETHERITE_FORTRESS_LEGS.get());
         registerVerdantCharm();
         registerVoidRobeItems();
     }

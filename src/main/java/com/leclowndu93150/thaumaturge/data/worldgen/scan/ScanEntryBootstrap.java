@@ -249,6 +249,18 @@ public final class ScanEntryBootstrap {
                 null);
         register(ctx, "dragonbreath", "scanned/dragonbreath", null, items(itemReg, Items.DRAGON_BREATH), null);
         register(ctx, "totemundying", "scanned/totemundying", null, items(itemReg, Items.TOTEM_OF_UNDYING), null);
+        register(
+                ctx,
+                "netherite",
+                "scanned/netherite",
+                null,
+                items(
+                        itemReg,
+                        Items.NETHERITE_INGOT,
+                        Items.NETHERITE_SCRAP,
+                        Items.ANCIENT_DEBRIS,
+                        Items.NETHERITE_BLOCK),
+                null);
         register(ctx, "pechwand", "scanned/pechwand", null, items(itemReg, TTItems.PECH_WAND.get()), null);
         register(
                 ctx,

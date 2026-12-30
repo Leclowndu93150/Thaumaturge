@@ -1,0 +1,48 @@
+{
+  "category": "thaumaturge:infusion",
+  "name": "research.thaumaturge.netherite_fortress.title",
+  "parents": [
+    "thaumaturge:armor_fortress",
+    "thaumaturge:scanned/netherite"
+  ],
+  "column": -4,
+  "row": -1,
+  "icons": [
+    "thaumaturge:netherite_fortress_helm"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturge.netherite_fortress.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturge.netherite_fortress.stage_1",
+      "recipes": [
+        "thaumaturge:infusion/netherite_fortress_helm",
+        "thaumaturge:infusion/netherite_fortress_chest",
+        "thaumaturge:infusion/netherite_fortress_legs"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 5
+    }
+  ],
+  "complexity": 3
+}

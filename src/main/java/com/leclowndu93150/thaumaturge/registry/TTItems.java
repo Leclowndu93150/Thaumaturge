@@ -1097,6 +1097,30 @@ public final class TTItems {
                     ArmorItem.Type.LEGGINGS,
                     props.durability(ArmorItem.Type.LEGGINGS.getDurability(TTMaterials.DURABILITY_FORTRESS))
                             .rarity(Rarity.RARE)));
+    public static final DeferredItem<FortressArmorItem> NETHERITE_FORTRESS_HELM = ITEMS.registerItem(
+            "netherite_fortress_helm",
+            props -> new FortressArmorItem(
+                    TTMaterials.ARMOR_NETHERITE_FORTRESS,
+                    ArmorItem.Type.HELMET,
+                    props.durability(ArmorItem.Type.HELMET.getDurability(TTMaterials.DURABILITY_NETHERITE_FORTRESS))
+                            .rarity(Rarity.RARE)
+                            .fireResistant()));
+    public static final DeferredItem<FortressArmorItem> NETHERITE_FORTRESS_CHEST = ITEMS.registerItem(
+            "netherite_fortress_chest",
+            props -> new FortressArmorItem(
+                    TTMaterials.ARMOR_NETHERITE_FORTRESS,
+                    ArmorItem.Type.CHESTPLATE,
+                    props.durability(ArmorItem.Type.CHESTPLATE.getDurability(TTMaterials.DURABILITY_NETHERITE_FORTRESS))
+                            .rarity(Rarity.RARE)
+                            .fireResistant()));
+    public static final DeferredItem<FortressArmorItem> NETHERITE_FORTRESS_LEGS = ITEMS.registerItem(
+            "netherite_fortress_legs",
+            props -> new FortressArmorItem(
+                    TTMaterials.ARMOR_NETHERITE_FORTRESS,
+                    ArmorItem.Type.LEGGINGS,
+                    props.durability(ArmorItem.Type.LEGGINGS.getDurability(TTMaterials.DURABILITY_NETHERITE_FORTRESS))
+                            .rarity(Rarity.RARE)
+                            .fireResistant()));
 
     public static final DeferredItem<VoidRobeArmorItem> VOID_ROBE_HELM = ITEMS.registerItem(
             "void_robe_helm",

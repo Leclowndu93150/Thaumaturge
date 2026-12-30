@@ -11,6 +11,7 @@ import com.leclowndu93150.thaumaturge.api.recipe.ResearchGate;
 import com.leclowndu93150.thaumaturge.api.wands.WandCap;
 import com.leclowndu93150.thaumaturge.api.wands.WandRod;
 import com.leclowndu93150.thaumaturge.content.decor.CandleHolderMaterial;
+import com.leclowndu93150.thaumaturge.content.equipment.FortressArmorItem;
 import com.leclowndu93150.thaumaturge.content.equipment.InfusionEnchantments;
 import com.leclowndu93150.thaumaturge.content.equipment.bauble.VerdantCharmItem;
 import com.leclowndu93150.thaumaturge.content.golem.ItemSealPlacer;
@@ -3595,10 +3596,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .unlockedBy("has", has(TTItems.THAUMIUM_LEGS.get()))
                 .save(output);
         new InfusionRecipeBuilder(
-                        aspects,
-                        RecipeCategory.COMBAT,
-                        new ItemStack(TTItems.FORTRESS_HELM.get()),
-                        Ingredient.of(TTItems.FORTRESS_HELM.get()))
+                        aspects, RecipeCategory.COMBAT, new ItemStack(TTItems.FORTRESS_HELM.get()), fortressHelms())
                 .catalystPatch(DataComponentPatch.builder()
                         .set(TTDataComponents.GOGGLES_UPGRADE.get(), Unit.INSTANCE)
                         .build())
@@ -3614,30 +3612,78 @@ public final class TTRecipeProvider extends RecipeProvider {
         buildMaskRecipe(
                 aspects,
                 gate("fortress_mask"),
+                TTItems.FORTRESS_HELM.get(),
+                fortressHelms(),
                 0,
                 TTAspects.COGNITIO,
                 TTAspects.VICTUS,
                 Ingredient.of(Tags.Items.DYES_BLACK),
+                Ingredient.of(TTItemTags.PLATES_IRON),
                 Ingredient.of(TTItems.PLANT_SHIMMERLEAF.get()),
                 Ingredient.of(TTItems.BRAIN.get()));
         buildMaskRecipe(
                 aspects,
                 gate("fortress_mask"),
+                TTItems.FORTRESS_HELM.get(),
+                fortressHelms(),
                 1,
                 TTAspects.PERDITIO,
                 TTAspects.MORTUUS,
                 Ingredient.of(Tags.Items.DYES_WHITE),
+                Ingredient.of(TTItemTags.PLATES_IRON),
                 Ingredient.of(Items.POISONOUS_POTATO),
                 Ingredient.of(Items.WITHER_SKELETON_SKULL));
         buildMaskRecipe(
                 aspects,
                 gate("fortress_mask"),
+                TTItems.FORTRESS_HELM.get(),
+                fortressHelms(),
                 2,
                 TTAspects.EXANIMIS,
                 TTAspects.VICTUS,
                 Ingredient.of(Tags.Items.DYES_RED),
+                Ingredient.of(TTItemTags.PLATES_IRON),
                 Ingredient.of(Items.GHAST_TEAR),
                 Ingredient.of(Tags.Items.BUCKETS_MILK));
+        netheriteFortress(aspects, TTItems.NETHERITE_FORTRESS_HELM.get(), TTItems.FORTRESS_HELM.get(), 20);
+        netheriteFortress(aspects, TTItems.NETHERITE_FORTRESS_CHEST.get(), TTItems.FORTRESS_CHEST.get(), 30);
+        netheriteFortress(aspects, TTItems.NETHERITE_FORTRESS_LEGS.get(), TTItems.FORTRESS_LEGS.get(), 25);
+        buildMaskRecipe(
+                aspects,
+                gate("netherite_mask"),
+                TTItems.NETHERITE_FORTRESS_HELM.get(),
+                Ingredient.of(TTItems.NETHERITE_FORTRESS_HELM.get()),
+                FortressArmorItem.PIGLIN_MASK,
+                TTAspects.DESIDERIUM,
+                TTAspects.BESTIA,
+                Ingredient.of(Tags.Items.DYES_YELLOW),
+                Ingredient.of(Tags.Items.STORAGE_BLOCKS_GOLD),
+                Ingredient.of(Items.GILDED_BLACKSTONE),
+                Ingredient.of(Items.NETHERITE_SCRAP));
+        buildMaskRecipe(
+                aspects,
+                gate("netherite_mask"),
+                TTItems.NETHERITE_FORTRESS_HELM.get(),
+                Ingredient.of(TTItems.NETHERITE_FORTRESS_HELM.get()),
+                FortressArmorItem.GHAST_MASK,
+                TTAspects.GELUM,
+                TTAspects.VOLATUS,
+                Ingredient.of(Tags.Items.DYES_WHITE),
+                Ingredient.of(TTItemTags.PLATES_IRON),
+                Ingredient.of(Items.GHAST_TEAR),
+                Ingredient.of(Items.PACKED_ICE));
+        buildMaskRecipe(
+                aspects,
+                gate("netherite_mask"),
+                TTItems.NETHERITE_FORTRESS_HELM.get(),
+                Ingredient.of(TTItems.NETHERITE_FORTRESS_HELM.get()),
+                FortressArmorItem.WITHER_MASK,
+                TTAspects.MORTUUS,
+                TTAspects.POTENTIA,
+                Ingredient.of(Tags.Items.DYES_BLACK),
+                Ingredient.of(TTItemTags.PLATES_IRON),
+                Ingredient.of(Items.WITHER_ROSE),
+                Ingredient.of(Items.WITHER_SKELETON_SKULL));
 
         new InfusionRecipeBuilder(
                         aspects,
@@ -3702,35 +3748,53 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .save(output);
     }
 
+    private void netheriteFortress(HolderLookup<IAspect> aspects, Item upgraded, Item piece, int praemunio) {
+        new InfusionRecipeBuilder(aspects, RecipeCategory.COMBAT, new ItemStack(upgraded), Ingredient.of(piece))
+                .keepComponents()
+                .component(Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE))
+                .component(Ingredient.of(Tags.Items.INGOTS_NETHERITE))
+                .component(Ingredient.of(TTItems.SALIS_MUNDUS.get()))
+                .aspect(TTAspects.METALLUM, 50)
+                .aspect(TTAspects.PRAEMUNIO, praemunio)
+                .aspect(TTAspects.IGNIS, 25)
+                .instability(4)
+                .gate(gate("netherite_fortress"))
+                .unlockedBy("has", has(piece))
+                .save(output);
+    }
+
+    private static Ingredient fortressHelms() {
+        return Ingredient.of(TTItems.FORTRESS_HELM.get(), TTItems.NETHERITE_FORTRESS_HELM.get());
+    }
+
     private void buildMaskRecipe(
             HolderLookup<IAspect> aspects,
             ResearchGate gate,
+            Item helm,
+            Ingredient helms,
             int mask,
             ResourceKey<IAspect> first,
             ResourceKey<IAspect> second,
             Ingredient dye,
+            Ingredient plate,
             Ingredient special1,
             Ingredient special2) {
-        new InfusionRecipeBuilder(
-                        aspects,
-                        RecipeCategory.COMBAT,
-                        new ItemStack(TTItems.FORTRESS_HELM.get()),
-                        Ingredient.of(TTItems.FORTRESS_HELM.get()))
+        new InfusionRecipeBuilder(aspects, RecipeCategory.COMBAT, new ItemStack(helm), helms)
                 .catalystPatch(DataComponentPatch.builder()
                         .set(TTDataComponents.FORTRESS_MASK.get(), mask)
                         .build())
                 .component(dye)
-                .component(Ingredient.of(TTItemTags.PLATES_IRON))
+                .component(plate)
                 .component(Ingredient.of(Tags.Items.LEATHERS))
                 .component(special1)
                 .component(special2)
-                .component(Ingredient.of(TTItemTags.PLATES_IRON))
+                .component(plate)
                 .aspect(first, 80)
                 .aspect(second, 80)
                 .aspect(TTAspects.PRAEMUNIO, 20)
                 .instability(8)
                 .gate(gate)
-                .unlockedBy("has", has(TTItems.FORTRESS_HELM.get()))
+                .unlockedBy("has", has(helm))
                 .save(output, TTIds.MODID + ":infusion/fortress_helm_mask_" + mask);
     }
 

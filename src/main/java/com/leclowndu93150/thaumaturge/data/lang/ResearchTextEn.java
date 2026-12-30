@@ -816,6 +816,20 @@ public final class ResearchTextEn {
         add.accept(
                 "research.thaumaturge.fortress_mask.stage_1",
                 "I have drawn up designs for several magical masks that will replace the standard faceplate used by fortress armor.<PAGE>§nHelm of Revealing§r<BR>Usually a thaumaturge needs to choose between protection and utility when out and about. Not anymore!<BR>This modifies a Thaumium Fortress Helm to give you all the functionality of Goggles of Revealing. It does not, however, give the vis discount the goggles usually do.<BR>A helm can have this upgrade along with the other masks.<PAGE>§nGrinning Devil Faceplate§r<BR>When worn, this mask has an interesting damping effect on those suffering from Warp. While it does not reduce the number of events, it does reduce their severity somewhat.<BR>It seems laughing in the face of danger does have its rewards.<PAGE>§nAngry Ghost Faceplate§r<BR>When you are struck in combat while wearing this grim mask the creature striking you has a chance to suffer a Withering effect.<BR>Serves them right.<PAGE>§nSipping Fiend Faceplate§r<BR>When you strike a creature in combat while wearing this mask, you sometimes steal a small portion of their life force to strengthen your own.<BR>The fact that you do this by supping on their blood doesn't seem to bother you nearly as much as it should. You wonder if you should be worried about that.");
+        add.accept("research.thaumaturge.netherite_fortress.title", "Netherite Fortress Armor");
+        add.accept(
+                "research.thaumaturge.netherite_fortress.stage_0",
+                "The smiths of the Nether plate diamond with netherite and call it a day. My fortress armor is far more intricate than anything they ever worked on, but I see no reason why the same metal could not be coaxed into it.");
+        add.accept(
+                "research.thaumaturge.netherite_fortress.stage_1",
+                "A smithing table is far too crude for this. Infusion, on the other hand, lets the netherite sink into every plate at once. A single ingot and one of their templates are enough for each piece, and whatever enchantments, trims or faceplates it already carried are left untouched.<BR>Netherite Fortress Armor is tougher than the thaumium version, cannot be destroyed by fire or lava and helps the wearer stand their ground. The pieces still strengthen each other, and they can be mixed with thaumium ones.");
+        add.accept("research.thaumaturge.netherite_mask.title", "Nether Faceplates");
+        add.accept(
+                "research.thaumaturge.netherite_mask.stage_0",
+                "Netherite remembers the place it came from. If I shape a faceplate after the creatures of the Nether, some of their nature might take hold in the metal.");
+        add.accept(
+                "research.thaumaturge.netherite_mask.stage_1",
+                "I have drawn up designs for three more faceplates. Only a Netherite Fortress Helm can hold them. It can still take any of the older ones instead.<PAGE>§nGreedy Piglin Faceplate§r<BR>Piglins mistake you for a very well dressed relative and leave you be. Even their brutes put up with you, at least until they catch you opening their chests or digging up their gold.<BR>Hoglins know what piglins do to them, and keep their distance.<PAGE>§nWeeping Ghast Faceplate§r<BR>Flames close to you go out by themselves, whether they burn on the ground or on you. Lava is another matter.<BR>If you jump off a ghast, you drift down as gently as one.<PAGE>§nHollow Wither Faceplate§r<BR>Anything that should make you wither makes you stronger instead, for just as long.<BR>I can feel it looking back at me when I put it on.");
         add.accept("research.thaumaturge.cloud_ring.title", "Cloudstepper Ring");
         add.accept(
                 "research.thaumaturge.cloud_ring.stage_0",

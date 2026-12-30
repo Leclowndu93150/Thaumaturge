@@ -34,6 +34,7 @@ final class ResearchDataIntegrityTest {
             id("gotthaumonomicon"),
             id("bathsalts"),
             id("f_toomuchflux"),
+            id("scanned/netherite"),
             id("scanned/totemundying"),
             id("scanned/orecrystal"),
             id("scanned/fluxrift"),

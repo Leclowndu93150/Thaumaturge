@@ -1,0 +1,51 @@
+{
+  "category": "thaumaturge:infusion",
+  "name": "research.thaumaturge.netherite_mask.title",
+  "parents": [
+    "thaumaturge:netherite_fortress",
+    "thaumaturge:fortress_mask"
+  ],
+  "column": -5,
+  "row": -2,
+  "icons": [
+    "thaumaturge:textures/research/r_mask3.png",
+    "thaumaturge:textures/research/r_mask4.png",
+    "thaumaturge:textures/research/r_mask5.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturge.netherite_mask.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturge.netherite_mask.stage_1",
+      "recipes": [
+        "thaumaturge:infusion/fortress_helm_mask_3",
+        "thaumaturge:infusion/fortress_helm_mask_4",
+        "thaumaturge:infusion/fortress_helm_mask_5"
+      ],
+      "warp": 2
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 5
+    }
+  ],
+  "complexity": 3
+}

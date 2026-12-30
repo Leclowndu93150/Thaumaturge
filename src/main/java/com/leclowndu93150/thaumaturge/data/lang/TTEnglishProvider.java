@@ -548,6 +548,12 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("item.thaumaturge.fortress_helm.mask.0", "Grinning Devil");
         add("item.thaumaturge.fortress_helm.mask.1", "Angry Ghost");
         add("item.thaumaturge.fortress_helm.mask.2", "Sipping Fiend");
+        add("item.thaumaturge.fortress_helm.mask.3", "Greedy Piglin");
+        add("item.thaumaturge.fortress_helm.mask.4", "Weeping Ghast");
+        add("item.thaumaturge.fortress_helm.mask.5", "Hollow Wither");
+        add("item.thaumaturge.netherite_fortress_helm", "Netherite Fortress Helm");
+        add("item.thaumaturge.netherite_fortress_chest", "Netherite Fortress Cuirass");
+        add("item.thaumaturge.netherite_fortress_legs", "Netherite Fortress Thigh Guards");
         add("item.thaumaturge.void_robe_helm", "Void Thaumaturge Hood");
         add("item.thaumaturge.void_robe_chest", "Void Thaumaturge Robe");
         add("item.thaumaturge.void_robe_legs", "Void Thaumaturge Leggings");

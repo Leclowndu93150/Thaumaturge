@@ -105,7 +105,10 @@ public final class CultistArmorClientExtensions {
                         TTModelLayers.FORTRESS_ARMOR_LEGS),
                 TTItems.FORTRESS_HELM.get(),
                 TTItems.FORTRESS_CHEST.get(),
-                TTItems.FORTRESS_LEGS.get());
+                TTItems.FORTRESS_LEGS.get(),
+                TTItems.NETHERITE_FORTRESS_HELM.get(),
+                TTItems.NETHERITE_FORTRESS_CHEST.get(),
+                TTItems.NETHERITE_FORTRESS_LEGS.get());
         event.registerItem(
                 new SingleLayerArmorExtension(
                         EquipmentSlot.CHEST, ApprenticeRobeModel::new, TTModelLayers.APPRENTICE_ROBE_CHEST, true),
