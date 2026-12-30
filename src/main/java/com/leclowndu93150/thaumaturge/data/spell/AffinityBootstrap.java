@@ -17,6 +17,7 @@ import com.leclowndu93150.thaumaturge.content.spell.action.GrowAction;
 import com.leclowndu93150.thaumaturge.content.spell.action.HealAction;
 import com.leclowndu93150.thaumaturge.content.spell.action.IgniteAction;
 import com.leclowndu93150.thaumaturge.content.spell.action.KnockbackAction;
+import com.leclowndu93150.thaumaturge.content.spell.action.LaunchAction;
 import com.leclowndu93150.thaumaturge.content.spell.action.MobEffectAction;
 import com.leclowndu93150.thaumaturge.content.spell.action.PlaceBlockAction;
 import com.leclowndu93150.thaumaturge.content.spell.action.PolluteAction;
@@ -78,7 +79,7 @@ public final class AffinityBootstrap {
                 0,
                 "focus_elemental",
                 TTSounds.WIND,
-                List.of(new KnockbackAction(0.6F, 0.25F, 0.35F, false)),
+                List.of(new KnockbackAction(0.6F, 0.25F, 0.35F, false), new LaunchAction(0.6F, 0.2F, 1.6F)),
                 List.of(new WindBurstAction(1.0F, 0.4F, 3.0F)),
                 List.of(
                         effect(MobEffects.SLOW_FALLING, 5, 5, 0.0F, 0.0F, 0),

@@ -25,6 +25,6 @@ public record SelfDelivery() implements SpellBehavior {
         }
         SpellLook look = SpellLook.downstream(ctx);
         ctx.fx().impact(look.fx(), caster.getBoundingBox().getCenter(), look.color());
-        ctx.proceed(List.of(SpellTarget.entity(caster, caster.getLookAngle())));
+        ctx.proceed(List.of(SpellTarget.of(new SelfHitResult(caster), caster.getLookAngle())));
     }
 }
