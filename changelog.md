@@ -1,3 +1,9 @@
+## 1.2.1
+
+- Fixed a crash on startup with Iron's Spells 'n Spellbooks, and with other mods that also change lecterns. (#834)
+
+## 1.2.0
+
 ### Added
 
 - Added a Christmas resource pack: loot crates look like presents, the hungry chest like a snowman and the infernal furnace like gingerbread. It turns on by itself from December 24 to 26, and you can turn it off in the resource pack menu. By Bocha.
