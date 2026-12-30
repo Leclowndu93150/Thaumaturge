@@ -68,8 +68,8 @@ class RobeAtlasPortTest {
         assertEquals(128, cultist.getHeight());
         assertEquals(128, cultistLeggings.getWidth());
         assertEquals(128, cultistLeggings.getHeight());
-        assertEquals(64, robes.getWidth());
-        assertEquals(32, robes.getHeight());
+        assertEquals(128, robes.getWidth());
+        assertEquals(128, robes.getHeight());
         assertEquals(256, voidRobe.getWidth());
         assertEquals(384, voidRobe.getHeight());
         assertEquals(256, voidRobeLeggings.getWidth());

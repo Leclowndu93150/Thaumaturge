@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.client.extensions;
 
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.client.entity.TTModelLayers;
+import com.leclowndu93150.thaumaturge.client.model.gear.ApprenticeRobeModel;
 import com.leclowndu93150.thaumaturge.client.model.gear.ClericArmorModel;
 import com.leclowndu93150.thaumaturge.client.model.gear.CrimsonBootsModel;
 import com.leclowndu93150.thaumaturge.client.model.gear.FortressArmorModel;
@@ -31,6 +32,7 @@ import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsE
 @EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
 public final class CultistArmorClientExtensions {
     private static final float DEG_TO_RAD = (float) (Math.PI / 180.0);
+    private static final int ROBE_DYE_COLOR = 0xFF6A3880;
     private static final int UNDYED_HIDDEN = 0;
 
     private CultistArmorClientExtensions() {}
@@ -82,7 +84,8 @@ public final class CultistArmorClientExtensions {
                 TTItems.CRIMSON_ROBE_CHEST.get(),
                 TTItems.CRIMSON_ROBE_LEGS.get());
         event.registerItem(
-                new SingleLayerArmorExtension(CrimsonBootsModel::new, TTModelLayers.CRIMSON_BOOTS),
+                new SingleLayerArmorExtension(
+                        EquipmentSlot.FEET, CrimsonBootsModel::new, TTModelLayers.CRIMSON_BOOTS, false),
                 TTItems.CRIMSON_BOOTS.get());
         event.registerItem(
                 new CustomArmorExtension(
@@ -104,9 +107,16 @@ public final class CultistArmorClientExtensions {
                 TTItems.FORTRESS_CHEST.get(),
                 TTItems.FORTRESS_LEGS.get());
         event.registerItem(
-                new RobeArmorClientExtension(),
-                TTItems.CLOTH_CHEST.get(),
-                TTItems.CLOTH_LEGS.get(),
+                new SingleLayerArmorExtension(
+                        EquipmentSlot.CHEST, ApprenticeRobeModel::new, TTModelLayers.APPRENTICE_ROBE_CHEST, true),
+                TTItems.CLOTH_CHEST.get());
+        event.registerItem(
+                new SingleLayerArmorExtension(
+                        EquipmentSlot.LEGS, ApprenticeRobeModel::new, TTModelLayers.APPRENTICE_ROBE_LEGS, true),
+                TTItems.CLOTH_LEGS.get());
+        event.registerItem(
+                new SingleLayerArmorExtension(
+                        EquipmentSlot.FEET, ApprenticeRobeModel::new, TTModelLayers.APPRENTICE_ROBE_FEET, true),
                 TTItems.CLOTH_BOOTS.get());
     }
 
@@ -165,7 +175,7 @@ public final class CultistArmorClientExtensions {
         @Override
         public int getDefaultDyeColor(ItemStack stack) {
             return robeDyeable
-                    ? DyedItemColor.getOrDefault(stack, RobeArmorClientExtension.DEFAULT_DYE_COLOR)
+                    ? DyedItemColor.getOrDefault(stack, ROBE_DYE_COLOR)
                     : IClientItemExtensions.super.getDefaultDyeColor(stack);
         }
 
@@ -203,20 +213,34 @@ public final class CultistArmorClientExtensions {
     }
 
     private static final class SingleLayerArmorExtension implements IClientItemExtensions {
+        private final EquipmentSlot slot;
         private final Function<ModelPart, HumanoidModel<LivingEntity>> factory;
         private final ModelLayerLocation layer;
+        private final boolean robeDyeable;
         private HumanoidModel<LivingEntity> model;
 
         private SingleLayerArmorExtension(
-                Function<ModelPart, HumanoidModel<LivingEntity>> factory, ModelLayerLocation layer) {
+                EquipmentSlot slot,
+                Function<ModelPart, HumanoidModel<LivingEntity>> factory,
+                ModelLayerLocation layer,
+                boolean robeDyeable) {
+            this.slot = slot;
             this.factory = factory;
             this.layer = layer;
+            this.robeDyeable = robeDyeable;
+        }
+
+        @Override
+        public int getDefaultDyeColor(ItemStack stack) {
+            return robeDyeable
+                    ? DyedItemColor.getOrDefault(stack, ROBE_DYE_COLOR)
+                    : IClientItemExtensions.super.getDefaultDyeColor(stack);
         }
 
         @Override
         public HumanoidModel<?> getHumanoidArmorModel(
                 LivingEntity entity, ItemStack stack, EquipmentSlot slot, HumanoidModel<?> original) {
-            if (slot != EquipmentSlot.FEET) {
+            if (slot != this.slot) {
                 return original;
             }
             if (model == null) {

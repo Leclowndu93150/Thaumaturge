@@ -56,6 +56,12 @@ public final class TTModelLayers {
     public static final ModelLayerLocation ROBE_ARMOR_HEAD = new ModelLayerLocation(TTIds.rl("robe_armor"), "head");
     public static final ModelLayerLocation ROBE_ARMOR_CHEST = new ModelLayerLocation(TTIds.rl("robe_armor"), "chest");
     public static final ModelLayerLocation ROBE_ARMOR_LEGS = new ModelLayerLocation(TTIds.rl("robe_armor"), "legs");
+    public static final ModelLayerLocation APPRENTICE_ROBE_CHEST =
+            new ModelLayerLocation(TTIds.rl("apprentice_robe"), "chest");
+    public static final ModelLayerLocation APPRENTICE_ROBE_LEGS =
+            new ModelLayerLocation(TTIds.rl("apprentice_robe"), "legs");
+    public static final ModelLayerLocation APPRENTICE_ROBE_FEET =
+            new ModelLayerLocation(TTIds.rl("apprentice_robe"), "feet");
     public static final ModelLayerLocation CLERIC_ARMOR_HEAD = new ModelLayerLocation(TTIds.rl("cleric_armor"), "head");
     public static final ModelLayerLocation CLERIC_ARMOR_CHEST =
             new ModelLayerLocation(TTIds.rl("cleric_armor"), "chest");

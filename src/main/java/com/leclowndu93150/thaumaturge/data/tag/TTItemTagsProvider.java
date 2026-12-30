@@ -151,13 +151,13 @@ public final class TTItemTagsProvider extends ItemTagsProvider {
                         TTItems.VOID_CHEST.get(),
                         TTItems.VOID_LEGS.get(),
                         TTItems.VOID_BOOTS.get(),
-                        TTItems.CLOTH_CHEST.get(),
-                        TTItems.CLOTH_LEGS.get(),
-                        TTItems.CLOTH_BOOTS.get(),
                         TTItems.GOGGLES_REVEALING.get(),
                         TTItems.TRAVELLER_BOOTS.get());
         tag(TTItemTags.MODELLED_TRIMMABLE_ARMOR)
                 .add(
+                        TTItems.CLOTH_CHEST.get(),
+                        TTItems.CLOTH_LEGS.get(),
+                        TTItems.CLOTH_BOOTS.get(),
                         TTItems.CRIMSON_PLATE_HELM.get(),
                         TTItems.CRIMSON_PLATE_CHEST.get(),
                         TTItems.CRIMSON_PLATE_LEGS.get(),
