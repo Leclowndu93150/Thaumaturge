@@ -139,7 +139,7 @@ public final class EntryIconRenderer {
             return switch (icon.kind()) {
                 case FOCUS -> new FocusIcon(icon.id());
                 case TEXTURE -> icon.id();
-                case ITEM -> BuiltInRegistries.ITEM.getOptional(icon.id()).map(ItemStack::new).orElse(ItemStack.EMPTY);
+                case ITEM -> BuiltInRegistries.ITEM.get(icon.id()).map(item -> new ItemStack(item, 1, icon.components())).orElse(ItemStack.EMPTY);
             };
         }
         ResearchRequirement lead = leadingRequirement(entry);
