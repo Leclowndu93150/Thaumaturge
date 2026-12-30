@@ -41,6 +41,7 @@ import net.minecraft.world.level.block.Blocks;
 
 public final class AffinityBootstrap {
     private static final int SECOND = 20;
+    private static final int STUN_RESPITE = 5 * SECOND;
 
     private AffinityBootstrap() {}
 
@@ -70,7 +71,8 @@ public final class AffinityBootstrap {
                 List.of(new DamageAction(DamageTypes.INDIRECT_MAGIC, 3.0F, 1.0F, 1.0F, false), new MobEffectAction(TTMobEffects.FLUX_TAINT, 5 * SECOND, 0.0F, 0.0F, 0.0F, 0, 0.1F)),
                 List.of(new PolluteAction(0.0F, 0.2F, 0.25F)), List.of());
         register(ctx, TTAspects.ALIENIS, "rift", 2, "focus_rift", sound(SoundEvents.CHORUS_FRUIT_TELEPORT), List.of(new TeleportAction(4.0F, 2.0F)), List.of(), List.of());
-        register(ctx, TTAspects.VINCULUM, "ward", 2, "focus_mine", sound(SoundEvents.CHAIN_PLACE), List.of(effect(MobEffects.SLOWNESS, 0, 1, 4.0F, 0.0F, 6)), List.of(), List.of());
+        register(ctx, TTAspects.VINCULUM, "ward", 2, "focus_mine", sound(SoundEvents.CHAIN_PLACE), List.of(new MobEffectAction(MobEffects.SLOWNESS, 0.0F, SECOND, 4.0F, 0.0F, 6, 1.0F, STUN_RESPITE)),
+                List.of(), List.of());
         register(ctx, TTAspects.HERBA, "leaf", 0, null, sound(SoundEvents.GRASS_PLACE), List.of(effect(MobEffects.POISON, 2, 1, 0.0F, 0.0F, 1)), List.of(new GrowAction(1.0F, 0.5F)),
                 List.of(new MobEffectAction(MobEffects.SATURATION, 1.0F, 0.0F, 0.0F, 1.0F, 4, 1.0F)));
         register(ctx, TTAspects.POTENTIA, "spark", 2, "focus_bolt", TTSounds.ZAP, List.of(new DamageAction(DamageTypes.LIGHTNING_BOLT, 4.0F, 1.8F, 1.0F, false)),

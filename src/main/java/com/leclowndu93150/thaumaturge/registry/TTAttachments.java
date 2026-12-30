@@ -19,6 +19,7 @@ import com.leclowndu93150.thaumaturge.content.golem.tasks.TaskBoard;
 import com.leclowndu93150.thaumaturge.content.recipe.dust.DustTriggerSwapQueue;
 import com.leclowndu93150.thaumaturge.content.research.PlayerKnowledge;
 import com.leclowndu93150.thaumaturge.content.research.pool.AspectPoolData;
+import com.leclowndu93150.thaumaturge.content.spell.action.EffectRespite;
 import com.leclowndu93150.thaumaturge.content.taint.ecology.TaintBloomIndex;
 import com.leclowndu93150.thaumaturge.content.taint.ecology.TaintColumns;
 import com.leclowndu93150.thaumaturge.content.taint.ecology.TaintPressure;
@@ -87,6 +88,8 @@ public final class TTAttachments {
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<RunicShieldState>> RUNIC_SHIELD = register("runic_shield", () -> AttachmentType.builder(RunicShieldState::new).build());
 
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<CastBudgets>> SPELL_BUDGETS = register("spell_budgets", () -> AttachmentType.builder(CastBudgets::new).build());
+
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<EffectRespite>> EFFECT_RESPITE = register("effect_respite", () -> AttachmentType.builder(EffectRespite::new).build());
 
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<DelayedSpells>> DELAYED_SPELLS = register("delayed_spells", () -> AttachmentType.builder(DelayedSpells::new).build());
 
