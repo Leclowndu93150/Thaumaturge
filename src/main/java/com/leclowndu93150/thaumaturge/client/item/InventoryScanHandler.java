@@ -80,7 +80,7 @@ public final class InventoryScanHandler {
         }
         int top = event.getMouseY() + CURSOR_TOP_OFFSET;
         if (ticks > 0) {
-            Component progress = TTTooltips.scanning(ticks / (float) ServerboundScanSlotPayload.CHANNEL_TICKS);
+            Component progress = TTTooltips.scanning(ticks / (float) ServerboundScanSlotPayload.channelTicks());
             graphics.text(minecraft.font, progress, event.getMouseX() - minecraft.font.width(progress) / 2, top, PROGRESS_COLOR, true);
             return;
         }
@@ -135,7 +135,7 @@ public final class InventoryScanHandler {
         if (ticks % SOUND_INTERVAL == 0) {
             minecraft.getSoundManager().play(SimpleSoundInstance.forUI(TTSounds.CAMERA_TICKS.get(), SOUND_PITCH + player.getRandom().nextFloat() * SOUND_PITCH_SPREAD, SOUND_VOLUME));
         }
-        if (ticks >= ServerboundScanSlotPayload.CHANNEL_TICKS) {
+        if (ticks >= ServerboundScanSlotPayload.channelTicks()) {
             ClientPacketDistributor.sendToServer(new ServerboundScanSlotPayload(target));
             ticks = 0;
         }
