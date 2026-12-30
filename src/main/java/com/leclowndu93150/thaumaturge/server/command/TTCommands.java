@@ -42,6 +42,8 @@ import com.leclowndu93150.thaumaturge.content.research.pool.AspectPools;
 import com.leclowndu93150.thaumaturge.content.taint.flux.BlockFluxGas;
 import com.leclowndu93150.thaumaturge.content.taint.flux.FluxGooFluid;
 import com.leclowndu93150.thaumaturge.content.taint.item.EssentiaCrystalFactory;
+import com.leclowndu93150.thaumaturge.content.wands.ItemWand;
+import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
 import com.leclowndu93150.thaumaturge.content.warp.WarpEvents;
 import com.leclowndu93150.thaumaturge.data.worldgen.feature.TTConfiguredFeatures;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
@@ -62,11 +64,13 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -323,6 +327,36 @@ public final class TTCommands {
                 .then(admin("crystal")
                         .then(Commands.argument("aspect", StringArgumentType.word())
                                 .executes(guarded("crystal", TTCommands::giveCrystal))))
+                .then(admin("wand")
+                        .then(Commands.literal("fill")
+                                .executes(guarded(
+                                        "wand",
+                                        ctx -> chargeWands(
+                                                ctx,
+                                                List.of(ctx.getSource().getPlayerOrException()),
+                                                WandVisHelper::fill)))
+                                .then(Commands.argument("targets", EntityArgument.players())
+                                        .executes(guarded(
+                                                "wand",
+                                                ctx -> chargeWands(
+                                                        ctx,
+                                                        EntityArgument.getPlayers(ctx, "targets"),
+                                                        WandVisHelper::fill)))))
+                        .then(Commands.literal("add")
+                                .then(Commands.argument("vis", IntegerArgumentType.integer(1))
+                                        .executes(guarded(
+                                                "wand",
+                                                ctx -> chargeWands(
+                                                        ctx,
+                                                        List.of(ctx.getSource().getPlayerOrException()),
+                                                        addingVis(ctx))))
+                                        .then(Commands.argument("targets", EntityArgument.players())
+                                                .executes(guarded(
+                                                        "wand",
+                                                        ctx -> chargeWands(
+                                                                ctx,
+                                                                EntityArgument.getPlayers(ctx, "targets"),
+                                                                addingVis(ctx))))))))
                 .then(admin("jar")
                         .then(Commands.argument("aspect", ResourceKeyArgument.key(IAspect.REGISTRY_KEY))
                                 .executes(guarded("jar", ctx -> giveJar(ctx, IEssentiaJar.DEFAULT_CAPACITY)))
@@ -511,6 +545,31 @@ public final class TTCommands {
         AspectPools.grantForCommand(player, aspect, amount);
         success(ctx.getSource(), "aspect.one", amount, key.location().toString());
         return Command.SINGLE_SUCCESS;
+    }
+
+    private static Consumer<ItemStack> addingVis(CommandContext<CommandSourceStack> ctx) {
+        int vis = IntegerArgumentType.getInteger(ctx, "vis");
+        return wand -> TTAspects.PRIMALS.forEach(aspect -> WandVisHelper.addVis(wand, aspect, vis, true));
+    }
+
+    private static int chargeWands(
+            CommandContext<CommandSourceStack> ctx, Collection<ServerPlayer> targets, Consumer<ItemStack> charge) {
+        int charged = 0;
+        for (ServerPlayer target : targets) {
+            ItemStack wand = Stream.of(target.getMainHandItem(), target.getOffhandItem())
+                    .filter(stack -> stack.getItem() instanceof ItemWand)
+                    .findFirst()
+                    .orElse(ItemStack.EMPTY);
+            if (!wand.isEmpty()) {
+                charge.accept(wand);
+                charged++;
+            }
+        }
+        if (charged == 0) {
+            return failure(ctx.getSource(), "wand.none");
+        }
+        success(ctx.getSource(), "wand.charged", charged);
+        return charged;
     }
 
     private static int giveJar(CommandContext<CommandSourceStack> ctx, int amount) throws CommandSyntaxException {

@@ -153,7 +153,8 @@ public final class SpellCasting {
         return free || WandVisHelper.payCosts(wand, player, split, apply, false);
     }
 
-    private static void startCooldown(Player player, ItemStack wand, int ticks) {
+    private static void startCooldown(Player player, ItemStack wand, int baseTicks) {
+        int ticks = SpellAttributes.cooldown(player, baseTicks);
         CasterManager.setCooldown(player, ticks);
         player.getCooldowns().addCooldown(wand.getItem(), ticks);
     }

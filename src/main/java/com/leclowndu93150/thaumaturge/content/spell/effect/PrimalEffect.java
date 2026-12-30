@@ -8,6 +8,7 @@ import com.leclowndu93150.thaumaturge.api.spell.cast.SpellTarget;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeCommonConfig;
 import com.leclowndu93150.thaumaturge.content.aura.node.NodeGenerator;
 import com.leclowndu93150.thaumaturge.content.effect.Effects;
+import com.leclowndu93150.thaumaturge.content.spell.casting.SpellAttributes;
 import com.leclowndu93150.thaumaturge.content.taint.spread.TaintSplosion;
 import com.leclowndu93150.thaumaturge.registry.TTSpellBehaviors;
 import com.mojang.serialization.Codec;
@@ -72,7 +73,7 @@ public final class PrimalEffect extends AbstractEffectBehavior {
         target.entity()
                 .ifPresent(entity -> entity.hurt(
                         level.damageSources().indirectMagic(entity, ctx.caster()),
-                        (damage + ctx.setting(POWER)) * power));
+                        SpellAttributes.damage(ctx.caster(), (damage + ctx.setting(POWER)) * power)));
         level.explode(ctx.caster(), at.x, at.y, at.z, explosion, Level.ExplosionInteraction.MOB);
         if (ctx.random().nextFloat() < chaosChance) {
             unleash(level, BlockPos.containing(at), ctx);

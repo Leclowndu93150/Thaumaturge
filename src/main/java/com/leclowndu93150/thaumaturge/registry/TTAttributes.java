@@ -28,6 +28,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 @EventBusSubscriber(modid = TTIds.MODID)
 public final class TTAttributes {
     private static final double DEFAULT_ATTACK_DAMAGE = 2.0;
+    private static final double MAX_SPELL_DAMAGE = 1024.0;
+    private static final double MAX_COOLDOWN_PENALTY = 10.0;
 
     public static final DeferredRegister<Attribute> ATTRIBUTES =
             DeferredRegister.create(BuiltInRegistries.ATTRIBUTE, TTIds.MODID);
@@ -35,6 +37,17 @@ public final class TTAttributes {
     public static final Holder<Attribute> VIS_DISCOUNT = ATTRIBUTES.register(
             "vis_discount",
             () -> new PercentageAttribute("attributes.thaumaturge.vis_discount", 0, 0, 1).setSyncable(true));
+
+    public static final Holder<Attribute> SPELL_DAMAGE = ATTRIBUTES.register(
+            "spell_damage",
+            () -> new PercentageAttribute("attributes.thaumaturge.spell_damage", 0, -1, MAX_SPELL_DAMAGE)
+                    .setSyncable(true));
+
+    public static final Holder<Attribute> SPELL_COOLDOWN_REDUCTION = ATTRIBUTES.register(
+            "spell_cooldown_reduction",
+            () -> new PercentageAttribute(
+                            "attributes.thaumaturge.spell_cooldown_reduction", 0, -MAX_COOLDOWN_PENALTY, 1)
+                    .setSyncable(true));
 
     private static final float PERCENT = 100.0F;
     private static final Map<EquipmentSlot, ResourceLocation> TRIM_DISCOUNT_IDS = trimDiscountIds();
@@ -88,6 +101,8 @@ public final class TTAttributes {
     @SubscribeEvent
     public static void onAttributesCreated(EntityAttributeModificationEvent event) {
         event.add(EntityType.PLAYER, VIS_DISCOUNT);
+        event.add(EntityType.PLAYER, SPELL_DAMAGE);
+        event.add(EntityType.PLAYER, SPELL_COOLDOWN_REDUCTION);
         for (EntityType<? extends LivingEntity> type : event.getTypes()) {
             if (type != EntityType.PLAYER) {
                 if (!event.has(type, Attributes.ATTACK_DAMAGE)) {

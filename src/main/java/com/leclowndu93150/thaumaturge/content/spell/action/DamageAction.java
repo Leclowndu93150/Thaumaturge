@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.spell.action;
 import com.leclowndu93150.thaumaturge.api.spell.affinity.ActionContext;
 import com.leclowndu93150.thaumaturge.api.spell.affinity.SpellAction;
 import com.leclowndu93150.thaumaturge.api.spell.affinity.SpellActionType;
+import com.leclowndu93150.thaumaturge.content.spell.casting.SpellAttributes;
 import com.leclowndu93150.thaumaturge.registry.TTSpellActions;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -48,7 +49,7 @@ public record DamageAction(
         if (waterSensitiveOnly && !(entity instanceof LivingEntity living && living.isSensitiveToWater())) {
             return;
         }
-        float amount = damage(ctx) * (undead ? undeadMultiplier : 1.0F);
+        float amount = SpellAttributes.damage(ctx.cast().caster(), damage(ctx) * (undead ? undeadMultiplier : 1.0F));
         if (amount > 0.0F) {
             entity.hurt(
                     ctx.cast()

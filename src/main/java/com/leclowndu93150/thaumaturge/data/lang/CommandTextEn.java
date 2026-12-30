@@ -86,6 +86,8 @@ public final class CommandTextEn {
         add.accept("commands.thaumaturge.tools.research.granted", "Unlocked research %s");
         add.accept("commands.thaumaturge.tools.aspect.all", "Granted %s research points to all %s aspects");
         add.accept("commands.thaumaturge.tools.aspect.one", "Granted %s research points of %s");
+        add.accept("commands.thaumaturge.tools.wand.charged", "Recharged the wands of %s players");
+        add.accept("commands.thaumaturge.tools.wand.none", "Nobody is holding a wand");
         add.accept("commands.thaumaturge.tools.jar.given", "Gave a jar containing %s essentia of %s");
         add.accept(
                 "commands.thaumaturge.tools.reservoir.usage",

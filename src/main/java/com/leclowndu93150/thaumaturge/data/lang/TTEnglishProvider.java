@@ -317,6 +317,8 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("item.thaumaturge.chunk_mutton", "Mutton Nugget");
         add("item.thaumaturge.triple_meat_treat", "Triple Meat Treat");
         add("attributes.thaumaturge.vis_discount", "Vis Discount");
+        add("attributes.thaumaturge.spell_damage", "Spell Damage");
+        add("attributes.thaumaturge.spell_cooldown_reduction", "Spell Cooldown Reduction");
         add("subtitles.thaumaturge.jar", "Jar clinks");
         add("subtitles.thaumaturge.zap", "Magic crackles");
         add("subtitles.thaumaturge.creak", "Tube creaks");
