@@ -12,6 +12,7 @@ import com.leclowndu93150.thaumaturge.api.spell.part.SpellPart;
 import com.leclowndu93150.thaumaturge.client.screen.TTScreenTextures;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeClientConfig;
 import com.leclowndu93150.thaumaturge.content.spell.item.FocusItems;
+import com.leclowndu93150.thaumaturge.content.wands.ItemWand;
 import com.leclowndu93150.thaumaturge.content.wands.WandEconomy;
 import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
 import java.math.RoundingMode;
@@ -261,10 +262,11 @@ public final class CasterHudOverlay implements GuiLayer {
             return costs;
         }
         Map<ResourceKey<IAspect>, Integer> split = FocusItems.visSplit(summary.get(), 1.0F, registries);
-        float modifier = caster.getConsumptionModifier(casterStack, player, false);
         for (int i = 0; i < PRIMALS; i++) {
-            int amount = split.getOrDefault(TTAspects.PRIMALS.get(i), 0);
+            ResourceKey<IAspect> primal = TTAspects.PRIMALS.get(i);
+            int amount = split.getOrDefault(primal, 0);
             if (amount > 0) {
+                float modifier = caster instanceof ItemWand ? WandVisHelper.costFactor(casterStack, player, primal, false) : caster.getConsumptionModifier(casterStack, player, false);
                 costs[i] = amount * modifier / WandEconomy.CENTIVIS_PER_VIS;
             }
         }
