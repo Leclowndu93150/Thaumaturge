@@ -113,6 +113,7 @@ import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.EquipmentAsset;
@@ -794,6 +795,10 @@ public final class TTItems {
     public static final DeferredItem<BlockItem> ELDRITCH_CAPSTONE = ITEMS.registerSimpleBlockItem(TTBlocks.ELDRITCH_CAPSTONE);
     public static final DeferredItem<Item> ELDRITCH_EYE = ITEMS.registerItem("eldritch_eye", Item::new, props -> props.rarity(Rarity.UNCOMMON));
     public static final DeferredItem<RunedTabletItem> RUNED_TABLET = ITEMS.registerItem("runed_tablet", RunedTabletItem::new, props -> props.rarity(Rarity.RARE));
+    public static final DeferredItem<BlockItem> SHELF_GREATWOOD = ITEMS.registerSimpleBlockItem(TTBlocks.SHELF_GREATWOOD,
+            props -> props.component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
+    public static final DeferredItem<BlockItem> SHELF_SILVERWOOD = ITEMS.registerSimpleBlockItem(TTBlocks.SHELF_SILVERWOOD,
+            props -> props.component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
     public static final DeferredItem<BlockItem> SLAB_GREATWOOD = ITEMS.registerSimpleBlockItem(TTBlocks.SLAB_GREATWOOD);
     public static final DeferredItem<BlockItem> SLAB_SILVERWOOD = ITEMS.registerSimpleBlockItem(TTBlocks.SLAB_SILVERWOOD);
     public static final DeferredItem<BlockItem> SLAB_ARCANE_STONE = ITEMS.registerSimpleBlockItem(TTBlocks.SLAB_ARCANE_STONE);

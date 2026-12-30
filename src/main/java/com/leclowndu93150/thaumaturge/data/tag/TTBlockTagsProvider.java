@@ -128,6 +128,7 @@ public final class TTBlockTagsProvider extends BlockTagsProvider {
 
         tag(BlockTags.WOODEN_DOORS).add(TTBlocks.DOOR_GREATWOOD.get()).add(TTBlocks.DOOR_SILVERWOOD.get());
         tag(BlockTags.WOODEN_TRAPDOORS).add(TTBlocks.TRAPDOOR_GREATWOOD.get()).add(TTBlocks.TRAPDOOR_SILVERWOOD.get());
+        tag(BlockTags.WOODEN_SHELVES).add(TTBlocks.SHELF_GREATWOOD.get()).add(TTBlocks.SHELF_SILVERWOOD.get());
         tag(BlockTags.WOODEN_FENCES).add(TTBlocks.FENCE_GREATWOOD.get()).add(TTBlocks.FENCE_SILVERWOOD.get());
         tag(BlockTags.FENCE_GATES).add(TTBlocks.FENCE_GATE_GREATWOOD.get()).add(TTBlocks.FENCE_GATE_SILVERWOOD.get());
         tag(BlockTags.WOODEN_BUTTONS).add(TTBlocks.BUTTON_GREATWOOD.get()).add(TTBlocks.BUTTON_SILVERWOOD.get());

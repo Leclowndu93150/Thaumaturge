@@ -1440,6 +1440,8 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("block.thaumaturge.arcane_grindstone", "Arcane Grindstone");
         add("gui.thaumaturge.arcane_grindstone.title", "Strip Infusions");
         add("block.thaumaturge.door_greatwood", "Greatwood Door");
+        add("block.thaumaturge.shelf_greatwood", "Greatwood Shelf");
+        add("block.thaumaturge.shelf_silverwood", "Silverwood Shelf");
         add("block.thaumaturge.trapdoor_greatwood", "Greatwood Trapdoor");
         add("block.thaumaturge.fence_greatwood", "Greatwood Fence");
         add("block.thaumaturge.fence_gate_greatwood", "Greatwood Fence Gate");

@@ -40,6 +40,7 @@ These replacements were drawn by community contributors on the Thaumaturge asset
 | Minecraft `furnace_top.png`, Mojang Studios | Minecraft EULA | https://www.minecraft.net/eula | `textures/block/al_furnace_side.png`, `textures/block/golem_fetter.png`, `textures/block/golem_fetter_active.png` (with an original powered channel) |
 | Minecraft `furnace_side.png`, Mojang Studios | Minecraft EULA | https://www.minecraft.net/eula | `textures/block/golem_fetter_side.png` (with an original iron strap) |
 | Minecraft `water_bucket.png`, Mojang Studios (water recoloured to the purifying fluid) | Minecraft EULA | https://www.minecraft.net/eula | `textures/item/purifying_bucket.png` |
+| Minecraft `dark_oak_shelf.png` and `birch_shelf.png`, Mojang Studios (recoloured to our woods) | Minecraft EULA | https://www.minecraft.net/eula | `textures/block/shelf_greatwood.png`, `textures/block/shelf_silverwood.png` |
 | Thaum pack v3.1 elemental axe, hoe and shovel textures, zozozrob (derivatives) | used with permission | Thaum pack v3.1 | `textures/item/elemental_axe.png`, `textures/item/elemental_hoe.png`, `textures/item/elemental_shovel.png` |
 | Temphis Sweatermonkey font (runes) | used under a licence purchased by the contributor | https://www.cumberlandgames.com | `textures/block/advanced_alchemical_furnace.png`, `textures/block/advanced_alchemical_furnace_on.png` |
 

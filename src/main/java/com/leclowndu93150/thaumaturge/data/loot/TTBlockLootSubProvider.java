@@ -344,6 +344,8 @@ public final class TTBlockLootSubProvider extends BlockLootSubProvider {
         add(TTBlocks.DOOR_GREATWOOD.get(), this::createDoorTable);
         dropSelf(TTBlocks.TRAPDOOR_GREATWOOD.get());
         dropSelf(TTBlocks.FENCE_GREATWOOD.get());
+        dropSelf(TTBlocks.SHELF_GREATWOOD.get());
+        dropSelf(TTBlocks.SHELF_SILVERWOOD.get());
         dropSelf(TTBlocks.FENCE_GATE_GREATWOOD.get());
         dropSelf(TTBlocks.BUTTON_GREATWOOD.get());
         dropSelf(TTBlocks.PRESSURE_PLATE_GREATWOOD.get());

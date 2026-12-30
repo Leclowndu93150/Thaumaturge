@@ -368,12 +368,14 @@ public final class TTCreativeTabs {
                 output.accept(TTItems.FENCE_GATE_GREATWOOD.get());
                 output.accept(TTItems.BUTTON_GREATWOOD.get());
                 output.accept(TTItems.PRESSURE_PLATE_GREATWOOD.get());
+                output.accept(TTItems.SHELF_GREATWOOD.get());
                 output.accept(TTItems.DOOR_SILVERWOOD.get());
                 output.accept(TTItems.TRAPDOOR_SILVERWOOD.get());
                 output.accept(TTItems.FENCE_SILVERWOOD.get());
                 output.accept(TTItems.FENCE_GATE_SILVERWOOD.get());
                 output.accept(TTItems.BUTTON_SILVERWOOD.get());
                 output.accept(TTItems.PRESSURE_PLATE_SILVERWOOD.get());
+                output.accept(TTItems.SHELF_SILVERWOOD.get());
                 output.accept(TTItems.TABLE_WOOD.get());
                 output.accept(TTItems.TABLE_STONE.get());
                 output.accept(TTItems.PAVING_STONE_TRAVEL.get());

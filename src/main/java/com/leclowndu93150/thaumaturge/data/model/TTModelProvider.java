@@ -55,6 +55,7 @@ import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.mojang.math.Axis;
 import com.mojang.math.Transformation;
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -108,6 +109,7 @@ import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.Half;
+import net.minecraft.world.level.block.state.properties.SideChainPart;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.block.state.properties.StairsShape;
 import net.neoforged.neoforge.client.model.generators.template.ExtendedModelTemplateBuilder;
@@ -120,6 +122,10 @@ public final class TTModelProvider extends ModelProvider {
     private static final Identifier NITOR_HAND = TTIds.rl("item/nitor_hand");
     private static final float NITOR_HAND_LIFT = 4.0F;
     private static final int ROBES_UNDYED_ARGB = 0xFF6A3880;
+    private static final Map<Direction, VariantMutator> SHELF_TURNS = Map.of(Direction.NORTH, BlockModelGenerators.NOP, Direction.EAST, BlockModelGenerators.Y_ROT_90, Direction.SOUTH,
+            BlockModelGenerators.Y_ROT_180, Direction.WEST, BlockModelGenerators.Y_ROT_270);
+    private static final Map<SideChainPart, ModelTemplate> SHELF_CHAIN = Map.of(SideChainPart.UNCONNECTED, ModelTemplates.SHELF_UNCONNECTED, SideChainPart.LEFT, ModelTemplates.SHELF_LEFT,
+            SideChainPart.CENTER, ModelTemplates.SHELF_CENTER, SideChainPart.RIGHT, ModelTemplates.SHELF_RIGHT);
 
     private static final TextureSlot LEGACY_MESH_SLOT = TextureSlot.create("legacy");
     private static final Identifier DEEPSLATE_TEXTURE = Identifier.withDefaultNamespace("block/deepslate");
@@ -1858,6 +1864,27 @@ public final class TTModelProvider extends ModelProvider {
         blockModels.new BlockFamilyProvider(TextureMapping.cube(planks)).fence(fence).fenceGate(fenceGate).button(button).pressurePlate(pressurePlate);
     }
 
+    private void shelf(BlockModelGenerators blockModels, Block shelf, String name) {
+        TextureMapping mapping = new TextureMapping().put(TextureSlot.ALL, texture("shelf_" + name)).put(TextureSlot.PARTICLE, texture("plank_" + name));
+        MultiVariant body = BlockModelGenerators.plainVariant(ModelTemplates.SHELF_BODY.create(shelf, mapping, blockModels.modelOutput));
+        MultiVariant unpowered = BlockModelGenerators.plainVariant(ModelTemplates.SHELF_UNPOWERED.create(shelf, mapping, blockModels.modelOutput));
+        Map<SideChainPart, MultiVariant> powered = new EnumMap<>(SideChainPart.class);
+        SHELF_CHAIN.forEach((part, template) -> powered.put(part, BlockModelGenerators.plainVariant(template.create(shelf, mapping, blockModels.modelOutput))));
+        MultiPartGenerator generator = MultiPartGenerator.multiPart(shelf);
+        for (Direction facing : Direction.Plane.HORIZONTAL) {
+            VariantMutator turn = SHELF_TURNS.get(facing);
+            generator.with(shelfFacing(facing), body.with(turn));
+            generator.with(shelfFacing(facing).term(BlockStateProperties.POWERED, false), unpowered.with(turn));
+            powered.forEach((part, model) -> generator.with(shelfFacing(facing).term(BlockStateProperties.POWERED, true).term(BlockStateProperties.SIDE_CHAIN_PART, part), model.with(turn)));
+        }
+        blockModels.blockStateOutput.accept(generator);
+        blockModels.registerSimpleItemModel(shelf.asItem(), ModelTemplates.SHELF_INVENTORY.create(shelf, mapping, blockModels.modelOutput));
+    }
+
+    private static ConditionBuilder shelfFacing(Direction facing) {
+        return new ConditionBuilder().term(BlockStateProperties.HORIZONTAL_FACING, facing);
+    }
+
     private void arcaneGrindstone(BlockModelGenerators blockModels) {
         Block block = TTBlocks.ARCANE_GRINDSTONE.get();
         Material wheel = texture("arcane_stone_1");
@@ -1890,6 +1917,8 @@ public final class TTModelProvider extends ModelProvider {
         stairsFromTexture(blockModels, TTBlocks.STAIRS_GREATWOOD.get(), texture("plank_greatwood"));
         stairsFromTexture(blockModels, TTBlocks.STAIRS_SILVERWOOD.get(), texture("plank_silverwood"));
         arcaneGrindstone(blockModels);
+        shelf(blockModels, TTBlocks.SHELF_GREATWOOD.get(), "greatwood");
+        shelf(blockModels, TTBlocks.SHELF_SILVERWOOD.get(), "silverwood");
         woodFamily(blockModels, TTBlocks.PLANK_GREATWOOD.get(), TTBlocks.DOOR_GREATWOOD.get(), TTBlocks.TRAPDOOR_GREATWOOD.get(), TTBlocks.FENCE_GREATWOOD.get(), TTBlocks.FENCE_GATE_GREATWOOD.get(),
                 TTBlocks.BUTTON_GREATWOOD.get(), TTBlocks.PRESSURE_PLATE_GREATWOOD.get());
         woodFamily(blockModels, TTBlocks.PLANK_SILVERWOOD.get(), TTBlocks.DOOR_SILVERWOOD.get(), TTBlocks.TRAPDOOR_SILVERWOOD.get(), TTBlocks.FENCE_SILVERWOOD.get(),

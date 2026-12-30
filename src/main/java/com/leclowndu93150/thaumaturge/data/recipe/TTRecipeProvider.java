@@ -329,6 +329,8 @@ public final class TTRecipeProvider extends RecipeProvider {
         woodFromLogs(TTItems.STRIPPED_WOOD_GREATWOOD, TTItems.STRIPPED_LOG_GREATWOOD);
         woodFromLogs(TTItems.WOOD_SILVERWOOD, TTItems.LOG_SILVERWOOD);
         woodFromLogs(TTItems.STRIPPED_WOOD_SILVERWOOD, TTItems.STRIPPED_LOG_SILVERWOOD);
+        shelf(TTItems.SHELF_GREATWOOD, TTItems.STRIPPED_LOG_GREATWOOD);
+        shelf(TTItems.SHELF_SILVERWOOD, TTItems.STRIPPED_LOG_SILVERWOOD);
     }
 
     private void block3x3(ItemLike block, TagKey<Item> baseTag, ItemLike baseItem, TagKey<Item> blockTag) {

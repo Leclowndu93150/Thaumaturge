@@ -152,6 +152,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.PoweredRailBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.ShelfBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.SoundType;
@@ -748,6 +749,12 @@ public final class TTBlocks {
 
     public static final DeferredBlock<SlabBlock> SLAB_ELDRITCH = BLOCKS.registerBlock("slab_eldritch", SlabBlock::new,
             props -> props.mapColor(MapColor.STONE).strength(2.0F, 10.0F).sound(SoundType.STONE).requiresCorrectToolForDrops());
+
+    public static final DeferredBlock<ShelfBlock> SHELF_GREATWOOD = BLOCKS.registerBlock("shelf_greatwood", ShelfBlock::new,
+            props -> props.mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(SoundType.SHELF).ignitedByLava());
+
+    public static final DeferredBlock<ShelfBlock> SHELF_SILVERWOOD = BLOCKS.registerBlock("shelf_silverwood", ShelfBlock::new,
+            props -> props.mapColor(MapColor.QUARTZ).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(SoundType.SHELF).ignitedByLava());
 
     public static final DeferredBlock<BlockStairsTT> STAIRS_GREATWOOD = BLOCKS.registerBlock("stairs_greatwood", props -> new BlockStairsTT(PLANK_GREATWOOD.get().defaultBlockState(), props),
             props -> props.mapColor(MapColor.WOOD).strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava());
