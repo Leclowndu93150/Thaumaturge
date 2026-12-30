@@ -41,6 +41,7 @@ import net.minecraft.world.level.block.Blocks;
 
 public final class AffinityBootstrap {
     private static final int SECOND = 20;
+    private static final int STUN_RESPITE = 5 * SECOND;
 
     private AffinityBootstrap() {}
 
@@ -178,7 +179,8 @@ public final class AffinityBootstrap {
                 2,
                 "focus_mine",
                 sound(SoundEvents.CHAIN_PLACE),
-                List.of(effect(MobEffects.MOVEMENT_SLOWDOWN, 0, 1, 4.0F, 0.0F, 6)),
+                List.of(new MobEffectAction(
+                        MobEffects.MOVEMENT_SLOWDOWN, 0.0F, SECOND, 4.0F, 0.0F, 6, 1.0F, STUN_RESPITE)),
                 List.of(),
                 List.of());
         register(
