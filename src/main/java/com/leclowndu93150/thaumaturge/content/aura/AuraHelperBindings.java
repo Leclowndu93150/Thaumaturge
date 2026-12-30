@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
 import com.leclowndu93150.thaumaturge.api.aura.IAuraChunk;
 import com.leclowndu93150.thaumaturge.api.transaction.TransactionContext;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ChunkPos;
@@ -100,5 +101,15 @@ public final class AuraHelperBindings implements AuraHelper.Bindings {
     @Override
     public boolean canAcceptVis(Level level, BlockPos pos, float amount) {
         return capacityRemaining(level, pos) >= amount;
+    }
+
+    @Override
+    public boolean setBaseBonus(ServerLevel level, BlockPos pos, ResourceLocation source, int bonus) {
+        AuraData data = AuraManager.chunkAt(level, pos);
+        if (data == null) {
+            return false;
+        }
+        data.setBaseBonus(source, bonus);
+        return true;
     }
 }
