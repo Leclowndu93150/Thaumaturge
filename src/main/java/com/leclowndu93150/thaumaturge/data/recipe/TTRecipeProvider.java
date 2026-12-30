@@ -1511,6 +1511,18 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .unlockedBy("has", has(TTItems.SALIS_MUNDUS))
                 .save(output);
 
+        arcaneShapeless(new ItemStack(TTItems.PURIFYING_SPLASH_POTION.get(), 3), 50)
+                .aspect(TTAspects.AQUA)
+                .aspect(TTAspects.ORDO)
+                .requires(TTItems.BUCKET_PURIFYING)
+                .requires(Items.GLASS_BOTTLE)
+                .requires(Items.GLASS_BOTTLE)
+                .requires(Items.GLASS_BOTTLE)
+                .requires(Tags.Items.GUNPOWDERS)
+                .gate(gate("purifying_splash"))
+                .unlockedBy("has", has(TTItems.BUCKET_PURIFYING))
+                .save(output);
+
         new CrucibleRecipeBuilder(
                         aspects,
                         RecipeCategory.MISC,

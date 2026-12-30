@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.registry;
 
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.entity.*;
+import com.leclowndu93150.thaumaturge.content.entity.EntityPurifyingPotion;
 import com.leclowndu93150.thaumaturge.content.entity.boss.EntityCultistLeader;
 import com.leclowndu93150.thaumaturge.content.entity.boss.EntityCultistPortalGreater;
 import com.leclowndu93150.thaumaturge.content.entity.boss.EntityEldritchGolem;
@@ -182,6 +183,14 @@ public final class TTEntities {
                     .sized(0.25F, 0.25F)
                     .clientTrackingRange(8)
                     .updateInterval(10));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<EntityPurifyingPotion>> PURIFYING_SPLASH_POTION =
+            register(
+                    "purifying_splash_potion",
+                    () -> EntityType.Builder.<EntityPurifyingPotion>of(EntityPurifyingPotion::new, MobCategory.MISC)
+                            .sized(0.25F, 0.25F)
+                            .clientTrackingRange(8)
+                            .updateInterval(10));
 
     public static final DeferredHolder<EntityType<?>, EntityType<ThrownTaintedEgg>> TAINTED_EGG = register(
             "tainted_egg",

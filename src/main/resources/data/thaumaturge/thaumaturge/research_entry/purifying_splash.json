@@ -1,0 +1,45 @@
+{
+  "category": "thaumaturge:alchemy",
+  "name": "research.thaumaturge.purifying_splash.title",
+  "parents": [
+    "thaumaturge:bath_salts"
+  ],
+  "column": -6,
+  "row": -2,
+  "icons": [
+    "thaumaturge:purifying_splash_potion"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturge.purifying_splash.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:alchemy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturge.purifying_splash.stage_1",
+      "recipes": [
+        "thaumaturge:arcane_workbench/purifying_splash_potion"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 4
+    }
+  ],
+  "complexity": 2
+}

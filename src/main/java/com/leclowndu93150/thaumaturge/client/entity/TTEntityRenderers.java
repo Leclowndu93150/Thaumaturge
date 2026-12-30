@@ -159,6 +159,7 @@ public final class TTEntityRenderers {
         event.registerEntityRenderer(TTEntities.SPELL_SPRITE.get(), NoModelRenderer::new);
         event.registerEntityRenderer(TTEntities.FALLING_TAINT.get(), FallingTaintRenderer::new);
         event.registerEntityRenderer(TTEntities.BOTTLE_TAINT.get(), BottleTaintRenderer::new);
+        event.registerEntityRenderer(TTEntities.PURIFYING_SPLASH_POTION.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(TTEntities.TAINTED_EGG.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(TTEntities.SPECIAL_ITEM.get(), SpecialItemRenderer::new);
         event.registerEntityRenderer(TTEntities.FOLLOWING_ITEM.get(), ItemEntityRenderer::new);

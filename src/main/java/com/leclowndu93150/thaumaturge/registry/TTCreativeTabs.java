@@ -214,6 +214,7 @@ public final class TTCreativeTabs {
 
                         output.accept(TTItems.SPA.get());
                         output.accept(TTItems.BATH_SALTS.get());
+                        output.accept(TTItems.PURIFYING_SPLASH_POTION.get());
                         output.accept(TTItems.SANITY_SOAP.get());
 
                         output.accept(TTItems.ALUMENTUM.get());

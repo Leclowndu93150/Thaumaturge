@@ -10,8 +10,10 @@ import com.leclowndu93150.thaumaturge.content.device.bore.ArcaneBoreItem;
 import com.leclowndu93150.thaumaturge.content.device.mirror.ItemBlockMirror;
 import com.leclowndu93150.thaumaturge.content.device.mirror.ItemHandMirror;
 import com.leclowndu93150.thaumaturge.content.eldritch.lock.RunedTabletItem;
+import com.leclowndu93150.thaumaturge.content.entity.AbstractShatteringBottle;
 import com.leclowndu93150.thaumaturge.content.entity.EntityBottleTaint;
 import com.leclowndu93150.thaumaturge.content.entity.EntityCausalityCollapser;
+import com.leclowndu93150.thaumaturge.content.entity.EntityPurifyingPotion;
 import com.leclowndu93150.thaumaturge.content.entity.construct.ConstructDeployment;
 import com.leclowndu93150.thaumaturge.content.entity.construct.TurretPlacerItem;
 import com.leclowndu93150.thaumaturge.content.equipment.CrimsonBladeItem;
@@ -237,8 +239,13 @@ public final class TTItems {
 
     public static final DeferredItem<ThrowableItem> BOTTLE_TAINT = ITEMS.registerItem(
             "bottle_taint",
-            props -> new ThrowableItem(props, EntityBottleTaint::new, EntityBottleTaint.THROW),
+            props -> new ThrowableItem(props, EntityBottleTaint::new, AbstractShatteringBottle.THROW),
             new Item.Properties().stacksTo(8).rarity(Rarity.UNCOMMON));
+
+    public static final DeferredItem<ThrowableItem> PURIFYING_SPLASH_POTION = ITEMS.registerItem(
+            "purifying_splash_potion",
+            props -> new ThrowableItem(props, EntityPurifyingPotion::new, AbstractShatteringBottle.THROW),
+            new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
 
     public static final DeferredItem<ThrowableItem> TAINTED_EGG = ITEMS.registerItem(
             "tainted_egg",

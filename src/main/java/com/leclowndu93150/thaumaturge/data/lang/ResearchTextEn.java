@@ -393,6 +393,13 @@ public final class ResearchTextEn {
         add.accept(
                 "research.thaumaturge.ethereal_bloom.stage_0",
                 "Taint can be fought with fire and steel, but I would rather heal the land than scorch it. Shimmerleaf steeped in the crucible with lux, herba, victus and vitium grows into a pale, glowing flower that the taint cannot abide.<BR>Within eight blocks of an Ethereal Bloom, taint cannot spread or take root, and a taint seed or tainted node inside that range can no longer feed. The seed starves and dies, while the node is slowly purified back into an ordinary one. The bloom also works outward slowly, returning tainted land to its original biome and breaking down tainted blocks it finds. It does nothing about flux already in the aura.<BR>When taint has to be cut away by hand, a hoe of thaumium or finer make tears through it with ease. Common hoes lack the magical affinity for the work.");
+        add.accept("research.thaumaturge.purifying_splash.title", "Purifying Splash Potion");
+        add.accept(
+                "research.thaumaturge.purifying_splash.stage_0",
+                "Animals caught by the taint turn on whoever used to feed them. So far my only answer has been to put them down. The purifying fluid washes other unpleasant things away, so perhaps it can do more than fill a bath.");
+        add.accept(
+                "research.thaumaturge.purifying_splash.stage_1",
+                "It can. Bottled with a pinch of gunpowder, the fluid bursts over everything nearby and scrubs the taint out of living creatures. A cured animal is itself again, name, owner and all.<BR>It also washes off Flux Taint, mine included. It does nothing for creatures that were born from the taint, and it won't keep an animal clean if I leave it standing on tainted ground.");
         add.accept("research.thaumaturge.bath_salts.title", "Purifying Bath Salts");
         add.accept(
                 "research.thaumaturge.bath_salts.stage_0",

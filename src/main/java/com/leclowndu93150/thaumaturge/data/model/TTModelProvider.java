@@ -333,6 +333,7 @@ public final class TTModelProvider implements DataProvider {
         flatItem(TTItems.TAINTED_GOO.get());
         flatItem(TTItems.TAINT_TENDRIL.get());
         flatItem(TTItems.BOTTLE_TAINT.get());
+        flatItem(TTItems.PURIFYING_SPLASH_POTION.get());
         flatItem(TTItems.TAINTED_EGG.get());
         flatItem(TTItems.VIS_RESONATOR.get());
         flatItem(TTItems.THAUMIC_SLIME_SPAWN_EGG.get());

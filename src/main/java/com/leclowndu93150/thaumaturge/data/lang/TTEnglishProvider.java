@@ -720,6 +720,8 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("entity.thaumaturge.falling_taint", "Falling Taint");
         add("entity.thaumaturge.bottle_taint", "Bottle of Tainted Goo");
         add("item.thaumaturge.bottle_taint", "Bottle of Taint");
+        add("entity.thaumaturge.purifying_splash_potion", "Purifying Splash Potion");
+        add("item.thaumaturge.purifying_splash_potion", "Purifying Splash Potion");
         add("item.thaumaturge.tainted_goo", "Tainted Goo");
         add("item.thaumaturge.tainted_egg", "Tainted Egg");
         add("entity.thaumaturge.tainted_egg", "Tainted Egg");

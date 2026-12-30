@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.entity;
 
 import com.leclowndu93150.thaumaturge.api.entity.trait.MobTraits;
-import com.leclowndu93150.thaumaturge.content.item.ThrowProfile;
 import com.leclowndu93150.thaumaturge.content.taint.TaintHelper;
 import com.leclowndu93150.thaumaturge.content.taint.flux.PhysicalFlux;
 import com.leclowndu93150.thaumaturge.content.taint.spread.TaintFeeding;
@@ -12,28 +11,20 @@ import com.leclowndu93150.thaumaturge.registry.TTMobEffects;
 import com.leclowndu93150.thaumaturge.registry.TTParticles;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.ItemParticleOption;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.EntityTypeTags;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.ItemSupplier;
-import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
-public final class EntityBottleTaint extends ThrowableItemProjectile implements ItemSupplier {
-    public static final ThrowProfile THROW = new ThrowProfile(0.66F, 1.0F, -5.0F, 0.5F);
-
+public final class EntityBottleTaint extends AbstractShatteringBottle {
     private static final double SPLASH_RADIUS = 5.0;
     private static final int FLUX_TAINT_TICKS = 100;
     private static final int FIBRE_SEARCH_UP = 2;
@@ -43,21 +34,13 @@ public final class EntityBottleTaint extends ThrowableItemProjectile implements 
     private static final int HYBRID_GOO_MAX_EXTRA_QUANTA = 2;
     private static final int SPLOSION_COUNT = 100;
     private static final double SPLOSION_VELOCITY = 1.0;
-    private static final int BOTTLE_CRACK_COUNT = 8;
-    private static final double CRACK_SPREAD = 0.15;
-    private static final double CRACK_LIFT = 0.2;
-    private static final float BREAK_VOLUME = 1.0F;
-    private static final float BREAK_PITCH_BASE = 0.9F;
-    private static final float BREAK_PITCH_SPREAD = 0.1F;
-    private static final byte SHATTER_EVENT = 3;
 
     public EntityBottleTaint(EntityType<? extends EntityBottleTaint> type, Level level) {
         super(type, level);
     }
 
     public EntityBottleTaint(Level level, LivingEntity owner, ItemStack stack) {
-        super(TTEntities.BOTTLE_TAINT.get(), owner, level);
-        setItem(stack);
+        super(TTEntities.BOTTLE_TAINT.get(), level, owner, stack);
     }
 
     @Override
@@ -66,60 +49,25 @@ public final class EntityBottleTaint extends ThrowableItemProjectile implements 
     }
 
     @Override
-    public void handleEntityEvent(byte id) {
-        if (id == SHATTER_EVENT) {
-            for (int a = 0; a < SPLOSION_COUNT; a++) {
-                this.level()
-                        .addParticle(
-                                TTParticles.TAINT_SPLOSION.get(),
-                                this.getX(),
-                                this.getY() + this.random.nextFloat() * this.getBbHeight(),
-                                this.getZ(),
-                                signed() * SPLOSION_VELOCITY,
-                                signed() * SPLOSION_VELOCITY,
-                                signed() * SPLOSION_VELOCITY);
-            }
-            ItemParticleOption crack =
-                    new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(TTItems.BOTTLE_TAINT.get()));
-            for (int k = 0; k < BOTTLE_CRACK_COUNT; k++) {
-                this.level()
-                        .addParticle(
-                                crack,
-                                this.getX(),
-                                this.getY(),
-                                this.getZ(),
-                                this.random.nextGaussian() * CRACK_SPREAD,
-                                this.random.nextDouble() * CRACK_LIFT,
-                                this.random.nextGaussian() * CRACK_SPREAD);
-            }
-            this.level()
-                    .playLocalSound(
-                            this.getX(),
-                            this.getY(),
-                            this.getZ(),
-                            SoundEvents.SPLASH_POTION_BREAK,
-                            SoundSource.NEUTRAL,
-                            BREAK_VOLUME,
-                            this.random.nextFloat() * BREAK_PITCH_SPREAD + BREAK_PITCH_BASE,
-                            false);
-        } else {
-            super.handleEntityEvent(id);
+    protected void addSplash(Level level, RandomSource random) {
+        for (int i = 0; i < SPLOSION_COUNT; i++) {
+            level.addParticle(
+                    TTParticles.TAINT_SPLOSION.get(),
+                    this.getX(),
+                    this.getY() + random.nextDouble() * this.getBbHeight(),
+                    this.getZ(),
+                    signed(random) * SPLOSION_VELOCITY,
+                    signed(random) * SPLOSION_VELOCITY,
+                    signed(random) * SPLOSION_VELOCITY);
         }
     }
 
     @Override
-    protected void onHit(HitResult result) {
-        super.onHit(result);
-        if (!(this.level() instanceof ServerLevel server)) {
-            return;
-        }
-        Vec3 impact = result.getLocation();
+    protected void spill(ServerLevel level, Vec3 impact) {
         BlockPos origin = BlockPos.containing(impact);
-        applyAreaEffect(server, impact);
-        plantSeed(server, origin);
-        scatterHybridGoo(server, origin);
-        server.broadcastEntityEvent(this, SHATTER_EVENT);
-        this.discard();
+        applyAreaEffect(level, impact);
+        plantSeed(level, origin);
+        scatterHybridGoo(level, origin);
     }
 
     private void applyAreaEffect(ServerLevel server, Vec3 impact) {
@@ -167,9 +115,5 @@ public final class EntityBottleTaint extends ThrowableItemProjectile implements 
             return PhysicalFlux.placeGoo(server, pos, quanta);
         }
         return false;
-    }
-
-    private double signed() {
-        return this.random.nextDouble() * 2.0 - 1.0;
     }
 }
