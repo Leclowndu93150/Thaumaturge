@@ -23,15 +23,17 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
 public final class BlockEntityEverfullUrn extends AbstractSyncedBlockEntity {
     public static final int CAPACITY = 1000;
     private static final int WORK_INTERVAL = 5;
-    private static final int PUSH_AMOUNT = 25;
+    private static final int PUSH_AMOUNT = 125;
     private static final int CAULDRON_COST = 333;
-    private static final float MAX_REFILL_VIS = 0.1F;
+    private static final float VIS_PER_BUCKET = 0.2F;
+    private static final int MAX_REFILL = 125;
     private static final int PROBE_REACH = 2;
     private static final int PROBE_SIDE = PROBE_REACH * 2 + 1;
     private static final int PROBE_LAYERS = 3;
@@ -174,9 +176,9 @@ public final class BlockEntityEverfullUrn extends AbstractSyncedBlockEntity {
         if (stored >= CAPACITY) {
             return;
         }
-        float request = Math.min(MAX_REFILL_VIS, (CAPACITY - stored) / (float) CAPACITY);
-        float received = AuraHelper.drainVis(level, pos, request, false);
-        int gained = Math.min(CAPACITY - stored, Math.round(received * CAPACITY));
+        int missing = Math.min(MAX_REFILL, CAPACITY - stored);
+        float drained = AuraHelper.drainVis(level, pos, missing * VIS_PER_BUCKET / FluidType.BUCKET_VOLUME, false);
+        int gained = Math.min(missing, Math.round(drained * FluidType.BUCKET_VOLUME / VIS_PER_BUCKET));
         if (gained > 0) {
             fillWater(gained);
         }
