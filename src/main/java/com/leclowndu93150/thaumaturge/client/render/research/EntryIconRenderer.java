@@ -144,6 +144,11 @@ public final class EntryIconRenderer {
         }
     }
 
+    public static ItemStack itemStack(ResearchIcon icon) {
+        return new ItemStack(
+                BuiltInRegistries.ITEM.wrapAsHolder(BuiltInRegistries.ITEM.get(icon.id())), 1, icon.components());
+    }
+
     public static Object resolveIcon(IResearchEntry entry, long ticks) {
         List<ResearchIcon> icons = entry.icons();
         if (!icons.isEmpty()) {
@@ -154,7 +159,7 @@ public final class EntryIconRenderer {
             if (icon.texture()) {
                 return icon.id();
             }
-            return new ItemStack(BuiltInRegistries.ITEM.get(icon.id()));
+            return itemStack(icon);
         }
         for (IResearchStage stage : entry.stages()) {
             for (List<ResearchRequirement> reqs : List.of(stage.obtain(), stage.craft())) {

@@ -8,7 +8,6 @@ import com.leclowndu93150.thaumaturge.api.research.IResearchCategory;
 import com.leclowndu93150.thaumaturge.api.research.IResearchEntry;
 import com.leclowndu93150.thaumaturge.api.research.IResearchStage;
 import com.leclowndu93150.thaumaturge.api.research.ResearchEntryMeta;
-import com.leclowndu93150.thaumaturge.api.research.ResearchIcon;
 import com.leclowndu93150.thaumaturge.api.research.ResearchParent;
 import com.leclowndu93150.thaumaturge.api.research.ResearchRequirement;
 import com.leclowndu93150.thaumaturge.api.research.ResearchUnlockConditions;
@@ -39,7 +38,6 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.Holder;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
@@ -777,7 +775,7 @@ public final class ThaumonomiconBrowserScreen extends AbstractTTScreen {
             boolean hasWarp = entryHasWarp(node.entry);
             boolean newResearch = knowledge.hasFlag(node.id, ResearchFlag.RESEARCH);
             boolean newPage = knowledge.hasFlag(node.id, ResearchFlag.PAGE);
-            Object icon = resolveDisplayIcon(node);
+            Object icon = EntryIconRenderer.resolveIcon(node.entry, tickCount);
             EntryIconRenderer.render(
                     graphics, iconX, iconY, node.entry, iconStatus, icon, hasWarp, newResearch, newPage);
             if (mouseX >= START_X
@@ -791,43 +789,6 @@ public final class ThaumonomiconBrowserScreen extends AbstractTTScreen {
                 currentHighlight = node;
             }
         }
-    }
-
-    private Object resolveDisplayIcon(EntryNode node) {
-        long ticks = tickCount;
-        List<ResearchIcon> icons = node.entry.icons();
-        if (!icons.isEmpty()) {
-            ResearchIcon icon = icons.get((int) (ticks / 20L % icons.size()));
-            if (icon.kind() == ResearchIcon.Kind.FOCUS) {
-                return new EntryIconRenderer.FocusIcon(icon.id());
-            }
-            if (icon.texture()) {
-                return icon.id();
-            }
-            Item item = BuiltInRegistries.ITEM.get(icon.id());
-            return new ItemStack(item);
-        }
-        List<? extends IResearchStage> stages = node.entry.stages();
-        if (stages.isEmpty()) return ItemStack.EMPTY;
-        for (IResearchStage stage : stages) {
-            if (!stage.obtain().isEmpty()) {
-                ResearchRequirement req = stage.obtain().get(0);
-                List<Holder<Item>> items = req.items().stream().toList();
-                if (!items.isEmpty()) {
-                    int idx = (int) (ticks / 20L % items.size());
-                    return new ItemStack(items.get(idx));
-                }
-            }
-            if (!stage.craft().isEmpty()) {
-                ResearchRequirement req = stage.craft().get(0);
-                List<Holder<Item>> items = req.items().stream().toList();
-                if (!items.isEmpty()) {
-                    int idx = (int) (ticks / 20L % items.size());
-                    return new ItemStack(items.get(idx));
-                }
-            }
-        }
-        return ItemStack.EMPTY;
     }
 
     private boolean entryHasWarp(IResearchEntry entry) {
@@ -864,7 +825,7 @@ public final class ThaumonomiconBrowserScreen extends AbstractTTScreen {
                         TTScreenTextures.TEX_SIZE,
                         TTScreenTextures.TEX_SIZE);
             } else if (sr.entryNode != null) {
-                Object icon = resolveDisplayIcon(sr.entryNode);
+                Object icon = EntryIconRenderer.resolveIcon(sr.entryNode.entry, tickCount);
                 EntryIconRenderer.drawResearchIcon(graphics, iconScreenX, iconScreenY, icon, false);
             } else if (sr.categoryRef != null && sr.categoryRef.isBound()) {
                 GuiBlend.blitTinted(

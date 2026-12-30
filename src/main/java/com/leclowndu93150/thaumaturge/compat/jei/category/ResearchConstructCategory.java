@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.recipe.ResearchGate;
 import com.leclowndu93150.thaumaturge.api.research.ResearchConstruct;
 import com.leclowndu93150.thaumaturge.api.research.ResearchIcon;
+import com.leclowndu93150.thaumaturge.client.render.research.EntryIconRenderer;
 import com.leclowndu93150.thaumaturge.client.render.research.RecipeDisplayWidget;
 import com.leclowndu93150.thaumaturge.compat.jei.ingredient.AspectIngredientRenderer;
 import com.leclowndu93150.thaumaturge.compat.jei.ingredient.AspectIngredientType;
@@ -94,12 +95,11 @@ public final class ResearchConstructCategory implements IRecipeCategory<Research
 
         recipe.entry().icons().stream()
                 .filter(icon -> icon.kind() == ResearchIcon.Kind.ITEM)
-                .map(ResearchIcon::id)
-                .map(BuiltInRegistries.ITEM::get)
-                .filter(item -> item != Items.AIR)
+                .map(EntryIconRenderer::itemStack)
+                .filter(stack -> !stack.isEmpty())
                 .findFirst()
-                .ifPresent(item -> builder.addSlot(RecipeIngredientRole.OUTPUT, WIDTH - 20, 38)
-                        .addItemStack(new ItemStack(item)));
+                .ifPresent(stack -> builder.addSlot(RecipeIngredientRole.OUTPUT, WIDTH - 20, 38)
+                        .addItemStack(stack));
 
         List<AspectInstance> cost = recipe.construct().cost().entries();
         int stride = 20;

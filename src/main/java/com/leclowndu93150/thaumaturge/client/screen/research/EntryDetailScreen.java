@@ -1452,7 +1452,7 @@ public final class EntryDetailScreen extends AbstractTTScreen {
         List<ResearchIcon> icons = entry.value().icons();
         for (ResearchIcon icon : icons) {
             if (icon.kind() == ResearchIcon.Kind.ITEM) {
-                return new ItemStack(BuiltInRegistries.ITEM.get(icon.id()));
+                return EntryIconRenderer.itemStack(icon);
             }
         }
         return ItemStack.EMPTY;
