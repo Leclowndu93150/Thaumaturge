@@ -1,8 +1,10 @@
 package com.leclowndu93150.thaumaturge.compat.sable;
 
 import com.leclowndu93150.thaumaturge.content.world.space.SpaceFrame;
+import dev.ryanhcode.sable.api.SubLevelHelper;
 import dev.ryanhcode.sable.companion.SubLevelAccess;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
+import dev.ryanhcode.sable.sublevel.SubLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.Vec3;
 
@@ -18,6 +20,14 @@ final class SubLevelFrame implements SpaceFrame {
     @Override
     public boolean isWorld() {
         return false;
+    }
+
+    @Override
+    public boolean isAttachedTo(SpaceFrame other) {
+        return subLevel instanceof SubLevel own
+                && other instanceof SubLevelFrame frame
+                && frame.subLevel instanceof SubLevel theirs
+                && SubLevelHelper.getConnectedChain(own).contains(theirs);
     }
 
     @Override

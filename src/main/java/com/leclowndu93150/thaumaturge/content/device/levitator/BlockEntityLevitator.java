@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.device.levitator;
 
 import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
+import com.leclowndu93150.thaumaturge.config.ThaumaturgeServerConfig;
 import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEntity;
 import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
@@ -41,7 +42,6 @@ public final class BlockEntityLevitator extends AbstractSyncedBlockEntity {
     private static final int RIDER_SYNC_INTERVAL = 20;
     private static final float IDLE_MIST_CHANCE = 0.1F;
     private static final float WORKING_MIST_CHANCE = 0.6F;
-    private static final double SHIP_LIFT_BLOCKS = 64.0;
     private static final double SHIP_PROBE_STEP = 0.5;
     private static final double BEAM_MARGIN = 0.5;
 
@@ -117,17 +117,23 @@ public final class BlockEntityLevitator extends AbstractSyncedBlockEntity {
         Vec3 start = own.toWorld(Vec3.atCenterOf(pos));
         double length = clearance + BEAM_MARGIN;
         AABB beam = new AABB(start, start.add(thrust.scale(length))).inflate(BEAM_MARGIN);
+        boolean pushesAttached = ThaumaturgeServerConfig.LEVITATOR_PUSHES_ATTACHED.get();
         int pushed = 0;
         for (SpaceFrame frame : LevelSpaces.framesTouching(level, beam)) {
             if (charge <= 0) {
                 break;
             }
-            if (frame.isWorld() || frame.equals(own)) {
+            if (frame.isWorld() || frame.equals(own) || !pushesAttached && own.isAttachedTo(frame)) {
                 continue;
             }
             Vec3 contact = firstContact(level, frame, start, thrust, length);
             if (contact != null) {
-                frame.push(pos, contact, thrust, SHIP_LIFT_BLOCKS, SPEED_CAP * SharedConstants.TICKS_PER_SECOND);
+                frame.push(
+                        pos,
+                        contact,
+                        thrust,
+                        ThaumaturgeServerConfig.levitatorLift(reach),
+                        SPEED_CAP * SharedConstants.TICKS_PER_SECOND);
                 charge -= reach.visCost();
                 pushed++;
             }

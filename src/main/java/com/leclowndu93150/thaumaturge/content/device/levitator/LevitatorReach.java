@@ -4,10 +4,10 @@ import com.mojang.serialization.Codec;
 import net.minecraft.util.StringRepresentable;
 
 public enum LevitatorReach implements StringRepresentable {
-    SHORT("short", 4),
-    MEDIUM("medium", 8),
-    LONG("long", 16),
-    FAR("far", 32);
+    SHORT("short", 4, 160.0),
+    MEDIUM("medium", 8, 128.0),
+    LONG("long", 16, 96.0),
+    FAR("far", 32, 64.0);
 
     public static final Codec<LevitatorReach> CODEC = StringRepresentable.fromEnum(LevitatorReach::values);
 
@@ -15,14 +15,20 @@ public enum LevitatorReach implements StringRepresentable {
 
     private final String name;
     private final int blocks;
+    private final double defaultLift;
 
-    LevitatorReach(String name, int blocks) {
+    LevitatorReach(String name, int blocks, double defaultLift) {
         this.name = name;
         this.blocks = blocks;
+        this.defaultLift = defaultLift;
     }
 
     public int blocks() {
         return blocks;
+    }
+
+    public double defaultLift() {
+        return defaultLift;
     }
 
     public int visCost() {

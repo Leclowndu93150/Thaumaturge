@@ -6,6 +6,10 @@ import net.minecraft.world.phys.Vec3;
 public interface SpaceFrame {
     boolean isWorld();
 
+    default boolean isAttachedTo(SpaceFrame other) {
+        return false;
+    }
+
     Vec3 toWorld(Vec3 local);
 
     Vec3 toLocal(Vec3 world);
