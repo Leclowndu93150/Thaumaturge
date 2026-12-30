@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.aura.node;
 
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -16,6 +15,7 @@ import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
 
 public final class CreativeNodePlacerItem extends Item {
     public CreativeNodePlacerItem(Properties properties) {
@@ -28,12 +28,13 @@ public final class CreativeNodePlacerItem extends Item {
             return InteractionResult.SUCCESS;
         }
         BlockPos pos = context.getClickedPos().relative(context.getClickedFace());
-        if (!level.getBlockState(pos).canBeReplaced()) {
+        BlockState replaced = level.getBlockState(pos);
+        if (!replaced.canBeReplaced()) {
             return InteractionResult.FAIL;
         }
         TypedEntityData<BlockEntityType<?>> nodeData = context.getItemInHand().get(DataComponents.BLOCK_ENTITY_DATA);
         if (nodeData != null) {
-            if (nodeData.type() != TTBlockEntities.NODE.get() || !level.setBlock(pos, TTBlocks.NODE.get().defaultBlockState(), 3) || !(level.getBlockEntity(pos) instanceof BlockEntityNode node)) {
+            if (nodeData.type() != TTBlockEntities.NODE.get() || !level.setBlock(pos, BlockNode.replacing(replaced), 3) || !(level.getBlockEntity(pos) instanceof BlockEntityNode node)) {
                 return InteractionResult.FAIL;
             }
             nodeData.loadInto(node, level.registryAccess());

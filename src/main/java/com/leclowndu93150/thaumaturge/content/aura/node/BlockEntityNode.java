@@ -408,8 +408,16 @@ public class BlockEntityNode extends AbstractSyncedBlockEntity implements IAspec
         }
     }
 
+    private void drinkWater(ServerLevel serverLevel, BlockPos pos) {
+        BlockState state = getBlockState();
+        if (state.is(TTBlocks.NODE.get()) && state.getValue(BlockNode.WATERLOGGED)) {
+            serverLevel.setBlock(pos, state.setValue(BlockNode.WATERLOGGED, false), Block.UPDATE_ALL);
+        }
+    }
+
     private boolean runTypeBehavior(ServerLevel serverLevel, BlockPos pos, RandomSource random) {
         if (type == NodeType.HUNGRY) {
+            drinkWater(serverLevel, pos);
             hunger.tick(serverLevel, pos, tickCounter);
             if (NodeHunger.eatDue(tickCounter)) {
                 eatBlock(serverLevel, pos, random);

@@ -9,7 +9,6 @@ import com.leclowndu93150.thaumaturge.api.nodes.NodeModifier;
 import com.leclowndu93150.thaumaturge.api.nodes.NodeType;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeCommonConfig;
 import com.leclowndu93150.thaumaturge.registry.TTBiomeTags;
-import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTDataMaps;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -121,7 +120,7 @@ public final class NodeGenerator {
     }
 
     public static boolean createNodeAt(ServerLevelAccessor level, BlockPos pos, NodeType type, @Nullable NodeModifier modifier, AspectList aspects) {
-        BlockEntityNode target = level.getBlockEntity(pos) instanceof BlockEntityNode existing ? existing : placeNodeBlock(level, pos);
+        BlockEntityNode target = level.getBlockEntity(pos) instanceof BlockEntityNode existing ? existing : placeNodeBlock(level, pos, type);
         if (target == null) {
             return false;
         }
@@ -129,10 +128,11 @@ public final class NodeGenerator {
         return true;
     }
 
-    private static @Nullable BlockEntityNode placeNodeBlock(ServerLevelAccessor level, BlockPos pos) {
+    private static @Nullable BlockEntityNode placeNodeBlock(ServerLevelAccessor level, BlockPos pos, NodeType type) {
         BlockState current = level.getBlockState(pos);
-        boolean free = !current.getFluidState().is(FluidTags.WATER) && (current.isAir() || current.canBeReplaced() || current.is(BlockTags.LEAVES));
-        if (!free || !level.setBlock(pos, TTBlocks.NODE.get().defaultBlockState(), Block.UPDATE_ALL)) {
+        boolean dry = !current.getFluidState().is(FluidTags.WATER);
+        boolean free = (dry || type != NodeType.HUNGRY && current.getFluidState().isSource()) && (current.isAir() || current.canBeReplaced() || current.is(BlockTags.LEAVES));
+        if (!free || !level.setBlock(pos, BlockNode.replacing(current), Block.UPDATE_ALL)) {
             return null;
         }
         return level.getBlockEntity(pos) instanceof BlockEntityNode placed ? placed : null;
