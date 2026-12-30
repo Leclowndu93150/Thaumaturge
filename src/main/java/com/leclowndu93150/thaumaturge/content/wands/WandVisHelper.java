@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.api.wands.IWandVisStorage;
+import com.leclowndu93150.thaumaturge.api.wands.WandAspectDiscountEvent;
 import com.leclowndu93150.thaumaturge.api.wands.WandVis;
 import com.leclowndu93150.thaumaturge.content.casters.CasterManager;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
@@ -13,6 +14,7 @@ import java.util.function.Predicate;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.common.NeoForge;
 import org.jspecify.annotations.Nullable;
 
 public final class WandVisHelper {
@@ -92,7 +94,9 @@ public final class WandVisHelper {
         if (parts.sceptre()) {
             modifier -= WandEconomy.SCEPTRE_DISCOUNT;
         }
-        return Math.max(modifier, WandEconomy.MIN_CONSUMPTION_MODIFIER);
+        WandAspectDiscountEvent event =
+                NeoForge.EVENT_BUS.post(new WandAspectDiscountEvent(stack, player, aspect, crafting));
+        return Math.max(modifier - event.getDiscount(), WandEconomy.MIN_CONSUMPTION_MODIFIER);
     }
 
     public static boolean drainOne(
