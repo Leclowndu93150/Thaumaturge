@@ -35,6 +35,10 @@ public final class TTDamageTypeTagsProvider extends DamageTypeTagsProvider {
         tag(IS_MAGIC).add(TTDamageTypes.TAINT, TTDamageTypes.ELDRITCH_SPELL);
         tag(DamageTypeTags.IS_FIRE).add(TTDamageTypes.FOCUS_FIRE);
         tag(DamageTypeTags.IS_PROJECTILE).add(TTDamageTypes.FOCUS_FIRE);
+        tag(TTDamageTypeTags.FROST_AND_LIGHTNING)
+                .addTag(DamageTypeTags.IS_FREEZING)
+                .addTag(DamageTypeTags.IS_LIGHTNING)
+                .add(TTDamageTypes.FOCUS_FROST);
         tag(TTDamageTypeTags.WARDED_BY_SHIELDS).add(DamageTypes.MAGIC, DamageTypes.INDIRECT_MAGIC);
     }
 }

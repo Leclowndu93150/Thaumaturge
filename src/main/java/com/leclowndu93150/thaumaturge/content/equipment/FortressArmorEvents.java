@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.equipment;
 
 import com.leclowndu93150.thaumaturge.TTIds;
+import com.leclowndu93150.thaumaturge.registry.TTDamageTypeTags;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
@@ -27,6 +28,7 @@ public final class FortressArmorEvents {
     private static final EquipmentSlot[] SET_SLOTS = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS};
     private static final float MAGIC_ABSORB_DIVISOR = 35.0F;
     private static final float FIRE_ABSORB_DIVISOR = 20.0F;
+    private static final float FROST_AND_LIGHTNING_ABSORB_DIVISOR = 40.0F;
     private static final int MASK_ANGRY_GHOST = 1;
     private static final int MASK_SIPPING_FIEND = 2;
     private static final float WITHER_CHANCE_DIVISOR = 10.0F;
@@ -78,7 +80,7 @@ public final class FortressArmorEvents {
     private static void absorbSpecialDamage(LivingIncomingDamageEvent event, LivingEntity victim) {
         boolean magic = event.getSource().is(DamageTypeTags.WITCH_RESISTANT_TO);
         boolean fire = event.getSource().is(DamageTypeTags.IS_FIRE);
-        if (!magic && !fire) {
+        if (!magic && !fire && !event.getSource().is(TTDamageTypeTags.FROST_AND_LIGHTNING)) {
             return;
         }
         float fortressDefense = 0.0F;
@@ -97,8 +99,8 @@ public final class FortressArmorEvents {
         float ratio = 0.0F;
         if (magic) {
             ratio = (fortressDefense + robeDefense) / MAGIC_ABSORB_DIVISOR;
-        } else if (fortressDefense > 0.0F) {
-            ratio = fortressDefense / FIRE_ABSORB_DIVISOR;
+        } else {
+            ratio = fortressDefense / (fire ? FIRE_ABSORB_DIVISOR : FROST_AND_LIGHTNING_ABSORB_DIVISOR);
         }
         if (ratio > 0.0F) {
             event.setAmount(event.getAmount() * Math.max(0.0F, 1.0F - ratio));
