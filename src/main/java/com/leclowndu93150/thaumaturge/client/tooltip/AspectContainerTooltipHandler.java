@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.client.tooltip;
 
 import com.leclowndu93150.thaumaturge.TTIds;
-import com.leclowndu93150.thaumaturge.api.aspect.AspectComponents;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectKnowledgeAccess;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
@@ -9,6 +8,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities;
 import com.leclowndu93150.thaumaturge.api.essentia.IItemEssentia;
 import com.leclowndu93150.thaumaturge.api.items.ILabel;
+import com.leclowndu93150.thaumaturge.client.screen.TTTooltips;
 import com.leclowndu93150.thaumaturge.content.essentia.EssentiaTransportHelper;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import java.util.List;
@@ -69,7 +69,7 @@ public final class AspectContainerTooltipHandler {
         List<Component> tooltip = event.getToolTip();
         int line = Math.min(tooltip.size(), 1 + aspectLines);
         tooltip.add(line, Component.translatable("tooltip.thaumaturge.filter.header").withStyle(style -> style.withColor(TextColor.fromRgb(HEADER_COLOR))));
-        tooltip.add(line + 1, Component.literal("  ").append(AspectComponents.name(aspect)).setStyle(Style.EMPTY.withColor(TextColor.fromRgb(aspect.value().color()))));
+        tooltip.add(line + 1, Component.literal("  ").append(TTTooltips.aspectName(aspect)).setStyle(Style.EMPTY.withColor(TextColor.fromRgb(aspect.value().color()))));
     }
 
     private static int renderAspectList(AspectList aspects, List<Component> tooltip) {
@@ -80,8 +80,8 @@ public final class AspectContainerTooltipHandler {
         for (AspectInstance entry : aspects.sortedByAmount().reversed()) {
             Holder<IAspect> aspect = entry.aspect();
             Component named = AspectKnowledgeAccess.isKnown(aspect)
-                    ? Component.translatable("tooltip.thaumaturge.amount", AspectComponents.name(aspect), entry.amount())
-                    : AspectComponents.name(aspect);
+                    ? Component.translatable("tooltip.thaumaturge.amount", TTTooltips.aspectName(aspect), entry.amount())
+                    : TTTooltips.aspectName(aspect);
             MutableComponent line = Component.literal("  ").append(named);
             line.setStyle(Style.EMPTY.withColor(TextColor.fromRgb(aspect.value().color())));
             tooltip.add(2, line);

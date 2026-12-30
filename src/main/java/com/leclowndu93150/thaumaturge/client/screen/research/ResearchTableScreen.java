@@ -9,6 +9,7 @@ import com.leclowndu93150.thaumaturge.api.capability.KnowledgeAccess;
 import com.leclowndu93150.thaumaturge.client.effect.pipeline.TTRenderPipelines;
 import com.leclowndu93150.thaumaturge.client.render.aspect.AspectTagRenderer;
 import com.leclowndu93150.thaumaturge.client.screen.AbstractTTContainerScreen;
+import com.leclowndu93150.thaumaturge.client.screen.TTTooltips;
 import com.leclowndu93150.thaumaturge.content.research.note.HexGrid;
 import com.leclowndu93150.thaumaturge.content.research.note.NoteRules;
 import com.leclowndu93150.thaumaturge.content.research.note.ResearchNoteData;
@@ -208,7 +209,7 @@ public final class ResearchTableScreen extends AbstractTTContainerScreen<MenuRes
         }
         if (aspectSearch != null && !aspectSearch.getValue().isBlank()) {
             String query = aspectSearch.getValue().toLowerCase(Locale.ROOT);
-            result.removeIf(aspect -> !AspectComponents.name(aspect).getString().toLowerCase(Locale.ROOT).contains(query)
+            result.removeIf(aspect -> !TTTooltips.aspectName(aspect).getString().toLowerCase(Locale.ROOT).contains(query)
                     && aspect.unwrapKey().map(key -> !key.identifier().toString().contains(query)).orElse(true));
         }
         return result;
@@ -275,7 +276,7 @@ public final class ResearchTableScreen extends AbstractTTContainerScreen<MenuRes
 
     private List<Component> aspectTooltip(Holder<IAspect> aspect) {
         List<Component> lines = new ArrayList<>();
-        lines.add(AspectComponents.name(aspect));
+        lines.add(TTTooltips.aspectName(aspect));
         if (!aspect.value().isPrimal()) {
             lines.add(AspectComponents.composition(aspect).withStyle(ChatFormatting.DARK_GRAY));
         }
@@ -310,9 +311,9 @@ public final class ResearchTableScreen extends AbstractTTContainerScreen<MenuRes
             }
         }
         if (inRect(mouseX, mouseY, leftPos + SELECT1_HIT_X, topPos + SELECT_HIT_Y, SELECT_SIZE, SELECT_SIZE)) {
-            graphics.setTooltipForNextFrame(font, select1 != null ? AspectComponents.name(select1) : Component.translatable("gui.thaumaturge.research_table.select"), mouseX, mouseY);
+            graphics.setTooltipForNextFrame(font, select1 != null ? TTTooltips.aspectName(select1) : Component.translatable("gui.thaumaturge.research_table.select"), mouseX, mouseY);
         } else if (inRect(mouseX, mouseY, leftPos + SELECT2_HIT_X, topPos + SELECT_HIT_Y, SELECT_SIZE, SELECT_SIZE)) {
-            graphics.setTooltipForNextFrame(font, select2 != null ? AspectComponents.name(select2) : Component.translatable("gui.thaumaturge.research_table.select"), mouseX, mouseY);
+            graphics.setTooltipForNextFrame(font, select2 != null ? TTTooltips.aspectName(select2) : Component.translatable("gui.thaumaturge.research_table.select"), mouseX, mouseY);
         }
     }
 
@@ -343,7 +344,7 @@ public final class ResearchTableScreen extends AbstractTTContainerScreen<MenuRes
             AspectList cost = table.duplicationCost(minecraft.player, data);
             if (cost != null) {
                 for (AspectInstance instance : cost.entries()) {
-                    lines.add(Component.translatable("tooltip.thaumaturge.amount", AspectComponents.name(instance.aspect()), instance.amount()));
+                    lines.add(Component.translatable("tooltip.thaumaturge.amount", TTTooltips.aspectName(instance.aspect()), instance.amount()));
                 }
             }
             graphics.setTooltipForNextFrame(font, lines, Optional.empty(), mouseX, mouseY);
@@ -414,7 +415,7 @@ public final class ResearchTableScreen extends AbstractTTContainerScreen<MenuRes
         if (AspectPools.isDiscovered(minecraft.player, aspect)) {
             AspectTagRenderer.render(graphics, font, (double) x, (double) y, aspect, 0, 0, 0.0, AspectTagRenderer.BlendMode.ALPHA, 1.0F, false);
             if (inRect(mouseX, mouseY, x, y, 16, 16)) {
-                graphics.setTooltipForNextFrame(font, AspectComponents.name(aspect), mouseX, mouseY);
+                graphics.setTooltipForNextFrame(font, TTTooltips.aspectName(aspect), mouseX, mouseY);
             }
         } else {
             graphics.blit(RenderPipelines.GUI_TEXTURED, UNKNOWN_ASPECT, x, y, 0.0F, 0.0F, 16, 16, 32, 32, 32, 32, ARGB.color(128, 0x000000));

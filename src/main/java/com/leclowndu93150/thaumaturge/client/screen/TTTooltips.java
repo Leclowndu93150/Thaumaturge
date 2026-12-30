@@ -1,19 +1,26 @@
 package com.leclowndu93150.thaumaturge.client.screen;
 
 import com.leclowndu93150.thaumaturge.TTIds;
+import com.leclowndu93150.thaumaturge.api.aspect.AspectComponents;
+import com.leclowndu93150.thaumaturge.api.aspect.AspectKnowledgeAccess;
+import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.capability.KnowledgeType;
 import com.leclowndu93150.thaumaturge.api.research.CategoryComponents;
 import com.leclowndu93150.thaumaturge.api.research.IResearchCategory;
 import com.leclowndu93150.thaumaturge.api.research.IResearchEntry;
+import com.leclowndu93150.thaumaturge.config.ThaumaturgeClientConfig;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.resources.language.I18n;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 
@@ -26,6 +33,16 @@ public final class TTTooltips {
     public static Component scanning(float progress) {
         int dots = Mth.clamp((int) (progress * SCAN_DOTS) + 1, 1, SCAN_DOTS);
         return Component.translatable("gui.thaumaturge.scan.scanning").append(".".repeat(dots)).withStyle(ChatFormatting.GOLD);
+    }
+
+    public static MutableComponent aspectName(Holder<IAspect> aspect) {
+        MutableComponent name = AspectComponents.name(aspect);
+        if (!ThaumaturgeClientConfig.showAspectMeanings() || !AspectKnowledgeAccess.isKnown(aspect)) {
+            return name;
+        }
+        MutableComponent meaning = AspectComponents.description(aspect);
+        boolean translated = meaning.getContents() instanceof TranslatableContents contents && I18n.exists(contents.getKey());
+        return translated && !meaning.getString().equalsIgnoreCase(name.getString()) ? Component.translatable("tooltip.thaumaturge.aspect.meaning", name, meaning) : name;
     }
 
     public static Component inventoryScanHint() {
