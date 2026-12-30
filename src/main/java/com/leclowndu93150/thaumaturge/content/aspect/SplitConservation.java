@@ -40,7 +40,7 @@ final class SplitConservation {
     static SplitConservation scan(RecipeManager recipes, HolderLookup.Provider registries) {
         List<Uniform> uniforms = new ArrayList<>();
         Set<Join> joins = new HashSet<>();
-        for (RecipeHolder<?> holder : recipes.getRecipes()) {
+        for (RecipeHolder<?> holder : AspectRecipes.usable(recipes)) {
             if (holder.value() instanceof CraftingRecipe crafting) {
                 uniformOf(crafting, registries).ifPresent(uniform -> {
                     uniforms.add(uniform);

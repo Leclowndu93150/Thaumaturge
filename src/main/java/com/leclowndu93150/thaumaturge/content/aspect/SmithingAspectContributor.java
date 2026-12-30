@@ -25,7 +25,7 @@ public final class SmithingAspectContributor implements IAspectRecipeContributor
     @Override
     public void beginBuild(RecipeManager recipes, HolderLookup.Provider registries) {
         Map<Item, List<Candidate>> map = new HashMap<>();
-        for (RecipeHolder<?> holder : recipes.getRecipes()) {
+        for (RecipeHolder<?> holder : AspectRecipes.usable(recipes)) {
             if (!(holder.value() instanceof SmithingTransformRecipe recipe)) {
                 continue;
             }

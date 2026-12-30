@@ -30,6 +30,7 @@ public record AspectIndexFingerprint(String digest, Map<String, String> sections
     private static final String ITEMS = "items";
     private static final String BASE_ASPECTS = "base_aspects";
     private static final String RECIPES_PREFIX = "recipes/";
+    private static final String IGNORED_RECIPE_TYPES = "ignored_recipe_types";
     private static final int MAX_LOGGED_SECTIONS = 12;
 
     public static AspectIndexFingerprint compute(MinecraftServer server) {
@@ -54,6 +55,9 @@ public record AspectIndexFingerprint(String digest, Map<String, String> sections
             Collections.sort(parts);
             base.add(BuiltInRegistries.ITEM.getKey(item) + ":" + String.join(",", parts));
         }
+        AspectRecipes.ignoredTypes()
+                .forEach(type -> lines.computeIfAbsent(IGNORED_RECIPE_TYPES, key -> new ArrayList<>())
+                        .add(type.toString()));
         RegistryOps<JsonElement> ops = server.registryAccess().createSerializationContext(JsonOps.INSTANCE);
         int unencodable = 0;
         String firstUnencodable = null;

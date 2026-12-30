@@ -37,7 +37,7 @@ public final class CraftingAspectContributor implements IAspectRecipeContributor
         magic = registries.lookupOrThrow(IAspect.REGISTRY_KEY).getOrThrow(TTAspects.PRAECANTATIO);
         Map<Item, List<Candidate>> map = new HashMap<>();
         int skipped = 0;
-        for (RecipeHolder<?> holder : recipes.getRecipes()) {
+        for (RecipeHolder<?> holder : AspectRecipes.usable(recipes)) {
             Recipe<?> recipe = holder.value();
             try {
                 if (recipe instanceof ArcaneCraftingRecipe arcane) {

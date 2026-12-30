@@ -103,6 +103,8 @@ final class ConfigLangEn {
             Map.entry("spells.maxDelayedPerLevel", "Delayed Spells per Level"),
             Map.entry("scanning", "Scanning"),
             Map.entry("scanning.instantScanning", "Instant Scanning"),
+            Map.entry("aspects", "Aspects"),
+            Map.entry("aspects.ignoredRecipeTypes", "Ignored Recipe Types"),
             Map.entry("seasonal", "Seasonal"),
             Map.entry("seasonal.aprilFools", "April Fools"),
             Map.entry("labyrinth", "Outer Lands Labyrinth"),
