@@ -24,7 +24,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
@@ -70,7 +69,7 @@ public final class ThaumometerAspectOverlay {
     }
 
     private static Optional<TagCloud> resolve(LocalPlayer player, Level level) {
-        HitResult result = ScanRaycastHelper.performRaycast(player, ClipContext.Fluid.SOURCE_ONLY);
+        HitResult result = ScanRaycastHelper.aim(player);
         if (result instanceof EntityHitResult entityHit) {
             return resolveEntity(player, entityHit.getEntity());
         }
