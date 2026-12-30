@@ -234,6 +234,10 @@ public final class TTRenderTypes {
         return FX_ADDITIVE_BLURRED.apply(texture);
     }
 
+    public static RenderType fxAlphaAdditiveBlurred(ResourceLocation texture) {
+        return fxAdditiveBlurred(texture);
+    }
+
     public static RenderType fxAdditiveAlphaTest(ResourceLocation texture) {
         return FX_ADDITIVE_ALPHA_TEST.apply(texture);
     }
