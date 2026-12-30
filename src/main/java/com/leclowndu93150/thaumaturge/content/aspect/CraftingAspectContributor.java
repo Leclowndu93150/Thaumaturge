@@ -46,7 +46,7 @@ public final class CraftingAspectContributor implements IAspectRecipeContributor
         }
         Map<Item, List<Candidate>> map = new HashMap<>();
         int skipped = 0;
-        for (RecipeHolder<?> holder : recipes.getRecipes()) {
+        for (RecipeHolder<?> holder : AspectRecipes.usable(recipes)) {
             ItemStack output = outputOf(holder.value());
             if (output.isEmpty()) {
                 continue;

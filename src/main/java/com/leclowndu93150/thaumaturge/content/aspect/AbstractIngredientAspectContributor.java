@@ -34,7 +34,7 @@ abstract class AbstractIngredientAspectContributor implements IAspectRecipeContr
     public final void beginBuild(RecipeManager recipes, HolderLookup.Provider registries) {
         Map<Item, List<Candidate>> map = new HashMap<>();
         int skipped = 0;
-        for (RecipeHolder<?> holder : recipes.getRecipes()) {
+        for (RecipeHolder<?> holder : AspectRecipes.usable(recipes)) {
             try {
                 candidateOf(holder.value()).filter(AbstractIngredientAspectContributor::makesSomethingNew)
                         .ifPresent(candidate -> map.computeIfAbsent(candidate.output().getItem(), item -> new ArrayList<>()).add(candidate));

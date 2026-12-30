@@ -1,6 +1,8 @@
 package com.leclowndu93150.thaumaturge.config;
 
 import com.leclowndu93150.thaumaturge.config.labyrinth.LabyrinthConfig;
+import java.util.List;
+import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 public final class ThaumaturgeServerConfig {
@@ -14,6 +16,7 @@ public final class ThaumaturgeServerConfig {
     public static final ModConfigSpec.IntValue SPELL_MAX_NODES_PER_RUN;
     public static final ModConfigSpec.IntValue SPELL_MAX_DELAYED_PER_LEVEL;
     public static final ModConfigSpec.BooleanValue INSTANT_SCANNING;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> IGNORED_ASPECT_RECIPE_TYPES;
     public static final LabyrinthConfig LABYRINTH;
 
     static {
@@ -34,6 +37,12 @@ public final class ThaumaturgeServerConfig {
         builder.push("scanning");
         INSTANT_SCANNING = builder.comment("Whether the Thaumometer scans at once, in the world and in inventories, instead of after a short delay.").define("instantScanning", false);
         builder.pop();
+        builder.push("aspects");
+        IGNORED_ASPECT_RECIPE_TYPES = builder.comment(
+                "Recipe types that are never used to work out the aspects of an item, for example \"minecraft:stonecutting\". Recipe serializers such as \"minecraft:crafting_shaped\" work too.",
+                "Takes effect after /reload or a restart.")
+                .defineListAllowEmpty("ignoredRecipeTypes", List.of(), () -> "minecraft:stonecutting", value -> value instanceof String id && Identifier.tryParse(id) != null);
+        builder.pop();
         builder.push("seasonal");
         APRIL_FOOLS = builder.comment("Whether idle cultists occasionally relieve themselves of a harmless illusory mind spider on April 1st.").define("aprilFools", true);
         builder.pop();
@@ -45,5 +54,9 @@ public final class ThaumaturgeServerConfig {
 
     public static boolean instantScanning() {
         return SPEC.isLoaded() && INSTANT_SCANNING.get();
+    }
+
+    public static List<? extends String> ignoredAspectRecipeTypes() {
+        return SPEC.isLoaded() ? IGNORED_ASPECT_RECIPE_TYPES.get() : List.of();
     }
 }

@@ -31,7 +31,7 @@ public final class CookingAspectContributor implements IAspectRecipeContributor 
     public void beginBuild(RecipeManager recipes, HolderLookup.Provider registries) {
         Map<Item, List<Candidate>> map = new HashMap<>();
         int skipped = 0;
-        for (RecipeHolder<?> holder : recipes.getRecipes()) {
+        for (RecipeHolder<?> holder : AspectRecipes.usable(recipes)) {
             if (!(holder.value() instanceof AbstractCookingRecipe cooking)) {
                 continue;
             }
