@@ -85,7 +85,7 @@ public final class InventoryScanHandler {
         int mouseY = event.getMouseY() - screen.getGuiTop();
         int top = mouseY + CURSOR_TOP_OFFSET;
         if (ticks > 0) {
-            Component progress = TTTooltips.scanning(ticks / (float) ServerboundScanSlotPayload.CHANNEL_TICKS);
+            Component progress = TTTooltips.scanning(ticks / (float) ServerboundScanSlotPayload.channelTicks());
             graphics.drawString(
                     minecraft.font, progress, mouseX - minecraft.font.width(progress) / 2, top, PROGRESS_COLOR, true);
             graphics.pose().popPose();
@@ -168,7 +168,7 @@ public final class InventoryScanHandler {
                             SOUND_PITCH + player.getRandom().nextFloat() * SOUND_PITCH_SPREAD,
                             SOUND_VOLUME));
         }
-        if (ticks >= ServerboundScanSlotPayload.CHANNEL_TICKS) {
+        if (ticks >= ServerboundScanSlotPayload.channelTicks()) {
             PacketDistributor.sendToServer(new ServerboundScanSlotPayload(target));
             ticks = 0;
         }

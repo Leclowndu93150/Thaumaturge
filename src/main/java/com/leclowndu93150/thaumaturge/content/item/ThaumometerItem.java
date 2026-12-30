@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.api.capability.PlayerResearchAccess;
 import com.leclowndu93150.thaumaturge.api.research.TTResearchEntries;
 import com.leclowndu93150.thaumaturge.api.research.scan.ScanTarget;
 import com.leclowndu93150.thaumaturge.api.research.scan.ScanningManager;
+import com.leclowndu93150.thaumaturge.config.ThaumaturgeServerConfig;
 import com.leclowndu93150.thaumaturge.content.research.ResearchManager;
 import com.leclowndu93150.thaumaturge.content.research.scan.ScanRaycastHelper;
 import net.minecraft.ChatFormatting;
@@ -63,6 +64,10 @@ public final class ThaumometerItem extends Item {
     static InteractionResult beginScanAt(Player player, InteractionHand hand, ScanTarget target) {
         if (!ScanningManager.isStillScannable(player, target)) {
             return InteractionResult.PASS;
+        }
+        if (ThaumaturgeServerConfig.instantScanning()) {
+            ScanningManager.scan(player, target);
+            return InteractionResult.sidedSuccess(player.level().isClientSide());
         }
         player.startUsingItem(hand);
         return InteractionResult.CONSUME;
