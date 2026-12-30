@@ -4,9 +4,12 @@ import com.leclowndu93150.thaumaturge.api.aura.IAuraChunk;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.HashMap;
+import java.util.Map;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.ChunkPos;
 import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
@@ -14,7 +17,7 @@ import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
 public final class AuraData implements IAuraChunk {
     public static final MapCodec<AuraData> CODEC = RecordCodecBuilder
-            .mapCodec(instance -> instance.group(Codec.SHORT.optionalFieldOf("base", (short) 0).forGetter(AuraData::getBase), Codec.FLOAT.optionalFieldOf("vis", 0.0F).forGetter(AuraData::getVis),
+            .mapCodec(instance -> instance.group(Codec.SHORT.optionalFieldOf("base", (short) 0).forGetter(data -> data.base), Codec.FLOAT.optionalFieldOf("vis", 0.0F).forGetter(AuraData::getVis),
                     Codec.FLOAT.optionalFieldOf("flux", 0.0F).forGetter(AuraData::getFlux), Codec.BOOL.optionalFieldOf("initialized", false).forGetter(AuraData::isInitialized),
                     Codec.INT.optionalFieldOf("rift_pressure_seconds", 0).forGetter(data -> data.riftPressureSeconds)).apply(instance, AuraData::new));
 
@@ -28,7 +31,9 @@ public final class AuraData implements IAuraChunk {
 
     private final VisJournal visJournal = new VisJournal();
     private final float[] pools = new float[2];
+    private final Map<Identifier, Integer> baseBonuses = new HashMap<>();
     private short base;
+    private long baseBonus;
     private boolean initialized;
     private int riftPressureSeconds;
     private ChunkPos chunkPos = new ChunkPos(0, 0);
@@ -67,7 +72,16 @@ public final class AuraData implements IAuraChunk {
 
     @Override
     public short getBase() {
-        return base;
+        return base == 0 || baseBonus == 0L ? base : (short) Mth.clamp(base + baseBonus, 1L, Short.MAX_VALUE);
+    }
+
+    void setBaseBonus(Identifier source, int bonus) {
+        if (bonus == 0) {
+            baseBonuses.remove(source);
+        } else {
+            baseBonuses.put(source, bonus);
+        }
+        baseBonus = baseBonuses.values().stream().mapToLong(Integer::longValue).sum();
     }
 
     public void setBase(short newBase) {
