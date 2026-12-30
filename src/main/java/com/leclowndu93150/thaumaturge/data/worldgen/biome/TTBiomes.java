@@ -171,8 +171,8 @@ public final class TTBiomes {
         BiomeDefaultFeatures.addDefaultSoftDisks(generation);
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, TTPlacedFeatures.TREES_TAINTED_LANDS);
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, VegetationPlacements.PATCH_GRASS_FOREST);
-        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, VegetationPlacements.PATCH_SUGAR_CANE);
         BiomeDefaultFeatures.addDefaultExtraVegetation(generation, false);
+        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, VegetationPlacements.PATCH_SUGAR_CANE);
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, TTPlacedFeatures.TAINT_BIOME);
 
         return new Biome.BiomeBuilder().hasPrecipitation(true).temperature(TAINTED_LANDS_TEMPERATURE).downfall(TAINTED_LANDS_DOWNFALL)
