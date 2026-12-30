@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.equipment;
 
 import com.leclowndu93150.thaumaturge.TTIds;
+import com.leclowndu93150.thaumaturge.registry.TTDamageTypeTags;
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.ToIntFunction;
@@ -35,6 +36,7 @@ public final class FortressArmorEvents {
     private static final List<EquipmentSlot> SET_SLOTS = List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS);
     private static final float MAGIC_ABSORPTION_DIVISOR = 35.0F;
     private static final float FIRE_ABSORPTION_DIVISOR = 20.0F;
+    private static final float FROST_AND_LIGHTNING_ABSORPTION_DIVISOR = 40.0F;
     private static final int GHOST_MASK = 1;
     private static final int FIEND_MASK = 2;
     private static final float GHOST_DAMAGE_DIVISOR = 10.0F;
@@ -94,22 +96,22 @@ public final class FortressArmorEvents {
     private static void absorb(LivingIncomingDamageEvent event, LivingEntity wearer, DamageSource source) {
         boolean magic = source.is(DamageTypeTags.WITCH_RESISTANT_TO);
         boolean fire = source.is(DamageTypeTags.IS_FIRE);
-        if (!magic && !fire) {
+        if (!magic && !fire && !source.is(TTDamageTypeTags.FROST_AND_LIGHTNING)) {
             return;
         }
         int fortress = wornDefense(wearer, FortressArmorItem.class, TTMaterials.ARMOR_FORTRESS);
         int robes = wornDefense(wearer, VoidRobeArmorItem.class, TTMaterials.ARMOR_VOID_ROBE);
-        float ratio = absorptionRatio(magic, fortress, robes);
+        float ratio = absorptionRatio(magic, fire, fortress, robes);
         if (ratio > 0.0F) {
             event.setAmount(event.getAmount() * Math.max(0.0F, 1.0F - ratio));
         }
     }
 
-    private static float absorptionRatio(boolean magic, int fortress, int robes) {
+    private static float absorptionRatio(boolean magic, boolean fire, int fortress, int robes) {
         if (magic) {
             return (fortress + robes) / MAGIC_ABSORPTION_DIVISOR;
         }
-        return fortress > 0 ? fortress / FIRE_ABSORPTION_DIVISOR : 0.0F;
+        return fortress / (fire ? FIRE_ABSORPTION_DIVISOR : FROST_AND_LIGHTNING_ABSORPTION_DIVISOR);
     }
 
     private static int wornDefense(LivingEntity wearer, Class<? extends Item> kind, ArmorMaterial material) {
