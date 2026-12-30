@@ -27,6 +27,7 @@ public final class BlockEntityHole extends AbstractSyncedBlockEntity {
     private static final int AXIS_COUNT = 3;
     private static final int FIRST_SIDE_BIT = 1;
     private static final int SECOND_SIDE_BIT = 2;
+    private static final int LAST_LAYER = 1;
     private static final int RING_CELLS = 9;
     private static final int RING_SIZE = 3;
     private static final float SPARKLE_RED = 0.25F;
@@ -59,7 +60,7 @@ public final class BlockEntityHole extends AbstractSyncedBlockEntity {
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, BlockEntityHole hole) {
-        if (hole.countdown == 0 && hole.count > 1 && hole.direction != null) {
+        if (hole.countdown == 0 && hole.count >= LAST_LAYER && hole.direction != null) {
             switch (hole.direction.getAxis()) {
                 case Y -> {
                     for (int a = 0; a < RING_CELLS; a++) {
@@ -98,12 +99,13 @@ public final class BlockEntityHole extends AbstractSyncedBlockEntity {
                     }
                 }
             }
-            if (!PortableHoles.open(
-                    level,
-                    pos.relative(hole.direction.getOpposite()),
-                    hole.direction,
-                    hole.count - 1,
-                    hole.countdownmax)) {
+            if (hole.count == LAST_LAYER
+                    || !PortableHoles.open(
+                            level,
+                            pos.relative(hole.direction.getOpposite()),
+                            hole.direction,
+                            hole.count - 1,
+                            hole.countdownmax)) {
                 hole.count = 0;
             }
         }
