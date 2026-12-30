@@ -814,6 +814,10 @@ public final class TTRecipeProvider extends RecipeProvider {
         commit(priced(crucible(RecipeCategory.MISC, new ItemStackTemplate(TTItems.BATH_SALTS), single(TTItems.SALIS_MUNDUS)), cost(TTAspects.COGNITIO, 40), cost(TTAspects.AER, 40),
                 cost(TTAspects.ORDO, 40), cost(TTAspects.VICTUS, 40)).gate(gate("bath_salts")).unlockedBy("has", has(TTItems.SALIS_MUNDUS)));
 
+        commit(priced(arcaneShapeless(new ItemStackTemplate(TTItems.PURIFYING_SPLASH_POTION.get(), 3), 50), cost(TTAspects.AQUA, 1), cost(TTAspects.ORDO, 1)).requires(TTItems.BUCKET_PURIFYING)
+                .requires(Items.GLASS_BOTTLE).requires(Items.GLASS_BOTTLE).requires(Items.GLASS_BOTTLE).requires(Tags.Items.GUNPOWDERS).gate(gate("purifying_splash"))
+                .unlockedBy("has", has(TTItems.BUCKET_PURIFYING)));
+
         commit(priced(crucible(RecipeCategory.MISC, new ItemStackTemplate(TTItems.SANITY_SOAP), single(TTItems.FLESH_BLOCK.get())), cost(TTAspects.COGNITIO, 75), cost(TTAspects.ALIENIS, 50),
                 cost(TTAspects.ORDO, 75), cost(TTAspects.VICTUS, 50)).gate(gate("sane_soap")).unlockedBy("has", has(TTItems.FLESH_BLOCK)));
 

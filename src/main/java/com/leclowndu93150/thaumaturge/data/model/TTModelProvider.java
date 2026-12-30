@@ -791,6 +791,7 @@ public final class TTModelProvider extends ModelProvider {
         itemModels.generateFlatItem(TTItems.TAINTED_GOO.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TTItems.TAINT_TENDRIL.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TTItems.BOTTLE_TAINT.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TTItems.PURIFYING_SPLASH_POTION.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TTItems.TAINTED_EGG.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TTItems.VIS_RESONATOR.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TTItems.THAUMIC_SLIME_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);

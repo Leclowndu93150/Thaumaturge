@@ -1,6 +1,8 @@
 package com.leclowndu93150.thaumaturge.registry;
 
 import com.leclowndu93150.thaumaturge.api.items.trim.TTTrimMaterials;
+import com.leclowndu93150.thaumaturge.content.entity.AbstractShatteringBottle;
+import com.leclowndu93150.thaumaturge.content.entity.EntityPurifyingPotion;
 import net.minecraft.world.item.SmithingTemplateItem;
 import com.leclowndu93150.thaumaturge.content.spell.item.FocusItem;
 import net.minecraft.util.Unit;
@@ -217,8 +219,11 @@ public final class TTItems {
 
     public static final DeferredItem<Item> TAINT_TENDRIL = ITEMS.registerSimpleItem("taint_tendril");
 
-    public static final DeferredItem<ThrowableItem> BOTTLE_TAINT = ITEMS.registerItem("bottle_taint", props -> new ThrowableItem(props, EntityBottleTaint::new, EntityBottleTaint.THROW),
+    public static final DeferredItem<ThrowableItem> BOTTLE_TAINT = ITEMS.registerItem("bottle_taint", props -> new ThrowableItem(props, EntityBottleTaint::new, AbstractShatteringBottle.THROW),
             props -> props.stacksTo(8).rarity(Rarity.UNCOMMON));
+
+    public static final DeferredItem<ThrowableItem> PURIFYING_SPLASH_POTION = ITEMS.registerItem("purifying_splash_potion",
+            props -> new ThrowableItem(props, EntityPurifyingPotion::new, AbstractShatteringBottle.THROW), props -> props.stacksTo(16).rarity(Rarity.UNCOMMON));
 
     public static final DeferredItem<ThrowableItem> TAINTED_EGG = ITEMS.registerItem("tainted_egg", props -> new ThrowableItem(props, ThrownTaintedEgg::new, ThrownTaintedEgg.THROW),
             props -> props.stacksTo(16));

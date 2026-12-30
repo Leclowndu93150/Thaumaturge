@@ -21,6 +21,7 @@ import com.leclowndu93150.thaumaturge.content.entity.EntityGolemOrb;
 import com.leclowndu93150.thaumaturge.content.entity.EntityInhabitedZombie;
 import com.leclowndu93150.thaumaturge.content.entity.EntityMindSpider;
 import com.leclowndu93150.thaumaturge.content.entity.EntityPech;
+import com.leclowndu93150.thaumaturge.content.entity.EntityPurifyingPotion;
 import com.leclowndu93150.thaumaturge.content.entity.EntitySpecialItem;
 import com.leclowndu93150.thaumaturge.content.entity.EntityTaintCrawler;
 import com.leclowndu93150.thaumaturge.content.entity.EntityTaintSeed;
@@ -143,6 +144,9 @@ public final class TTEntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<EntityBottleTaint>> BOTTLE_TAINT = register("bottle_taint",
             () -> EntityType.Builder.<EntityBottleTaint>of(EntityBottleTaint::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(8).updateInterval(10));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<EntityPurifyingPotion>> PURIFYING_SPLASH_POTION = register("purifying_splash_potion",
+            () -> EntityType.Builder.<EntityPurifyingPotion>of(EntityPurifyingPotion::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(8).updateInterval(10));
 
     public static final DeferredHolder<EntityType<?>, EntityType<ThrownTaintedEgg>> TAINTED_EGG = register("tainted_egg",
             () -> EntityType.Builder.<ThrownTaintedEgg>of(ThrownTaintedEgg::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10));
