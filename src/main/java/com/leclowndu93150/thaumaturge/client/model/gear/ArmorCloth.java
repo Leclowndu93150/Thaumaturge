@@ -65,12 +65,9 @@ final class ArmorCloth {
         hem.xRot += motion.stride() * HEM_STRIDE - flutter;
     }
 
-    static void hangBack(ModelPart cloth, ModelPart leg, ModelPart body, float flutter, Motion motion) {
-        cloth.xRot += Math.max(0.0F, leg.xRot) - body.xRot + motion.stride() * BACK_STRIDE + flutter + motion.trailing();
-    }
-
-    static void trailHem(ModelPart hem, float flutter, Motion motion) {
-        hem.xRot += motion.stride() * HEM_STRIDE + flutter * BACK_HEM_FLUTTER;
+    static void hangBack(ModelPart cloth, ModelPart hem, float legSwing, ModelPart body, Motion motion) {
+        cloth.xRot += FLIPPED * (Math.max(0.0F, legSwing) - body.xRot + motion.stride() * BACK_STRIDE + motion.flutter() + motion.trailing());
+        hem.xRot += FLIPPED * (motion.stride() * HEM_STRIDE + motion.flutter() * BACK_HEM_FLUTTER);
     }
 
     record Motion(float speed, float stride, float crouch, float flutter, float trailing, boolean seated) {
