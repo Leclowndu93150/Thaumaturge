@@ -1,12 +1,16 @@
 package com.leclowndu93150.thaumaturge.content.research.scan;
 
+import com.leclowndu93150.thaumaturge.api.research.scan.ScanTarget;
+import com.leclowndu93150.thaumaturge.api.research.scan.ScanningManager;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
 import java.util.Objects;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
@@ -19,6 +23,22 @@ public final class ScanRaycastHelper {
 
     public static HitResult performRaycast(Player player) {
         return performRaycast(player, ClipContext.Fluid.ANY);
+    }
+
+    public static HitResult aim(Player player) {
+        HitResult surface = performRaycast(player, ClipContext.Fluid.SOURCE_ONLY);
+        if (!(surface instanceof BlockHitResult hit)
+                || hit.getType() != HitResult.Type.BLOCK
+                || !isScannedLiquid(player, hit.getBlockPos())) {
+            return surface;
+        }
+        HitResult beneath = performRaycast(player, ClipContext.Fluid.NONE);
+        return beneath.getType() == HitResult.Type.MISS ? surface : beneath;
+    }
+
+    private static boolean isScannedLiquid(Player player, BlockPos pos) {
+        return player.level().getBlockState(pos).getBlock() instanceof LiquidBlock
+                && !ScanningManager.isStillScannable(player, ScanTarget.block(pos));
     }
 
     public static HitResult performRaycast(Player player, ClipContext.Fluid fluid) {

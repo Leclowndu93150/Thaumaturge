@@ -23,7 +23,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
@@ -110,7 +109,7 @@ public final class ThaumometerItem extends Item {
     }
 
     public static ScanTarget resolveTarget(Level level, Player player) {
-        HitResult hitResult = ScanRaycastHelper.performRaycast(player, ClipContext.Fluid.SOURCE_ONLY);
+        HitResult hitResult = ScanRaycastHelper.aim(player);
         if (hitResult.getType() == HitResult.Type.BLOCK) {
             return ScanTarget.block(((BlockHitResult) hitResult).getBlockPos());
         }

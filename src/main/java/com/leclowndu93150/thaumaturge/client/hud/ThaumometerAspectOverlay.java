@@ -23,7 +23,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
@@ -62,7 +61,7 @@ public final class ThaumometerAspectOverlay {
             resetAnimation();
             return;
         }
-        HitResult result = ScanRaycastHelper.performRaycast(mc.player, ClipContext.Fluid.SOURCE_ONLY);
+        HitResult result = ScanRaycastHelper.aim(mc.player);
         if (result instanceof EntityHitResult entityResult) {
             if (beforeTranslucentBlocks) {
                 return;
