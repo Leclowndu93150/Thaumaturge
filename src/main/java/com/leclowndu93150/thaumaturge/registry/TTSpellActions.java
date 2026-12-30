@@ -14,6 +14,7 @@ import com.leclowndu93150.thaumaturge.content.spell.action.GrowAction;
 import com.leclowndu93150.thaumaturge.content.spell.action.HealAction;
 import com.leclowndu93150.thaumaturge.content.spell.action.IgniteAction;
 import com.leclowndu93150.thaumaturge.content.spell.action.KnockbackAction;
+import com.leclowndu93150.thaumaturge.content.spell.action.LaunchAction;
 import com.leclowndu93150.thaumaturge.content.spell.action.MobEffectAction;
 import com.leclowndu93150.thaumaturge.content.spell.action.PlaceBlockAction;
 import com.leclowndu93150.thaumaturge.content.spell.action.PolluteAction;
@@ -36,6 +37,7 @@ public final class TTSpellActions {
     public static final DeferredHolder<SpellActionType<?>, SpellActionType<FreezeAction>> FREEZE = register("freeze", FreezeAction.CODEC);
     public static final DeferredHolder<SpellActionType<?>, SpellActionType<MobEffectAction>> MOB_EFFECT = register("mob_effect", MobEffectAction.CODEC);
     public static final DeferredHolder<SpellActionType<?>, SpellActionType<KnockbackAction>> KNOCKBACK = register("knockback", KnockbackAction.CODEC);
+    public static final DeferredHolder<SpellActionType<?>, SpellActionType<LaunchAction>> LAUNCH = register("launch", LaunchAction.CODEC);
     public static final DeferredHolder<SpellActionType<?>, SpellActionType<HealAction>> HEAL = register("heal", HealAction.CODEC);
     public static final DeferredHolder<SpellActionType<?>, SpellActionType<ExtinguishAction>> EXTINGUISH = register("extinguish", ExtinguishAction.CODEC);
     public static final DeferredHolder<SpellActionType<?>, SpellActionType<TeleportAction>> TELEPORT = register("teleport", TeleportAction.CODEC);

@@ -17,6 +17,7 @@ import com.leclowndu93150.thaumaturge.content.spell.action.GrowAction;
 import com.leclowndu93150.thaumaturge.content.spell.action.HealAction;
 import com.leclowndu93150.thaumaturge.content.spell.action.IgniteAction;
 import com.leclowndu93150.thaumaturge.content.spell.action.KnockbackAction;
+import com.leclowndu93150.thaumaturge.content.spell.action.LaunchAction;
 import com.leclowndu93150.thaumaturge.content.spell.action.MobEffectAction;
 import com.leclowndu93150.thaumaturge.content.spell.action.PlaceBlockAction;
 import com.leclowndu93150.thaumaturge.content.spell.action.PolluteAction;
@@ -52,8 +53,8 @@ public final class AffinityBootstrap {
         register(ctx, TTAspects.GELUM, "frost", 0, "focus_elemental", sound(SoundEvents.POWDER_SNOW_BREAK),
                 List.of(new DamageAction(TTDamageTypes.FOCUS_FROST, 3.0F, 1.0F, 1.0F, false), new FreezeAction(0.0F, SECOND), effect(MobEffects.SLOWNESS, 0, 0.5F, 0.0F, 0.3F, 2)),
                 List.of(new FreezeWaterAction(0.0F, 1.5F, 8.0F)), List.of());
-        register(ctx, TTAspects.AER, "gust", 0, "focus_elemental", TTSounds.WIND, List.of(new KnockbackAction(0.6F, 0.25F, 0.35F, false)), List.of(new WindBurstAction(1.0F, 0.4F, 3.0F)),
-                List.of(effect(MobEffects.SLOW_FALLING, 5, 5, 0.0F, 0.0F, 0), effect(MobEffects.JUMP_BOOST, 5, 5, 0.0F, 0.5F, 2)));
+        register(ctx, TTAspects.AER, "gust", 0, "focus_elemental", TTSounds.WIND, List.of(new KnockbackAction(0.6F, 0.25F, 0.35F, false), new LaunchAction(0.6F, 0.2F, 1.6F)),
+                List.of(new WindBurstAction(1.0F, 0.4F, 3.0F)), List.of(effect(MobEffects.SLOW_FALLING, 5, 5, 0.0F, 0.0F, 0), effect(MobEffects.JUMP_BOOST, 5, 5, 0.0F, 0.5F, 2)));
         register(ctx, TTAspects.TERRA, "pebble", 0, "focus_elemental", sound(SoundEvents.DRAGON_FIREBALL_EXPLODE), List.of(new DamageAction(DamageTypes.THROWN, 0.0F, 2.0F, 1.0F, false)),
                 List.of(new ErodeAction(0.0F, 0.08F, 0.1F)), List.of(effect(MobEffects.RESISTANCE, 5, 5, 0.0F, 0.5F, 2)));
         register(ctx, TTAspects.AQUA, "bubble", 0, "focus_elemental", sound(SoundEvents.GENERIC_SPLASH),
