@@ -736,6 +736,12 @@ public final class TTItems {
             props -> props.humanoidArmor(TTMaterials.ARMOR_FORTRESS, ArmorType.CHESTPLATE).rarity(Rarity.RARE));
     public static final DeferredItem<FortressArmorItem> FORTRESS_LEGS = ITEMS.registerItem("fortress_legs", FortressArmorItem::new,
             props -> props.humanoidArmor(TTMaterials.ARMOR_FORTRESS, ArmorType.LEGGINGS).rarity(Rarity.RARE));
+    public static final DeferredItem<FortressArmorItem> NETHERITE_FORTRESS_HELM = ITEMS.registerItem("netherite_fortress_helm", FortressArmorItem::new,
+            props -> props.humanoidArmor(TTMaterials.ARMOR_NETHERITE_FORTRESS, ArmorType.HELMET).rarity(Rarity.RARE).fireResistant());
+    public static final DeferredItem<FortressArmorItem> NETHERITE_FORTRESS_CHEST = ITEMS.registerItem("netherite_fortress_chest", FortressArmorItem::new,
+            props -> props.humanoidArmor(TTMaterials.ARMOR_NETHERITE_FORTRESS, ArmorType.CHESTPLATE).rarity(Rarity.RARE).fireResistant());
+    public static final DeferredItem<FortressArmorItem> NETHERITE_FORTRESS_LEGS = ITEMS.registerItem("netherite_fortress_legs", FortressArmorItem::new,
+            props -> props.humanoidArmor(TTMaterials.ARMOR_NETHERITE_FORTRESS, ArmorType.LEGGINGS).rarity(Rarity.RARE).fireResistant());
 
     public static final DeferredItem<VoidRobeArmorItem> VOID_ROBE_HELM = ITEMS.registerItem("void_robe_helm", VoidRobeArmorItem::new,
             props -> props.humanoidArmor(TTMaterials.ARMOR_VOID_ROBE, ArmorType.HELMET).rarity(Rarity.EPIC).component(TTDataComponents.GOGGLES_UPGRADE.get(), Unit.INSTANCE));

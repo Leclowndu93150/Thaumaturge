@@ -81,6 +81,7 @@ public final class ScanEntryBootstrap {
         register(ctx, "outer_revelations", "outer_revelations", blocks(blockReg, TTBlocks.ELDRITCH_STONE_CRYSTAL.get(), TTBlocks.ELDRITCH_CRUST_GLOWING.get()), null, null);
         register(ctx, "dragonbreath", "scanned/dragonbreath", null, items(itemReg, Items.DRAGON_BREATH), null);
         register(ctx, "totemundying", "scanned/totemundying", null, items(itemReg, Items.TOTEM_OF_UNDYING), null);
+        register(ctx, "netherite", "scanned/netherite", null, items(itemReg, Items.NETHERITE_INGOT, Items.NETHERITE_SCRAP, Items.ANCIENT_DEBRIS, Items.NETHERITE_BLOCK), null);
         register(ctx, "pechwand", "scanned/pechwand", null, items(itemReg, TTItems.PECH_WAND.get()), null);
         register(ctx, "oreamber", "scanned/oreamber", blocks(blockReg, TTBlocks.ORE_AMBER.get(), TTBlocks.DEEPSLATE_ORE_AMBER.get()), null, null);
         register(ctx, "orecinnabar", "scanned/orecinnabar", blocks(blockReg, TTBlocks.ORE_CINNABAR.get(), TTBlocks.DEEPSLATE_ORE_CINNABAR.get()), null, null);

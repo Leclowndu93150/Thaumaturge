@@ -24,17 +24,17 @@ import net.minecraft.world.item.crafting.RecipeBookCategories;
 import net.minecraft.world.item.crafting.RecipeBookCategory;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.TransmuteRecipe;
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.level.Level;
 
 public final class InfusionRecipe implements InfusionJobRecipe {
     public static final MapCodec<InfusionRecipe> MAP_CODEC = RecordCodecBuilder
-            .<InfusionRecipe>mapCodec(i -> i
-                    .group(Ingredient.CODEC.fieldOf("catalyst").forGetter(r -> r.catalyst), Ingredient.CODEC.listOf(1, 64).fieldOf("components").forGetter(r -> r.components),
-                            AspectList.NON_EMPTY_CODEC.fieldOf("aspects").forGetter(r -> r.aspects), Codec.intRange(0, 100).optionalFieldOf("instability", 0).forGetter(r -> r.instability),
-                            ItemStackTemplate.CODEC.optionalFieldOf("result").forGetter(r -> r.output.fixed()),
-                            DataComponentPatch.CODEC.optionalFieldOf("catalyst_patch").forGetter(r -> r.output.patch()), ResearchGate.CODEC.optionalFieldOf("research").forGetter(r -> r.research))
+            .<InfusionRecipe>mapCodec(i -> i.group(Ingredient.CODEC.fieldOf("catalyst").forGetter(r -> r.catalyst), Ingredient.CODEC.listOf(1, 64).fieldOf("components").forGetter(r -> r.components),
+                    AspectList.NON_EMPTY_CODEC.fieldOf("aspects").forGetter(r -> r.aspects), Codec.intRange(0, 100).optionalFieldOf("instability", 0).forGetter(r -> r.instability),
+                    ItemStackTemplate.CODEC.optionalFieldOf("result").forGetter(r -> r.output.fixed()), DataComponentPatch.CODEC.optionalFieldOf("catalyst_patch").forGetter(r -> r.output.patch()),
+                    Codec.BOOL.optionalFieldOf("keep_components", false).forGetter(r -> r.output.keepsComponents()), ResearchGate.CODEC.optionalFieldOf("research").forGetter(r -> r.research))
                     .apply(i, InfusionRecipe::new))
             .validate(recipe -> recipe.output.fixed().isPresent() == recipe.output.patch().isPresent()
                     ? DataResult.error(() -> "Infusion recipe needs exactly one of result or catalyst_patch")
@@ -42,8 +42,8 @@ public final class InfusionRecipe implements InfusionJobRecipe {
 
     public static final StreamCodec<RegistryFriendlyByteBuf, InfusionRecipe> STREAM_CODEC = StreamCodec.composite(Ingredient.CONTENTS_STREAM_CODEC, r -> r.catalyst,
             Ingredient.CONTENTS_STREAM_CODEC.apply(ByteBufCodecs.list()), r -> r.components, AspectList.STREAM_CODEC, r -> r.aspects, ByteBufCodecs.VAR_INT, r -> r.instability,
-            ByteBufCodecs.optional(ItemStackTemplate.STREAM_CODEC), r -> r.output.fixed(), ByteBufCodecs.optional(DataComponentPatch.STREAM_CODEC), r -> r.output.patch(),
-            ByteBufCodecs.optional(ResearchGate.STREAM_CODEC), r -> r.research, InfusionRecipe::new);
+            ByteBufCodecs.optional(ItemStackTemplate.STREAM_CODEC), r -> r.output.fixed(), ByteBufCodecs.optional(DataComponentPatch.STREAM_CODEC), r -> r.output.patch(), ByteBufCodecs.BOOL,
+            r -> r.output.keepsComponents(), ByteBufCodecs.optional(ResearchGate.STREAM_CODEC), r -> r.research, InfusionRecipe::new);
 
     public static final RecipeSerializer<InfusionRecipe> SERIALIZER = new RecipeSerializer<>(MAP_CODEC, STREAM_CODEC);
 
@@ -54,16 +54,12 @@ public final class InfusionRecipe implements InfusionJobRecipe {
     private final Output output;
     private final Optional<ResearchGate> research;
 
-    public InfusionRecipe(Ingredient catalyst, List<Ingredient> components, AspectList aspects, int instability, ItemStackTemplate result, Optional<ResearchGate> research) {
-        this(catalyst, components, aspects, instability, Optional.of(result), Optional.empty(), research);
-    }
-
-    public InfusionRecipe(Ingredient catalyst, List<Ingredient> components, AspectList aspects, int instability, Optional<ItemStackTemplate> result, Optional<DataComponentPatch> catalystPatch, Optional<ResearchGate> research) {
+    public InfusionRecipe(Ingredient catalyst, List<Ingredient> components, AspectList aspects, int instability, Optional<ItemStackTemplate> result, Optional<DataComponentPatch> catalystPatch, boolean keepsComponents, Optional<ResearchGate> research) {
         this.catalyst = catalyst;
         this.components = List.copyOf(components);
         this.aspects = aspects;
         this.instability = instability;
-        this.output = new Output(result, catalystPatch);
+        this.output = new Output(result, catalystPatch, keepsComponents);
         this.research = research;
     }
 
@@ -161,9 +157,9 @@ public final class InfusionRecipe implements InfusionJobRecipe {
         return true;
     }
 
-    private record Output(Optional<ItemStackTemplate> fixed, Optional<DataComponentPatch> patch) {
+    private record Output(Optional<ItemStackTemplate> fixed, Optional<DataComponentPatch> patch, boolean keepsComponents) {
         private ItemStack produce(Supplier<ItemStack> base) {
-            return fixed.map(ItemStackTemplate::create).orElseGet(() -> {
+            return fixed.map(result -> keepsComponents ? TransmuteRecipe.createWithOriginalComponents(result, base.get()) : result.create()).orElseGet(() -> {
                 ItemStack stack = base.get();
                 patch.ifPresent(stack::applyComponents);
                 return stack;

@@ -25,6 +25,7 @@ public final class TTMaterials {
     private static final float TOUGHNESS_LIGHT = 1.0F;
     private static final float TOUGHNESS_HEAVY = 2.0F;
     private static final float TOUGHNESS_FORTRESS = 3.0F;
+    private static final float KNOCKBACK_RESISTANCE_NETHERITE = 0.1F;
 
     public static final ToolMaterial TOOL_THAUMIUM = tool(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 500, 7.0F, 2.5F, 22, TTItemTags.INGOTS_THAUMIUM);
     public static final ToolMaterial TOOL_VOID = tool(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 150, 8.0F, 3.0F, 10, TTItemTags.INGOTS_VOID_METAL);
@@ -38,6 +39,7 @@ public final class TTMaterials {
     public static final ResourceKey<EquipmentAsset> ASSET_VOID = asset("void");
     public static final ResourceKey<EquipmentAsset> ASSET_VOID_ROBE = asset("void_robe");
     public static final ResourceKey<EquipmentAsset> ASSET_FORTRESS = asset("fortress");
+    public static final ResourceKey<EquipmentAsset> ASSET_NETHERITE_FORTRESS = asset("netherite_fortress");
     public static final ResourceKey<EquipmentAsset> ASSET_CULTIST_PLATE = asset("cultist_plate");
     public static final ResourceKey<EquipmentAsset> ASSET_ZOMBIE_PLATE = asset("zombie_plate");
     public static final ResourceKey<EquipmentAsset> ASSET_CULTIST_ROBE = asset("cultist_robe");
@@ -53,6 +55,8 @@ public final class TTMaterials {
     public static final ArmorMaterial ARMOR_VOID = armor(10, defense(3, 6, 8, 3), 10, SoundEvents.ARMOR_EQUIP_CHAIN, TOUGHNESS_LIGHT, TTItemTags.INGOTS_VOID_METAL, ASSET_VOID);
     public static final ArmorMaterial ARMOR_VOID_ROBE = armor(18, defense(4, 7, 9, 4), 10, SoundEvents.ARMOR_EQUIP_LEATHER, TOUGHNESS_HEAVY, TTItemTags.INGOTS_VOID_METAL, ASSET_VOID_ROBE);
     public static final ArmorMaterial ARMOR_FORTRESS = armor(40, defense(3, 6, 7, 3), 25, SoundEvents.ARMOR_EQUIP_IRON, TOUGHNESS_FORTRESS, TTItemTags.INGOTS_THAUMIUM, ASSET_FORTRESS);
+    public static final ArmorMaterial ARMOR_NETHERITE_FORTRESS = new ArmorMaterial(45, defense(3, 6, 8, 3), 25, SoundEvents.ARMOR_EQUIP_NETHERITE, TOUGHNESS_FORTRESS, KNOCKBACK_RESISTANCE_NETHERITE,
+            ItemTags.REPAIRS_NETHERITE_ARMOR, ASSET_NETHERITE_FORTRESS);
     public static final ArmorMaterial ARMOR_CULTIST_PLATE = armor(18, defense(2, 5, 6, 2), 13, SoundEvents.ARMOR_EQUIP_IRON, TOUGHNESS_NONE, Tags.Items.INGOTS_IRON, ASSET_CULTIST_PLATE);
     public static final ArmorMaterial ARMOR_CULTIST_ROBE = armor(17, defense(2, 4, 5, 2), 13, SoundEvents.ARMOR_EQUIP_CHAIN, TOUGHNESS_NONE, ItemTags.WOOL, ASSET_CULTIST_ROBE);
     public static final ArmorMaterial ARMOR_CULTIST_BOOTS = armor(15, defense(2, 5, 6, 2), 9, SoundEvents.ARMOR_EQUIP_IRON, TOUGHNESS_NONE, Tags.Items.INGOTS_IRON, ASSET_CULTIST_BOOTS);

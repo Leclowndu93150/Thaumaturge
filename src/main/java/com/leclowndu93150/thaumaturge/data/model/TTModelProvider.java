@@ -1090,6 +1090,9 @@ public final class TTModelProvider extends ModelProvider {
         itemModels.generateFlatItem(TTItems.FORTRESS_HELM.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TTItems.FORTRESS_CHEST.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TTItems.FORTRESS_LEGS.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TTItems.NETHERITE_FORTRESS_HELM.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TTItems.NETHERITE_FORTRESS_CHEST.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TTItems.NETHERITE_FORTRESS_LEGS.get(), ModelTemplates.FLAT_ITEM);
         registerVerdantCharm(itemModels);
         registerVoidRobeItems(itemModels);
     }

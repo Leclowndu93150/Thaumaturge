@@ -25,6 +25,7 @@ public final class TTEquipmentAssetProvider extends EquipmentAssetProvider {
         output.accept(TTMaterials.ASSET_TRAVELLER, armor("traveller"));
         output.accept(TTMaterials.ASSET_VOID, armor("void"));
         output.accept(TTMaterials.ASSET_FORTRESS, armor("fortress"));
+        output.accept(TTMaterials.ASSET_NETHERITE_FORTRESS, armor("netherite_fortress"));
         output.accept(TTMaterials.ASSET_CULTIST_PLATE, dyeableCloth("cultist_plate"));
         output.accept(TTMaterials.ASSET_CULTIST_RANGER, dyeableCloth("cultist_ranger"));
         output.accept(TTMaterials.ASSET_CULTIST_CAPTAIN, humanoidLayers(plain("cultist_captain"), dyedCloth("cultist_captain")));

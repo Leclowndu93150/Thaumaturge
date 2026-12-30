@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.api.recipe.ResearchGate;
 import com.leclowndu93150.thaumaturge.api.wands.WandCap;
 import com.leclowndu93150.thaumaturge.api.wands.WandRod;
 import com.leclowndu93150.thaumaturge.content.decor.CandleHolderMaterial;
+import com.leclowndu93150.thaumaturge.content.equipment.FortressArmorItem;
 import com.leclowndu93150.thaumaturge.content.equipment.InfusionEnchantments;
 import com.leclowndu93150.thaumaturge.content.equipment.bauble.VerdantCharmItem;
 import com.leclowndu93150.thaumaturge.content.golem.ItemSealPlacer;
@@ -1510,12 +1511,18 @@ public final class TTRecipeProvider extends RecipeProvider {
                 cost(TTAspects.METALLUM, 50), cost(TTAspects.PRAEMUNIO, 25), cost(TTAspects.POTENTIA, 25)).instability(3).gate(gate("armor_fortress"))
                 .unlockedBy("has", has(TTItems.THAUMIUM_LEGS.get())));
         commit(priced(
-                parts(infusion(RecipeCategory.COMBAT, new ItemStackTemplate(TTItems.FORTRESS_HELM.get()), single(TTItems.FORTRESS_HELM.get())).catalystPatch(
+                parts(infusion(RecipeCategory.COMBAT, new ItemStackTemplate(TTItems.FORTRESS_HELM.get()), fortressHelms()).catalystPatch(
                         DataComponentPatch.builder().set(TTDataComponents.GOGGLES_UPGRADE.get(), Unit.INSTANCE).build()), tagged(Tags.Items.SLIME_BALLS), single(TTItems.GOGGLES_REVEALING.get())),
                 cost(TTAspects.SENSUS, 40), cost(TTAspects.AURAM, 20), cost(TTAspects.PRAEMUNIO, 20)).instability(5).gate(gate("fortress_mask")).unlockedBy("has", has(TTItems.FORTRESS_HELM.get())),
                 TTIds.MODID + ":infusion/fortress_helm_goggles");
         for (MaskVariant variant : maskVariants()) {
-            buildMaskRecipe(gate("fortress_mask"), variant);
+            buildMaskRecipe(gate("fortress_mask"), TTItems.FORTRESS_HELM.get(), fortressHelms(), variant);
+        }
+        netheriteFortress(TTItems.NETHERITE_FORTRESS_HELM.get(), TTItems.FORTRESS_HELM.get(), 20);
+        netheriteFortress(TTItems.NETHERITE_FORTRESS_CHEST.get(), TTItems.FORTRESS_CHEST.get(), 30);
+        netheriteFortress(TTItems.NETHERITE_FORTRESS_LEGS.get(), TTItems.FORTRESS_LEGS.get(), 25);
+        for (MaskVariant variant : netheriteMaskVariants()) {
+            buildMaskRecipe(gate("netherite_mask"), TTItems.NETHERITE_FORTRESS_HELM.get(), single(TTItems.NETHERITE_FORTRESS_HELM.get()), variant);
         }
 
         commit(priced(
@@ -1535,23 +1542,44 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .gate(gate("void_robe_armor")).unlockedBy("has", has(TTItems.VOID_LEGS.get())));
     }
 
-    private record MaskVariant(int mask, ResourceKey<IAspect> first, ResourceKey<IAspect> second, Ingredient dye, Ingredient special1, Ingredient special2) {
+    private void netheriteFortress(Item upgraded, Item piece, int praemunio) {
+        commit(priced(parts(infusion(RecipeCategory.COMBAT, new ItemStackTemplate(upgraded), single(piece)).keepComponents(), single(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE),
+                tagged(Tags.Items.INGOTS_NETHERITE), single(TTItems.SALIS_MUNDUS.get())), cost(TTAspects.METALLUM, 50), cost(TTAspects.PRAEMUNIO, praemunio), cost(TTAspects.IGNIS, 25)).instability(4)
+                .gate(gate("netherite_fortress")).unlockedBy("has", has(piece)));
+    }
+
+    private static Ingredient fortressHelms() {
+        return Ingredient.of(TTItems.FORTRESS_HELM.get(), TTItems.NETHERITE_FORTRESS_HELM.get());
+    }
+
+    private record MaskVariant(int mask, ResourceKey<IAspect> first, ResourceKey<IAspect> second, Ingredient dye, Ingredient plate, Ingredient special1, Ingredient special2) {
     }
 
     private List<MaskVariant> maskVariants() {
-        return List.of(new MaskVariant(0, TTAspects.COGNITIO, TTAspects.VICTUS, tagged(Tags.Items.DYES_BLACK), single(TTItems.PLANT_SHIMMERLEAF.get()), single(TTItems.BRAIN.get())),
-                new MaskVariant(1, TTAspects.PERDITIO, TTAspects.MORTUUS, tagged(Tags.Items.DYES_WHITE), single(Items.POISONOUS_POTATO), single(Items.WITHER_SKELETON_SKULL)),
-                new MaskVariant(2, TTAspects.EXANIMIS, TTAspects.VICTUS, tagged(Tags.Items.DYES_RED), single(Items.GHAST_TEAR), tagged(Tags.Items.BUCKETS_MILK)));
+        return List.of(
+                new MaskVariant(0, TTAspects.COGNITIO, TTAspects.VICTUS, tagged(Tags.Items.DYES_BLACK), tagged(TTItemTags.PLATES_IRON), single(TTItems.PLANT_SHIMMERLEAF.get()),
+                        single(TTItems.BRAIN.get())),
+                new MaskVariant(1, TTAspects.PERDITIO, TTAspects.MORTUUS, tagged(Tags.Items.DYES_WHITE), tagged(TTItemTags.PLATES_IRON), single(Items.POISONOUS_POTATO),
+                        single(Items.WITHER_SKELETON_SKULL)),
+                new MaskVariant(2, TTAspects.EXANIMIS, TTAspects.VICTUS, tagged(Tags.Items.DYES_RED), tagged(TTItemTags.PLATES_IRON), single(Items.GHAST_TEAR), tagged(Tags.Items.BUCKETS_MILK)));
     }
 
-    private void buildMaskRecipe(ResearchGate gate, MaskVariant variant) {
-        InfusionRecipeBuilder mask = infusion(RecipeCategory.COMBAT, new ItemStackTemplate(TTItems.FORTRESS_HELM.get()), single(TTItems.FORTRESS_HELM.get()))
+    private List<MaskVariant> netheriteMaskVariants() {
+        return List.of(
+                new MaskVariant(FortressArmorItem.PIGLIN_MASK, TTAspects.DESIDERIUM, TTAspects.BESTIA, tagged(Tags.Items.DYES_YELLOW), tagged(Tags.Items.STORAGE_BLOCKS_GOLD),
+                        single(Items.GILDED_BLACKSTONE), single(Items.NETHERITE_SCRAP)),
+                new MaskVariant(FortressArmorItem.GHAST_MASK, TTAspects.GELUM, TTAspects.VOLATUS, tagged(Tags.Items.DYES_WHITE), tagged(TTItemTags.PLATES_IRON), single(Items.GHAST_TEAR),
+                        single(Items.PACKED_ICE)),
+                new MaskVariant(FortressArmorItem.WITHER_MASK, TTAspects.MORTUUS, TTAspects.POTENTIA, tagged(Tags.Items.DYES_BLACK), tagged(TTItemTags.PLATES_IRON), single(Items.WITHER_ROSE),
+                        single(Items.WITHER_SKELETON_SKULL)));
+    }
+
+    private void buildMaskRecipe(ResearchGate gate, Item helm, Ingredient helms, MaskVariant variant) {
+        InfusionRecipeBuilder mask = infusion(RecipeCategory.COMBAT, new ItemStackTemplate(helm), helms)
                 .catalystPatch(DataComponentPatch.builder().set(TTDataComponents.FORTRESS_MASK.get(), variant.mask()).build());
-        Ingredient plates = tagged(TTItemTags.PLATES_IRON);
-        parts(mask, variant.dye(), plates, tagged(Tags.Items.LEATHERS), variant.special1(), variant.special2(), plates);
+        parts(mask, variant.dye(), variant.plate(), tagged(Tags.Items.LEATHERS), variant.special1(), variant.special2(), variant.plate());
         mask.aspect(variant.first(), 80).aspect(variant.second(), 80);
-        commit(priced(mask, cost(TTAspects.PRAEMUNIO, 20)).instability(8).gate(gate).unlockedBy("has", has(TTItems.FORTRESS_HELM.get())),
-                TTIds.MODID + ":infusion/fortress_helm_mask_" + variant.mask());
+        commit(priced(mask, cost(TTAspects.PRAEMUNIO, 20)).instability(8).gate(gate).unlockedBy("has", has(helm)), TTIds.MODID + ":infusion/fortress_helm_mask_" + variant.mask());
     }
 
     private Ingredient potion(Holder<Potion> potion) {

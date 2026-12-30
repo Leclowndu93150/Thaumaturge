@@ -15,8 +15,7 @@ import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 public final class FortressArmorModel extends AbstractTTArmorModel {
     private static final int TEXTURE_WIDTH = 256;
     private static final int TEXTURE_HEIGHT = 128;
-    private static final int MASK_U = 42;
-    private static final int[] MASK_V = {20, 11, 2};
+    private static final int[][] MASK_UV = {{42, 20}, {42, 11}, {42, 2}, {16, 68}, {130, 80}, {130, 90}};
     private static final String PART_MASK_PREFIX = "mask_";
     private static final String BROW = "brow";
     private static final String CREST = "crest";
@@ -34,7 +33,7 @@ public final class FortressArmorModel extends AbstractTTArmorModel {
             new SetPart(FULL_SET, "body", HIP, SKIRT, "scroll"), new SetPart(PAIR, "right_leg", "right_tasset", "right_greave"), new SetPart(PAIR, "left_leg", "left_tasset", "left_greave"));
 
     private final ModelPart root;
-    private final ModelPart[] masks = new ModelPart[MASK_V.length];
+    private final ModelPart[] masks = new ModelPart[MASK_UV.length];
     private final ModelPart goggles;
 
     public FortressArmorModel(ModelPart root) {
@@ -79,9 +78,10 @@ public final class FortressArmorModel extends AbstractTTArmorModel {
         crest.addOrReplaceChild("crest_setting", CubeListBuilder.create().texOffs(69, 18).addBox(-2.0F, -2.0F, -1.0F, 4.0F, 4.0F, 2.0F, new CubeDeformation(-0.5F)),
                 PartPose.offsetAndRotation(0.0F, -0.25F, -1.0F, 0.0F, 0.0F, 0.7854F));
         PartDefinition mask = PlateHelmet.mask(helmet);
-        for (int i = 0; i < MASK_V.length; i++) {
-            PlateHelmet.visor(mask, maskName(i), MASK_U, MASK_V[i]);
+        for (int i = 0; i < MASK_UV.length; i++) {
+            PlateHelmet.visor(mask, maskName(i), MASK_UV[i][0], MASK_UV[i][1]);
         }
+        pigFace(mask.getChild(maskName(FortressArmorItem.PIGLIN_MASK)));
         PlateHelmet.goggles(mask);
         return finish(mesh);
     }
@@ -150,6 +150,22 @@ public final class FortressArmorModel extends AbstractTTArmorModel {
         return finish(mesh);
     }
 
+    private static void pigFace(PartDefinition face) {
+        face.addOrReplaceChild("snout", CubeListBuilder.create().texOffs(20, 78).addBox(-3.0F, -2.0F, -1.0F, 6.0F, 4.0F, 2.0F, new CubeDeformation(-0.4F)), PartPose.offset(-4.0F, 1.787F, 0.346F));
+        face.addOrReplaceChild("left_tusk_root", CubeListBuilder.create().texOffs(24, 84).addBox(-1.0F, -2.0F, -1.0F, 2.0F, 2.0F, 2.0F, new CubeDeformation(-0.2F)),
+                PartPose.offsetAndRotation(-1.0F, 4.028F, 0.149F, 0.1656F, -0.4346F, 0.0406F));
+        face.addOrReplaceChild("left_tusk", CubeListBuilder.create().texOffs(24, 84).addBox(-1.0F, -2.0F, -1.0F, 2.0F, 2.0F, 2.0F, new CubeDeformation(-0.25F)),
+                PartPose.offsetAndRotation(-0.303F, 3.649F, -1.318F, -0.7071F, -0.4346F, 0.0406F));
+        face.addOrReplaceChild("left_tusk_tip", CubeListBuilder.create().texOffs(25, 84).addBox(-0.5F, -0.5F, -1.0F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.1F)),
+                PartPose.offsetAndRotation(-0.213F, 2.328F, -1.397F, -0.803F, 0.1192F, 0.6127F));
+        face.addOrReplaceChild("right_tusk_root", CubeListBuilder.create().texOffs(24, 84).mirror().addBox(-1.0F, -2.0F, -1.0F, 2.0F, 2.0F, 2.0F, new CubeDeformation(-0.2F)).mirror(false),
+                PartPose.offsetAndRotation(-7.0F, 4.028F, 0.149F, 0.1656F, 0.4346F, -0.0406F));
+        face.addOrReplaceChild("right_tusk", CubeListBuilder.create().texOffs(24, 84).mirror().addBox(-1.0F, -2.0F, -1.0F, 2.0F, 2.0F, 2.0F, new CubeDeformation(-0.25F)).mirror(false),
+                PartPose.offsetAndRotation(-7.697F, 3.649F, -1.318F, -0.7071F, 0.4346F, -0.0406F));
+        face.addOrReplaceChild("right_tusk_tip", CubeListBuilder.create().texOffs(25, 84).mirror().addBox(-0.5F, -0.5F, -1.0F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.1F)).mirror(false),
+                PartPose.offsetAndRotation(-7.787F, 2.328F, -1.397F, -0.803F, -0.1192F, -0.6127F));
+    }
+
     private static String maskName(int index) {
         return PART_MASK_PREFIX + index;
     }
@@ -161,7 +177,7 @@ public final class FortressArmorModel extends AbstractTTArmorModel {
     private static MeshDefinition createMesh() {
         MeshDefinition mesh = emptyMesh();
         PartDefinition mask = emptyChain(mesh.getRoot().getChild("head"), PlateHelmet.HELMET, PlateHelmet.MASK);
-        for (int i = 0; i < MASK_V.length; i++) {
+        for (int i = 0; i < MASK_UV.length; i++) {
             mask.addOrReplaceChild(maskName(i), CubeListBuilder.create(), PartPose.ZERO);
         }
         mask.addOrReplaceChild(PlateHelmet.GOGGLES, CubeListBuilder.create(), PartPose.ZERO);

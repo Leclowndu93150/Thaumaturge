@@ -28,6 +28,7 @@ public class InfusionRecipeBuilder extends SimpleRecipeBuilder {
     private int instability;
     private @Nullable ResearchGate gate;
     private @Nullable DataComponentPatch catalystPatch;
+    private boolean keepsComponents;
 
     public InfusionRecipeBuilder(HolderGetter<IAspect> aspectsGetter, RecipeCategory category, ItemStackTemplate result, Ingredient catalyst) {
         super(result, category);
@@ -56,6 +57,11 @@ public class InfusionRecipeBuilder extends SimpleRecipeBuilder {
         return this;
     }
 
+    public InfusionRecipeBuilder keepComponents() {
+        this.keepsComponents = true;
+        return this;
+    }
+
     public InfusionRecipeBuilder gate(ResearchGate gate) {
         Preconditions.checkNotNull(gate, "The research gate must not be null !");
         this.gate = gate;
@@ -66,8 +72,8 @@ public class InfusionRecipeBuilder extends SimpleRecipeBuilder {
     public void save(RecipeOutput output, ResourceKey<Recipe<?>> key) {
         Preconditions.checkState(!components.isEmpty(), "Infusion recipe has no components");
         InfusionRecipe recipe = catalystPatch != null
-                ? new InfusionRecipe(catalyst, components, aspects, instability, Optional.empty(), Optional.of(catalystPatch), Optional.ofNullable(gate))
-                : new InfusionRecipe(catalyst, components, aspects, instability, result, Optional.ofNullable(gate));
+                ? new InfusionRecipe(catalyst, components, aspects, instability, Optional.empty(), Optional.of(catalystPatch), false, Optional.ofNullable(gate))
+                : new InfusionRecipe(catalyst, components, aspects, instability, Optional.of(result), Optional.empty(), keepsComponents, Optional.ofNullable(gate));
         output.accept(key, recipe, this.advancementBuilder.build(output, key, this.category));
     }
 

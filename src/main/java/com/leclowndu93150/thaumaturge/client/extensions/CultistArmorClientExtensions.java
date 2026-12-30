@@ -52,7 +52,8 @@ public final class CultistArmorClientExtensions {
         event.registerItem(new CustomArmorExtension(PraetorArmorModel::new, TTModelLayers.PRAETOR_ARMOR_HEAD, TTModelLayers.PRAETOR_ARMOR_CHEST, TTModelLayers.PRAETOR_ARMOR_LEGS),
                 TTItems.CRIMSON_PRAETOR_HELM.get(), TTItems.CRIMSON_PRAETOR_CHEST.get(), TTItems.CRIMSON_PRAETOR_LEGS.get());
         event.registerItem(new CustomArmorExtension(FortressArmorModel::new, TTModelLayers.FORTRESS_ARMOR_HEAD, TTModelLayers.FORTRESS_ARMOR_CHEST, TTModelLayers.FORTRESS_ARMOR_LEGS),
-                TTItems.FORTRESS_HELM.get(), TTItems.FORTRESS_CHEST.get(), TTItems.FORTRESS_LEGS.get());
+                TTItems.FORTRESS_HELM.get(), TTItems.FORTRESS_CHEST.get(), TTItems.FORTRESS_LEGS.get(), TTItems.NETHERITE_FORTRESS_HELM.get(), TTItems.NETHERITE_FORTRESS_CHEST.get(),
+                TTItems.NETHERITE_FORTRESS_LEGS.get());
     }
 
     private static final class CustomArmorExtension implements IClientItemExtensions {
