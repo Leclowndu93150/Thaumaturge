@@ -11,7 +11,6 @@ import com.leclowndu93150.thaumaturge.api.nodes.NodeType;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeCommonConfig;
 import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
 import com.leclowndu93150.thaumaturge.registry.TTBiomeTags;
-import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTDataMaps;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -256,13 +255,14 @@ public final class NodeGenerator {
             return configureNode(existing, type, modifier, aspects);
         }
         BlockState current = level.getBlockState(pos);
-        if (current.getFluidState().is(FluidTags.WATER)) {
+        boolean dry = !current.getFluidState().is(FluidTags.WATER);
+        if (!dry && (type == NodeType.HUNGRY || !current.getFluidState().isSource())) {
             return false;
         }
         if (!current.isAir() && !current.canBeReplaced() && !current.is(BlockTags.LEAVES)) {
             return false;
         }
-        level.setBlock(pos, TTBlocks.NODE.get().defaultBlockState(), PLACE_FLAGS);
+        level.setBlock(pos, BlockNode.replacing(current), PLACE_FLAGS);
         if (level.getBlockEntity(pos) instanceof BlockEntityNode node) {
             return configureNode(node, type, modifier, aspects);
         }

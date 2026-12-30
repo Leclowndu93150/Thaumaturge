@@ -769,9 +769,17 @@ public class BlockEntityNode extends AbstractSyncedBlockEntity implements IAspec
         NodeBiomeSpread.tick(serverLevel, this, pos, count);
     }
 
+    private void drinkWater(ServerLevel serverLevel, BlockPos pos) {
+        BlockState state = getBlockState();
+        if (state.is(TTBlocks.NODE.get()) && state.getValue(BlockNode.WATERLOGGED)) {
+            serverLevel.setBlock(pos, state.setValue(BlockNode.WATERLOGGED, false), Block.UPDATE_ALL);
+        }
+    }
+
     private boolean handleTypeBehavior(ServerLevel serverLevel, BlockPos pos) {
         RandomSource random = serverLevel.getRandom();
         if (nodeType == NodeType.HUNGRY) {
+            drinkWater(serverLevel, pos);
             hunger.tick(serverLevel, pos, count);
             if (ThaumaturgeCommonConfig.HUNGRY_NODE_EATS_BLOCKS.get() && NodeHunger.eatDue(count)) {
                 eatBlock(serverLevel, pos, random);
