@@ -26,7 +26,7 @@ public final class BlockEntityHole extends AbstractSyncedBlockEntity {
     private static final int DEFAULT_TICKS = 120;
     private static final int SAVE_INTERVAL = 20;
     private static final int NO_HEADING = -1;
-    private static final int MIN_SPREAD_DEPTH = 1;
+    private static final int LAST_LAYER = 1;
     private static final int RING_REACH = 1;
     private static final int RING_DEPTH = 1;
     private static final int SPARKLE_ATTEMPTS = 2;
@@ -78,7 +78,7 @@ public final class BlockEntityHole extends AbstractSyncedBlockEntity {
             return;
         }
         hole.elapsed++;
-        if (hole.depth > MIN_SPREAD_DEPTH && hole.heading != null) {
+        if (hole.depth >= LAST_LAYER && hole.heading != null) {
             hole.spread(server, pos, hole.heading);
         }
         if (hole.elapsed >= hole.maxTicks) {
@@ -105,7 +105,7 @@ public final class BlockEntityHole extends AbstractSyncedBlockEntity {
             BlockPos ringPos = pos.relative(first, offset[0] * RING_REACH).relative(second, offset[1] * RING_REACH);
             PortableHoles.open(level, ringPos, null, RING_DEPTH, maxTicks);
         }
-        if (!PortableHoles.open(level, pos.relative(facing.getOpposite()), facing, depth - 1, maxTicks)) {
+        if (depth == LAST_LAYER || !PortableHoles.open(level, pos.relative(facing.getOpposite()), facing, depth - 1, maxTicks)) {
             depth = 0;
         }
         setChanged();
