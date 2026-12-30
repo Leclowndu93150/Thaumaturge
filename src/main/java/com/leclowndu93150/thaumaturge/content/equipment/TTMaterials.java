@@ -29,7 +29,7 @@ public final class TTMaterials {
     public static final Tier TOOL_VOID = new SimpleTier(
             BlockTags.INCORRECT_FOR_NETHERITE_TOOL,
             150,
-            8.0F,
+            12.0F,
             3.0F,
             10,
             () -> Ingredient.of(TTItemTags.INGOTS_VOID_METAL));
@@ -43,7 +43,7 @@ public final class TTMaterials {
     public static final Tier TOOL_PRIMAL_VOID = new SimpleTier(
             BlockTags.INCORRECT_FOR_NETHERITE_TOOL,
             500,
-            8.0F,
+            12.0F,
             4.0F,
             20,
             () -> Ingredient.of(TTItemTags.INGOTS_VOID_METAL));
