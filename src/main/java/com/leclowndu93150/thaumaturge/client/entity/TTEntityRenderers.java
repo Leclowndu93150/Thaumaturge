@@ -28,6 +28,7 @@ import com.leclowndu93150.thaumaturge.client.model.entity.TaintSeedModel;
 import com.leclowndu93150.thaumaturge.client.model.entity.TaintSporeModel;
 import com.leclowndu93150.thaumaturge.client.model.entity.TaintSporeSwarmerModel;
 import com.leclowndu93150.thaumaturge.client.model.entity.TaintacleModel;
+import com.leclowndu93150.thaumaturge.client.model.gear.ApprenticeRobeModel;
 import com.leclowndu93150.thaumaturge.client.model.gear.ClericArmorModel;
 import com.leclowndu93150.thaumaturge.client.model.gear.CrimsonBootsModel;
 import com.leclowndu93150.thaumaturge.client.model.gear.FortressArmorModel;
@@ -98,6 +99,9 @@ public final class TTEntityRenderers {
         event.registerLayerDefinition(TTModelLayers.ROBE_ARMOR_HEAD, RobeArmorModel::createHead);
         event.registerLayerDefinition(TTModelLayers.ROBE_ARMOR_CHEST, RobeArmorModel::createChest);
         event.registerLayerDefinition(TTModelLayers.ROBE_ARMOR_LEGS, RobeArmorModel::createLegs);
+        event.registerLayerDefinition(TTModelLayers.APPRENTICE_ROBE_CHEST, ApprenticeRobeModel::createChest);
+        event.registerLayerDefinition(TTModelLayers.APPRENTICE_ROBE_LEGS, ApprenticeRobeModel::createLegs);
+        event.registerLayerDefinition(TTModelLayers.APPRENTICE_ROBE_FEET, ApprenticeRobeModel::createFeet);
         event.registerLayerDefinition(TTModelLayers.CLERIC_ARMOR_HEAD, ClericArmorModel::createHead);
         event.registerLayerDefinition(TTModelLayers.CLERIC_ARMOR_CHEST, ClericArmorModel::createChest);
         event.registerLayerDefinition(TTModelLayers.CLERIC_ARMOR_LEGS, ClericArmorModel::createLegs);

@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.client.extensions;
 
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.client.entity.TTModelLayers;
+import com.leclowndu93150.thaumaturge.client.model.gear.ApprenticeRobeModel;
 import com.leclowndu93150.thaumaturge.client.model.gear.ClericArmorModel;
 import com.leclowndu93150.thaumaturge.client.model.gear.CrimsonBootsModel;
 import com.leclowndu93150.thaumaturge.client.model.gear.FortressArmorModel;
@@ -45,6 +46,9 @@ public final class CultistArmorClientExtensions {
         event.registerItem(new SingleLayerArmorExtension(CrimsonBootsModel::new, TTModelLayers.CRIMSON_BOOTS), TTItems.CRIMSON_BOOTS.get());
         event.registerItem(new CustomArmorExtension(RobeArmorModel::new, TTModelLayers.ROBE_ARMOR_HEAD, TTModelLayers.ROBE_ARMOR_CHEST, TTModelLayers.ROBE_ARMOR_LEGS), TTItems.VOID_ROBE_HELM.get(),
                 TTItems.VOID_ROBE_CHEST.get(), TTItems.VOID_ROBE_LEGS.get());
+        event.registerItem(new SingleLayerArmorExtension(ApprenticeRobeModel::new, TTModelLayers.APPRENTICE_ROBE_CHEST), TTItems.CLOTH_CHEST.get());
+        event.registerItem(new SingleLayerArmorExtension(ApprenticeRobeModel::new, TTModelLayers.APPRENTICE_ROBE_LEGS), TTItems.CLOTH_LEGS.get());
+        event.registerItem(new SingleLayerArmorExtension(ApprenticeRobeModel::new, TTModelLayers.APPRENTICE_ROBE_FEET), TTItems.CLOTH_BOOTS.get());
         event.registerItem(new CustomArmorExtension(PraetorArmorModel::new, TTModelLayers.PRAETOR_ARMOR_HEAD, TTModelLayers.PRAETOR_ARMOR_CHEST, TTModelLayers.PRAETOR_ARMOR_LEGS),
                 TTItems.CRIMSON_PRAETOR_HELM.get(), TTItems.CRIMSON_PRAETOR_CHEST.get(), TTItems.CRIMSON_PRAETOR_LEGS.get());
         event.registerItem(new CustomArmorExtension(FortressArmorModel::new, TTModelLayers.FORTRESS_ARMOR_HEAD, TTModelLayers.FORTRESS_ARMOR_CHEST, TTModelLayers.FORTRESS_ARMOR_LEGS),
