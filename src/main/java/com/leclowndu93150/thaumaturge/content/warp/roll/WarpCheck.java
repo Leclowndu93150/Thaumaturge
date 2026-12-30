@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.warp.roll;
 
+import com.leclowndu93150.thaumaturge.api.warp.WarpOutcomeEvent;
 import com.leclowndu93150.thaumaturge.api.warp.WarpType;
 import com.leclowndu93150.thaumaturge.content.equipment.FortressArmorItem;
 import com.leclowndu93150.thaumaturge.content.warp.PlayerWarpState;
@@ -11,6 +12,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 public final class WarpCheck {
@@ -61,7 +63,11 @@ public final class WarpCheck {
         if (strength <= 0) {
             return;
         }
+        WarpOutcomeEvent event = NeoForge.EVENT_BUS.post(new WarpOutcomeEvent(player, reading.effective(), reading.normal(), strength));
+        if (event.isCanceled() || event.getStrength() <= 0) {
+            return;
+        }
         WarpRoll roll = new WarpRoll(player, player.level(), random, reading.effective(), reading.normal());
-        WarpOutcomeTable.standard().select(strength).ifPresent(outcome -> outcome.apply(roll));
+        WarpOutcomeTable.standard().select(event.getStrength()).ifPresent(outcome -> outcome.apply(roll));
     }
 }
