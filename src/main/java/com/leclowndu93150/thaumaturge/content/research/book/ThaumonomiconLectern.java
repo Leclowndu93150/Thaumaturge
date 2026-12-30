@@ -6,6 +6,8 @@ import com.leclowndu93150.thaumaturge.network.ClientboundOpenThaumonomiconPayloa
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
@@ -22,10 +24,21 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 @EventBusSubscriber(modid = TTIds.MODID)
 public final class ThaumonomiconLectern {
+    private static final String PAGE_KEY = "Page";
+
     private ThaumonomiconLectern() {}
 
     public static boolean displays(LecternBlockEntity lectern) {
         return lectern.getBook().is(TTItems.THAUMONOMICON.get());
+    }
+
+    public static CompoundTag writeUpdate(
+            LecternBlockEntity lectern, CompoundTag tag, HolderLookup.Provider registries) {
+        if (displays(lectern)) {
+            return tag.merge(lectern.saveCustomOnly(registries));
+        }
+        tag.putInt(PAGE_KEY, 0);
+        return tag;
     }
 
     @SubscribeEvent
