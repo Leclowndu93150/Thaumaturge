@@ -28,9 +28,9 @@ public final class TTMaterials {
     private static final float KNOCKBACK_RESISTANCE_NETHERITE = 0.1F;
 
     public static final ToolMaterial TOOL_THAUMIUM = tool(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 500, 7.0F, 2.5F, 22, TTItemTags.INGOTS_THAUMIUM);
-    public static final ToolMaterial TOOL_VOID = tool(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 150, 8.0F, 3.0F, 10, TTItemTags.INGOTS_VOID_METAL);
+    public static final ToolMaterial TOOL_VOID = tool(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 150, 12.0F, 3.0F, 10, TTItemTags.INGOTS_VOID_METAL);
     public static final ToolMaterial TOOL_ELEMENTAL = tool(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1500, 9.0F, 3.0F, 18, TTItemTags.INGOTS_THAUMIUM);
-    public static final ToolMaterial TOOL_PRIMAL_VOID = tool(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 500, 8.0F, 4.0F, 20, TTItemTags.INGOTS_VOID_METAL);
+    public static final ToolMaterial TOOL_PRIMAL_VOID = tool(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 500, 12.0F, 4.0F, 20, TTItemTags.INGOTS_VOID_METAL);
     public static final ToolMaterial TOOL_CRIMSON_VOID = tool(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 200, 8.0F, 3.5F, 20, TTItemTags.INGOTS_VOID_METAL);
 
     public static final ResourceKey<EquipmentAsset> ASSET_THAUMIUM = asset("thaumium");
