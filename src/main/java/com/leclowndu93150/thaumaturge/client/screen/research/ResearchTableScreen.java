@@ -9,6 +9,7 @@ import com.leclowndu93150.thaumaturge.api.capability.PlayerResearchAccess;
 import com.leclowndu93150.thaumaturge.client.render.GuiBlend;
 import com.leclowndu93150.thaumaturge.client.render.aspect.AspectTagRenderer;
 import com.leclowndu93150.thaumaturge.client.screen.AbstractTTContainerScreen;
+import com.leclowndu93150.thaumaturge.client.screen.TTTooltips;
 import com.leclowndu93150.thaumaturge.client.screen.tooltip.DeferredTooltip;
 import com.leclowndu93150.thaumaturge.content.research.note.HexGrid;
 import com.leclowndu93150.thaumaturge.content.research.note.NoteRules;
@@ -220,7 +221,7 @@ public final class ResearchTableScreen extends AbstractTTContainerScreen<MenuRes
         if (aspectSearch != null && !aspectSearch.getValue().isBlank()) {
             String query = aspectSearch.getValue().toLowerCase(Locale.ROOT);
             result.removeIf(aspect -> {
-                String name = AspectComponents.name(aspect).getString().toLowerCase(Locale.ROOT);
+                String name = TTTooltips.aspectName(aspect).getString().toLowerCase(Locale.ROOT);
                 String id = aspect.unwrapKey()
                         .map(ResourceKey::location)
                         .map(ResourceLocation::toString)
@@ -327,7 +328,7 @@ public final class ResearchTableScreen extends AbstractTTContainerScreen<MenuRes
 
     private List<Component> aspectTooltip(Holder<IAspect> aspect) {
         List<Component> lines = new ArrayList<>();
-        lines.add(AspectComponents.name(aspect));
+        lines.add(TTTooltips.aspectName(aspect));
         if (!aspect.value().isPrimal()) {
             lines.add(AspectComponents.composition(aspect).withStyle(ChatFormatting.DARK_GRAY));
         }
@@ -367,14 +368,14 @@ public final class ResearchTableScreen extends AbstractTTContainerScreen<MenuRes
         if (inRect(mouseX, mouseY, leftPos + SELECT1_HIT_X, topPos + SELECT_HIT_Y, SELECT_SIZE, SELECT_SIZE)) {
             DeferredTooltip.set(
                     select1 != null
-                            ? AspectComponents.name(select1)
+                            ? TTTooltips.aspectName(select1)
                             : Component.translatable("gui.thaumaturge.research_table.select"),
                     mouseX,
                     mouseY);
         } else if (inRect(mouseX, mouseY, leftPos + SELECT2_HIT_X, topPos + SELECT_HIT_Y, SELECT_SIZE, SELECT_SIZE)) {
             DeferredTooltip.set(
                     select2 != null
-                            ? AspectComponents.name(select2)
+                            ? TTTooltips.aspectName(select2)
                             : Component.translatable("gui.thaumaturge.research_table.select"),
                     mouseX,
                     mouseY);
@@ -422,7 +423,7 @@ public final class ResearchTableScreen extends AbstractTTContainerScreen<MenuRes
             if (cost != null) {
                 for (AspectInstance instance : cost.entries()) {
                     lines.add(Component.translatable(
-                            "tooltip.thaumaturge.amount", AspectComponents.name(instance.aspect()), instance.amount()));
+                            "tooltip.thaumaturge.amount", TTTooltips.aspectName(instance.aspect()), instance.amount()));
                 }
             }
             DeferredTooltip.set(lines, mouseX, mouseY);
@@ -530,7 +531,7 @@ public final class ResearchTableScreen extends AbstractTTContainerScreen<MenuRes
                     1.0F,
                     false);
             if (inRect(mouseX, mouseY, x, y, 16, 16)) {
-                DeferredTooltip.set(AspectComponents.name(aspect), mouseX, mouseY);
+                DeferredTooltip.set(TTTooltips.aspectName(aspect), mouseX, mouseY);
             }
         } else {
             GuiBlend.blitTinted(

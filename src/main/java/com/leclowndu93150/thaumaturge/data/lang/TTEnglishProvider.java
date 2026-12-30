@@ -108,6 +108,7 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("tooltip.thaumaturge.research.unknown_item", "Unknown item");
         add("gui.thaumaturge.thaumonomicon.warp_warning", " Warping level: %s");
         add("tooltip.thaumaturge.amount", "%s x%s");
+        add("tooltip.thaumaturge.aspect.meaning", "%s (%s)");
         add("tooltip.thaumaturge.amount_needed", "%s %s/%s");
         add("gui.thaumaturge.fraction", "%s/%s");
         add("gui.thaumaturge.percent", "%s%%");

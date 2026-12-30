@@ -8,6 +8,7 @@ public final class ThaumaturgeClientConfig {
     public static final ModConfigSpec SPEC;
 
     private static final ModConfigSpec.BooleanValue SHOW_ASPECTS_BY_DEFAULT;
+    private static final ModConfigSpec.BooleanValue SHOW_ASPECT_MEANINGS;
     private static final ModConfigSpec.BooleanValue LARGE_TAG_TEXT;
     private static final ModConfigSpec.BooleanValue DIAL_BOTTOM;
     private static final ModConfigSpec.BooleanValue ELDRITCH_GUARDIAN_FOG;
@@ -25,6 +26,10 @@ public final class ThaumaturgeClientConfig {
         SHOW_ASPECTS_BY_DEFAULT = builder.comment(
                         "When true, item aspects render on tooltips by default and Shift hides them. When false, Shift reveals them.")
                 .define("tooltip.show_aspects_by_default", false);
+
+        SHOW_ASPECT_MEANINGS = builder.comment(
+                        "Show what an aspect means after its name in tooltips, for example Aer (Air).")
+                .define("tooltip.show_aspect_meanings", true);
 
         LARGE_TAG_TEXT = builder.comment(
                         "When true, aspect tag amount and bonus counters render at full font size. When false, they render half-scale to fit narrow GUIs.")
@@ -57,6 +62,10 @@ public final class ThaumaturgeClientConfig {
 
     public static boolean showAspectsByDefault() {
         return SHOW_ASPECTS_BY_DEFAULT.get();
+    }
+
+    public static boolean showAspectMeanings() {
+        return SHOW_ASPECT_MEANINGS.get();
     }
 
     public static boolean largeTagText() {

@@ -22,6 +22,7 @@ final class ConfigLangEn {
     private static final Map<String, String> LABELS = Map.ofEntries(
             Map.entry("tooltip", "Tooltips"),
             Map.entry("tooltip.show_aspects_by_default", "Show Aspects by Default"),
+            Map.entry("tooltip.show_aspect_meanings", "Show Aspect Meanings"),
             Map.entry("graphics", "Graphics"),
             Map.entry("graphics.large_tag_text", "Large Aspect Numbers"),
             Map.entry("graphics.eldritch_guardian_fog", "Eldritch Guardian Fog"),
