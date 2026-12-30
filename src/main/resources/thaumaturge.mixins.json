@@ -18,6 +18,7 @@
     "world.item.crafting.SmithingTrimRecipeMixin",
     "world.level.block.FireBlockMixin",
     "world.level.block.entity.AbstractFurnaceBlockEntityAccessor",
+    "world.level.block.entity.LecternBlockEntityMixin",
     "world.level.block.piston.PistonBaseBlockMixin"
   ],
   "client": [
