@@ -2,11 +2,11 @@ package com.leclowndu93150.thaumaturge.client.casters;
 
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.casters.FocusCaster;
+import com.leclowndu93150.thaumaturge.api.casters.IFocusPouch;
 import com.leclowndu93150.thaumaturge.client.render.GuiBlend;
 import com.leclowndu93150.thaumaturge.client.screen.TTScreenTextures;
 import com.leclowndu93150.thaumaturge.compat.curio.ThaumaturgeCuriosCompat;
 import com.leclowndu93150.thaumaturge.content.casters.CasterManager;
-import com.leclowndu93150.thaumaturge.content.casters.FocusPouchItem;
 import com.leclowndu93150.thaumaturge.content.spell.item.FocusItems;
 import com.leclowndu93150.thaumaturge.network.ServerboundFocusChangePayload;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -175,7 +175,7 @@ public final class RadialFocusOverlay implements LayeredDraw.Layer {
         int pouchCount = 0;
         if (ModList.get().isLoaded(TTIds.CURIOS)) {
             for (ThaumaturgeCuriosCompat.CurioPouchRef ref : ThaumaturgeCuriosCompat.equippedPouches(
-                    mc.player, stack -> stack.getItem() instanceof FocusPouchItem)) {
+                    mc.player, stack -> stack.getItem() instanceof IFocusPouch)) {
                 pouchCount++;
                 indexPouch(ref.stack(), pouchCount);
             }
@@ -189,7 +189,7 @@ public final class RadialFocusOverlay implements LayeredDraw.Layer {
                     addEntry(sortKey, slot, item);
                 }
             }
-            if (item.getItem() instanceof FocusPouchItem) {
+            if (item.getItem() instanceof IFocusPouch) {
                 pouchCount++;
                 indexPouch(item, pouchCount);
             }
@@ -197,7 +197,10 @@ public final class RadialFocusOverlay implements LayeredDraw.Layer {
     }
 
     private void indexPouch(ItemStack pouch, int pouchId) {
-        NonNullList<ItemStack> contents = FocusPouchItem.getInventory(pouch);
+        if (!(pouch.getItem() instanceof IFocusPouch storage)) {
+            return;
+        }
+        NonNullList<ItemStack> contents = storage.getFoci(pouch);
         for (int slot = 0; slot < contents.size(); slot++) {
             ItemStack stack = contents.get(slot);
             if (FocusItems.isFocus(stack)) {
