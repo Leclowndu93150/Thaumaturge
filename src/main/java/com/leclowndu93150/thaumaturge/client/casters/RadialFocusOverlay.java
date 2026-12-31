@@ -1,10 +1,10 @@
 package com.leclowndu93150.thaumaturge.client.casters;
 
 import com.leclowndu93150.thaumaturge.TTIds;
+import com.leclowndu93150.thaumaturge.api.casters.IFocusPouch;
 import com.leclowndu93150.thaumaturge.compat.curio.ThaumaturgeCuriosCompat;
 import com.leclowndu93150.thaumaturge.compat.curio.ThaumaturgeCuriosCompat.CurioPouchRef;
 import com.leclowndu93150.thaumaturge.content.casters.CasterManager;
-import com.leclowndu93150.thaumaturge.content.casters.FocusPouchItem;
 import com.leclowndu93150.thaumaturge.content.spell.item.FocusItems;
 import java.util.ArrayList;
 import java.util.List;
@@ -179,11 +179,14 @@ public final class RadialFocusOverlay implements GuiLayer {
     }
 
     private static boolean isPouch(ItemStack stack) {
-        return stack.getItem() instanceof FocusPouchItem;
+        return stack.getItem() instanceof IFocusPouch;
     }
 
     private void registerContents(ItemStack pouch) {
-        for (ItemStack content : FocusPouchItem.getInventory(pouch)) {
+        if (!(pouch.getItem() instanceof IFocusPouch storage)) {
+            return;
+        }
+        for (ItemStack content : storage.getFoci(pouch)) {
             register(content);
         }
     }
