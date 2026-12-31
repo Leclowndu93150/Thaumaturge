@@ -48,7 +48,6 @@ public class BlockEntitySmelter extends AbstractSyncedBlockEntity implements Men
     static final int FUEL_SLOT = 1;
     static final int SLOT_COUNT = 2;
 
-    private static final int MAX_ESSENTIA = 256;
     private static final int DEFAULT_BURN_TIME = 200;
     private static final int BASE_COOK_PER_ESSENTIA = 2;
     private static final double BELLOWS_COOK_REDUCTION = 0.125;
@@ -158,7 +157,7 @@ public class BlockEntitySmelter extends AbstractSyncedBlockEntity implements Men
             return 0;
         }
         int points = AspectIndexAccess.of(input).totalAmount();
-        return points <= MAX_ESSENTIA - vis ? points : 0;
+        return points <= stats().capacity() - vis ? points : 0;
     }
 
     private int cookTimeFor(int points) {
@@ -176,10 +175,12 @@ public class BlockEntitySmelter extends AbstractSyncedBlockEntity implements Men
         Direction[] vents = sidesWith(state.getValue(BlockSmelter.FACING), false);
         RandomSource random = server.getRandom();
         float efficiency = essentiaYield();
+        float bonus = stats().bonus();
         AspectList kept = AspectList.EMPTY;
         FateTally tally = new FateTally();
         for (AspectInstance entry : content.entries()) {
-            float survival = entry.aspect().is(TTAspects.VITIUM) ? efficiency * VITIUM_RETENTION_FACTOR : efficiency;
+            float retention = entry.aspect().is(TTAspects.VITIUM) ? VITIUM_RETENTION_FACTOR : 1.0F;
+            float survival = efficiency * retention;
             int survivors = 0;
             for (int point = 0; point < entry.amount(); point++) {
                 PointFate fate = rollFate(server, pos, vents, random, survival);
@@ -189,7 +190,7 @@ public class BlockEntitySmelter extends AbstractSyncedBlockEntity implements Men
                 }
             }
             if (survivors > 0) {
-                kept = kept.add(entry.aspect(), survivors);
+                kept = kept.add(entry.aspect(), survivors + bonusPoints(survivors, bonus * retention, random));
             }
         }
         essentiaStock = essentiaStock.add(kept);
@@ -198,6 +199,16 @@ public class BlockEntitySmelter extends AbstractSyncedBlockEntity implements Men
         input.shrink(1);
         putStack(INPUT_SLOT, input);
         syncToClient();
+    }
+
+    private static int bonusPoints(int kept, float chance, RandomSource random) {
+        int bonus = 0;
+        if (chance > 0.0F) {
+            for (int point = 0; point < kept; point++) {
+                bonus += random.nextFloat() < chance ? 1 : 0;
+            }
+        }
+        return bonus;
     }
 
     private PointFate rollFate(
@@ -443,7 +454,7 @@ public class BlockEntitySmelter extends AbstractSyncedBlockEntity implements Men
     public int scaled(SmelterGauge gauge, int scale) {
         return switch (gauge) {
             case COOK -> cookElapsed * scale / Math.max(cookTarget, 1);
-            case ESSENTIA -> vis * scale / MAX_ESSENTIA;
+            case ESSENTIA -> (int) Math.min(scale, (long) vis * scale / stats().capacity());
             case FUEL -> fuelRemaining * scale / (fuelCapacity == 0 ? DEFAULT_BURN_TIME : fuelCapacity);
         };
     }
