@@ -214,7 +214,8 @@ public class EntityCultistPortalGreater extends EntityThaumaturgeBoss {
         }
     }
 
-    private void spawnCultist(ServerLevel server, Mob cultist) {
+    private void spawnCultist(ServerLevel server, Mob chosen) {
+        Mob cultist = CultistPortals.chooseArrival(this, chosen);
         cultist.restrictTo(this.blockPosition(), HOME_RADIUS);
         CultistPortals.summon(this, server, cultist);
     }

@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.entity.portal;
 
+import com.leclowndu93150.thaumaturge.api.entity.CultistPortalSummonEvent;
 import com.leclowndu93150.thaumaturge.content.entity.EntityCultist;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
@@ -9,6 +10,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.EventHooks;
 import org.jspecify.annotations.Nullable;
 
@@ -35,6 +37,12 @@ public final class CultistPortals {
         return portal.level()
                 .getEntitiesOfClass(EntityCultist.class, portal.getBoundingBox().inflate(range))
                 .size();
+    }
+
+    public static Mob chooseArrival(Mob portal, Mob arrival) {
+        return NeoForge.EVENT_BUS
+                .post(new CultistPortalSummonEvent(portal, arrival))
+                .getArrival();
     }
 
     public static void summon(Mob portal, ServerLevel level, Mob arrival) {
