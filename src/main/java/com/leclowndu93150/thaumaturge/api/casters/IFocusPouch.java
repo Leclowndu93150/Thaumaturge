@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
  * it keeps its contents on the stack. Store them in a network-synchronized data component so the
  * client sees the same foci as the server.
  *
- * @since 1.2.0
+ * @since 1.2.2
  */
 public interface IFocusPouch {
     /**
