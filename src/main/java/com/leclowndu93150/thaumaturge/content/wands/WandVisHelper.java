@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
+import com.leclowndu93150.thaumaturge.api.wands.IWandPartsProvider;
 import com.leclowndu93150.thaumaturge.api.wands.IWandVisStorage;
 import com.leclowndu93150.thaumaturge.api.wands.WandAspectDiscountEvent;
 import com.leclowndu93150.thaumaturge.api.wands.WandVis;
@@ -31,6 +32,9 @@ public final class WandVisHelper {
     private WandVisHelper() {}
 
     public static WandParts partsOf(ItemStack wand) {
+        if (wand.getItem() instanceof IWandPartsProvider provider) {
+            return new WandParts(provider.getWandCap(wand), provider.getWandRod(wand), provider.isSceptre(wand));
+        }
         WandParts parts = wand.get(TTDataComponents.WAND_PARTS.get());
         return parts == null ? WandParts.starter() : parts;
     }

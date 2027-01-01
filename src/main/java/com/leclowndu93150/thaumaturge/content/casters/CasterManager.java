@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.content.casters;
 
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.casters.ICaster;
+import com.leclowndu93150.thaumaturge.api.casters.IFocusPouch;
 import com.leclowndu93150.thaumaturge.api.items.IArchitect;
 import com.leclowndu93150.thaumaturge.api.spell.Spell;
 import com.leclowndu93150.thaumaturge.api.spell.SpellNode;
@@ -13,7 +14,6 @@ import com.leclowndu93150.thaumaturge.content.spell.item.FocusItems;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttributes;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
-import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTMobEffects;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import java.util.ArrayList;
@@ -197,7 +197,7 @@ public final class CasterManager {
     }
 
     private static boolean isPouch(ItemStack stack) {
-        return stack.is(TTItems.FOCUS_POUCH.get());
+        return stack.getItem() instanceof IFocusPouch;
     }
 
     private static boolean storeAway(Player player, ItemStack focus) {
@@ -330,24 +330,32 @@ public final class CasterManager {
     private record PouchStore(Supplier<ItemStack> source, Consumer<ItemStack> commit) implements FocusStore {
         @Override
         public int size() {
-            return FocusPouchItem.SIZE;
+            ItemStack pouch = source.get();
+            return pouch.getItem() instanceof IFocusPouch storage ? storage.getFocusSlots(pouch) : 0;
         }
 
         @Override
         public ItemStack get(int slot) {
             ItemStack pouch = source.get();
-            return isPouch(pouch) ? FocusPouchItem.getInventory(pouch).get(slot) : ItemStack.EMPTY;
+            if (!(pouch.getItem() instanceof IFocusPouch storage)) {
+                return ItemStack.EMPTY;
+            }
+            NonNullList<ItemStack> contents = storage.getFoci(pouch);
+            return slot < contents.size() ? contents.get(slot) : ItemStack.EMPTY;
         }
 
         @Override
         public void set(int slot, ItemStack stack) {
             ItemStack pouch = source.get();
-            if (!isPouch(pouch)) {
+            if (!(pouch.getItem() instanceof IFocusPouch storage)) {
                 return;
             }
-            NonNullList<ItemStack> contents = FocusPouchItem.getInventory(pouch);
+            NonNullList<ItemStack> contents = storage.getFoci(pouch);
+            if (slot >= contents.size()) {
+                return;
+            }
             contents.set(slot, stack);
-            FocusPouchItem.setInventory(pouch, contents);
+            storage.setFoci(pouch, contents);
             commit.accept(pouch);
         }
     }

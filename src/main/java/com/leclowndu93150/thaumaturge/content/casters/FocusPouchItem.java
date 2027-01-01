@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.casters;
 
 import com.leclowndu93150.thaumaturge.TTIds;
+import com.leclowndu93150.thaumaturge.api.casters.IFocusPouch;
 import com.leclowndu93150.thaumaturge.content.research.DeviceGate;
 import com.leclowndu93150.thaumaturge.content.spell.item.FocusItems;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
@@ -21,7 +22,7 @@ import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 
-public final class FocusPouchItem extends Item {
+public final class FocusPouchItem extends Item implements IFocusPouch {
     public static final int SIZE = 18;
 
     private static final Identifier RESEARCH = TTIds.rl("focus_pouch");
@@ -41,6 +42,21 @@ public final class FocusPouchItem extends Item {
 
     public static void setInventory(ItemStack stack, NonNullList<ItemStack> contents) {
         stack.set(TTDataComponents.POUCH_CONTENTS.get(), ItemContainerContents.fromItems(contents));
+    }
+
+    @Override
+    public int getFocusSlots(ItemStack pouch) {
+        return SIZE;
+    }
+
+    @Override
+    public NonNullList<ItemStack> getFoci(ItemStack pouch) {
+        return getInventory(pouch);
+    }
+
+    @Override
+    public void setFoci(ItemStack pouch, NonNullList<ItemStack> foci) {
+        setInventory(pouch, foci);
     }
 
     @Override
