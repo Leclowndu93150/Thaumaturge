@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.content.casters;
 
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.casters.FocusCaster;
+import com.leclowndu93150.thaumaturge.api.casters.IFocusPouch;
 import com.leclowndu93150.thaumaturge.api.items.AreaPreviewer;
 import com.leclowndu93150.thaumaturge.api.items.GogglesAccess;
 import com.leclowndu93150.thaumaturge.api.spell.Spell;
@@ -78,8 +79,8 @@ public final class CasterManager {
         Map<Integer, PouchHandle> pouches = new HashMap<>();
         int pouchCount = 0;
         if (ModList.get().isLoaded(TTIds.CURIOS)) {
-            for (ThaumaturgeCuriosCompat.CurioPouchRef ref : ThaumaturgeCuriosCompat.equippedPouches(
-                    player, stack -> stack.getItem() instanceof FocusPouchItem)) {
+            for (ThaumaturgeCuriosCompat.CurioPouchRef ref :
+                    ThaumaturgeCuriosCompat.equippedPouches(player, stack -> stack.getItem() instanceof IFocusPouch)) {
                 pouchCount++;
                 pouches.put(
                         pouchCount,
@@ -95,7 +96,7 @@ public final class CasterManager {
                     foci.put(sortKey, slot);
                 }
             }
-            if (stack.getItem() instanceof FocusPouchItem) {
+            if (stack.getItem() instanceof IFocusPouch) {
                 pouchCount++;
                 int pouchSlot = slot;
                 pouches.put(
@@ -156,7 +157,10 @@ public final class CasterManager {
     }
 
     private static void indexPouch(TreeMap<String, Integer> foci, ItemStack pouch, int pouchId) {
-        NonNullList<ItemStack> contents = FocusPouchItem.getInventory(pouch);
+        if (!(pouch.getItem() instanceof IFocusPouch storage)) {
+            return;
+        }
+        NonNullList<ItemStack> contents = storage.getFoci(pouch);
         for (int slot = 0; slot < contents.size(); slot++) {
             ItemStack stack = contents.get(slot);
             if (FocusItems.isFocus(stack)) {
@@ -170,17 +174,20 @@ public final class CasterManager {
 
     private static ItemStack fetchFocusFromPouch(PouchHandle pouch, int focusSlot) {
         ItemStack pouchStack = pouch.getter().get();
-        if (!(pouchStack.getItem() instanceof FocusPouchItem)) {
+        if (!(pouchStack.getItem() instanceof IFocusPouch storage)) {
             return ItemStack.EMPTY;
         }
-        NonNullList<ItemStack> contents = FocusPouchItem.getInventory(pouchStack);
+        NonNullList<ItemStack> contents = storage.getFoci(pouchStack);
+        if (focusSlot < 0 || focusSlot >= contents.size()) {
+            return ItemStack.EMPTY;
+        }
         ItemStack focus = contents.get(focusSlot);
         if (!FocusItems.isFocus(focus)) {
             return ItemStack.EMPTY;
         }
         ItemStack copy = focus.copy();
         contents.set(focusSlot, ItemStack.EMPTY);
-        FocusPouchItem.setInventory(pouchStack, contents);
+        storage.setFoci(pouchStack, contents);
         pouch.markChanged().run();
         return copy;
     }
@@ -188,14 +195,14 @@ public final class CasterManager {
     private static boolean addFocusToPouch(ItemStack focus, Map<Integer, PouchHandle> pouches) {
         for (PouchHandle pouch : pouches.values()) {
             ItemStack pouchStack = pouch.getter().get();
-            if (!(pouchStack.getItem() instanceof FocusPouchItem)) {
+            if (!(pouchStack.getItem() instanceof IFocusPouch storage)) {
                 continue;
             }
-            NonNullList<ItemStack> contents = FocusPouchItem.getInventory(pouchStack);
+            NonNullList<ItemStack> contents = storage.getFoci(pouchStack);
             for (int slot = 0; slot < contents.size(); slot++) {
                 if (contents.get(slot).isEmpty()) {
                     contents.set(slot, focus.copy());
-                    FocusPouchItem.setInventory(pouchStack, contents);
+                    storage.setFoci(pouchStack, contents);
                     pouch.markChanged().run();
                     return true;
                 }
