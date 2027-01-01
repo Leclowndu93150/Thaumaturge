@@ -9,7 +9,7 @@ import net.neoforged.neoforge.event.entity.EntityEvent;
  * logical server only, for lesser and greater portals, and also for the leader a greater portal sends.
  * The mob is not in the world yet.
  *
- * @since 1.2.0
+ * @since 1.2.2
  */
 public final class CultistPortalSummonEvent extends EntityEvent {
     private final Mob portal;

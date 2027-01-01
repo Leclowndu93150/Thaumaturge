@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
  * component. Wand assembly and JEI subtypes only read the data component. The methods run on either
  * logical side and should return the same parts on both.
  *
- * @since 1.2.0
+ * @since 1.2.2
  */
 public interface IWandPartsProvider {
     /**
@@ -36,7 +36,7 @@ public interface IWandPartsProvider {
      * @param stack the stack being queried
      * @return true for a sceptre; false by default
      */
-    default boolean isSceptre(ItemStack stack) {
+    default boolean isWandSceptre(ItemStack stack) {
         return false;
     }
 }

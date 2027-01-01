@@ -9,7 +9,7 @@ import net.neoforged.neoforge.event.entity.EntityEvent;
  * sides, so a listener should answer the same on both. A custom name, such as one from a name tag,
  * still replaces the default name.
  *
- * @since 1.2.0
+ * @since 1.2.2
  */
 public final class GolemNameEvent extends EntityEvent {
     private final IGolemAPI golem;

@@ -10,7 +10,7 @@ import net.neoforged.bus.api.Event;
  * <p>Mobs a listener spawns with {@link SiteContext#spawnMember} belong to the site and count toward its
  * guards.
  *
- * @since 1.2.0
+ * @since 1.2.2
  */
 public final class CultRitualStartEvent extends Event {
     private final SiteContext site;

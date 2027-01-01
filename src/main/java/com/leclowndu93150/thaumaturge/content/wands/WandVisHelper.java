@@ -23,7 +23,7 @@ public final class WandVisHelper {
 
     public static WandParts getParts(ItemStack stack) {
         if (stack.getItem() instanceof IWandPartsProvider provider) {
-            return new WandParts(provider.getWandCap(stack), provider.getWandRod(stack), provider.isSceptre(stack));
+            return new WandParts(provider.getWandCap(stack), provider.getWandRod(stack), provider.isWandSceptre(stack));
         }
         WandParts parts = stack.get(TTDataComponents.WAND_PARTS.get());
         return parts != null ? parts : WandParts.starter();
