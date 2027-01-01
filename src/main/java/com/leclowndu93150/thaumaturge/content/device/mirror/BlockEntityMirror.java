@@ -124,7 +124,7 @@ public final class BlockEntityMirror extends BlockEntityMirrorBase {
     }
 
     private @Nullable BlockEntityMirror linkedMirror() {
-        if (!partnerAvailable() || !verifyPairing()) {
+        if (!verifyPairing()) {
             return null;
         }
         return partner() instanceof BlockEntityMirror mirror ? mirror : null;
@@ -142,7 +142,7 @@ public final class BlockEntityMirror extends BlockEntityMirrorBase {
         }
         ItemStack batch = intake.getResource(INTAKE_SLOT).toStack(held);
         intake.set(INTAKE_SLOT, ItemResource.EMPTY, 0);
-        BlockEntityMirror target = linkedMirror();
+        BlockEntityMirror target = partnerAvailable() ? linkedMirror() : null;
         if (target == null) {
             world.addFreshEntity(launch(world, worldPosition, batch));
             return;

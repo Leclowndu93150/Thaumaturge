@@ -36,6 +36,7 @@ public abstract class BlockEntityMirrorBase extends AbstractSyncedBlockEntity {
     public int stress;
     protected int count;
     protected int inc = BASE_INTERVAL;
+    private boolean partnerSearched;
 
     protected BlockEntityMirrorBase(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -151,7 +152,7 @@ public abstract class BlockEntityMirrorBase extends AbstractSyncedBlockEntity {
 
     private void pollPartner() {
         count++;
-        if (count < inc || !partnerAvailable()) {
+        if (count < inc || !partnerAvailable() && !claimPartnerSearch()) {
             return;
         }
         count = 0;
@@ -161,6 +162,14 @@ public abstract class BlockEntityMirrorBase extends AbstractSyncedBlockEntity {
         }
         reconnect();
         inc = Math.min(MAX_INTERVAL, inc + INTERVAL_STEP);
+    }
+
+    private boolean claimPartnerSearch() {
+        if (paired || partnerSearched) {
+            return false;
+        }
+        partnerSearched = true;
+        return true;
     }
 
     protected void shedExcess() {
@@ -233,6 +242,7 @@ public abstract class BlockEntityMirrorBase extends AbstractSyncedBlockEntity {
 
     private void adoptStoredLink(GlobalPos stored) {
         paired = false;
+        partnerSearched = false;
         link = stored;
     }
 
