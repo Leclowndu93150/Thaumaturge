@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.eldritch.site.behavior;
 
+import com.leclowndu93150.thaumaturge.api.labyrinth.CultRitualStartEvent;
 import com.leclowndu93150.thaumaturge.api.labyrinth.ObeliskSiteBehavior;
 import com.leclowndu93150.thaumaturge.api.labyrinth.ObeliskSiteBehaviorType;
 import com.leclowndu93150.thaumaturge.api.labyrinth.SiteContext;
@@ -15,6 +16,7 @@ import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.random.SimpleWeightedRandomList;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.neoforged.neoforge.common.NeoForge;
 
 public record CultRitualBehavior(
         int ritualists,
@@ -57,6 +59,7 @@ public record CultRitualBehavior(
                 }
                 if (spawned > 0) {
                     context.activate(reinforcements);
+                    NeoForge.EVENT_BUS.post(new CultRitualStartEvent(context));
                 }
             }
             return;

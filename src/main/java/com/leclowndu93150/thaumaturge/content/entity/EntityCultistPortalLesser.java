@@ -125,7 +125,7 @@ public class EntityCultistPortalLesser extends Monster {
         if (cultist == null) {
             return;
         }
-        CultistPortals.summon(this, server, cultist);
+        CultistPortals.summon(this, server, CultistPortals.chooseArrival(this, cultist));
         this.hurt(this.damageSources().fellOutOfWorld(), 5 + this.random.nextInt(5));
     }
 
