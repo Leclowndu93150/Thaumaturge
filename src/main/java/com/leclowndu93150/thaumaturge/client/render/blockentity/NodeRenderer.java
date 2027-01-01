@@ -56,8 +56,8 @@ public final class NodeRenderer implements BlockEntityRenderer<BlockEntityNode, 
     private static final int FALLBACK_ROW = 7;
     private static final int WHITE_RGB = 0xFFFFFF;
     private static final int ENERGIZED_RGB = 0x99CCFF;
-    private static final int FALLBACK_SHADER_RGB = 0x666666;
-    private static final float FALLBACK_ALPHA = 0.0066F;
+    private static final int FALLBACK_SHADER_RGB = 0x1A1A1A;
+    private static final float FALLBACK_ALPHA = 0.1F;
     private static final float FALLBACK_HALF = 0.5F;
     private static final float FALLBACK_SHADER_ALPHA = 1.0F;
     private static final float CENTER = 0.5F;
@@ -88,8 +88,6 @@ public final class NodeRenderer implements BlockEntityRenderer<BlockEntityNode, 
     private static final float ENERGIZED_PULSE_AMPLITUDE = 0.25F;
     private static final float ENERGIZED_PULSE_PERIOD = 4.0F;
     private static final float ENERGIZED_PULSE_BASE = 1.35F;
-    private static final float HIDDEN_BRIGHTNESS = 0.10F;
-    private static final float DEPTHLESS_BRIGHTNESS = 0.5F;
     private static final float BYTE_RANGE = 255.0F;
     private static final double BOUNDS_MARGIN = 2.2627;
     private static final float LINE_SPEED = -0.02F;
@@ -272,8 +270,7 @@ public final class NodeRenderer implements BlockEntityRenderer<BlockEntityNode, 
             return;
         }
         List<LayerDraw> draws = new ArrayList<>();
-        float brightness = brightness(state);
-        forEachLayer(state, (index, type, angle, halfSize, alpha, rgb, row, column) -> draws.add(new LayerDraw(type, angle, halfSize, tint(alpha, rgb, brightness), row, column)));
+        forEachLayer(state, (index, type, angle, halfSize, alpha, rgb, row, column) -> draws.add(new LayerDraw(type, angle, halfSize, tint(alpha, rgb), row, column)));
         LateWorldRenderQueue.enqueue(center, (late, buffers) -> {
             if (draining) {
                 FloatyLineRenderer.draw(late, buffers, from, lineTime, lineColor, LINE_SPEED, lineProgress, LINE_WIDTH);
@@ -291,9 +288,8 @@ public final class NodeRenderer implements BlockEntityRenderer<BlockEntityNode, 
     }
 
     public static void submitLayers(NodeRenderState state, PoseStack poseStack, SubmitNodeCollector collector, int orderBase) {
-        float brightness = brightness(state);
         forEachLayer(state, (index, type, angle, halfSize, alpha, rgb, row, column) -> {
-            int tint = tint(alpha, rgb, brightness);
+            int tint = tint(alpha, rgb);
             poseStack.pushPose();
             poseStack.mulPose(Axis.ZP.rotation(angle));
             collector.order(orderBase + index).submitCustomGeometry(poseStack, type, (pose, buffer) -> emitQuad(pose.pose(), buffer, halfSize, tint, row, column));
@@ -351,16 +347,8 @@ public final class NodeRenderer implements BlockEntityRenderer<BlockEntityNode, 
         consumer.addVertex(matrix, x, y, 0.0F).setUv(u, v).setColor(tint).setLight(LightCoordsUtil.FULL_BRIGHT);
     }
 
-    private static float brightness(NodeRenderState state) {
-        if (!state.visible) {
-            return HIDDEN_BRIGHTNESS;
-        }
-        return state.depthIgnore ? DEPTHLESS_BRIGHTNESS : 1.0F;
-    }
-
-    private static int tint(float alpha, int rgb, float brightness) {
-        int alphaByte = (int) (Mth.clamp(alpha, 0.0F, 1.0F) * BYTE_RANGE);
-        return ARGB.color(alphaByte, (int) (ARGB.red(rgb) * brightness), (int) (ARGB.green(rgb) * brightness), (int) (ARGB.blue(rgb) * brightness));
+    private static int tint(float alpha, int rgb) {
+        return ARGB.color((int) (Mth.clamp(alpha, 0.0F, 1.0F) * BYTE_RANGE), rgb);
     }
 
     private static RenderType additive(NodeRenderState state) {
