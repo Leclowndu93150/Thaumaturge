@@ -18,6 +18,7 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -35,7 +36,8 @@ public final class BlockEntityEssentiaReservoir extends BlockEntity implements I
     private static final String ESSENTIA_KEY = "Essentia";
     private static final int SUCTION = 24;
     private static final int PULL_INTERVAL = 5;
-    private static final int CREAK_BASE = 500;
+    private static final float CREAK_SPARSE_TICKS = 500.0F;
+    private static final float CREAK_FREQUENT_TICKS = 240.0F;
     private static final float CREAK_VOLUME = 1.0F;
     private static final float CREAK_PITCH_BASE = 1.4F;
     private static final float CREAK_PITCH_SPREAD = 0.2F;
@@ -62,13 +64,18 @@ public final class BlockEntityEssentiaReservoir extends BlockEntity implements I
         int total = reservoir.getStoredAmount();
         if (total > 0) {
             RandomSource random = level.getRandom();
-            if (random.nextInt(CREAK_BASE - total) == 0) {
+            if (random.nextInt(creakInterval(total)) == 0) {
                 level.playSound(null, pos, TTSounds.CREAK.get(), SoundSource.BLOCKS, CREAK_VOLUME, CREAK_PITCH_BASE + random.nextFloat() * CREAK_PITCH_SPREAD);
             }
         }
         if (total < CAPACITY && level.getGameTime() % PULL_INTERVAL == 0) {
             reservoir.pullFromNeighbour(level, pos, state.getValue(BlockStateProperties.FACING));
         }
+    }
+
+    private static int creakInterval(int total) {
+        float fullness = Math.min(1.0F, total / (float) CAPACITY);
+        return Math.round(Mth.lerp(fullness, CREAK_SPARSE_TICKS, CREAK_FREQUENT_TICKS));
     }
 
     private void pullFromNeighbour(Level level, BlockPos pos, Direction facing) {
