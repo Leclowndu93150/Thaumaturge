@@ -77,7 +77,7 @@ class NodeRendererLayersTest {
                 assertEquals(1, layers.size());
                 assertEquals(7, layers.getFirst().strip());
                 assertSame(TTRenderTypes.fxAdditive(TEXTURE), layers.getFirst().type());
-                assertEquals(shaders ? 0.4F : 0.0066F, layers.getFirst().alpha());
+                assertEquals(shaders ? 0.4F : 0.1F, layers.getFirst().alpha());
             }
         }
     }

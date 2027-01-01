@@ -46,8 +46,10 @@ public final class NodeRenderer implements BlockEntityRenderer<BlockEntityNode> 
     private static final int GRID = 32;
     private static final double VIEW_DISTANCE = 64.0;
     private static final double THAUMOMETER_VIEW_DISTANCE = 48.0;
-    private static final float FAINT_ALPHA = 0.0066F;
+    private static final float FAINT_ALPHA = 0.1F;
     private static final float IRIS_FAINT_ALPHA = 0.4F;
+    private static final int FAINT_COLOR = 0xFFFFFF;
+    private static final int IRIS_FAINT_COLOR = 0x404040;
     private static final float FAINT_SCALE = 0.5F;
     private static final float JARRED_SIZE = 0.7F;
     private static final float JARRED_HEIGHT = 0.4F;
@@ -62,8 +64,6 @@ public final class NodeRenderer implements BlockEntityRenderer<BlockEntityNode> 
     private static final float FRAME_ADVANCE_PER_TICK = 1.25F;
     private static final int TRANSLUCENT_BLEND = 771;
     private static final float TRANSLUCENT_ALPHA_BOOST = 1.5F;
-    private static final float HIDDEN_BRIGHTNESS_MULTIPLIER = 0.10F;
-    private static final float REVEALED_BRIGHTNESS_MULTIPLIER = 0.5F;
     private static final float DRAIN_LINE_SPEED = -0.02F;
     private static final float DRAIN_LINE_WIDTH = 0.15F;
     private static final float ENERGIZED_SPIN_FACTOR = 2.0F;
@@ -226,13 +226,10 @@ public final class NodeRenderer implements BlockEntityRenderer<BlockEntityNode> 
     }
 
     public static void drawLayers(NodeRenderState state, PoseStack poseStack, MultiBufferSource buffers) {
-        float brightness = state.visible
-                ? (state.depthIgnore ? REVEALED_BRIGHTNESS_MULTIPLIER : 1.0F)
-                : HIDDEN_BRIGHTNESS_MULTIPLIER;
         forEachLayer(
                 state,
-                (index, type, angle, scale, alpha, color, strip, frame) -> drawLayer(
-                        poseStack, buffers, type, angle, scale, alpha, scaleColor(color, brightness), strip, frame));
+                (index, type, angle, scale, alpha, color, strip, frame) ->
+                        drawLayer(poseStack, buffers, type, angle, scale, alpha, color, strip, frame));
     }
 
     public interface LayerSink {
@@ -242,9 +239,11 @@ public final class NodeRenderer implements BlockEntityRenderer<BlockEntityNode> 
     public static void forEachLayer(NodeRenderState state, LayerSink sink) {
         int frame = Math.floorMod(Mth.floor(state.ticks * FRAME_ADVANCE_PER_TICK) + state.frameSeed, GRID);
         if (!state.visible || state.layers.isEmpty()) {
-            float faintAlpha = IrisCompat.overridesShaders() ? IRIS_FAINT_ALPHA : FAINT_ALPHA;
+            boolean iris = IrisCompat.overridesShaders();
+            float faintAlpha = iris ? IRIS_FAINT_ALPHA : FAINT_ALPHA;
+            int faintColor = iris ? IRIS_FAINT_COLOR : FAINT_COLOR;
             RenderType faintType = state.visible && state.depthIgnore ? NODE_ADDITIVE_NO_DEPTH : NODE_ADDITIVE;
-            sink.layer(0, faintType, 0.0F, FAINT_SCALE, faintAlpha, 0xFFFFFF, STRIP_NORMAL, frame);
+            sink.layer(0, faintType, 0.0F, FAINT_SCALE, faintAlpha, faintColor, STRIP_NORMAL, frame);
             return;
         }
         int count = state.layers.size();
@@ -333,12 +332,6 @@ public final class NodeRenderer implements BlockEntityRenderer<BlockEntityNode> 
         }
         emitQuad(poseStack.last().pose(), buffers.getBuffer(renderType), scale, tint, strip, frame);
         poseStack.popPose();
-    }
-
-    private static int scaleColor(int color, float brightness) {
-        return ((int) (((color >> 16) & 0xFF) * brightness) << 16)
-                | ((int) (((color >> 8) & 0xFF) * brightness) << 8)
-                | (int) ((color & 0xFF) * brightness);
     }
 
     public static void emitQuad(Matrix4f mat, VertexConsumer buffer, float half, int tint, int strip, int frame) {
