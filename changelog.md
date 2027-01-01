@@ -1,3 +1,10 @@
+## 1.2.2
+
+- Fixed a crash when an essentia reservoir reaches 500 essentia, which also stopped the world from loading. Worlds stuck on this crash open again, with nothing lost.
+- Fixed magic mirrors not linking or sending thrown items when the other mirror is far away. (#845)
+- Aura nodes are brighter, and you can now faintly see them without goggles.
+- For addon makers: custom wands and focus pouches, golem names, crimson portal and ritual events, and smelter capacity and bonus essentia through data packs.
+
 ## 1.2.1
 
 - Fixed a crash on startup with other mods that also change lecterns. (#834)
