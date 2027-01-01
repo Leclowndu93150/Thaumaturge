@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.api.capability.PlayerResearch;
 import com.leclowndu93150.thaumaturge.api.capability.PlayerResearchAccess;
+import com.leclowndu93150.thaumaturge.content.wands.WandEconomy;
 import com.leclowndu93150.thaumaturge.content.wands.WandParts;
 import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
 import com.leclowndu93150.thaumaturge.registry.TTWandParts;
@@ -57,7 +58,8 @@ final class NodeWandTap {
         int stock = node.getAspects().amountOf(chosen);
         int offered = Math.min(strength, preserve ? stock - 1 : stock);
         ResourceKey<IAspect> key = chosen.unwrapKey().orElseThrow();
-        int accepted = offered - WandVisHelper.addVis(wand, key, offered, true);
+        int leftover = WandVisHelper.addRealVis(wand, key, offered * WandEconomy.CENTIVIS_PER_VIS, true);
+        int accepted = offered - leftover / WandEconomy.CENTIVIS_PER_VIS;
         if (accepted <= 0) {
             return false;
         }

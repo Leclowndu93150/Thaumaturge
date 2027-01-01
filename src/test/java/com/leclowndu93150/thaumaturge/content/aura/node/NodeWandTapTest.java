@@ -88,7 +88,7 @@ class NodeWandTapTest {
 
             assertTrue(NodeWandTap.tap(node, level, player, wand, 5));
 
-            wandVis.verify(() -> WandVisHelper.addVis(wand, TTAspects.AER, 1, true));
+            wandVis.verify(() -> WandVisHelper.addRealVis(wand, TTAspects.AER, 100, true));
             assertEquals(0, node.aspects.amountOf(aer));
             assertEquals(1, node.aspects.amountOf(terra));
             assertEquals(1, node.aspects.amountOf(addonPrimal));
@@ -130,7 +130,7 @@ class NodeWandTapTest {
 
             assertTrue(NodeWandTap.tap(node, level, player, wand, 5));
 
-            wandVis.verify(() -> WandVisHelper.addVis(wand, TTAspects.IGNIS, 1, true));
+            wandVis.verify(() -> WandVisHelper.addRealVis(wand, TTAspects.IGNIS, 100, true));
             assertEquals(1, node.aspects.amountOf(ignis));
             assertEquals(1, node.aspects.amountOf(terra));
         }

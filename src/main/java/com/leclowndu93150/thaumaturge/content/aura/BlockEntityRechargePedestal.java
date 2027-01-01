@@ -15,6 +15,7 @@ import com.leclowndu93150.thaumaturge.content.aura.relay.VisRelayNetwork;
 import com.leclowndu93150.thaumaturge.content.effect.EffectDispatch;
 import com.leclowndu93150.thaumaturge.content.infusion.BlockEntityPedestal;
 import com.leclowndu93150.thaumaturge.content.wands.ItemWand;
+import com.leclowndu93150.thaumaturge.content.wands.WandEconomy;
 import com.leclowndu93150.thaumaturge.content.wands.WandParts;
 import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
@@ -184,7 +185,7 @@ public final class BlockEntityRechargePedestal extends BlockEntityPedestal imple
                             continue;
                         }
                         if (node.drain(entry.aspect(), 1)) {
-                            WandVisHelper.addVis(wand, key, 1, true);
+                            WandVisHelper.addRealVis(wand, key, WandEconomy.CENTIVIS_PER_VIS, true);
                             node.setChanged();
                             level.sendBlockUpdated(cursor.immutable(), node.getBlockState(), node.getBlockState(), 3);
                             drainPos = cursor.immutable();
