@@ -130,6 +130,14 @@ public final class BlockMirror extends BaseEntityBlock implements IEssentiaStrea
     }
 
     @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof BlockEntityMirrorBase mirror) {
+            mirror.invalidateLink();
+        }
+        super.onRemove(state, level, pos, newState, movedByPiston);
+    }
+
+    @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
         if (!level.isClientSide()
                 && !essentia

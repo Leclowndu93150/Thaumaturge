@@ -30,6 +30,7 @@ public abstract class BlockEntityMirrorBase extends AbstractSyncedBlockEntity {
     public int instability;
     protected int count;
     protected int inc = RETRY_BASE_INTERVAL;
+    private boolean targetSearched;
 
     protected BlockEntityMirrorBase(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -99,11 +100,11 @@ public abstract class BlockEntityMirrorBase extends AbstractSyncedBlockEntity {
 
     public void invalidateLink() {
         ServerLevel targetLevel = targetLevel();
-        if (targetLevel == null || link == null || !LoadedChunks.contains(targetLevel, link.pos())) {
+        if (!linked || targetLevel == null || link == null || !LoadedChunks.contains(targetLevel, link.pos())) {
             return;
         }
         BlockEntityMirrorBase target = target();
-        if (target != null) {
+        if (target != null && linksBackToSelf(target)) {
             target.linked = false;
             setChanged();
             target.setChanged();
@@ -175,7 +176,7 @@ public abstract class BlockEntityMirrorBase extends AbstractSyncedBlockEntity {
 
     protected void tickLink() {
         checkInstability();
-        if (count++ % inc == 0 && isTargetLoaded()) {
+        if (count++ % inc == 0 && (isTargetLoaded() || claimTargetSearch())) {
             if (!isLinkValidSimple()) {
                 if (inc < RETRY_MAX_INTERVAL) {
                     inc += RETRY_BACKOFF;
@@ -185,6 +186,14 @@ public abstract class BlockEntityMirrorBase extends AbstractSyncedBlockEntity {
                 inc = RETRY_BASE_INTERVAL;
             }
         }
+    }
+
+    private boolean claimTargetSearch() {
+        if (linked || link == null || targetSearched) {
+            return false;
+        }
+        targetSearched = true;
+        return true;
     }
 
     protected void checkInstability() {
@@ -242,14 +251,7 @@ public abstract class BlockEntityMirrorBase extends AbstractSyncedBlockEntity {
         if (stored != null) {
             link = stored;
             linked = false;
-        }
-    }
-
-    @Override
-    public void setRemoved() {
-        super.setRemoved();
-        if (linked) {
-            invalidateLink();
+            targetSearched = false;
         }
     }
 }
