@@ -12,6 +12,7 @@ import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 public final class SmelterDataMaps {
     public static final DataMapType<Block, SmelterStats> SMELTER_STATS = DataMapType.builder(
                     TTIds.rl("smelter_stats"), Registries.BLOCK, SmelterStats.CODEC)
+            .synced(SmelterStats.CODEC, false)
             .build();
 
     private SmelterDataMaps() {}
