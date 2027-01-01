@@ -219,7 +219,7 @@ public class EntityCultistPortalLesser extends Monster implements CultistPortal 
         if (minion == null) {
             return;
         }
-        CultistPortals.summon(this, level, minion);
+        CultistPortals.summon(this, level, CultistPortals.chooseArrival(this, minion));
         this.hurtServer(level, level.damageSources().fellOutOfWorld(), SPAWN_DAMAGE_BASE + this.random.nextInt(SPAWN_DAMAGE_SPREAD));
     }
 

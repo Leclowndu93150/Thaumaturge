@@ -191,7 +191,8 @@ public class EntityCultistPortalGreater extends EntityThaumaturgeBoss implements
         }
     }
 
-    private void arrive(ServerLevel level, Mob arrival) {
+    private void arrive(ServerLevel level, Mob chosen) {
+        Mob arrival = CultistPortals.chooseArrival(this, chosen);
         arrival.setHomeTo(blockPosition(), HOME_RADIUS);
         CultistPortals.summon(this, level, arrival);
         arrival.setHomeTo(blockPosition(), HOME_RADIUS);
