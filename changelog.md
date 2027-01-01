@@ -1,3 +1,12 @@
+## 1.2.2
+
+- Fixed aura nodes being invisible without goggles and too dim with them.
+- Fixed wisps being too dim.
+- Fixed magic mirrors not linking, or losing their link, when the other mirror is far away. (#845)
+- Fixed the recharge pedestal draining nodes forever when a wand is almost full. Filling a wand by hand now reaches the top too. (#846)
+- If JEI is too old, the game now tells you to update it instead of crashing when you join a world. (#836)
+- For addon makers: custom wands and focus pouches, golem names, crimson portal and ritual events, and smelter capacity and bonus essentia through data packs.
+
 ## 1.2.1
 
 - Fixed a crash on startup with Iron's Spells 'n Spellbooks, and with other mods that also change lecterns. (#834)
